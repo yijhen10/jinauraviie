@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="zh-TW" id="html-root">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>蘇格蘭高地古堡與尼斯湖深度之旅電子書報 | Scotland Discovery Journey</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
+            background: radial-gradient(circle at top, #193438 0%, #0d1f22 55%, #091517 100%);
+            color: #132a2e;
+            touch-action: pan-y;
+        }
+
+        .font-editorial {
+            font-family: 'Playfair Display', 'Noto Serif TC', serif;
+        }
+
+        /* Scottish Shortbread / Heather Stone Parchment (#faf8f4 -> #f1ece2 -> #e5ddd0) */
+        .heather-paper-bg {
+            background: linear-gradient(180deg, #faf8f4 0%, #f1ece2 52%, #e5ddd0 100%);
+        }
+
+        .highland-header {
+            border-bottom: 3px double #c59b27;
+            border-top: 1px solid #5b3256;
+        }
+
+        .drop-cap::first-letter {
+            font-size: 3.1rem;
+            float: left;
+            line-height: 0.82;
+            padding-right: 0.5rem;
+            padding-top: 0.2rem;
+            font-family: 'Playfair Display', 'Noto Serif TC', serif;
+            font-weight: 700;
+            color: #5b3256;
+        }
+
+        .page-slide {
+            display: none;
+            animation: fadeIn 0.35s ease-in-out forwards;
+        }
+        .page-slide.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e5ddd0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #5b3256;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body class="flex justify-center items-center min-h-screen py-0 sm:py-3 px-0 sm:px-4">
+
+    <!-- Vertical E-Book Frame (Mobile-First 430px Max Width) -->
+    <div class="w-full max-w-[430px] h-[100dvh] sm:h-[92vh] sm:max-h-[880px] heather-paper-bg shadow-2xl sm:rounded-2xl overflow-hidden border-0 sm:border sm:border-[#cfc5b4] flex flex-col justify-between relative select-none">
+
+        <!-- Persistent Top Navigation / Deep Loch Slate & Thistle Gold Bar -->
+        <div class="bg-[#132a2e] text-[#faf8f4] px-3 py-2.5 text-xs flex justify-between items-center tracking-wider font-mono z-20 shadow-md border-b border-[#c59b27]/80">
+            <div class="flex items-center space-x-1.5 min-w-0">
+                <button onclick="toggleToc()" class="bg-[#5b3256] hover:bg-[#6f3e69] text-[#f5e3b0] px-2 py-1 rounded text-[11px] flex items-center space-x-1 border border-[#c59b27]/65 transition shrink-0" title="Table of Contents / 目錄">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    <span data-zh="目錄" data-en="TOC">目錄</span>
+                </button>
+                <span class="text-[10px] font-editorial font-bold text-[#e2bd53] truncate" data-zh="蘇格蘭深度之旅" data-en="SCOTLAND EDITION">蘇格蘭深度之旅</span>
+            </div>
+            <div class="flex items-center space-x-1.5 shrink-0">
+                <span class="bg-[#285238] text-[#f5e3b0] px-1.5 py-0.5 rounded text-[10px] font-bold border border-[#c59b27]/50" id="top-page-indicator">1 / 15</span>
+                <!-- Persistent Bilingual Toggle Button -->
+                <button onclick="toggleLanguage()" id="lang-btn" class="bg-[#c59b27] hover:bg-[#d9ad36] text-[#091517] px-2 py-1 rounded text-[10px] font-mono transition font-bold shadow-sm" title="Switch Language / 切換語言">
+                    EN / 繁中
+                </button>
+                <button onclick="toggleBookmark()" id="bookmark-btn" class="text-[#f5e3b0] hover:text-white transition-colors p-0.5" title="加入書籤 / Bookmark" aria-label="Bookmark">
+                    <svg id="bookmark-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Slide-Out Table of Contents Drawer -->
+        <div id="toc-drawer" class="hidden absolute inset-x-0 top-[44px] bottom-[56px] bg-[#faf8f4]/98 backdrop-blur-md z-30 flex-col justify-between p-4 overflow-y-auto border-b border-[#cfc5b4]">
+            <div class="space-y-2.5">
+                <div class="flex justify-between items-center border-b-2 border-[#c59b27] pb-2">
+                    <h3 class="font-editorial font-bold text-lg text-[#132a2e]" data-zh="📖 蘇格蘭電子書報目錄" data-en="📖 Scotland Edition Contents">📖 蘇格蘭電子書報目錄</h3>
+                    <button onclick="toggleToc()" class="text-[#132a2e] hover:text-black font-mono text-xs px-2.5 py-1 bg-[#e5ddd0] rounded border border-[#cfc5b4]">✕</button>
+                </div>
+                <div class="grid grid-cols-1 gap-1.5 text-xs" id="toc-list">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </div>
+            <div class="pt-3 text-center text-[10px] font-mono text-[#5b3256]">
+                Alba & Highlands Digital Edition • 15 Standalone Pages
+            </div>
+        </div>
+
+        <!-- Main Scrollable Content Container (15 Standalone Pages) -->
+        <div class="flex-1 overflow-y-auto px-5 py-4 space-y-4 relative" id="book-content-area">
+
+            <!-- PAGE 1: Editorial Cover Page -->
+            <div class="page-slide active flex-col justify-between h-full space-y-3" data-page="1">
+                <div class="text-center space-y-1.5 pt-1">
+                    <span class="bg-[#5b3256] text-[#f5e3b0] border border-[#c59b27] text-[10px] px-3 py-0.5 font-mono tracking-widest rounded-full uppercase" data-zh="10-DAY GRAND EXPEDITION • BILINGUAL EDITION" data-en="10-DAY GRAND EXPEDITION • BILINGUAL EDITION">10-DAY GRAND EXPEDITION • BILINGUAL EDITION</span>
+                    <h1 class="text-3xl font-bold font-editorial tracking-tight text-[#0d1f22] leading-tight">
+                        <span class="text-[#132a2e] tracking-widest text-2xl block">SCOTLAND</span>
+                        <span class="text-xl text-[#5b3256] block mt-0.5" data-zh="高地古堡與尼斯湖深度之旅" data-en="Highland Castles & Loch Ness Expedition">高地古堡與尼斯湖深度之旅</span>
+                    </h1>
+                    <p class="text-[11px] font-editorial italic text-[#285238]" data-zh="Highlands, Historic Castles, Misty Lochs & Single Malt Whisky" data-en="高地群峰、百年古堡、迷霧湖泊與單一麥芽威士忌">Highlands, Historic Castles, Misty Lochs & Single Malt Whisky</p>
+                </div>
+
+                <div class="relative rounded-xl overflow-hidden shadow-lg border border-[#cfc5b4] group">
+                    <img src="https://images.unsplash.com/photo-1506377585622-bedcbb027afc?auto=format&fit=crop&w=900&q=80"
+                         onerror="handleImgFallback(this, 'Scottish Highlands & Misty Castles')"
+                         alt="Scottish Highlands Glencoe Mountain Valley and Castle" class="w-full h-44 object-cover transform group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#091517]/92 via-[#091517]/45 to-transparent p-3 text-white">
+                        <p class="text-[10px] font-mono text-[#e2bd53] uppercase tracking-wider" data-zh="ALBA HERITAGE • LAND OF BRAVE & MIST" data-en="ALBA HERITAGE • LAND OF BRAVE & MIST">ALBA HERITAGE • LAND OF BRAVE & MIST</p>
+                        <p class="text-xs font-medium" data-zh="愛丁堡城堡、格倫科峽谷、天空島、愛蓮朵娜與斯佩塞酒鄉" data-en="Edinburgh Castle, Glencoe, Isle of Skye, Eilean Donan & Speyside">愛丁堡城堡、格倫科峽谷、天空島、愛蓮朵娜與斯佩塞酒鄉</p>
+                    </div>
+                </div>
+
+                <div class="bg-[#ede7db] p-3.5 rounded-xl border border-[#cfc5b4] text-xs text-[#132a2e] leading-relaxed space-y-1.5 shadow-sm">
+                    <p class="drop-cap" data-zh="歡迎翻閱《蘇格蘭高地古堡與尼斯湖深度之旅》。這片古老凱爾特人口中的「Alba」土地，擁有歐洲最壯闊的冰河峽谷、雲霧繚繞的湖泊古堡、紫色石楠花盛開的荒原，以及傳承數百年的單一麥芽威士忌工藝。從愛丁堡皇家一英里一路北上天空島、尼斯湖與斯佩塞河谷，本手冊為您完整收錄地理概況、十二月份氣候穿搭、十日經典深度行程與八大必訪勝地。" data-en="Welcome to the Scotland Discovery Journey. Known in Scottish Gaelic as 'Alba,' this storied land unites dramatic glacial glens, mist-shrouded lochs, heather-clad moors, medieval fortresses, and world-renowned single malt whisky distilleries. Explore 15 standalone pages featuring geography, 12-month weather advice, a 10-day grand itinerary, and 8 iconic destinations.">
+                        歡迎翻閱《蘇格蘭高地古堡與尼斯湖深度之旅》。這片古老凱爾特人口中的「Alba」土地，擁有歐洲最壯闊的冰河峽谷、雲霧繚繞的湖泊古堡、紫色石楠花盛開的荒原，以及傳承數百年的單一麥芽威士忌工藝。從愛丁堡皇家一英里一路北上天空島、尼斯湖與斯佩塞河谷，本手冊為您完整收錄地理概況、十二月份氣候穿搭、十日經典深度行程與八大必訪勝地。
+                    </p>
+                </div>
+
+                <div class="pt-0.5 text-center">
+                    <button onclick="goToPage(2)" class="w-full bg-[#132a2e] hover:bg-[#193438] text-[#f5e3b0] border border-[#c59b27] text-xs py-3 rounded-lg font-mono uppercase tracking-widest shadow-md transition-all active:scale-95" data-zh="Start Reading / 開始翻閱 ➔" data-en="Start Reading / 開始翻閱 ➔">
+                        Start Reading / 開始翻閱 ➔
+                    </button>
+                </div>
+            </div>
+
+            <!-- PAGE 2: Country Overview & Geographical Location -->
+            <div class="page-slide flex-col space-y-3" data-page="2">
+                <div class="highland-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#5b3256]" data-zh="Chapter 01 • 國家介紹與地理位置" data-en="Chapter 01 • Country & Geography">Chapter 01 • 國家介紹與地理位置</p>
+                    <h2 class="text-xl font-bold font-editorial text-[#0d1f22]" data-zh="蘇格蘭國家介紹與地理位置" data-en="Country Overview & Geographical Location">蘇格蘭國家介紹與地理位置</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-[#132a2e] leading-relaxed overflow-y-auto max-h-[550px] pr-1">
+                    <!-- Quick Fact Grid -->
+                    <div class="grid grid-cols-2 gap-2 bg-[#ede7db] p-2.5 rounded-lg border border-[#cfc5b4] font-mono text-[11px]">
+                        <div>
+                            <span class="text-[#5b3256] block text-[9px]" data-zh="首府 / CAPITAL" data-en="CAPITAL">首府 / CAPITAL</span>
+                            <strong class="text-[#132a2e]" data-zh="愛丁堡 (Edinburgh)" data-en="Edinburgh">愛丁堡 (Edinburgh)</strong>
+                        </div>
+                        <div>
+                            <span class="text-[#5b3256] block text-[9px]" data-zh="最大城市 / LARGEST CITY" data-en="LARGEST CITY">最大城市 / LARGEST CITY</span>
+                            <strong class="text-[#0d1f22]" data-zh="格拉斯哥 (Glasgow)" data-en="Glasgow">格拉斯哥 (Glasgow)</strong>
+                        </div>
+                        <div>
+                            <span class="text-[#5b3256] block text-[9px]" data-zh="人口與島嶼 / POP & ISLANDS" data-en="POP & ISLANDS">人口與島嶼 / POP & ISLANDS</span>
+                            <strong class="text-[#0d1f22]" data-zh="約 550 萬人 • 790+ 島嶼" data-en="~5.5 Million • 790+ Islands">約 550 萬人 • 790+ 島嶼</strong>
+                        </div>
+                        <div>
+                            <span class="text-[#5b3256] block text-[9px]" data-zh="流通貨幣 / CURRENCY" data-en="CURRENCY">流通貨幣 / CURRENCY</span>
+                            <strong class="text-[#0d1f22]" data-zh="英鎊 GBP (蘇格蘭紙鈔)" data-en="GBP (£ / Scottish Notes)">英鎊 GBP (蘇格蘭紙鈔)</strong>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#fffefb] p-3 rounded-lg border border-[#d8cfc0] space-y-1.5 shadow-sm">
+                        <h3 class="font-editorial font-bold text-[#132a2e] text-sm" data-zh="🧭 大不列顛島北境與 790 座群島" data-en="🧭 Northern Third of Great Britain & 790+ Islands">🧭 大不列顛島北境與 790 座群島</h3>
+                        <p data-zh="蘇格蘭（Scotland）佔據大不列顛島北部三分之一疆域（面積約 77,933 km²），南方與英格蘭相接，東瀕北海（North Sea）、西北臨大西洋、西南隔北海峽與愛爾蘭相望。海域分布超過 <strong>790 座島嶼</strong>，分為赫布里底群島（Hebrides，含天空島與艾雷島）、奧克尼群島（Orkney）與設德蘭群島（Shetland）。" data-en="Occupying the northern third of Great Britain (77,933 km²), Scotland borders England to the south and is framed by the North Sea and Atlantic Ocean. Over <strong>790 islands</strong> span the Hebrides (including Skye and Islay), Orkney, and Shetland.">
+                            蘇格蘭（Scotland）佔據大不列顛島北部三分之一疆域（面積約 77,933 km²），南方與英格蘭相接，東瀕北海（North Sea）、西北臨大西洋、西南隔北海峽與愛爾蘭相望。海域分布超過 <strong>790 座島嶼</strong>，分為赫布里底群島（Hebrides，含天空島與艾雷島）、奧克尼群島（Orkney）與設德蘭群島（Shetland）。
+                        </p>
+                    </div>
+
+                    <div class="bg-[#fffefb] p-3 rounded-lg border border-[#d8cfc0] space-y-1.5 shadow-sm">
+                        <h3 class="font-editorial font-bold text-[#5b3256] text-sm" data-zh="⛰️ 三大地理版圖：低地、高地與凱恩戈姆山脈" data-en="⛰️ Three Distinct Geographic Regions">⛰️ 三大地理版圖：低地、高地與凱恩戈姆山脈</h3>
+                        <p data-zh="地質斷層線將蘇格蘭劃分為三大鮮明地貌：南部起伏溫和的<strong>南部高地（Southern Uplands）</strong>；人口與文化重鎮愛丁堡、格拉斯哥所在的<strong>中部低地（Central Lowlands）</strong>；以及高地邊界斷層以北、冰河切鑿出深邃峽谷（Glen）與淡水湖（Loch）的<strong>蘇格蘭高地（Scottish Highlands）</strong>，擁有全英最高峰<strong>本尼維斯山（Ben Nevis，1,345m）</strong>與凱恩戈姆荒原。" data-en="Fault lines divide Scotland into three distinct zones: the rolling <strong>Southern Uplands</strong>; the <strong>Central Lowlands</strong> housing Edinburgh and Glasgow; and north of the Highland Boundary Fault, the rugged <strong>Scottish Highlands & Cairngorms</strong>—home to glacial glens, deep lochs, and Britain's highest peak, <strong>Ben Nevis (1,345m)</strong>.">
+                            地質斷層線將蘇格蘭劃分為三大鮮明地貌：南部起伏溫和的<strong>南部高地（Southern Uplands）</strong>；人口與文化重鎮愛丁堡、格拉斯哥所在的<strong>中部低地（Central Lowlands）</strong>；以及高地邊界斷層以北、冰河切鑿出深邃峽谷（Glen）與淡水湖（Loch）的<strong>蘇格蘭高地（Scottish Highlands）</strong>，擁有全英最高峰<strong>本尼維斯山（Ben Nevis，1,345m）</strong>與凱恩戈姆荒原。
+                        </p>
+                    </div>
+
+                    <div class="bg-[#ede7db] p-3 rounded-lg border border-[#cfc5b4] space-y-1">
+                        <h3 class="font-editorial font-bold text-[#285238] text-sm" data-zh="💷 蘇格蘭專屬英鎊紙鈔小知識" data-en="💷 Scottish Banknotes & Heritage">💷 蘇格蘭專屬英鎊紙鈔小知識</h3>
+                        <p data-zh="蘇格蘭三家銀行（蘇格蘭銀行、蘇格蘭皇家銀行、克萊茲代爾銀行）擁有合法發行獨立設計英鎊紙鈔的權利，票面印有水獺、橋樑與高地風景，與英格蘭銀行紙鈔等值流通。" data-en="Three Scottish banks issue their own distinct Pound Sterling banknotes featuring Scottish landmarks and wildlife—equal in value to Bank of England notes across the UK.">
+                            蘇格蘭三家銀行（蘇格蘭銀行、蘇格蘭皇家銀行、克萊茲代爾銀行）擁有合法發行獨立設計英鎊紙鈔的權利，票面印有水獺、橋樑與高地風景，與英格蘭銀行紙鈔等值流通。
+                        </p>
+                    </div>
+
+                    <a href="https://maps.app.goo.gl/vFhJpXsDEtskqJ3GA" target="_blank" class="block text-center bg-[#132a2e] hover:bg-[#193438] text-[#f5e3b0] py-2 rounded-lg font-mono text-[11px] transition shadow-sm">
+                        🗺️ <span data-zh="在 Google Maps 查看蘇格蘭全境地圖" data-en="View Scotland Map on Google Maps">在 Google Maps 查看蘇格蘭全境地圖</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 3: Interactive 12-Month Weather & Packing Guide -->
+            <div class="page-slide flex-col space-y-3" data-page="3">
+                <div class="highland-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#5b3256]" data-zh="Chapter 02 • 12個月氣候與穿搭指南" data-en="Chapter 02 • 12-Month Weather & Packing">Chapter 02 • 12個月氣候與穿搭指南</p>
+                    <h2 class="text-xl font-bold font-editorial text-[#0d1f22]" data-zh="蘇格蘭 12 個月氣候與穿搭指南" data-en="Interactive 12-Month Weather & Packing">蘇格蘭 12 個月氣候與穿搭指南</h2>
+                </div>
+
+                <p class="text-[11px] text-[#2c4a4f]" data-zh="點擊下方月份按鈕（1月–12月），查看高地與低地平均氣溫、日照時數、季節盛事（愛丁堡藝穗節、石楠花季、珀斯郡金秋）與防風穿搭：" data-en="Select any month (Jan–Dec) to view average temperatures, Highland daylight hours, seasonal events (Edinburgh Fringe, heather bloom, Hogmanay) & waterproof attire:">
+                    點擊下方月份按鈕（1月–12月），查看高地與低地平均氣溫、日照時數、季節盛事（愛丁堡藝穗節、石楠花季、珀斯郡金秋）與防風穿搭：
+                </p>
+
+                <!-- 12-Month Interactive Grid -->
+                <div class="grid grid-cols-4 gap-1.5" id="month-selector">
+                    <!-- Populated by JS -->
+                </div>
+
+                <!-- Dynamic Month Detail Card -->
+                <div id="month-detail-card" class="bg-[#fffefb] p-3.5 rounded-xl border-2 border-[#c59b27]/75 shadow-sm space-y-2 text-xs text-[#132a2e]">
+                    <!-- Populated by JS -->
+                </div>
+
+                <div class="bg-[#ede7db] p-2.5 rounded-lg border border-[#cfc5b4] text-[11px] text-[#132a2e] space-y-1">
+                    <strong class="text-[#5b3256] block font-editorial" data-zh="🧥 高地「防風防水衝鋒衣＋層次穿搭」法則" data-en="🧥 Highland Waterproof Shell & Layering Rule">🧥 高地「防風防水衝鋒衣＋層次穿搭」法則</strong>
+                    <p data-zh="蘇格蘭高地山風強勁、雲霧瞬息萬變，傳統折疊傘在峽谷強風中極易吹翻！最可靠的裝備是<strong>連帽防風防水衝鋒衣（GORE-TEX 等級佳）</strong>、保暖抓絨或美麗諾羊毛中層，以及高筒防水健行鞋。" data-en="Highland winds quickly turn umbrellas inside out! Rely on a <strong>hooded waterproof windbreaker shell</strong>, merino wool or fleece mid-layers, and waterproof ankle-support hiking boots year-round.">
+                        蘇格蘭高地山風強勁、雲霧瞬息萬變，傳統折疊傘在峽谷強風中極易吹翻！最可靠的裝備是<strong>連帽防風防水衝鋒衣（GORE-TEX 等級佳）</strong>、保暖抓絨或美麗諾羊毛中層，以及高筒防水健行鞋。
+                    </p>
+                </div>
+            </div>
+
+            <!-- PAGE 4: 10-Day Grand Scotland Itinerary (Days 1–5) -->
+            <div class="page-slide flex-col space-y-3" data-page="4">
+                <div class="highland-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#5b3256]" data-zh="Chapter 03A • 蘇格蘭十日經典深度行程 (1–5天)" data-en="Chapter 03A • 10-Day Grand Itinerary (Days 1–5)">Chapter 03A • 蘇格蘭十日經典深度行程 (1–5天)</p>
+                    <h2 class="text-xl font-bold font-editorial text-[#0d1f22]" data-zh="十日經典行程：愛丁堡至天空島 (Day 1–5)" data-en="10-Day Grand Scotland Itinerary (Days 1–5)">十日經典行程：愛丁堡至天空島 (Day 1–5)</h2>
+                </div>
+
+                <div class="space-y-2 text-xs overflow-y-auto max-h-[550px] pr-1">
+                    <!-- Day 1 -->
+                    <div class="bg-[#fffefb] p-2.5 rounded-lg border-l-4 border-[#132a2e] shadow-sm space-y-0.5">
+                        <div class="flex justify-between items-center">
+                            <span class="font-mono font-bold text-[#132a2e]">DAY 01</span>
+                            <a href="https://maps.app.goo.gl/4cRqLp98xGL7yzxx9" target="_blank" class="text-[10px] font-mono text-[#5b3256] hover:text-[#132a2e] underline">🗺️ Route Maps</a>
+                        </div>
+                        <h3 class="font-editorial font-bold text-[#0d1f22] text-sm" data-zh="愛丁堡舊城區、皇家一英里與愛丁堡城堡" data-en="Edinburgh Old Town, Royal Mile & Edinburgh Castle">愛丁堡舊城區、皇家一英里與愛丁堡城堡</h3>
+                        <p class="text-[#2c4a4f] text-[11px]" data-zh="登上火山岩頂的愛丁堡城堡聆聽一點鐘禮砲，沿石板鋪就的皇家一英里（Royal Mile）漫步至聖吉爾斯大教堂與維多利亞街彩色弧形坡道。" data-en="Tour volcanic-crag Edinburgh Castle for the One O'Clock Gun, then stroll cobbled Royal Mile past St Giles' Cathedral and colorful Victoria Street.">
+                            登上火山岩頂的愛丁堡城堡聆聽一點鐘禮砲，沿石板鋪就的皇家一英里（Royal Mile）漫步至聖吉爾斯大教堂與維多利亞街彩色弧形坡道。
+                        </p>
+                    </div>
+
+                    <!-- Day 2 -->
+                    <div class="bg-[#fffefb] p-2.5 rounded-lg border-l-4 border-[#5b3256] shadow-sm space-y-0.5">
+                        <div class="flex justify-between items-center">
+                            <span class="font-mono font-bold text-[#5b3256]">DAY 02</span>
+                            <a href="https://maps.app.goo.gl/ukbCvSqrABfGzhb7A" target="_blank" class="text-[10px] font-mono text-[#5b3256] hover:text-[#132a2e] underline">🗺️ Route Maps</a>
+                        </div>
+                        <h3 class="font-editorial font-bold text-[#0d1f22] text-sm" data-zh="愛丁堡新城區、卡爾頓山、荷里路德宮與亞瑟王座" data-en="Edinburgh New Town, Calton Hill, Holyroodhouse & Arthur's Seat">愛丁堡新城區、卡爾頓山、荷里路德宮與亞瑟王座</h3>
+                        <p class="text-[#2c4a4f] text-[11px]" data-zh="參觀英國君主蘇格蘭官邸荷里路德宮，攀登死火山亞瑟王座（Arthur's Seat）與卡爾頓山（Calton Hill）俯瞰舊城天際線與福斯灣日落。" data-en="Visit the Palace of Holyroodhouse, hike extinct volcano Arthur's Seat, and catch sunset over the Firth of Forth from Calton Hill.">
+                            參觀英國君主蘇格蘭官邸荷里路德宮，攀登死火山亞瑟王座（Arthur's Seat）與卡爾頓山（Calton Hill）俯瞰舊城天際線與福斯灣日落。
+                        </p>
+                    </div>
+
+                    <!-- Day 3 -->
+                    <div class="bg-[#fffefb] p-2.5 rounded-lg border-l-4 border-[#285238] shadow-sm space-y-0.5">
+                        <div class="flex justify-between items-center">
+                            <span class="font-mono font-bold text-[#285238]">DAY 03</span>
+                            <a href="https://maps.app.goo.gl/bPg26YW5tDnNzBb16" target="_blank" class="text-[10px] font-mono text-[#5b3256] hover:text-[#132a2e] underline">🗺️ Route Maps</a>
+                        </div>
+                        <h3 class="font-editorial font-bold text-[#0d1f22] text-sm" data-zh="斯特靈城堡、凱爾派巨馬雕塑與羅夢湖國家公園" data-en="Stirling Castle, The Kelpies & Loch Lomond National Park">斯特靈城堡、凱爾派巨馬雕塑與羅夢湖國家公園</h3>
+                        <p class="text-[#2c4a4f] text-[11px]" data-zh="向西北出發欣賞 30 公尺高鋼鐵凱爾派水馬雕塑（The Kelpies），探訪蘇格蘭獨立戰爭要塞斯特靈城堡，午後抵達羅夢湖與特羅薩克斯國家公園拉斯小鎮。" data-en="Head northwest past the 30-meter Kelpies horse-head sculptures to historic Stirling Castle, continuing to Luss on Loch Lomond & The Trossachs National Park.">
+                            向西北出發欣賞 30 公尺高鋼鐵凱爾派水馬雕塑（The Kelpies），探訪蘇格蘭獨立戰爭要塞斯特靈城堡，午後抵達羅夢湖與特羅薩克斯國家公園拉斯小鎮。
+                        </p>
+                    </div>
+
+                    <!-- Day 4 -->
+                    <div class="bg-[#fffefb] p-2.5 rounded-lg border-l-4 border-[#c59b27] shadow-sm space-y-0.5">
+                        <div class="flex justify-between items-center">
+                            <span class="font-mono font-bold text-[#8a6a1c]">DAY 04</span>
+                            <a href="https://maps.app.goo.gl/t69MTQPqmybqWG8F8" target="_blank" class="text-[10px] font-mono text-[#5b3256] hover:text-[#132a2e] underline">🗺️ Route Maps</a>
+                        </div>
+                        <h3 class="font-editorial font-bold text-[#0d1f22] text-sm" data-zh="格倫科壯麗峽谷、三姐妹峰與威廉堡（本尼維斯山）" data-en="Glencoe Dramatic Valley, Three Sisters & Fort William (Ben Nevis)">格倫科壯麗峽谷、三姐妹峰與威廉堡（本尼維斯山）</h3>
+                        <p class="text-[#2c4a4f] text-[11px]" data-zh="穿越荒涼壯美的蘭諾赫沼澤（Rannoch Moor），駛入電影《007：空降危機》取景地格倫科峽谷與三姐妹峰，傍晚抵達本尼維斯山腳下的戶外重鎮威廉堡。" data-en="Cross atmospheric Rannoch Moor into Glencoe's dramatic Three Sisters peaks (filming site of Skyfall), arriving at Fort William beneath Britain's highest peak, Ben Nevis.">
+                            穿越荒涼壯美的蘭諾赫沼澤（Rannoch Moor），駛入電影《007：空降危機》取景地格倫科峽谷與三姐妹峰，傍晚抵達本尼維斯山腳下的戶外重鎮威廉堡。
+                        </p>
+                    </div>
+
+                    <!-- Day 5 -->
+                    <div class="bg-[#fffefb] p-2.5 rounded-lg border-l-4 border-[#132a2e] shadow-sm space-y-0.5">
+                        <div class="flex justify-between items-center">
+                            <span class="font-mono font-bold text-[#132a2e]">DAY 05</span>
+                            <a href="https://maps.app.goo.gl/QPTb1zWgNXKFd4nGA" target="_blank" class="text-[10px] font-mono text-[#5b3256] hover:text-[#132a2e] underline">🗺️ Route Maps</a>
+                        </div>
+                        <h3 class="font-editorial font-bold text-[#0d1f22] text-sm" data-zh="格倫芬南高架橋（蒸汽火車）與橫渡天空島" data-en="Glenfinnan Viaduct (Jacobite Steam Train) & Crossing to Isle of Skye">格倫芬南高架橋（蒸汽火車）與橫渡天空島</h3>
+                        <p class="text-[#2c4a4f] text-[11px]" data-zh="守候《哈利波特》霍格華茲特快車原型「雅各賓蒸汽火車」駛過格倫芬南 21 孔弧形高架橋，隨後自馬萊格（Mallaig）乘渡輪或經跨海大橋登上迷霧天空島。" data-en="Watch the Jacobite Steam Train cross the 21-arch Glenfinnan Viaduct, then ferry from Mallaig (or drive via Skye Bridge) onto the mystical Isle of Skye.">
+                            守候《哈利波特》霍格華茲特快車原型「雅各賓蒸汽火車」駛過格倫芬南 21 孔弧形高架橋，隨後自馬萊格（Mallaig）乘渡輪或經跨海大橋登上迷霧天空島。
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 5: 10-Day Grand Scotland Itinerary (Days 6–10) -->
+            <div class="page-slide flex-col space-y-3" data-page="5">
+                <div class="highland-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#5b3256]" data-zh="Chapter 03B • 蘇格蘭十日經典深度行程 (6–10天)" data-en="Chapter 03B • 10-Day Grand Itinerary (Days 6–10)">Chapter 03B • 蘇格蘭十日經典深度行程 (6–10天)</p>
+                    <h2 class="text-xl font-bold font-editorial text-[#0d1f22]" data-zh="十日經典行程：天空島、尼斯湖與酒鄉 (Day 6–10)" data-en="10-Day Grand Scotland Itinerary (Days 6–10)">十日經典行程：天空島、尼斯湖與酒鄉 (Day 6–10)</h2>
+                </div>
+
+                <div class="space-y-2 text-xs overflow-y-auto max-h-[550px] pr-1">
+                    <!-- Day 6 -->
+                    <div class="bg-[#fffefb] p-2.5 rounded-lg border-l-4 border-[#5b3256] shadow-sm space-y-0.5">
+                        <div class="flex justify-between items-center">
+                            <span class="font-mono font-bold text-[#5b3256]">DAY 06</span>
+                            <a href="https://maps.app.goo.gl/4ZvPkqmtDxHqkbE7A" target="_blank" class="text-[10px] font-mono text-[#5b3256] hover:text-[#132a2e] underline">🗺️ Route Maps</a>
+                        </div>
+                        <h3 class="font-editorial font-bold text-[#0d1f22] text-sm" data-zh="天空島：老人峰、奎雷因山脊與波特里彩色海港" data-en="Isle of Skye — Old Man of Storr, Quiraing & Portree Harbour">天空島：老人峰、奎雷因山脊與波特里彩色海港</h3>
+                        <p class="text-[#2c4a4f] text-[11px]" data-zh="深入特羅特尼什半島（Trotternish）：健行玄武岩巨柱「老人峰（Old Man of Storr）」與外星地貌「奎雷因山脊（Quiraing）」，傍晚於首府波特里（Portree）彩色海港品嚐海鮮。" data-en="Explore Trotternish Peninsula: hike volcanic pinnacle Old Man of Storr and dramatic Quiraing ridges, ending with fresh langoustines along Portree's pastel harbour.">
+                            深入特羅特尼什半島（Trotternish）：健行玄武岩巨柱「老人峰（Old Man of Storr）」與外星地貌「奎雷因山脊（Quiraing）」，傍晚於首府波特里（Portree）彩色海港品嚐海鮮。
+                        </p>
+                    </div>
+
+                    <!-- Day 7 -->
+                    <div class="bg-[#fffefb] p-2.5 rounded-lg border-l-4 border-[#285238] shadow-sm space-y-0.5">
+                        <div class="flex justify-between items-center">
+                            <span class="font-mono font-bold text-[#285238]">DAY 07</span>
+                            <a href="https://maps.app.goo.gl/TJ13onsngKdhxojz5" target="_blank" class="text-[10px] font-mono text-[#5b3256] hover:text-[#132a2e] underline">🗺️ Route Maps</a>
+                        </div>
+                        <h3 class="font-editorial font-bold text-[#0d1f22] text-sm" data-zh="仙女池、內斯特角燈塔與愛蓮·朵娜城堡" data-en="Fairy Pools, Neist Point Lighthouse & Eilean Donan Castle">仙女池、內斯特角燈塔與愛蓮·朵娜城堡</h3>
+                        <p class="text-[#2c4a4f] text-[11px]" data-zh="上午造訪庫林山脈腳下翡翠碧藍的「仙女池（Fairy Pools）」與天涯海角「內斯特角燈塔」，午後跨海返回本島，在三湖交會處的「愛蓮·朵娜城堡」迎接夕陽。" data-en="Morning at crystal-blue Fairy Pools beneath the Cuillin Hills and dramatic Neist Point Lighthouse; afternoon crossing back to sunset at Eilean Donan Castle.">
+                            上午造訪庫林山脈腳下翡翠碧藍的「仙女池（Fairy Pools）」與天涯海角「內斯特角燈塔」，午後跨海返回本島，在三湖交會處的「愛蓮·朵娜城堡」迎接夕陽。
+                        </p>
+                    </div>
+
+                    <!-- Day 8 -->
+                    <div class="bg-[#fffefb] p-2.5 rounded-lg border-l-4 border-[#132a2e] shadow-sm space-y-0.5">
+                        <div class="flex justify-between items-center">
+                            <span class="font-mono font-bold text-[#132a2e]">DAY 08</span>
+                            <a href="https://maps.app.goo.gl/uAWR2oAcVSS9CcNm8" target="_blank" class="text-[10px] font-mono text-[#5b3256] hover:text-[#132a2e] underline">🗺️ Route Maps</a>
+                        </div>
+                        <h3 class="font-editorial font-bold text-[#0d1f22] text-sm" data-zh="尼斯湖遊船、厄克特城堡與高地首府因弗內斯" data-en="Loch Ness Cruise, Urquhart Castle & Inverness (Capital of Highlands)">尼斯湖遊船、厄克特城堡與高地首府因弗內斯</h3>
+                        <p class="text-[#2c4a4f] text-[11px]" data-zh="乘船巡航深邃神秘的尼斯湖（Loch Ness）尋找水怪蹤影，探訪湖岬上的厄克特城堡廢墟（Urquhart Castle），傍晚漫步高地首府因弗內斯尼斯河畔。" data-en="Cruise mysterious Loch Ness, explore lakeside ruins of Urquhart Castle, and stroll along the River Ness in Inverness, Capital of the Highlands.">
+                            乘船巡航深邃神秘的尼斯湖（Loch Ness）尋找水怪蹤影，探訪湖岬上的厄克特城堡廢墟（Urquhart Castle），傍晚漫步高地首府因弗內斯尼斯河畔。
+                        </p>
+                    </div>
+
+                    <!-- Day 9 -->
+                    <div class="bg-[#fffefb] p-2.5 rounded-lg border-l-4 border-[#c59b27] shadow-sm space-y-0.5">
+                        <div class="flex justify-between items-center">
+                            <span class="font-mono font-bold text-[#8a6a1c]">DAY 09</span>
+                            <a href="https://maps.app.goo.gl/ouYkTqzVp28g2aCLA" target="_blank" class="text-[10px] font-mono text-[#5b3256] hover:text-[#132a2e] underline">🗺️ Route Maps</a>
+                        </div>
+                        <h3 class="font-editorial font-bold text-[#0d1f22] text-sm" data-zh="斯佩塞威士忌之路（達夫鎮/阿伯勞爾）與凱恩戈姆國家公園" data-en="Speyside Whisky Trail (Dufftown / Aberlour) & Cairngorms National Park">斯佩塞威士忌之路（達夫鎮/阿伯勞爾）與凱恩戈姆國家公園</h3>
+                        <p class="text-[#2c4a4f] text-[11px]" data-zh="深入世界單一麥芽威士忌聖地「斯佩塞（Speyside）」，造訪達夫鎮（Dufftown）或阿伯勞爾（Aberlour）百年酒廠與製桶工坊，午後穿越南下凱恩戈姆國家公園。" data-en="Tour world-famous single malt distilleries and the Speyside Cooperage in Dufftown & Aberlour, then travel south through Cairngorms National Park.">
+                            深入世界單一麥芽威士忌聖地「斯佩塞（Speyside）」，造訪達夫鎮（Dufftown）或阿伯勞爾（Aberlour）百年酒廠與製桶工坊，午後穿越南下凱恩戈姆國家公園。
+                        </p>
+                    </div>
+
+                    <!-- Day 10 -->
+                    <div class="bg-[#fffefb] p-2.5 rounded-lg border-l-4 border-[#5b3256] shadow-sm space-y-0.5">
+                        <div class="flex justify-between items-center">
+                            <span class="font-mono font-bold text-[#5b3256]">DAY 10</span>
+                            <a href="https://maps.app.goo.gl/AyufGnrWVXJ7BsjQ8" target="_blank" class="text-[10px] font-mono text-[#5b3256] hover:text-[#132a2e] underline">🗺️ Route Maps</a>
+                        </div>
+                        <h3 class="font-editorial font-bold text-[#0d1f22] text-sm" data-zh="鄧凱爾德隱士林、聖安德魯斯大教堂與返回愛丁堡" data-en="Dunkeld & The Hermitage Forest, St Andrews Cathedral & Return to Edinburgh">鄧凱爾德隱士林、聖安德魯斯大教堂與返回愛丁堡</h3>
+                        <p class="text-[#2c4a4f] text-[11px]" data-zh="上午漫步珀斯郡巨型花旗松林「鄧凱爾德隱士林（The Hermitage）」，午後前往高爾夫發源地聖安德魯斯古城與老球場，傍晚跨越福斯橋返抵愛丁堡圓滿收官。" data-en="Morning walk among giant Douglas firs at Dunkeld's Hermitage; afternoon at historic St Andrews Cathedral and the Old Course before crossing the Forth Bridges back to Edinburgh.">
+                            上午漫步珀斯郡巨型花旗松林「鄧凱爾德隱士林（The Hermitage）」，午後前往高爾夫發源地聖安德魯斯古城與老球場，傍晚跨越福斯橋返抵愛丁堡圓滿收官。
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 6: Destination 1 - Edinburgh Castle & The Royal Mile -->
+            <div class="page-slide flex-col space-y-3" data-page="6">
+                <div class="highland-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#5b3256]" data-zh="Chapter 04 • 精選地標 [1/8]" data-en="Chapter 04 • Destination [1/8]">Chapter 04 • 精選地標 [1/8]</p>
+                    <h2 class="text-xl font-bold font-editorial text-[#0d1f22]" data-zh="Edinburgh Castle & Royal Mile (愛丁堡城堡與皇家一英里)" data-en="Edinburgh Castle & The Royal Mile">Edinburgh Castle & Royal Mile (愛丁堡城堡與皇家一英里)</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-[#132a2e] leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#cfc5b4]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQihjKYo_x1rSP52KSvd7yAqAArhb0VjFVk9IdIKZAfGw&s"
+                             onerror="handleImgFallback(this, 'Edinburgh Castle & Royal Mile')"
+                             alt="Edinburgh Castle on Castle Rock Scotland" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="雄踞在死火山玄武岩「城堡岩（Castle Rock）」之巔的<strong>愛丁堡城堡（Edinburgh Castle）</strong>，千百年來俯瞰整座 UNESCO 世界遺產古城。堡內珍藏英國最古老的蘇格蘭王冠珠寶（Honours of Scotland）、加冕聖石「命運之石（Stone of Destiny）」與 12 世紀聖瑪格麗特禮拜堂；山下則由全長一蘇格蘭英里的石板大道<strong>皇家一英里（Royal Mile）</strong>直通荷里路德宮。" data-en="Crowning volcanic Castle Rock, Edinburgh Castle dominates the UNESCO World Heritage skyline and safeguards the Honours of Scotland (Crown Jewels), the Stone of Destiny, and 12th-century St Margaret's Chapel. Below stretches the historic Royal Mile down to Holyroodhouse.">
+                        雄踞在死火山玄武岩「城堡岩（Castle Rock）」之巔的<strong>愛丁堡城堡（Edinburgh Castle）</strong>，千百年來俯瞰整座 UNESCO 世界遺產古城。堡內珍藏英國最古老的蘇格蘭王冠珠寶（Honours of Scotland）、加冕聖石「命運之石（Stone of Destiny）」與 12 世紀聖瑪格麗特禮拜堂；山下則由全長一蘇格蘭英里的石板大道<strong>皇家一英里（Royal Mile）</strong>直通荷里路德宮。
+                    </p>
+                    <div class="bg-[#ede7db] p-2.5 rounded-lg border border-[#cfc5b4] text-[11px]">
+                        <strong class="text-[#5b3256]" data-zh="💥 每日一點鐘禮砲與神祕小巷（Closes）：" data-en="💥 One O'Clock Gun & Hidden Old Town Closes:">💥 每日一點鐘禮砲與神祕小巷（Closes）：</strong>
+                        <span data-zh="除週日外，每日下午 1:00 準時鳴放「一點鐘禮砲（One O'Clock Gun）」（源於昔日為福斯灣船隻校準航海鐘）；別忘了鑽入皇家一英里兩側狹窄深邃的石階「Closes」與維多利亞街（Victoria Street）尋寶。" data-en="Catch the firing of the One O'Clock Gun (Mon–Sat, historically used to set ships' chronometers) and explore narrow medieval alleyways ('Closes') and colorful Victoria Street.">
+                            除週日外，每日下午 1:00 準時鳴放「一點鐘禮砲（One O'Clock Gun）」（源於昔日為福斯灣船隻校準航海鐘）；別忘了鑽入皇家一英里兩側狹窄深邃的石階「Closes」與維多利亞街（Victoria Street）尋寶。
+                        </span>
+                    </div>
+                    <a href="https://maps.app.goo.gl/o8GspsapFQAgRaeCA" target="_blank" class="block text-center bg-[#132a2e] hover:bg-[#193438] text-[#f5e3b0] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：愛丁堡城堡與皇家一英里" data-en="Open Google Maps: Edinburgh Castle & Royal Mile">開啟 Google Maps：愛丁堡城堡與皇家一英里</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 7: Destination 2 - Glencoe & The Three Sisters -->
+            <div class="page-slide flex-col space-y-3" data-page="7">
+                <div class="highland-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#5b3256]" data-zh="Chapter 04 • 精選地標 [2/8]" data-en="Chapter 04 • Destination [2/8]">Chapter 04 • 精選地標 [2/8]</p>
+                    <h2 class="text-xl font-bold font-editorial text-[#0d1f22]" data-zh="Glencoe & The Three Sisters (格倫科峽谷與三姐妹峰)" data-en="Glencoe & The Three Sisters">Glencoe & The Three Sisters (格倫科峽谷與三姐妹峰)</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-[#132a2e] leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#cfc5b4]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqTrwguonhZbJrj26VqlObpn_ilVsatwAD7dVaTWf1zA&s=10"
+                             onerror="handleImgFallback(this, 'Glencoe & The Three Sisters')"
+                             alt="Glencoe Valley and Three Sisters Peaks Scottish Highlands" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="被公認為蘇格蘭最壯麗且最具史詩悲劇色彩的<strong>格倫科峽谷（Glencoe）</strong>，由遠古超級火山噴發與冰河萬年刨蝕而成。沿著被譽為英國最美公路之一的 A82 號公路穿行，三座巍峨陡峭的火山岩山脊——<strong>「三姐妹峰（The Three Sisters / Bidean nam Bian）」</strong>直插雲霄，瀑布如銀絲般自蒼翠苔原傾瀉而下。" data-en="Carved by ancient volcanic eruptions and glaciers, Glencoe is Scotland's most dramatic glen. Driving along the legendary A82 road reveals the towering volcanic ridges of The Three Sisters, streaked with silver waterfalls and shrouded in atmospheric highland mist.">
+                        被公認為蘇格蘭最壯麗且最具史詩悲劇色彩的<strong>格倫科峽谷（Glencoe）</strong>，由遠古超級火山噴發與冰河萬年刨蝕而成。沿著被譽為英國最美公路之一的 A82 號公路穿行，三座巍峨陡峭的火山岩山脊——<strong>「三姐妹峰（The Three Sisters / Bidean nam Bian）」</strong>直插雲霄，瀑布如銀絲般自蒼翠苔原傾瀉而下。
+                    </p>
+                    <div class="bg-[#ede7db] p-2.5 rounded-lg border border-[#cfc5b4] text-[11px]">
+                        <strong class="text-[#285238]" data-zh="🎬 《007：空降危機》取景地與白屋（Lagangarbh）：" data-en="🎬 Skyfall Filming Location & Wee White House:">🎬 《007：空降危機》取景地與白屋（Lagangarbh）：</strong>
+                        <span data-zh="峽谷西端與 Rannoch Moor 交界處的 Etive 河谷曾是《007：空降危機》與《哈利波特》重要外景地；別忘了在布查爾山（Buachaille Etive Mòr）山腳捕捉純白小石屋「Lagangarbh Hut」的經典明信片構圖。" data-en="Nearby Glen Etive starred in James Bond's 'Skyfall,' while the iconic whitewashed Lagangarbh cottage beneath pyramid-shaped Buachaille Etive Mòr is a photographer's dream.">
+                            峽谷西端與 Rannoch Moor 交界處的 Etive 河谷曾是《007：空降危機》與《哈利波特》重要外景地；別忘了在布查爾山（Buachaille Etive Mòr）山腳捕捉純白小石屋「Lagangarbh Hut」的經典明信片構圖。
+                        </span>
+                    </div>
+                    <a href="https://maps.app.goo.gl/fMPYik3Wavb9ewYTA" target="_blank" class="block text-center bg-[#132a2e] hover:bg-[#193438] text-[#f5e3b0] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：格倫科三姐妹峰觀景台" data-en="Open Google Maps: Glencoe & Three Sisters">開啟 Google Maps：格倫科三姐妹峰觀景台</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 8: Destination 3 - Isle of Skye: Old Man of Storr & Quiraing -->
+            <div class="page-slide flex-col space-y-3" data-page="8">
+                <div class="highland-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#5b3256]" data-zh="Chapter 04 • 精選地標 [3/8]" data-en="Chapter 04 • Destination [3/8]">Chapter 04 • 精選地標 [3/8]</p>
+                    <h2 class="text-xl font-bold font-editorial text-[#0d1f22]" data-zh="Isle of Skye: Old Man of Storr & Quiraing (天空島)" data-en="Isle of Skye — Old Man of Storr & Quiraing">Isle of Skye: Old Man of Storr & Quiraing (天空島)</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-[#132a2e] leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#cfc5b4]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdZL8hSgd5gCJ0K8HecP5UZzNkg2wdJgwRmD4w9ZxNog&s=10"
+                             onerror="handleImgFallback(this, 'Old Man of Storr & Quiraing Skye')"
+                             alt="Old Man of Storr Basalt Pinnacles Isle of Skye" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="蓋爾語意為「迷霧之島（Eilean a' Cheò）」的<strong>天空島（Isle of Skye）</strong>，是內赫布里底群島最瑰麗的地理奇蹟。北部特羅特尼什半島（Trotternish）歷經遠古山體滑坡形成奇幻地貌：高達 50 公尺的玄武岩尖塔<strong>老人峰（Old Man of Storr）</strong>與鋸齒狀懸崖<strong>奎雷因山脊（The Quiraing）</strong>俯瞰蔚藍海峽，宛如史前魔幻世界。" data-en="Named 'Eilean a' Cheò' (Isle of Mist) in Gaelic, the Isle of Skye boasts otherworldly Trotternish geology: the 50-meter basalt pinnacle of the Old Man of Storr and the dramatic landslip escarpments of The Quiraing overlooking the Sound of Raasay.">
+                        蓋爾語意為「迷霧之島（Eilean a' Cheò）」的<strong>天空島（Isle of Skye）</strong>，是內赫布里底群島最瑰麗的地理奇蹟。北部特羅特尼什半島（Trotternish）歷經遠古山體滑坡形成奇幻地貌：高達 50 公尺的玄武岩尖塔<strong>老人峰（Old Man of Storr）</strong>與鋸齒狀懸崖<strong>奎雷因山脊（The Quiraing）</strong>俯瞰蔚藍海峽，宛如史前魔幻世界。
+                    </p>
+                    <div class="bg-[#ede7db] p-2.5 rounded-lg border border-[#cfc5b4] text-[11px]">
+                        <strong class="text-[#5b3256]" data-zh="🥾 老人峰日出健行與波特里海港：" data-en="🥾 Storr Sunrise Hike & Portree Harbour:">🥾 老人峰日出健行與波特里海港：</strong>
+                        <span data-zh="老人峰往返步道約 1.5–2 小時，登頂上方的「聖殿觀景台（Sanctuary）」可同時將石柱、海灣與遠山納入鏡頭；島上首府波特里（Portree）的彩色碼頭小屋更是休憩與享用炸魚薯條的最佳據點。" data-en="The 1.5–2 hour return hike up Old Man of Storr rewards with sweeping sea-and-pinnacle vistas, while colorful Portree harbour is ideal for seafood dinners.">
+                            老人峰往返步道約 1.5–2 小時，登頂上方的「聖殿觀景台（Sanctuary）」可同時將石柱、海灣與遠山納入鏡頭；島上首府波特里（Portree）的彩色碼頭小屋更是休憩與享用炸魚薯條的最佳據點。
+                        </span>
+                    </div>
+                    <a href="https://maps.app.goo.gl/RJUuRo1sHqSL4HeM9" target="_blank" class="block text-center bg-[#132a2e] hover:bg-[#193438] text-[#f5e3b0] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：天空島老人峰與奎雷因" data-en="Open Google Maps: Old Man of Storr & Skye">開啟 Google Maps：天空島老人峰與奎雷因</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 9: Destination 4 - Eilean Donan Castle -->
+            <div class="page-slide flex-col space-y-3" data-page="9">
+                <div class="highland-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#5b3256]" data-zh="Chapter 04 • 精選地標 [4/8]" data-en="Chapter 04 • Destination [4/8]">Chapter 04 • 精選地標 [4/8]</p>
+                    <h2 class="text-xl font-bold font-editorial text-[#0d1f22]" data-zh="Eilean Donan Castle (愛蓮·朵娜城堡)" data-en="Eilean Donan Castle">Eilean Donan Castle (愛蓮·朵娜城堡)</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-[#132a2e] leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#cfc5b4]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSVxpitbFb8oTvS0Ioc-GjkVUX2h9abdJRsqHdLbYed0Q&s=10"
+                             onerror="handleImgFallback(this, 'Eilean Donan Castle & Stone Bridge')"
+                             alt="Eilean Donan Castle on Tidal Island Scotland" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="矗立於杜伊赫湖（Loch Duich）、朗湖與阿爾什湖三座海灣交會潮汐小島上的<strong>愛蓮·朵娜城堡（Eilean Donan Castle）</strong>，透過一道優雅的拱形石橋與陸地相連，被公認為「蘇格蘭最上鏡的浪漫古堡」，也是《時空英豪（Highlander）》與《007：縱橫天下》等好萊塢鉅片經典取景地。" data-en="Standing on a small tidal island where three sea lochs meet—Loch Duich, Loch Long, and Loch Alsh—and linked to the shore by an arched stone bridge, Eilean Donan is Scotland's most photographed castle and star of films like 'Highlander.'">
+                        矗立於杜伊赫湖（Loch Duich）、朗湖與阿爾什湖三座海灣交會潮汐小島上的<strong>愛蓮·朵娜城堡（Eilean Donan Castle）</strong>，透過一道優雅的拱形石橋與陸地相連，被公認為「蘇格蘭最上鏡的浪漫古堡」，也是《時空英豪（Highlander）》與《007：縱橫天下》等好萊塢鉅片經典取景地。
+                    </p>
+                    <div class="bg-[#ede7db] p-2.5 rounded-lg border border-[#cfc5b4] text-[11px]">
+                        <strong class="text-[#285238]" data-zh="🌅 潮汐倒影與黃昏點燈絕景：" data-en="🌅 Tidal Reflections & Twilight Illumination:">🌅 潮汐倒影與黃昏點燈絕景：</strong>
+                        <span data-zh="城堡始建於 13 世紀以抵禦維京海盜，1719 年雅各賓起義期間遭英軍戰艦砲毀，直到 20 世紀初才依中世紀原貌精心修復。漲潮無風時湖面如鏡，黃昏城堡亮燈後更是夢幻非凡。" data-en="Originally built in the 13th century against Viking raids and restored in the early 20th century, Eilean Donan looks magical at high tide and twilight when floodlights illuminate its stone turrets.">
+                            城堡始建於 13 世紀以抵禦維京海盜，1719 年雅各賓起義期間遭英軍戰艦砲毀，直到 20 世紀初才依中世紀原貌精心修復。漲潮無風時湖面如鏡，黃昏城堡亮燈後更是夢幻非凡。
+                        </span>
+                    </div>
+                    <a href="https://maps.app.goo.gl/ikrDadHx5jC9i5et5" target="_blank" class="block text-center bg-[#132a2e] hover:bg-[#193438] text-[#f5e3b0] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：愛蓮·朵娜城堡導航" data-en="Open Google Maps: Eilean Donan Castle">開啟 Google Maps：愛蓮·朵娜城堡導航</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 10: Destination 5 - Loch Ness & Urquhart Castle -->
+            <div class="page-slide flex-col space-y-3" data-page="10">
+                <div class="highland-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#5b3256]" data-zh="Chapter 04 • 精選地標 [5/8]" data-en="Chapter 04 • Destination [5/8]">Chapter 04 • 精選地標 [5/8]</p>
+                    <h2 class="text-xl font-bold font-editorial text-[#0d1f22]" data-zh="Loch Ness & Urquhart Castle (尼斯湖與厄克特城堡)" data-en="Loch Ness & Urquhart Castle">Loch Ness & Urquhart Castle (尼斯湖與厄克特城堡)</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-[#132a2e] leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#cfc5b4]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQKKDj1tbKBwfQst6X3ySGtOToX26U59w7TpjC5kmB4YA&s=10"
+                             onerror="handleImgFallback(this, 'Loch Ness & Urquhart Castle')"
+                             alt="Urquhart Castle Ruins Overlooking Loch Ness Scotland" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="沿著大峽谷斷層（Great Glen）延伸 37 公里的<strong>尼斯湖（Loch Ness）</strong>，最深處達 230 公尺，其總蓄水量甚至超過英格蘭與威爾斯所有淡水湖總和！西岸突出湖面的岩石岬角上，中世紀要塞遺跡<strong>厄克特城堡（Urquhart Castle）</strong>靜靜守望著深邃墨藍的湖水，成為探尋水怪「Nessie」傳說的最佳觀景點。" data-en="Stretching 37 km along the Great Glen fault and plunging 230 meters deep, Loch Ness holds more fresh water than all lakes in England and Wales combined. Perched on a rocky headland, medieval Urquhart Castle ruins offer the finest panorama over the legendary loch.">
+                        沿著大峽谷斷層（Great Glen）延伸 37 公里的<strong>尼斯湖（Loch Ness）</strong>，最深處達 230 公尺，其總蓄水量甚至超過英格蘭與威爾斯所有淡水湖總和！西岸突出湖面的岩石岬角上，中世紀要塞遺跡<strong>厄克特城堡（Urquhart Castle）</strong>靜靜守望著深邃墨藍的湖水，成為探尋水怪「Nessie」傳說的最佳觀景點。
+                    </p>
+                    <div class="bg-[#ede7db] p-2.5 rounded-lg border border-[#cfc5b4] text-[11px]">
+                        <strong class="text-[#5b3256]" data-zh="🚢 厄克特城堡遊船與奧古斯都堡運河水閘：" data-en="🚢 Loch Ness Cruise & Fort Augustus Locks:">🚢 厄克特城堡遊船與奧古斯都堡運河水閘：</strong>
+                        <span data-zh="推薦從 Clansman Harbour 或奧古斯都堡（Fort Augustus）搭乘配備水下聲納螢幕的觀光遊船直抵厄克特城堡碼頭；湖區南端奧古斯都堡的加里東運河（Caledonian Canal）五級階梯水閘更是工程奇觀。" data-en="Take a sonar-equipped cruise from Clansman Harbour or Fort Augustus straight to Urquhart Castle's jetty, and watch boats step through the five-lock Caledonian Canal staircase.">
+                            推薦從 Clansman Harbour 或奧古斯都堡（Fort Augustus）搭乘配備水下聲納螢幕的觀光遊船直抵厄克特城堡碼頭；湖區南端奧古斯都堡的加里東運河（Caledonian Canal）五級階梯水閘更是工程奇觀。
+                        </span>
+                    </div>
+                    <a href="https://maps.app.goo.gl/3wN4owUhuWcRD2dt9" target="_blank" class="block text-center bg-[#132a2e] hover:bg-[#193438] text-[#f5e3b0] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：尼斯湖與厄克特城堡導航" data-en="Open Google Maps: Loch Ness & Urquhart Castle">開啟 Google Maps：尼斯湖與厄克特城堡導航</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 11: Destination 6 - Stirling Castle & Wallace Monument -->
+            <div class="page-slide flex-col space-y-3" data-page="11">
+                <div class="highland-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#5b3256]" data-zh="Chapter 04 • 精選地標 [6/8]" data-en="Chapter 04 • Destination [6/8]">Chapter 04 • 精選地標 [6/8]</p>
+                    <h2 class="text-xl font-bold font-editorial text-[#0d1f22]" data-zh="Stirling Castle & Wallace Monument (斯特靈城堡)" data-en="Stirling Castle & Wallace Monument">Stirling Castle & Wallace Monument (斯特靈城堡)</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-[#132a2e] leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#cfc5b4]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTUOswg1Ym_0jYtj-ZjcO4_TEaoKCpZ_1jiuCyD0iDHsA&s=10"
+                             onerror="handleImgFallback(this, 'Stirling Castle & Wallace Monument')"
+                             alt="Historic Stone Castle Fortress on Crag Scotland" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="自古流傳「誰掌握了斯特靈，誰就贏得了蘇格蘭」。高踞峭壁之上的<strong>斯特靈城堡（Stirling Castle）</strong>是蘇格蘭文藝復興建築巔峰之作，蘇格蘭女王瑪麗一世（Mary, Queen of Scots）曾在此加冕，堡內金黃外牆的大禮堂與《獵殺獨角獸》皇家掛毯華美絕倫。" data-en="Historically known as the 'Key to Scotland,' cliff-top Stirling Castle is a masterpiece of Scottish Renaissance architecture where Mary, Queen of Scots was crowned—famous for its golden Great Hall and Unicorn Tapestries.">
+                        自古流傳「誰掌握了斯特靈，誰就贏得了蘇格蘭」。高踞峭壁之上的<strong>斯特靈城堡（Stirling Castle）</strong>是蘇格蘭文藝復興建築巔峰之作，蘇格蘭女王瑪麗一世（Mary, Queen of Scots）曾在此加冕，堡內金黃外牆的大禮堂與《獵殺獨角獸》皇家掛毯華美絕倫。
+                    </p>
+                    <div class="bg-[#ede7db] p-2.5 rounded-lg border border-[#cfc5b4] text-[11px]">
+                        <strong class="text-[#285238]" data-zh="⚔️ 《勇敢的心》英雄與 1.6 公尺雙手巨劍：" data-en="⚔️ William Wallace Monument & Broadsword:">⚔️ 《勇敢的心》英雄與 1.6 公尺雙手巨劍：</strong>
+                        <span data-zh="從城堡城牆望向對面阿比克雷格山（Abbey Craig），67 公尺高的維多利亞哥德式<strong>國家華萊士紀念碑（National Wallace Monument）</strong>巍然矗立，紀念 1297 年斯特靈橋之役英雄威廉·華萊士，館內更展出他傳奇的 1.63 公尺長雙手巨劍！" data-en="Across the valley on Abbey Craig stands the 67-meter National Wallace Monument, commemorating 1297 Battle of Stirling Bridge hero William Wallace and displaying his 1.63-meter broadsword.">
+                            從城堡城牆望向對面阿比克雷格山（Abbey Craig），67 公尺高的維多利亞哥德式<strong>國家華萊士紀念碑（National Wallace Monument）</strong>巍然矗立，紀念 1297 年斯特靈橋之役英雄威廉·華萊士，館內更展出他傳奇的 1.63 公尺長雙手巨劍！
+                        </span>
+                    </div>
+                    <a href="https://maps.app.goo.gl/HbRTpfxJDNCvuhGx9" target="_blank" class="block text-center bg-[#132a2e] hover:bg-[#193438] text-[#f5e3b0] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：斯特靈城堡與華萊士紀念碑" data-en="Open Google Maps: Stirling Castle">開啟 Google Maps：斯特靈城堡與華萊士紀念碑</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 12: Destination 7 - Cairngorms National Park & Speyside Whisky Region -->
+            <div class="page-slide flex-col space-y-3" data-page="12">
+                <div class="highland-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#5b3256]" data-zh="Chapter 04 • 精選地標 [7/8]" data-en="Chapter 04 • Destination [7/8]">Chapter 04 • 精選地標 [7/8]</p>
+                    <h2 class="text-xl font-bold font-editorial text-[#0d1f22]" data-zh="Cairngorms & Speyside (凱恩戈姆與斯佩塞酒鄉)" data-en="Cairngorms National Park & Speyside Whisky Region">Cairngorms & Speyside (凱恩戈姆與斯佩塞酒鄉)</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-[#132a2e] leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#cfc5b4]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTmwCZVEpzHfbiATUFeIOCFfEDwqfgwlBjhcWXZY6uOQg&s=10"
+                             onerror="handleImgFallback(this, 'Cairngorms & Speyside Whisky')"
+                             alt="Oak Whisky Casks and Scottish Highland Moors" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="英國面積最大的<strong>凱恩戈姆國家公園（Cairngorms National Park）</strong>涵蓋亞北極高山苔原、古老喀里多尼亞松林與英國唯一野生馴鹿群；北麓清澈甘冽的斯佩河（River Spey）流域則是全球密度最高的單一麥芽威士忌聖地<strong>斯佩塞（Speyside）</strong>，匯聚全蘇格蘭逾半數蒸餾廠。" data-en="Britain's largest national park, the Cairngorms protects sub-arctic plateaus, ancient Caledonian pinewoods, and Britain's only free-ranging reindeer herd—bordering Speyside, home to over half of Scotland's single malt whisky distilleries.">
+                        英國面積最大的<strong>凱恩戈姆國家公園（Cairngorms National Park）</strong>涵蓋亞北極高山苔原、古老喀里多尼亞松林與英國唯一野生馴鹿群；北麓清澈甘冽的斯佩河（River Spey）流域則是全球密度最高的單一麥芽威士忌聖地<strong>斯佩塞（Speyside）</strong>，匯聚全蘇格蘭逾半數蒸餾廠。
+                    </p>
+                    <div class="bg-[#ede7db] p-2.5 rounded-lg border border-[#cfc5b4] text-[11px]">
+                        <strong class="text-[#5b3256]" data-zh="🥃 麥卡倫、格蘭菲迪與皇家巴爾莫勒爾堡：" data-en="🥃 Macallan, Glenfiddich & Royal Deeside:">🥃 麥卡倫、格蘭菲迪與皇家巴爾莫勒爾堡：</strong>
+                        <span data-zh="可預約參觀建築美學驚豔的「麥卡倫（The Macallan）」新酒廠、達夫鎮百年家族酒廠「格蘭菲迪（Glenfiddich）」與傳統橡木桶工坊（Speyside Cooperage）；國家公園東側更坐落著英國王室夏宮巴爾莫勒爾城堡。" data-en="Book distillery tastings at The Macallan, Glenfiddich, or Aberlour, watch master coopers at the Speyside Cooperage, and explore Royal Deeside near Balmoral Castle.">
+                            可預約參觀建築美學驚豔的「麥卡倫（The Macallan）」新酒廠、達夫鎮百年家族酒廠「格蘭菲迪（Glenfiddich）」與傳統橡木桶工坊（Speyside Cooperage）；國家公園東側更坐落著英國王室夏宮巴爾莫勒爾城堡。
+                        </span>
+                    </div>
+                    <a href="https://maps.app.goo.gl/84VHSCU8YwtDzbo68" target="_blank" class="block text-center bg-[#132a2e] hover:bg-[#193438] text-[#f5e3b0] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：凱恩戈姆與斯佩塞酒鄉" data-en="Open Google Maps: Cairngorms & Speyside">開啟 Google Maps：凱恩戈姆與斯佩塞酒鄉</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 13: Destination 8 - St Andrews & The East Neuk of Fife -->
+            <div class="page-slide flex-col space-y-3" data-page="13">
+                <div class="highland-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#5b3256]" data-zh="Chapter 04 • 精選地標 [8/8]" data-en="Chapter 04 • Destination [8/8]">Chapter 04 • 精選地標 [8/8]</p>
+                    <h2 class="text-xl font-bold font-editorial text-[#0d1f22]" data-zh="St Andrews & East Neuk of Fife (聖安德魯斯古城)" data-en="St Andrews & The East Neuk of Fife">St Andrews & East Neuk of Fife (聖安德魯斯古城)</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-[#132a2e] leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#cfc5b4]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcREG7IBPiwaMV3G5fE6RtcBf1eRG3O8714M6xSFzTqitw&s=10"
+                             onerror="handleImgFallback(this, 'St Andrews Cathedral & Swilcan Bridge')"
+                             alt="St Andrews Cathedral Ruins and Scottish Coast" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="坐落於法夫郡（Fife）北海海岸的<strong>聖安德魯斯（St Andrews）</strong>，身兼「世界高爾夫球發源地」與「蘇格蘭最古老大學城（創立於 1413 年，威廉王子與凱特王妃相識之地）」雙重桂冠。海岬上中世紀蘇格蘭最大教堂<strong>聖安德魯斯大教堂（St Andrews Cathedral）</strong>遺址與懸崖古堡迎著海風矗立，氣勢恢弘。" data-en="Perched on the North Sea coast of Fife, St Andrews is both the global 'Home of Golf' and home to Scotland's oldest university (founded 1413). The dramatic cliffside ruins of St Andrews Cathedral and St Andrews Castle overlook sweeping sandy beaches.">
+                        坐落於法夫郡（Fife）北海海岸的<strong>聖安德魯斯（St Andrews）</strong>，身兼「世界高爾夫球發源地」與「蘇格蘭最古老大學城（創立於 1413 年，威廉王子與凱特王妃相識之地）」雙重桂冠。海岬上中世紀蘇格蘭最大教堂<strong>聖安德魯斯大教堂（St Andrews Cathedral）</strong>遺址與懸崖古堡迎著海風矗立，氣勢恢弘。
+                    </p>
+                    <div class="bg-[#ede7db] p-2.5 rounded-lg border border-[#cfc5b4] text-[11px]">
+                        <strong class="text-[#285238]" data-zh="⛳ 老球場石橋與法夫東角（East Neuk）漁村：" data-en="⛳ Old Course Swilcan Bridge & East Neuk Fishing Villages:">⛳ 老球場石橋與法夫東角（East Neuk）漁村：</strong>
+                        <span data-zh="球迷必在擁有 600 年歷史的「聖安德魯斯老球場（Old Course）」第 18 洞斯威肯石橋（Swilcan Bridge）留影；往南沿「法夫東角（East Neuk）」海岸線則串聯著安斯特拉瑟（Anstruther）與克雷爾（Crail）等紅瓦白牆迷人漁村。" data-en="Pose on the 700-year-old Swilcan Bridge at the 18th hole of the Old Course, then explore the red-pantiled fishing villages of Anstruther and Crail along the East Neuk coast.">
+                            球迷必在擁有 600 年歷史的「聖安德魯斯老球場（Old Course）」第 18 洞斯威肯石橋（Swilcan Bridge）留影；往南沿「法夫東角（East Neuk）」海岸線則串聯著安斯特拉瑟（Anstruther）與克雷爾（Crail）等紅瓦白牆迷人漁村。
+                        </span>
+                    </div>
+                    <a href="https://maps.app.goo.gl/uvjETD1dmjxSPHFk6" target="_blank" class="block text-center bg-[#132a2e] hover:bg-[#193438] text-[#f5e3b0] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：聖安德魯斯古城與老球場" data-en="Open Google Maps: St Andrews & East Neuk">開啟 Google Maps：聖安德魯斯古城與老球場</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 14: Scottish Gastronomy & Single Malt Whisky Culture -->
+            <div class="page-slide flex-col space-y-3" data-page="14">
+                <div class="highland-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#5b3256]" data-zh="Chapter 05 • 高地美饌與生命之水威士忌" data-en="Chapter 05 • Gastronomy & Single Malt Whisky">Chapter 05 • 高地美饌與生命之水威士忌</p>
+                    <h2 class="text-xl font-bold font-editorial text-[#0d1f22]" data-zh="蘇格蘭傳統美食與單一麥芽威士忌文化" data-en="Scottish Gastronomy & Single Malt Whisky Culture">蘇格蘭傳統美食與單一麥芽威士忌文化</h2>
+                </div>
+
+                <div class="space-y-2 text-xs text-[#132a2e] leading-relaxed overflow-y-auto max-h-[550px] pr-1">
+                    <!-- 1. Haggis, Neeps & Tatties -->
+                    <div class="bg-[#fffefb] p-2.5 rounded-lg border border-[#d8cfc0] shadow-sm space-y-0.5">
+                        <h3 class="font-editorial font-bold text-[#5b3256] text-sm" data-zh="🍽️ 國菜哈吉斯 (Haggis, Neeps & Tatties)" data-en="🍽️ National Dish: Haggis, Neeps & Tatties">🍽️ 國菜哈吉斯 (Haggis, Neeps & Tatties)</h3>
+                        <p class="text-[11px]" data-zh="詩人羅伯特·彭斯盛讚為「布丁界偉大酋長」的國菜！以羊雜、燕麥片、洋蔥與胡椒香料烹製，搭配蕪菁泥（Neeps）與馬鈴薯泥（Tatties），淋上單一麥芽威士忌奶油醬香氣濃郁。" data-en="Celebrated by poet Robert Burns: savory minced lamb pluck, toasted oatmeal, onion, and spices served stacked with mashed turnips (neeps), potatoes (tatties), and whisky cream sauce.">
+                            詩人羅伯特·彭斯盛讚為「布丁界偉大酋長」的國菜！以羊雜、燕麥片、洋蔥與胡椒香料烹製，搭配蕪菁泥（Neeps）與馬鈴薯泥（Tatties），淋上單一麥芽威士忌奶油醬香氣濃郁。
+                        </p>
+                    </div>
+
+                    <!-- 2. Cullen Skink & West Coast Seafood -->
+                    <div class="bg-[#fffefb] p-2.5 rounded-lg border border-[#d8cfc0] shadow-sm space-y-0.5">
+                        <h3 class="font-editorial font-bold text-[#132a2e] text-sm" data-zh="🦞 卡倫煙燻黑線鱈濃湯 (Cullen Skink) 與西岸海螯蝦" data-en="🦞 Cullen Skink, Scottish Salmon & Langoustines">🦞 卡倫煙燻黑線鱈濃湯 (Cullen Skink) 與西岸海螯蝦</h3>
+                        <p class="text-[11px]" data-zh="源自東北漁村 Cullen 的<strong>Cullen Skink</strong>，以橡木煙燻黑線鱈、馬鈴薯、洋蔥與鮮奶油熬成絲滑濃湯；西岸天空島與奧本（Oban）則以冷水野生蘇格蘭鮭魚與現撈海螯蝦（Langoustines）聞名。" data-en="<strong>Cullen Skink</strong> is a velvety chowder of smoked haddock, potatoes, and cream from Moray; along the west coast, feast on Scottish salmon and sweet cold-water langoustines.">
+                            源自東北漁村 Cullen 的<strong>Cullen Skink</strong>，以橡木煙燻黑線鱈、馬鈴薯、洋蔥與鮮奶油熬成絲滑濃湯；西岸天空島與奧本（Oban）則以冷水野生蘇格蘭鮭魚與現撈海螯蝦（Langoustines）聞名。
+                        </p>
+                    </div>
+
+                    <!-- 3. Cranachan & Shortbread -->
+                    <div class="bg-[#fffefb] p-2.5 rounded-lg border border-[#d8cfc0] shadow-sm space-y-0.5">
+                        <h3 class="font-editorial font-bold text-[#285238] text-sm" data-zh="🍨 覆盆子燕麥奶油杯 (Cranachan) 與奶油酥餅" data-en="🍨 Cranachan Dessert & Buttery Shortbread">🍨 覆盆子燕麥奶油杯 (Cranachan) 與奶油酥餅</h3>
+                        <p class="text-[11px]" data-zh="「蘇格蘭甜點之王」<strong>Cranachan</strong>將烤香燕麥片、蘇格蘭石楠花蜂蜜、威士忌鮮奶油與鮮紅覆盆子層層交疊；傳統<strong>Shortbread</strong>則僅以奶油、糖與麵粉烘焙出酥鬆奶香。" data-en="<strong>Cranachan</strong> layers toasted pinhead oats, heather honey, whisky-whipped cream, and fresh Scottish raspberries—paired with crisp all-butter Walkers-style shortbread.">
+                            「蘇格蘭甜點之王」<strong>Cranachan</strong>將烤香燕麥片、蘇格蘭石楠花蜂蜜、威士忌鮮奶油與鮮紅覆盆子層層交疊；傳統<strong>Shortbread</strong>則僅以奶油、糖與麵粉烘焙出酥鬆奶香。
+                        </p>
+                    </div>
+
+                    <!-- 4. 5 Whisky Regions & Tasting Etiquette -->
+                    <div class="bg-[#ede7db] p-2.5 rounded-lg border border-[#cfc5b4] space-y-1">
+                        <h3 class="font-editorial font-bold text-[#0d1f22] text-sm" data-zh="🥃 五大威士忌產區與品飲禮儀 (Slàinte Mhath!)" data-en="🥃 Scotland's 5 Whisky Regions & Tasting Etiquette">🥃 五大威士忌產區與品飲禮儀 (Slàinte Mhath!)</h3>
+                        <p class="text-[11px]" data-zh="蓋爾語稱威士忌為「Uisge Beatha（生命之水）」。五大法定產區風格各異：<strong>斯佩塞</strong>花果雪莉甜美、<strong>高地</strong>醇厚多元、<strong>艾雷島（Islay）</strong>強勁泥煤海鹽、<strong>低地</strong>輕盈草本、<strong>坎貝爾鎮</strong>鹹香油潤。使用鬱金香聞香杯（Glencairn），滴入數滴清泉水即可喚醒層次，舉杯高喊「Slàinte Mhath（乾杯）」！" data-en="Named 'Uisge Beatha' (Water of Life), Scotland's 5 regions span fruity <strong>Speyside</strong>, bold <strong>Highlands</strong>, peaty <strong>Islay</strong>, gentle <strong>Lowlands</strong>, and maritime <strong>Campbeltown</strong>. Add a few drops of water in a Glencairn glass and toast 'Slàinte Mhath!'">
+                            蓋爾語稱威士忌為「Uisge Beatha（生命之水）」。五大法定產區風格各異：<strong>斯佩塞</strong>花果雪莉甜美、<strong>高地</strong>醇厚多元、<strong>艾雷島（Islay）</strong>強勁泥煤海鹽、<strong>低地</strong>輕盈草本、<strong>坎貝爾鎮</strong>鹹香油潤。使用鬱金香聞香杯（Glencairn），滴入數滴清泉水即可喚醒層次，舉杯高喊「Slàinte Mhath（乾杯）」！
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 15: Personal Travel Notes & Packing Checklist -->
+            <div class="page-slide flex-col space-y-3" data-page="15">
+                <div class="highland-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#5b3256]" data-zh="Chapter 06 • 個人旅行筆記與行前清單" data-en="Chapter 06 • Travel Notes & Checklist">Chapter 06 • 個人旅行筆記與行前清單</p>
+                    <h2 class="text-xl font-bold font-editorial text-[#0d1f22]" data-zh="個人旅行筆記與行前準備清單" data-en="Personal Travel Notes & Packing Checklist">個人旅行筆記與行前準備清單</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-[#132a2e] leading-relaxed overflow-y-auto max-h-[550px] pr-1">
+                    <!-- Interactive Pre-Departure Checklist -->
+                    <div class="bg-[#fffefb] p-3 rounded-xl border border-[#d8cfc0] shadow-sm space-y-2">
+                        <div class="flex justify-between items-center border-b border-[#ede7db] pb-1.5">
+                            <h3 class="font-editorial font-bold text-[#132a2e] text-sm" data-zh="✅ 蘇格蘭高地行前檢核清單" data-en="✅ Scotland Highland Packing Checklist">✅ 蘇格蘭高地行前檢核清單</h3>
+                            <span id="checklist-counter" class="text-[10px] font-mono bg-[#ede7db] text-[#5b3256] px-2 py-0.5 rounded font-bold border border-[#cfc5b4]">0 / 6</span>
+                        </div>
+                        <div class="space-y-1.5 text-[11px]" id="checklist-items">
+                            <!-- Populated by JS with localStorage persistence -->
+                        </div>
+                    </div>
+
+                    <!-- Personal Travel Notes Scratchpad (localStorage) -->
+                    <div class="bg-[#fffefb] p-3 rounded-xl border-2 border-[#c59b27]/75 shadow-sm space-y-2">
+                        <label for="scotland-notes" class="font-editorial font-bold text-[#132a2e] text-sm flex justify-between items-center">
+                            <span data-zh="✒️ 旅客私人筆記本 (自動本機保存)" data-en="✒️ Personal Travel Notes Scratchpad">✒️ 旅客私人筆記本 (自動本機保存)</span>
+                            <span id="note-saved-badge" class="text-[10px] font-mono text-[#285238] hidden" data-zh="✓ 已儲存" data-en="✓ Saved">✓ 已儲存</span>
+                        </label>
+                        <textarea id="scotland-notes" rows="5"
+                            class="w-full p-2.5 rounded-lg border border-[#cfc5b4] bg-[#faf8f4] text-xs text-[#132a2e] focus:ring-2 focus:ring-[#c59b27] focus:outline-none resize-none"
+                            placeholder="記錄愛丁堡城堡與麥卡倫酒廠預約時間、格倫芬南蒸汽火車時刻表、伴手禮清單（單一麥芽威士忌、蘇格蘭格紋羊絨圍巾、Shortbread）..."></textarea>
+                        <div class="flex space-x-2">
+                            <button onclick="saveNotes()" class="flex-1 bg-[#132a2e] hover:bg-[#193438] text-[#f5e3b0] text-xs py-2 rounded-lg font-mono uppercase tracking-wider transition shadow-sm" data-zh="儲存筆記" data-en="Save Notes">
+                                儲存筆記
+                            </button>
+                            <button onclick="clearNotes()" class="bg-[#e5ddd0] hover:bg-[#d8cebe] text-[#0d1f22] text-xs px-3.5 py-2 rounded-lg font-mono transition" data-zh="清除筆記" data-en="Clear">
+                                清除筆記
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#ede7db] p-2.5 rounded-lg border border-[#cfc5b4] text-[11px] text-[#132a2e] text-center">
+                        <span data-zh="祝您擁有一趟壯闊難忘的蘇格蘭高地之旅！Slàinte Mhath & Safe Travels!" data-en="Wishing you an unforgettable Highland adventure! Slàinte Mhath & Safe Travels!">
+                            祝您擁有一趟壯闊難忘的蘇格蘭高地之旅！Slàinte Mhath & Safe Travels!
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Bottom Navigation Bar -->
+        <div class="bg-[#e5ddd0] border-t border-[#cfc5b4] px-4 py-2.5 flex justify-between items-center z-20">
+            <button onclick="prevPage()" id="prev-btn" class="bg-[#fffefb] hover:bg-[#faf8f4] text-[#132a2e] px-3.5 py-2 rounded-lg text-xs font-mono font-bold shadow-sm border border-[#cfc5b4] disabled:opacity-40 transition-all" data-zh="◀ 上一頁" data-en="◀ Prev">
+                ◀ 上一頁
+            </button>
+            <div class="flex flex-col items-center">
+                <span class="text-xs font-mono font-bold text-[#132a2e]" id="page-indicator">1 / 15</span>
+                <div class="w-24 h-1.5 bg-[#cfc5b4] rounded-full overflow-hidden mt-1">
+                    <div id="progress-bar" class="h-full bg-[#5b3256] transition-all duration-300" style="width: 6.67%;"></div>
+                </div>
+            </div>
+            <button onclick="nextPage()" id="next-btn" class="bg-[#132a2e] hover:bg-[#193438] text-[#f5e3b0] border border-[#c59b27]/80 px-3.5 py-2 rounded-lg text-xs font-mono font-bold shadow-sm transition-all" data-zh="下一頁 ▶" data-en="Next ▶">
+                下一頁 ▶
+            </button>
+        </div>
+
+        <!-- Floating Status Toast -->
+        <div id="toast-msg" class="hidden absolute bottom-16 left-1/2 transform -translate-x-1/2 bg-[#091517]/95 text-[#f5e3b0] border border-[#c59b27] text-[11px] font-mono px-3.5 py-1.5 rounded-full shadow-lg z-40 whitespace-nowrap"></div>
+
+    </div>
+
+    <!-- JavaScript for Interactive Pages, 12-Month Weather Selector, TOC, Checklist, LocalStorage Notes & Bilingual Toggle -->
+    <script>
+        let currentPage = 1;
+        const totalPages = 15;
+        let currentLang = 'zh';
+        let selectedMonthIndex = 7; // Default to August (Edinburgh Fringe & Purple Heather Bloom)
+
+        const tocData = [
+            { page: 1, zh: "封面 • 蘇格蘭高地古堡與尼斯湖深度之旅", en: "Cover • Scotland Discovery Journey" },
+            { page: 2, zh: "01. 蘇格蘭國家介紹與地理位置", en: "01. Country Overview & Geography" },
+            { page: 3, zh: "02. 蘇格蘭 12 個月氣候與穿搭指南", en: "02. 12-Month Weather & Packing Guide" },
+            { page: 4, zh: "03A. 蘇格蘭十日經典深度行程 (1–5天)", en: "03A. 10-Day Grand Itinerary (Days 1–5)" },
+            { page: 5, zh: "03B. 蘇格蘭十日經典深度行程 (6–10天)", en: "03B. 10-Day Grand Itinerary (Days 6–10)" },
+            { page: 6, zh: "04. 地標 [1/8] 愛丁堡城堡與皇家一英里", en: "04. [1/8] Edinburgh Castle & Royal Mile" },
+            { page: 7, zh: "05. 地標 [2/8] 格倫科峽谷與三姐妹峰", en: "05. [2/8] Glencoe & The Three Sisters" },
+            { page: 8, zh: "06. 地標 [3/8] 天空島：老人峰與奎雷因", en: "06. [3/8] Isle of Skye: Storr & Quiraing" },
+            { page: 9, zh: "07. 地標 [4/8] 愛蓮·朵娜城堡", en: "07. [4/8] Eilean Donan Castle" },
+            { page: 10, zh: "08. 地標 [5/8] 尼斯湖與厄克特城堡", en: "08. [5/8] Loch Ness & Urquhart Castle" },
+            { page: 11, zh: "09. 地標 [6/8] 斯特靈城堡與華萊士紀念碑", en: "09. [6/8] Stirling Castle & Wallace Monument" },
+            { page: 12, zh: "10. 地標 [7/8] 凱恩戈姆與斯佩塞酒鄉", en: "10. [7/8] Cairngorms & Speyside Whisky" },
+            { page: 13, zh: "11. 地標 [8/8] 聖安德魯斯古城與法夫東角", en: "11. [8/8] St Andrews & East Neuk of Fife" },
+            { page: 14, zh: "12. 蘇格蘭傳統美食與單一麥芽威士忌", en: "12. Gastronomy & Single Malt Whisky" },
+            { page: 15, zh: "13. 個人旅行筆記與行前準備清單", en: "13. Travel Notes & Packing Checklist" }
+        ];
+
+        const monthlyWeatherData = [
+            {
+                mZh: "1月", mEn: "Jan", temp: "1°C ~ 6°C", weatherTag: "❄️ Crisp & 7.5hr Daylight / 彭斯之夜",
+                icon: "🥃",
+                highlightZh: "1月25日「彭斯之夜（Burns Night）」全蘇格蘭朗誦詩歌、吹奏風笛並享用哈吉斯與威士忌晚宴；凱恩戈姆雪場開放。",
+                highlightEn: "Burns Night suppers (Jan 25) celebrate poet Robert Burns with haggis, bagpipes & whisky; Cairngorms ski season.",
+                clothZh: "防風防水厚羽絨衣、美麗諾羊毛發熱衣、毛帽、手套與防滑防水高筒靴。",
+                clothEn: "Heavy waterproof down parka, merino thermal layers, beanie, gloves, and insulated waterproof boots."
+            },
+            {
+                mZh: "2月", mEn: "Feb", temp: "1°C ~ 7°C", weatherTag: "🌨️ Snow-Capped Peaks / 銀白高地",
+                icon: "🏔️",
+                highlightZh: "格倫科與本尼維斯山峰覆滿白雪，遊客稀少、飯店價格實惠，高地偶有機會邂逅極光（Mirrie Dancers）。",
+                highlightEn: "Snow-dusted Glencoe peaks, tranquil castles, and occasional Northern Lights ('Mirrie Dancers') in northern skies.",
+                clothZh: "防風保暖大衣、抓絨中層、圍巾與防滑防水健行靴。",
+                clothEn: "Windproof insulated coat, fleece mid-layer, scarf, and slip-resistant waterproof hiking boots."
+            },
+            {
+                mZh: "3月", mEn: "Mar", temp: "2°C ~ 9°C", weatherTag: "🌦️ Brisk & Lengthening Days / 初春微寒",
+                icon: "🌱",
+                highlightZh: "白晝迅速增長至 12 小時，水仙花點綴愛丁堡皇家植物園與珀斯郡河谷，適合古堡與酒廠深度巡禮。",
+                highlightEn: "Daylight stretches toward 12 hours as daffodils bloom in Edinburgh and Perthshire; great for castles & distilleries.",
+                clothZh: "三合一防風防水衝鋒衣、羊毛針織衫、長褲與防水步行鞋。",
+                clothEn: "3-in-1 waterproof shell jacket, wool sweater, trousers, and waterproof walking shoes."
+            },
+            {
+                mZh: "4月", mEn: "Apr", temp: "4°C ~ 12°C", weatherTag: "🌦️ Spring Showers / 晴雨交替",
+                icon: "🐑",
+                highlightZh: "高地牧場小羊出生季，雅各賓蒸汽火車（Jacobite Steam Train）春季復駛格倫芬南高架橋！",
+                highlightEn: "Lambing season across Highland pastures, and the Jacobite Steam Train resumes crossings over Glenfinnan Viaduct.",
+                clothZh: "洋蔥式多層次穿搭、防風防潑水連帽外套、抓絨衣與防滑健行鞋。",
+                clothEn: "Layered outfits, hooded waterproof windbreaker, light fleece, and sturdy trail shoes."
+            },
+            {
+                mZh: "5月", mEn: "May", temp: "7°C ~ 15°C", weatherTag: "☀️ Crisp & Dry / 16hr 日照 • 最佳月份",
+                icon: "🌿",
+                highlightZh: "全年最乾燥晴朗的黃金月份之一！日照長達 16 小時，且夏季高地小咬蟲（Midges）尚未活躍。",
+                highlightEn: "Historically one of Scotland's driest, sunniest months with 16+ hours of daylight and before summer midges emerge.",
+                clothZh: "長袖上衣搭配防風防水外套、保暖背心、健行長褲與太陽眼鏡。",
+                clothEn: "Long-sleeve shirts with a waterproof shell, light gilet, hiking trousers, and sunglasses."
+            },
+            {
+                mZh: "6月", mEn: "Jun", temp: "10°C ~ 18°C", weatherTag: "☀️ 17.5hr Highland Twilight / 永晝微光",
+                icon: "🌞",
+                highlightZh: "夏至前後高地日照長達 17.5 小時，晚間 10 點天空仍泛著湛藍「Simmer Dim」暮光，天空島健行時間最充裕。",
+                highlightEn: "Up to 17.5 hours of daylight with lingering 'Simmer Dim' twilight past 10 PM—maximum time for Skye hikes.",
+                clothZh: "透氣長短袖混搭、輕量防風防水雨衣、太陽眼鏡與高地防蟲噴霧。",
+                clothEn: "Breathable layers, lightweight waterproof jacket, sunglasses, and midge repellent for calm evenings."
+            },
+            {
+                mZh: "7月", mEn: "Jul", temp: "12°C ~ 20°C", weatherTag: "☀️ Mild Summer / 偶陣雨",
+                icon: "⛵",
+                highlightZh: "尼斯湖遊船、海島渡輪班次最密集，高地運動會（Highland Games）陸續在各地村鎮熱鬧登場。",
+                highlightEn: "Peak ferry schedules for Hebridean islands, Loch Ness cruises, and traditional village Highland Games.",
+                clothZh: "短袖與薄長袖、防風防水外套（山區仍涼爽）、防水健行鞋與防小咬蟲用品。",
+                clothEn: "T-shirts & light long sleeves, waterproof shell for cool peaks, trail shoes, and midge repellent."
+            },
+            {
+                mZh: "8月", mEn: "Aug", temp: "12°C ~ 19°C", weatherTag: "💜 Heather Bloom & Fringe / 藝穗節",
+                icon: "🎭",
+                highlightZh: "愛丁堡國際藝穗節（Fringe）與皇家軍樂節（Royal Military Tattoo）盛大舉行；高地山坡鋪滿夢幻<strong>紫色石楠花海</strong>！",
+                highlightEn: "Edinburgh Festival Fringe & Royal Military Tattoo fill the capital while Highland hills turn vibrant <strong>purple with blooming heather</strong>!",
+                clothZh: "多層次夏秋服裝、防風防水風衣、舒適步行鞋與晚間看軍樂節用保暖外套。",
+                clothEn: "Layered summer-autumn wear, waterproof windbreaker, walking shoes, and a warm layer for evening Tattoo shows."
+            },
+            {
+                mZh: "9月", mEn: "Sep", temp: "9°C ~ 16°C", weatherTag: "🌤️ Golden Autumn / 布雷馬高地運動會",
+                icon: "🏴󠁧󠁢󠁳󠁣󠁴󠁿",
+                highlightZh: "9月首週六皇家「布雷馬高地運動會（Braemar Gathering）」登場，小咬蟲消退、石楠花猶在，氣候清爽宜人。",
+                highlightEn: "Royal Braemar Gathering kicks off September; midges fade away while crisp sunny days linger.",
+                clothZh: "長袖襯衫、針織毛衣或抓絨衣、防風防水外套與防水健行鞋。",
+                clothEn: "Long-sleeve shirts, knit sweater or fleece, waterproof outer shell, and sturdy waterproof boots."
+            },
+            {
+                mZh: "10月", mEn: "Oct", temp: "6°C ~ 12°C", weatherTag: "🍂 Perthshire Foliage / 珀斯郡金秋",
+                icon: "🍁",
+                highlightZh: "「大樹之鄉」珀斯郡（Perthshire）與鄧凱爾德森林化為金黃琥珀色調，斯佩塞酒廠秋日品酒氣氛迷人。",
+                highlightEn: "Perthshire ('Big Tree Country') and Dunkeld glow with amber autumn foliage; cozy Speyside whisky tastings.",
+                clothZh: "保暖防風防水夾克、羊毛毛衣、圍巾與防滑防水健行鞋。",
+                clothEn: "Insulated waterproof jacket, wool sweater, scarf, and slip-resistant waterproof hiking boots."
+            },
+            {
+                mZh: "11月", mEn: "Nov", temp: "3°C ~ 8°C", weatherTag: "🌧️ Misty & Atmospheric / 聖安德魯日",
+                icon: "🕯️",
+                highlightZh: "11月30日「聖安德魯日（St Andrew's Day）」國慶慶典，迷霧籠罩古堡與湖泊，最具神秘哥德詩意。",
+                highlightEn: "St Andrew's Day (Nov 30) celebrations; moody Highland mists drape castles and glens in dramatic atmosphere.",
+                clothZh: "防風防水保暖大衣、厚毛衣、毛帽、圍巾與防水短靴。",
+                clothEn: "Warm waterproof coat, heavy knitwear, beanie, scarf, and waterproof ankle boots."
+            },
+            {
+                mZh: "12月", mEn: "Dec", temp: "1°C ~ 6°C", weatherTag: "🎄 Festive & Hogmanay / 跨年火把節",
+                icon: "🔥",
+                highlightZh: "愛丁堡王子街花園聖誕市集與全球聞名的「Hogmanay 蘇格蘭跨年火把大遊行」點亮寒冬夜空。",
+                highlightEn: "Edinburgh's Princes Street Christmas Market and world-famous Hogmanay torchlight procession & street party.",
+                clothZh: "厚羽絨大衣、發熱內衣褲、羊毛襪、毛帽手套與防滑保暖雪靴。",
+                clothEn: "Heavy down coat, thermal base layers, wool socks, beanie, gloves, and insulated non-slip boots."
+            }
+        ];
+
+        const defaultChecklist = [
+            { id: "sco1", zh: "護照（效期 6 個月以上）與英國電子旅行憑證（UK ETA）核准確認", en: "Passport (6+ months validity) & approved UK ETA (Electronic Travel Authorisation)" },
+            { id: "sco2", zh: "連帽防風防水衝鋒衣（高地強風多雨，務必優先於折疊傘）", en: "Hooded waterproof windbreaker shell (essential for Highland winds & showers)" },
+            { id: "sco3", zh: "保暖抓絨或美麗諾羊毛中層＋防水抓地力佳的高筒健行鞋", en: "Fleece or merino wool mid-layer + sturdy waterproof hiking boots with grip" },
+            { id: "sco4", zh: "夏季高地必備：防小咬蟲噴霧（Smidge 品牌最佳）與防蚊頭網", en: "Summer Highlands essential: Smidge midge repellent & compact head net" },
+            { id: "sco5", zh: "英規三腳扁頭轉接頭（Type G，230V）＋下載高地離線地圖（訊號較弱）", en: "UK Type G three-pin adapter (230V) + offline maps downloaded for remote glens" },
+            { id: "sco6", zh: "線上預約愛丁堡城堡、雅各賓蒸汽火車與斯佩塞威士忌酒廠導覽", en: "Pre-book Edinburgh Castle, Jacobite Steam Train & Speyside distillery tours" }
+        ];
+
+        function handleImgFallback(imgEl, label) {
+            imgEl.onerror = null;
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="0 0 800 420">
+                <defs>
+                    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#132a2e"/>
+                        <stop offset="55%" stop-color="#5b3256"/>
+                        <stop offset="100%" stop-color="#285238"/>
+                    </linearGradient>
+                </defs>
+                <rect width="800" height="420" fill="url(#g)"/>
+                <rect x="24" y="24" width="752" height="372" rx="16" fill="none" stroke="#c59b27" stroke-width="2" stroke-opacity="0.75"/>
+                <text x="400" y="195" fill="#f5e3b0" font-family="Georgia, serif" font-size="26" font-weight="bold" text-anchor="middle">${label}</text>
+                <text x="400" y="232" fill="#faf8f4" font-family="monospace" font-size="14" text-anchor="middle">ALBA & HIGHLANDS • SCOTLAND DISCOVERY EDITION</text>
+            </svg>`;
+            imgEl.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+        }
+
+        function renderToc() {
+            const tocList = document.getElementById('toc-list');
+            if (!tocList) return;
+            tocList.innerHTML = tocData.map(item => `
+                <button onclick="goToPage(${item.page}); toggleToc();"
+                        class="text-left px-3 py-1.5 rounded-lg transition flex justify-between items-center ${item.page === currentPage ? 'bg-[#132a2e] text-[#f5e3b0] font-bold border border-[#c59b27]' : 'bg-[#fffefb] hover:bg-[#ede7db] text-[#132a2e] border border-[#cfc5b4]'}">
+                    <span>${currentLang === 'zh' ? item.zh : item.en}</span>
+                    <span class="font-mono text-[10px] opacity-80">P.${item.page}</span>
+                </button>
+            `).join('');
+        }
+
+        function renderMonthSelector() {
+            const selector = document.getElementById('month-selector');
+            if (!selector) return;
+            selector.innerHTML = monthlyWeatherData.map((m, idx) => `
+                <button onclick="selectMonth(${idx})"
+                        class="py-1.5 px-1 rounded-lg font-mono text-[11px] transition border ${idx === selectedMonthIndex ? 'bg-[#5b3256] text-[#f5e3b0] border-[#c59b27] font-bold shadow-sm' : 'bg-[#fffefb] hover:bg-[#ede7db] text-[#132a2e] border-[#cfc5b4]'}">
+                    ${currentLang === 'zh' ? m.mZh : m.mEn}
+                </button>
+            `).join('');
+            renderMonthDetail();
+        }
+
+        function renderMonthDetail() {
+            const card = document.getElementById('month-detail-card');
+            if (!card) return;
+            const m = monthlyWeatherData[selectedMonthIndex];
+            card.innerHTML = `
+                <div class="flex justify-between items-center border-b border-[#cfc5b4] pb-2">
+                    <div class="flex items-center space-x-2">
+                        <span class="text-2xl">${m.icon}</span>
+                        <div>
+                            <h3 class="font-editorial font-bold text-base text-[#0d1f22]">${currentLang === 'zh' ? m.mZh + ' 氣候與盛事' : m.mEn + ' Climate & Events'}</h3>
+                            <span class="text-[10px] font-mono text-[#5b3256]">${m.weatherTag}</span>
+                        </div>
+                    </div>
+                    <div class="bg-[#ede7db] px-2.5 py-1 rounded-lg border border-[#cfc5b4] font-mono font-bold text-[#132a2e] text-xs">
+                        ${m.temp}
+                    </div>
+                </div>
+                <div class="space-y-1.5">
+                    <div>
+                        <strong class="text-[#0d1f22] font-editorial block text-[11px]">${currentLang === 'zh' ? '✨ 季節亮點：' : '✨ Seasonal Highlights:'}</strong>
+                        <p class="text-[#2c4a4f] text-[11px]">${currentLang === 'zh' ? m.highlightZh : m.highlightEn}</p>
+                    </div>
+                    <div>
+                        <strong class="text-[#0d1f22] font-editorial block text-[11px]">${currentLang === 'zh' ? '🧥 穿搭與行李建議：' : '🧥 Clothing & Packing Advice:'}</strong>
+                        <p class="text-[#2c4a4f] text-[11px]">${currentLang === 'zh' ? m.clothZh : m.clothEn}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectMonth(idx) {
+            selectedMonthIndex = idx;
+            renderMonthSelector();
+        }
+
+        function renderChecklist() {
+            const container = document.getElementById('checklist-items');
+            const counter = document.getElementById('checklist-counter');
+            if (!container) return;
+
+            let savedState = {};
+            try {
+                savedState = JSON.parse(localStorage.getItem('scotland_checklist_state') || '{}');
+            } catch (e) {}
+
+            let checkedCount = 0;
+            container.innerHTML = defaultChecklist.map(item => {
+                const isChecked = !!savedState[item.id];
+                if (isChecked) checkedCount++;
+                return `
+                    <label class="flex items-start space-x-2 p-1.5 rounded-lg hover:bg-[#ede7db]/75 cursor-pointer transition">
+                        <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleCheckItem('${item.id}')"
+                               class="mt-0.5 rounded text-[#5b3256] focus:ring-[#c59b27]">
+                        <span class="${isChecked ? 'line-through text-[#667d80]' : 'text-[#132a2e]'}">
+                            ${currentLang === 'zh' ? item.zh : item.en}
+                        </span>
+                    </label>
+                `;
+            }).join('');
+
+            if (counter) {
+                counter.textContent = `${checkedCount} / ${defaultChecklist.length}`;
+            }
+        }
+
+        function toggleCheckItem(id) {
+            let savedState = {};
+            try {
+                savedState = JSON.parse(localStorage.getItem('scotland_checklist_state') || '{}');
+                savedState[id] = !savedState[id];
+                localStorage.setItem('scotland_checklist_state', JSON.stringify(savedState));
+            } catch (e) {}
+            renderChecklist();
+        }
+
+        function updateDisplay() {
+            const slides = document.querySelectorAll('.page-slide');
+            slides.forEach(slide => {
+                const pageNum = parseInt(slide.getAttribute('data-page'), 10);
+                if (pageNum === currentPage) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+
+            const pageLabel = `${currentPage} / ${totalPages}`;
+            const indicator = document.getElementById('page-indicator');
+            if (indicator) indicator.textContent = pageLabel;
+            const topIndicator = document.getElementById('top-page-indicator');
+            if (topIndicator) topIndicator.textContent = pageLabel;
+
+            const progressBar = document.getElementById('progress-bar');
+            if (progressBar) progressBar.style.width = `${(currentPage / totalPages) * 100}%`;
+
+            const prevBtn = document.getElementById('prev-btn');
+            if (prevBtn) {
+                prevBtn.disabled = (currentPage === 1);
+                prevBtn.textContent = (currentLang === 'zh') ? '◀ 上一頁' : '◀ Prev';
+            }
+
+            const nextBtn = document.getElementById('next-btn');
+            if (nextBtn) {
+                if (currentPage === totalPages) {
+                    nextBtn.textContent = (currentLang === 'zh') ? '回封面 ↺' : 'Cover ↺';
+                } else {
+                    nextBtn.textContent = (currentLang === 'zh') ? '下一頁 ▶' : 'Next ▶';
+                }
+            }
+
+            const bookArea = document.getElementById('book-content-area');
+            if (bookArea) {
+                bookArea.scrollTop = 0;
+            }
+
+            renderToc();
+        }
+
+        function nextPage() {
+            if (currentPage < totalPages) {
+                currentPage++;
+            } else {
+                currentPage = 1;
+            }
+            updateDisplay();
+        }
+
+        function prevPage() {
+            if (currentPage > 1) {
+                currentPage--;
+                updateDisplay();
+            }
+        }
+
+        function goToPage(page) {
+            if (page >= 1 && page <= totalPages) {
+                currentPage = page;
+                updateDisplay();
+            }
+        }
+
+        function toggleToc() {
+            const drawer = document.getElementById('toc-drawer');
+            if (!drawer) return;
+            if (drawer.classList.contains('hidden')) {
+                renderToc();
+                drawer.classList.remove('hidden');
+                drawer.classList.add('flex');
+            } else {
+                drawer.classList.add('hidden');
+                drawer.classList.remove('flex');
+            }
+        }
+
+        function toggleLanguage() {
+            currentLang = (currentLang === 'zh') ? 'en' : 'zh';
+            const htmlRoot = document.getElementById('html-root');
+            if (htmlRoot) htmlRoot.setAttribute('lang', currentLang === 'zh' ? 'zh-TW' : 'en');
+
+            const translatable = document.querySelectorAll('[data-zh][data-en]');
+            translatable.forEach(el => {
+                el.innerHTML = el.getAttribute(`data-${currentLang}`);
+            });
+
+            const notesEl = document.getElementById('scotland-notes');
+            if (notesEl) {
+                notesEl.placeholder = (currentLang === 'zh')
+                    ? '記錄愛丁堡城堡與麥卡倫酒廠預約時間、格倫芬南蒸汽火車時刻表、伴手禮清單（單一麥芽威士忌、蘇格蘭格紋羊絨圍巾、Shortbread）...'
+                    : 'Jot down Edinburgh Castle or Macallan tour times, Jacobite Steam Train schedule, or souvenirs (Single Malt Whisky, tartan cashmere scarf, Shortbread)...';
+            }
+
+            renderMonthSelector();
+            renderChecklist();
+            updateDisplay();
+            showToast(currentLang === 'zh' ? '已切換為繁體中文介面' : 'Switched to English');
+        }
+
+        let isBookmarked = false;
+        function toggleBookmark() {
+            const icon = document.getElementById('bookmark-icon');
+            if (!icon) return;
+            isBookmarked = !isBookmarked;
+            if (isBookmarked) {
+                icon.setAttribute('fill', '#c59b27');
+                icon.setAttribute('stroke', '#c59b27');
+                showToast(currentLang === 'zh' ? `已加入第 ${currentPage} 頁書籤` : `Bookmarked Page ${currentPage}`);
+            } else {
+                icon.setAttribute('fill', 'none');
+                icon.setAttribute('stroke', 'currentColor');
+                showToast(currentLang === 'zh' ? '已移除書籤' : 'Bookmark removed');
+            }
+        }
+
+        function saveNotes() {
+            const notesEl = document.getElementById('scotland-notes');
+            if (!notesEl) return;
+            try {
+                localStorage.setItem('scotland_journey_notes', notesEl.value);
+                const badge = document.getElementById('note-saved-badge');
+                if (badge) {
+                    badge.classList.remove('hidden');
+                    setTimeout(() => badge.classList.add('hidden'), 2000);
+                }
+                showToast(currentLang === 'zh' ? '旅遊筆記已儲存！' : 'Travel notes saved!');
+            } catch (e) {
+                showToast(currentLang === 'zh' ? '無法存取本機儲存空間' : 'Storage unavailable');
+            }
+        }
+
+        function clearNotes() {
+            const notesEl = document.getElementById('scotland-notes');
+            if (!notesEl) return;
+            notesEl.value = '';
+            try {
+                localStorage.removeItem('scotland_journey_notes');
+            } catch (e) {}
+            showToast(currentLang === 'zh' ? '筆記已清除' : 'Notes cleared');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast-msg');
+            if (!toast) return;
+            toast.textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2200);
+        }
+
+        window.onload = function() {
+            try {
+                const savedNotes = localStorage.getItem('scotland_journey_notes');
+                const notesEl = document.getElementById('scotland-notes');
+                if (savedNotes && notesEl) {
+                    notesEl.value = savedNotes;
+                }
+            } catch (e) {}
+            renderMonthSelector();
+            renderChecklist();
+            updateDisplay();
+        };
+
+        // Keyboard Arrow Navigation Support
+        document.addEventListener('keydown', e => {
+            const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
+            if (activeTag === 'textarea' || activeTag === 'input') return;
+            if (e.key === 'ArrowRight') nextPage();
+            if (e.key === 'ArrowLeft') prevPage();
+        });
+
+        // Touch Swipe Navigation Support
+        let touchStartX = 0;
+        let touchEndX = 0;
+        const bookArea = document.getElementById('book-content-area');
+        if (bookArea) {
+            bookArea.addEventListener('touchstart', e => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+
+            bookArea.addEventListener('touchend', e => {
+                touchEndX = e.changedTouches[0].screenX;
+                const diff = touchEndX - touchStartX;
+                if (diff < -55) nextPage();
+                if (diff > 55) prevPage();
+            }, { passive: true });
+        }
+    </script>
+</body>
+</html>
