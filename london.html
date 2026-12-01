@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="zh-TW" id="html-root">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>英國倫敦經典三日深度之旅電子書報 | London 3-Day Discovery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap');
+
+        body {
+            font-family: 'Inter', 'Noto Sans TC', sans-serif;
+            background: radial-gradient(circle at top, #1b3650 0%, #13293d 55%, #0b1926 100%);
+            color: #13293d;
+            touch-action: pan-y;
+        }
+
+        .font-editorial {
+            font-family: 'Playfair Display', 'Noto Serif TC', serif;
+        }
+
+        /* Portland Limestone & Thames Mist Parchment (#fbf9f4 -> #f4efe6 -> #eae3d5) */
+        .limestone-paper-bg {
+            background: linear-gradient(180deg, #fbf9f4 0%, #f4efe6 52%, #eae3d5 100%);
+        }
+
+        .royal-header {
+            border-bottom: 3px double #c59b27;
+            border-top: 1px solid #8b1e24;
+        }
+
+        .drop-cap::first-letter {
+            font-size: 3.1rem;
+            float: left;
+            line-height: 0.82;
+            padding-right: 0.5rem;
+            padding-top: 0.2rem;
+            font-family: 'Playfair Display', 'Noto Serif TC', serif;
+            font-weight: 700;
+            color: #8b1e24;
+        }
+
+        .page-slide {
+            display: none;
+            animation: fadeIn 0.35s ease-in-out forwards;
+        }
+        .page-slide.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #eae3d5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #8b1e24;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body class="flex justify-center items-center min-h-screen py-0 sm:py-3 px-0 sm:px-4">
+
+    <!-- Vertical E-Book Frame (Mobile-First 430px Max Width) -->
+    <div class="w-full max-w-[430px] h-[100dvh] sm:h-[92vh] sm:max-h-[880px] limestone-paper-bg shadow-2xl sm:rounded-2xl overflow-hidden border-0 sm:border sm:border-[#d2c8b6] flex flex-col justify-between relative select-none">
+
+        <!-- Persistent Top Navigation / Royal Navy & Sovereign Gold Bar -->
+        <div class="bg-[#13293d] text-[#fbf9f4] px-3 py-2.5 text-xs flex justify-between items-center tracking-wider font-mono z-20 shadow-md border-b border-[#c59b27]/85">
+            <div class="flex items-center space-x-1.5 min-w-0">
+                <button onclick="toggleToc()" class="bg-[#8b1e24] hover:bg-[#a2242b] text-[#f9e7b2] px-2 py-1 rounded text-[11px] flex items-center space-x-1 border border-[#c59b27]/70 transition shrink-0" title="Table of Contents / 目錄">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    <span data-zh="目錄" data-en="TOC">目錄</span>
+                </button>
+                <span class="text-[10px] font-editorial font-bold text-[#e6c35c] truncate" data-zh="倫敦三日深度之旅" data-en="LONDON 3-DAY EDITION">倫敦三日深度之旅</span>
+            </div>
+            <div class="flex items-center space-x-1.5 shrink-0">
+                <span class="bg-[#1f4060] text-[#f9e7b2] px-1.5 py-0.5 rounded text-[10px] font-bold border border-[#c59b27]/55" id="top-page-indicator">1 / 13</span>
+                <!-- Persistent Bilingual Toggle Button -->
+                <button onclick="toggleLanguage()" id="lang-btn" class="bg-[#c59b27] hover:bg-[#d8ad35] text-[#0b1926] px-2 py-1 rounded text-[10px] font-mono transition font-bold shadow-sm" title="Switch Language / 切換語言">
+                    EN / 繁中
+                </button>
+                <button onclick="toggleBookmark()" id="bookmark-btn" class="text-[#f9e7b2] hover:text-white transition-colors p-0.5" title="加入書籤 / Bookmark" aria-label="Bookmark">
+                    <svg id="bookmark-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Top Reading Progress Bar -->
+        <div class="w-full h-1 bg-[#d9cfc0] z-20">
+            <div id="top-progress-bar" class="h-full bg-[#8b1e24] transition-all duration-300" style="width: 7.69%;"></div>
+        </div>
+
+        <!-- Slide-Out Table of Contents Drawer -->
+        <div id="toc-drawer" class="hidden absolute inset-x-0 top-[48px] bottom-[56px] bg-[#fbf9f4]/98 backdrop-blur-md z-30 flex-col justify-between p-4 overflow-y-auto border-b border-[#d2c8b6]">
+            <div class="space-y-2.5">
+                <div class="flex justify-between items-center border-b-2 border-[#c59b27] pb-2">
+                    <h3 class="font-editorial font-bold text-lg text-[#13293d]" data-zh="📖 倫敦三日電子書報目錄" data-en="📖 London 3-Day Edition Contents">📖 倫敦三日電子書報目錄</h3>
+                    <button onclick="toggleToc()" class="text-[#13293d] hover:text-black font-mono text-xs px-2.5 py-1 bg-[#eae3d5] rounded border border-[#d2c8b6]">✕</button>
+                </div>
+                <div class="grid grid-cols-1 gap-1.5 text-xs" id="toc-list">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </div>
+            <div class="pt-3 text-center text-[10px] font-mono text-[#8b1e24]">
+                Royal London & Thames Digital Edition • 13 Standalone Pages
+            </div>
+        </div>
+
+        <!-- Main Scrollable Content Container (13 Standalone Pages) -->
+        <div class="flex-1 overflow-y-auto px-5 py-4 space-y-4 relative" id="book-content-area">
+
+            <!-- PAGE 1: Cover Page -->
+            <div class="page-slide active flex-col justify-between h-full space-y-3" data-page="1">
+                <div class="text-center space-y-1.5 pt-1">
+                    <span class="bg-[#8b1e24] text-[#f9e7b2] border border-[#c59b27] text-[10px] px-3 py-0.5 font-mono tracking-widest rounded-full uppercase" data-zh="3-DAY ESSENTIAL EDITION • BILINGUAL GUIDE" data-en="3-DAY ESSENTIAL EDITION • BILINGUAL GUIDE">3-DAY ESSENTIAL EDITION • BILINGUAL GUIDE</span>
+                    <h1 class="text-3xl font-bold font-editorial tracking-tight text-[#0b1926] leading-tight">
+                        <span class="text-[#13293d] tracking-widest text-2xl block">LONDON DISCOVERY</span>
+                        <span class="text-xl text-[#8b1e24] block mt-0.5" data-zh="英國倫敦經典三日深度之旅" data-en="3-Day Royal Heritage & Thameside Icons">英國倫敦經典三日深度之旅</span>
+                    </h1>
+                    <p class="text-[11px] font-editorial italic text-[#2a4a6b]" data-zh="Royal Heritage, West End Culture & Thameside Icons" data-en="皇室古蹟、倫敦西區劇院與泰晤士河畔經典巡禮">Royal Heritage, West End Culture & Thameside Icons</p>
+                </div>
+
+                <div class="relative rounded-xl overflow-hidden shadow-lg border border-[#d2c8b6] group">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTrIGnsG72ZOeHrkTgwXU0pJndcNxRaY2B9pmGZrTiSBg&s=10"
+                         onerror="handleImgFallback(this, 'London Big Ben & River Thames')"
+                         alt="London Big Ben Houses of Parliament and River Thames at Dusk" class="w-full h-44 object-cover transform group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#0b1926]/92 via-[#0b1926]/45 to-transparent p-3 text-white">
+                        <p class="text-[10px] font-mono text-[#e6c35c] uppercase tracking-wider" data-zh="ROYAL LONDON • THAMES & WEST END" data-en="ROYAL LONDON • THAMES & WEST END">ROYAL LONDON • THAMES & WEST END</p>
+                        <p class="text-xs font-medium" data-zh="大笨鐘、白金漢宮、倫敦塔橋、大英博物館與波羅市場" data-en="Big Ben, Buckingham Palace, Tower Bridge, British Museum & Borough Market">大笨鐘、白金漢宮、倫敦塔橋、大英博物館與波羅市場</p>
+                    </div>
+                </div>
+
+                <div class="bg-[#f0eadf] p-3.5 rounded-xl border border-[#d2c8b6] text-xs text-[#13293d] leading-relaxed space-y-1.5 shadow-sm">
+                    <p class="drop-cap" data-zh="歡迎翻閱《英國倫敦經典三日深度之旅》。橫跨泰晤士河兩岸的倫敦，融合兩千年羅馬古都底蘊、英國王室盛典、世界級免費博物館群、百年市集美食與璀璨西區音樂劇。本數位指南精心規劃順暢不繞路的三日路線、十二個月氣候穿搭、七大必訪地標與道地英式下午茶攻略，陪您輕鬆玩轉霧都精華。" data-en="Welcome to London Discovery. Straddling the River Thames, London unites two millennia of royal pageantry, world-leading free museums, historic gourmet markets, and dazzling West End theatre. This 13-page mobile edition curates city geography, 12-month weather tips, an optimized 3-day itinerary, 7 iconic landmarks, and afternoon tea culture.">
+                        歡迎翻閱《英國倫敦經典三日深度之旅》。橫跨泰晤士河兩岸的倫敦，融合兩千年羅馬古都底蘊、英國王室盛典、世界級免費博物館群、百年市集美食與璀璨西區音樂劇。本數位指南精心規劃順暢不繞路的三日路線、十二個月氣候穿搭、七大必訪地標與道地英式下午茶攻略，陪您輕鬆玩轉霧都精華。
+                    </p>
+                </div>
+
+                <div class="pt-0.5 text-center">
+                    <button onclick="goToPage(2)" class="w-full bg-[#13293d] hover:bg-[#1b3650] text-[#f9e7b2] border border-[#c59b27] text-xs py-3 rounded-lg font-mono uppercase tracking-widest shadow-md transition-all active:scale-95" data-zh="Start Reading / 開始閱讀 ➔" data-en="Start Reading / 開始閱讀 ➔">
+                        Start Reading / 開始閱讀 ➔
+                    </button>
+                </div>
+            </div>
+
+            <!-- PAGE 2: City Overview & Geographical Location -->
+            <div class="page-slide flex-col space-y-3" data-page="2">
+                <div class="royal-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#8b1e24]" data-zh="Chapter 01 • 城市介紹與地理位置" data-en="Chapter 01 • City Overview & Geography">Chapter 01 • 城市介紹與地理位置</p>
+                    <h2 class="text-xl font-bold font-editorial text-[#0b1926]" data-zh="倫敦城市介紹與地理位置" data-en="City Overview & Geographical Location">倫敦城市介紹與地理位置</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-[#13293d] leading-relaxed overflow-y-auto max-h-[550px] pr-1">
+                    <!-- Quick Fact Grid -->
+                    <div class="grid grid-cols-2 gap-2 bg-[#f0eadf] p-2.5 rounded-lg border border-[#d2c8b6] font-mono text-[11px]">
+                        <div>
+                            <span class="text-[#8b1e24] block text-[9px]" data-zh="地位與人口 / STATUS & POP" data-en="STATUS & POP">地位與人口 / STATUS & POP</span>
+                            <strong class="text-[#13293d]" data-zh="英國首都 • 約 900 萬人" data-en="UK Capital • ~9 Million">英國首都 • 約 900 萬人</strong>
+                        </div>
+                        <div>
+                            <span class="text-[#8b1e24] block text-[9px]" data-zh="行政區劃 / BOROUGHS" data-en="BOROUGHS">行政區劃 / BOROUGHS</span>
+                            <strong class="text-[#0b1926]" data-zh="32 自治市鎮 + 倫敦金融城" data-en="32 Boroughs + City of London">32 自治市鎮 + 倫敦金融城</strong>
+                        </div>
+                        <div>
+                            <span class="text-[#8b1e24] block text-[9px]" data-zh="本初子午線 / MERIDIAN" data-en="PRIME MERIDIAN">本初子午線 / MERIDIAN</span>
+                            <strong class="text-[#0b1926]" data-zh="格林威治 0° 經線 (GMT)" data-en="Greenwich 0° Longitude">格林威治 0° 經線 (GMT)</strong>
+                        </div>
+                        <div>
+                            <span class="text-[#8b1e24] block text-[9px]" data-zh="貨幣與交通 / CURRENCY & TUBE" data-en="CURRENCY & TRANSIT">貨幣與交通 / CURRENCY & TUBE</span>
+                            <strong class="text-[#0b1926]" data-zh="英鎊 GBP (£) • 感應刷卡搭地鐵" data-en="GBP (£) • Contactless / Oyster">英鎊 GBP (£) • 感應刷卡搭地鐵</strong>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#fffefb] p-3 rounded-lg border border-[#dcd2c0] space-y-1.5 shadow-sm">
+                        <h3 class="font-editorial font-bold text-[#13293d] text-sm" data-zh="🌊 英格蘭東南部與泰晤士河兩岸格局" data-en="🌊 Southeast England & The River Thames">🌊 英格蘭東南部與泰晤士河兩岸格局</h3>
+                        <p data-zh="倫敦（London）位於英格蘭東南部平原，由西向東蜿蜒流經市中心的<strong>泰晤士河（River Thames）</strong>將城市劃分為北岸（North Bank）與南岸（South Bank）。大倫敦面積約 1,572 km²，由 32 個自治市鎮與古老核心「倫敦金融城（City of London）」組成，東部格林威治更坐落著全球時間基準<strong>本初子午線（0° 經線）</strong>。" data-en="Situated in Southeast England, London is bisected west-to-east by the tidal <strong>River Thames</strong>. Covering 1,572 km², Greater London comprises 32 boroughs plus the historic City of London, while Greenwich marks the world's <strong>Prime Meridian (0° Longitude)</strong>.">
+                            倫敦（London）位於英格蘭東南部平原，由西向東蜿蜒流經市中心的<strong>泰晤士河（River Thames）</strong>將城市劃分為北岸（North Bank）與南岸（South Bank）。大倫敦面積約 1,572 km²，由 32 個自治市鎮與古老核心「倫敦金融城（City of London）」組成，東部格林威治更坐落著全球時間基準<strong>本初子午線（0° 經線）</strong>。
+                        </p>
+                    </div>
+
+                    <div class="bg-[#fffefb] p-3 rounded-lg border border-[#dcd2c0] space-y-1.5 shadow-sm">
+                        <h3 class="font-editorial font-bold text-[#8b1e24] text-sm" data-zh="🏛️ 三日旅遊核心生活圈（Zone 1–2）" data-en="🏛️ Core 3-Day Sightseeing Quarters (Zone 1–2)">🏛️ 三日旅遊核心生活圈（Zone 1–2）</h3>
+                        <p data-zh="三日精華行程主要集中於地鐵 1 區（Zone 1）：西側為皇室宮殿與皇家公園聚集的<strong>西敏區（Westminster）</strong>與肯辛頓；中央為劇院、百貨與中餐廳林立的<strong>倫敦西區（West End / Soho / Covent Garden）</strong>及布魯姆斯伯里博物館區；東側則是羅馬古城牆與摩天大樓並存的<strong>金融城（The City）</strong>與南岸美食帶。" data-en="Your 3-day route centers in Zone 1: royal palaces and parks in <strong>Westminster</strong>; theatres and shopping in the <strong>West End (Soho & Covent Garden)</strong>; Bloomsbury's museums; and medieval fortresses alongside modern skyscrapers in <strong>The City & Southbank</strong>.">
+                            三日精華行程主要集中於地鐵 1 區（Zone 1）：西側為皇室宮殿與皇家公園聚集的<strong>西敏區（Westminster）</strong>與肯辛頓；中央為劇院、百貨與中餐廳林立的<strong>倫敦西區（West End / Soho / Covent Garden）</strong>及布魯姆斯伯里博物館區；東側則是羅馬古城牆與摩天大樓並存的<strong>金融城（The City）</strong>與南岸美食帶。
+                        </p>
+                    </div>
+
+                    <div class="bg-[#f0eadf] p-3 rounded-lg border border-[#d2c8b6] space-y-1">
+                        <h3 class="font-editorial font-bold text-[#1f4060] text-sm" data-zh="🚇 牡蠣卡與 Apple Pay / 感應信用卡每日上限秘訣" data-en="🚇 Oyster & Contactless Daily Fare Cap Tip">🚇 牡蠣卡與 Apple Pay / 感應信用卡每日上限秘訣</h3>
+                        <p data-zh="無需購買紙本單程票！直接使用海外感應信用卡、Apple Pay / Google Pay 或 Oyster 卡進出地鐵（The Tube）與紅色雙層巴士，系統會自動計算 <strong>Zone 1–2 每日車資上限（Daily Cap）</strong>，同一張卡刷滿上限後當日後續搭乘全免。" data-en="Skip paper tickets! Tap the same contactless bank card, Apple/Google Pay, or Oyster card on the Tube and red double-decker buses to trigger the automatic <strong>Zone 1–2 Daily Cap</strong>.">
+                            無需購買紙本單程票！直接使用海外感應信用卡、Apple Pay / Google Pay 或 Oyster 卡進出地鐵（The Tube）與紅色雙層巴士，系統會自動計算 <strong>Zone 1–2 每日車資上限（Daily Cap）</strong>，同一張卡刷滿上限後當日後續搭乘全免。
+                        </p>
+                    </div>
+
+                    <a href="https://maps.app.goo.gl/48RjPkAhU7w3gniH7" target="_blank" class="block text-center bg-[#13293d] hover:bg-[#1b3650] text-[#f9e7b2] py-2 rounded-lg font-mono text-[11px] transition shadow-sm">
+                        🗺️ <span data-zh="在 Google Maps 查看大倫敦與泰晤士河地圖" data-en="View Greater London & Thames on Google Maps">在 Google Maps 查看大倫敦與泰晤士河地圖</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 3: Interactive 12-Month Weather & Packing Guide -->
+            <div class="page-slide flex-col space-y-3" data-page="3">
+                <div class="royal-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#8b1e24]" data-zh="Chapter 02 • 全年氣候與穿搭指南" data-en="Chapter 02 • 12-Month Weather & Packing">Chapter 02 • 全年氣候與穿搭指南</p>
+                    <h2 class="text-xl font-bold font-editorial text-[#0b1926]" data-zh="倫敦 12 個月氣候與穿搭指南" data-en="Interactive 12-Month Weather & Packing">倫敦 12 個月氣候與穿搭指南</h2>
+                </div>
+
+                <p class="text-[11px] text-[#2a4a6b]" data-zh="點擊下方月份按鈕（1月–12月），查看倫敦平均高低溫、日照時數、季節活動（花季、夏季白夜、聖誕點燈）與穿搭建議：" data-en="Select any month (Jan–Dec) to view London's average highs/lows, daylight hours, seasonal events & smart layering advice:">
+                    點擊下方月份按鈕（1月–12月），查看倫敦平均高低溫、日照時數、季節活動（花季、夏季白夜、聖誕點燈）與穿搭建議：
+                </p>
+
+                <!-- 12-Month Interactive Grid -->
+                <div class="grid grid-cols-4 gap-1.5" id="month-selector">
+                    <!-- Populated by JS -->
+                </div>
+
+                <!-- Dynamic Month Detail Card -->
+                <div id="month-detail-card" class="bg-[#fffefb] p-3.5 rounded-xl border-2 border-[#c59b27]/80 shadow-sm space-y-2 text-xs text-[#13293d]">
+                    <!-- Populated by JS -->
+                </div>
+
+                <div class="bg-[#f0eadf] p-2.5 rounded-lg border border-[#d2c8b6] text-[11px] text-[#13293d] space-y-1">
+                    <strong class="text-[#8b1e24] block font-editorial" data-zh="☂️ 「一日四季」洋蔥式穿搭與抗風折疊傘法則" data-en="☂️ Four-Seasons-in-a-Day Layering & Umbrella Rule">☂️ 「一日四季」洋蔥式穿搭與抗風折疊傘法則</strong>
+                    <p data-zh="倫敦屬溫帶海洋性氣候，晴雨轉換迅速但很少長時間暴雨。隨身攜帶<strong>防風防潑水風衣（Trench Coat）與輕巧抗風折疊傘</strong>，內搭透氣針織衫以因應地鐵暖氣與戶外微風溫差。" data-en="London's maritime weather shifts quickly from sunshine to brief showers. Carry a <strong>water-resistant trench or jacket and a sturdy compact umbrella</strong> over breathable layers for warm Tube rides.">
+                        倫敦屬溫帶海洋性氣候，晴雨轉換迅速但很少長時間暴雨。隨身攜帶<strong>防風防潑水風衣（Trench Coat）與輕巧抗風折疊傘</strong>，內搭透氣針織衫以因應地鐵暖氣與戶外微風溫差。
+                    </p>
+                </div>
+            </div>
+
+            <!-- PAGE 4: 3-Day Classic London Itinerary -->
+            <div class="page-slide flex-col space-y-3" data-page="4">
+                <div class="royal-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#8b1e24]" data-zh="Chapter 03 • 倫敦經典三日深度行程" data-en="Chapter 03 • 3-Day Classic London Itinerary">Chapter 03 • 倫敦經典三日深度行程</p>
+                    <h2 class="text-xl font-bold font-editorial text-[#0b1926]" data-zh="倫敦經典三日深度行程總覽" data-en="3-Day Classic London Itinerary">倫敦經典三日深度行程總覽</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs overflow-y-auto max-h-[550px] pr-1">
+                    <!-- Day 1 -->
+                    <div class="bg-[#fffefb] p-3 rounded-lg border-l-4 border-[#8b1e24] shadow-sm space-y-1">
+                        <div class="flex justify-between items-center">
+                            <span class="font-mono font-bold text-[#8b1e24]">DAY 01 • ROYAL WESTMINSTER</span>
+                            <a href="https://maps.app.goo.gl/ikXwRZSKYW82jx32A" target="_blank" class="text-[10px] font-mono text-[#13293d] hover:text-[#8b1e24] underline">🗺️ Day 1 Map</a>
+                        </div>
+                        <h3 class="font-editorial font-bold text-[#0b1926] text-sm" data-zh="皇室西敏盛典與泰晤士河畔" data-en="Royal Westminster & Thames Heart">皇室西敏盛典與泰晤士河畔</h3>
+                        <p class="text-[#2a4a6b] text-[11px] leading-relaxed" data-zh="<strong>上午：</strong>白金漢宮觀看衛兵交接（11:00）➔ 漫步聖詹姆士公園湖畔與唐寧街 10 號。<br><strong>下午：</strong>參觀歷代君王加冕地「西敏寺」➔ 拍攝大笨鐘與國會大廈 ➔ 跨過西敏橋至南岸倫敦眼。<br><strong>晚上：</strong>步行前往柯芬園（Covent Garden）欣賞街頭藝人與燭光晚餐。" data-en="<strong>Morning:</strong> Buckingham Palace Changing the Guard (11:00 AM) ➔ St. James's Park & Downing Street.<br><strong>Afternoon:</strong> Westminster Abbey coronation church ➔ Big Ben & Houses of Parliament ➔ Cross Westminster Bridge to London Eye.<br><strong>Evening:</strong> Stroll to Covent Garden for street performers and dinner.">
+                            <strong>上午：</strong>白金漢宮觀看衛兵交接（11:00）➔ 漫步聖詹姆士公園湖畔與唐寧街 10 號。<br><strong>下午：</strong>參觀歷代君王加冕地「西敏寺」➔ 拍攝大笨鐘與國會大廈 ➔ 跨過西敏橋至南岸倫敦眼。<br><strong>晚上：</strong>步行前往柯芬園（Covent Garden）欣賞街頭藝人與燭光晚餐。
+                        </p>
+                    </div>
+
+                    <!-- Day 2 -->
+                    <div class="bg-[#fffefb] p-3 rounded-lg border-l-4 border-[#13293d] shadow-sm space-y-1">
+                        <div class="flex justify-between items-center">
+                            <span class="font-mono font-bold text-[#13293d]">DAY 02 • HISTORIC CITY & TOWER</span>
+                            <a href="https://maps.app.goo.gl/UxekkktbPtsRAj7u8" target="_blank" class="text-[10px] font-mono text-[#13293d] hover:text-[#8b1e24] underline">🗺️ Day 2 Map</a>
+                        </div>
+                        <h3 class="font-editorial font-bold text-[#0b1926] text-sm" data-zh="金融城古蹟、百年市集與倫敦塔橋" data-en="Historic City, Borough Market & Tower Bridge">金融城古蹟、百年市集與倫敦塔橋</h3>
+                        <p class="text-[#2a4a6b] text-[11px] leading-relaxed" data-zh="<strong>上午：</strong>參觀聖保羅座堂宏偉穹頂與回音廊 ➔ 步行橫跨「千禧橋（Millennium Bridge）」抵達南岸。<br><strong>中午：</strong>深入千年美食聖地「波羅市場（Borough Market）」大啖生蠔、起司三明治與手沖咖啡。<br><strong>下午至傍晚：</strong>探索「倫敦塔」帝國王冠珠寶 ➔ 漫步「倫敦塔橋」➔ 登上 Sky Garden 空中花園賞落日。" data-en="<strong>Morning:</strong> St. Paul's Cathedral dome & Whispering Gallery ➔ Cross Millennium Bridge to Southbank.<br><strong>Lunch:</strong> Feast at 1,000-year-old Borough Market (oysters, raclette, Monmouth Coffee).<br><strong>Afternoon/Sunset:</strong> Tower of London Crown Jewels ➔ Walk across Tower Bridge ➔ Sunset panorama at Sky Garden.">
+                            <strong>上午：</strong>參觀聖保羅座堂宏偉穹頂與回音廊 ➔ 步行橫跨「千禧橋（Millennium Bridge）」抵達南岸。<br><strong>中午：</strong>深入千年美食聖地「波羅市場（Borough Market）」大啖生蠔、起司三明治與手沖咖啡。<br><strong>下午至傍晚：</strong>探索「倫敦塔」帝國王冠珠寶 ➔ 漫步「倫敦塔橋」➔ 登上 Sky Garden 空中花園賞落日。
+                        </p>
+                    </div>
+
+                    <!-- Day 3 -->
+                    <div class="bg-[#fffefb] p-3 rounded-lg border-l-4 border-[#c59b27] shadow-sm space-y-1">
+                        <div class="flex justify-between items-center">
+                            <span class="font-mono font-bold text-[#8a6a1c]">DAY 03 • MUSEUMS & WEST END</span>
+                            <a href="https://maps.app.goo.gl/BPbZsXBLw3jFJCkS8" target="_blank" class="text-[10px] font-mono text-[#13293d] hover:text-[#8b1e24] underline">🗺️ Day 3 Map</a>
+                        </div>
+                        <h3 class="font-editorial font-bold text-[#0b1926] text-sm" data-zh="大英博物館、皇家下午茶與西區音樂劇" data-en="British Museum, Royal Parks & West End Musical">大英博物館、皇家下午茶與西區音樂劇</h3>
+                        <p class="text-[#2a4a6b] text-[11px] leading-relaxed" data-zh="<strong>上午：</strong>10:00 開館直入「大英博物館」看羅塞塔石碑與帕德嫩石雕 ➔ 漫步彩色祕境 Neal's Yard。<br><strong>下午：</strong>逛蘇活區（Soho）、攝政街與皮卡迪利圓環 ➔ 赴海德公園與肯辛頓花園享用正統英式三層下午茶。<br><strong>晚上：</strong>朝聖倫敦西區（West End）經典音樂劇《歌劇魅影》或《悲慘世界》。" data-en="<strong>Morning:</strong> 10:00 AM entry to The British Museum (Rosetta Stone & Parthenon) ➔ Colorful Neal's Yard.<br><strong>Afternoon:</strong> Soho, Regent Street & Piccadilly Circus ➔ Traditional Afternoon Tea by Hyde Park & Kensington Gardens.<br><strong>Evening:</strong> Experience a world-class West End musical (Les Misérables or Phantom of the Opera).">
+                            <strong>上午：</strong>10:00 開館直入「大英博物館」看羅塞塔石碑與帕德嫩石雕 ➔ 漫步彩色祕境 Neal's Yard。<br><strong>下午：</strong>逛蘇活區（Soho）、攝政街與皮卡迪利圓環 ➔ 赴海德公園與肯辛頓花園享用正統英式三層下午茶。<br><strong>晚上：</strong>朝聖倫敦西區（West End）經典音樂劇《歌劇魅影》或《悲慘世界》。
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 5: Destination 01 - Big Ben, Houses of Parliament & Westminster Abbey -->
+            <div class="page-slide flex-col space-y-3" data-page="5">
+                <div class="royal-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#8b1e24]" data-zh="Chapter 04 • 精選地標 [1/7]" data-en="Chapter 04 • Destination [1/7]">Chapter 04 • 精選地標 [1/7]</p>
+                    <h2 class="text-xl font-bold font-editorial text-[#0b1926]" data-zh="Big Ben & Westminster Abbey (大笨鐘與西敏寺)" data-en="Big Ben, Houses of Parliament & Westminster Abbey">Big Ben & Westminster Abbey (大笨鐘與西敏寺)</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-[#13293d] leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#d2c8b6]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRNi1SFLZ21WoKrNQNMg6D240chsQf4hn13M5SNGaLHHQ&s=10"
+                             onerror="handleImgFallback(this, 'Big Ben & Houses of Parliament')"
+                             alt="Big Ben and Palace of Westminster London" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="英國議會民主與王室榮耀的核心地標！高達 96 公尺的新哥德式鐘樓<strong>伊莉莎白塔（俗稱大笨鐘 Big Ben）</strong>與連綿泰晤士河岸的<strong>西敏宮（英國國會大廈）</strong>氣勢恢弘；一街之隔的<strong>西敏寺（Westminster Abbey）</strong>自 1066 年征服者威廉以來見證了英國歷代君王加冕、皇室大婚及牛頓、達爾文、霍金等偉人長眠。" data-en="The beating heart of British democracy and monarchy: the 96-meter Gothic Revival Elizabeth Tower (Big Ben) crowns the Palace of Westminster along the Thames, while adjacent Westminster Abbey has hosted every British coronation since 1066 alongside royal weddings and Poets' Corner.">
+                        英國議會民主與王室榮耀的核心地標！高達 96 公尺的新哥德式鐘樓<strong>伊莉莎白塔（俗稱大笨鐘 Big Ben）</strong>與連綿泰晤士河岸的<strong>西敏宮（英國國會大廈）</strong>氣勢恢弘；一街之隔的<strong>西敏寺（Westminster Abbey）</strong>自 1066 年征服者威廉以來見證了英國歷代君王加冕、皇室大婚及牛頓、達爾文、霍金等偉人長眠。
+                    </p>
+                    <div class="bg-[#f0eadf] p-2.5 rounded-lg border border-[#d2c8b6] text-[11px]">
+                        <strong class="text-[#8b1e24]" data-zh="📸 私房攝影機位與預約貼士：" data-en="📸 Insider Photo Spot & Booking Tip:">📸 私房攝影機位與預約貼士：</strong>
+                        <span data-zh="欲拍攝大笨鐘與紅色雙層巴士同框，首選<strong>西敏橋（Westminster Bridge）南端河岸</strong>或橋下拱門框景；西敏寺門票務必提前於官網預訂時段（週日僅開放禮拜不對遊客觀光）。" data-en="For classic red-bus-and-Big-Ben shots, head to the <strong>south end of Westminster Bridge</strong> or the riverside arch beneath it. Pre-book Westminster Abbey timed tickets online (closed to sightseeing on Sundays).">
+                            欲拍攝大笨鐘與紅色雙層巴士同框，首選<strong>西敏橋（Westminster Bridge）南端河岸</strong>或橋下拱門框景；西敏寺門票務必提前於官網預訂時段（週日僅開放禮拜不對遊客觀光）。
+                        </span>
+                    </div>
+                    <a href="https://maps.app.goo.gl/do8vi4YeoUjTCLfLA" target="_blank" class="block text-center bg-[#13293d] hover:bg-[#1b3650] text-[#f9e7b2] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：大笨鐘與西敏寺導航" data-en="Open Google Maps: Big Ben & Westminster Abbey">開啟 Google Maps：大笨鐘與西敏寺導航</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 6: Destination 02 - Buckingham Palace & St. James's Park -->
+            <div class="page-slide flex-col space-y-3" data-page="6">
+                <div class="royal-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#8b1e24]" data-zh="Chapter 04 • 精選地標 [2/7]" data-en="Chapter 04 • Destination [2/7]">Chapter 04 • 精選地標 [2/7]</p>
+                    <h2 class="text-xl font-bold font-editorial text-[#0b1926]" data-zh="Buckingham Palace & St. James's Park (白金漢宮)" data-en="Buckingham Palace & St. James's Park">Buckingham Palace & St. James's Park (白金漢宮)</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-[#13293d] leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#d2c8b6]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRFXB9MdpDFpB3b-1rSVOdyf7tmnX7svumuXVfO_T0rEA&s=10"
+                             onerror="handleImgFallback(this, 'Buckingham Palace & Royal Guards')"
+                             alt="Buckingham Palace Victoria Memorial London" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="自 1837 年維多利亞女王登基以來，<strong>白金漢宮（Buckingham Palace）</strong>便成為英國君主在倫敦的正式官邸與國家盛典中心。宮前金碧輝煌的維多利亞女王紀念碑與林蔭大道（The Mall）氣派非凡；緊鄰的<strong>聖詹姆士公園（St. James's Park）</strong>則是倫敦最古老的皇家園林，湖畔垂柳與古橋映襯著白金漢宮倒影。" data-en="The official London residence of the British Sovereign since 1837, Buckingham Palace anchors ceremonial London at the end of The Mall. Adjacent St. James's Park—the oldest Royal Park—offers tranquil lakeside paths and views of the palace from Blue Bridge.">
+                        自 1837 年維多利亞女王登基以來，<strong>白金漢宮（Buckingham Palace）</strong>便成為英國君主在倫敦的正式官邸與國家盛典中心。宮前金碧輝煌的維多利亞女王紀念碑與林蔭大道（The Mall）氣派非凡；緊鄰的<strong>聖詹姆士公園（St. James's Park）</strong>則是倫敦最古老的皇家園林，湖畔垂柳與古橋映襯著白金漢宮倒影。
+                    </p>
+                    <div class="bg-[#f0eadf] p-2.5 rounded-lg border border-[#d2c8b6] text-[11px]">
+                        <strong class="text-[#13293d]" data-zh="💂 衛兵交接時刻與皇家鵜鶘餵食秀：" data-en="💂 Changing the Guard & Royal Pelicans:">💂 衛兵交接時刻與皇家鵜鶘餵食秀：</strong>
+                        <span data-zh="身穿猩紅軍服與熊皮高帽的御林軍「衛兵交接典禮（Changing the Guard）」通常於 <strong>11:00 舉行</strong>（週一、三、五、日，夏季每日舉行），建議 10:15 前卡位；聖詹姆士公園每天下午 14:30 還能觀賞飼育員餵食 17 世紀傳承至今的皇家鵜鶘！" data-en="The iconic Changing the Guard ceremony begins at <strong>11:00 AM</strong> (Mon, Wed, Fri, Sun; daily in summer—arrive by 10:15 AM). Afterwards, catch the famous pelicans being fed at 2:30 PM in St. James's Park.">
+                            身穿猩紅軍服與熊皮高帽的御林軍「衛兵交接典禮（Changing the Guard）」通常於 <strong>11:00 舉行</strong>（週一、三、五、日，夏季每日舉行），建議 10:15 前卡位；聖詹姆士公園每天下午 14:30 還能觀賞飼育員餵食 17 世紀傳承至今的皇家鵜鶘！
+                        </span>
+                    </div>
+                    <a href="https://maps.app.goo.gl/8rT91ViMa7jnGUs79" target="_blank" class="block text-center bg-[#13293d] hover:bg-[#1b3650] text-[#f9e7b2] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：白金漢宮與聖詹姆士公園" data-en="Open Google Maps: Buckingham Palace & Park">開啟 Google Maps：白金漢宮與聖詹姆士公園</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 7: Destination 03 - Tower of London & Tower Bridge -->
+            <div class="page-slide flex-col space-y-3" data-page="7">
+                <div class="royal-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#8b1e24]" data-zh="Chapter 04 • 精選地標 [3/7]" data-en="Chapter 04 • Destination [3/7]">Chapter 04 • 精選地標 [3/7]</p>
+                    <h2 class="text-xl font-bold font-editorial text-[#0b1926]" data-zh="Tower of London & Tower Bridge (倫敦塔與倫敦塔橋)" data-en="Tower of London & Tower Bridge">Tower of London & Tower Bridge (倫敦塔與倫敦塔橋)</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-[#13293d] leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#d2c8b6]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSv6l8lKU6TT-JLMImuG6sndTSAsifa1y3i0F8aYBkMRg&s=10"
+                             onerror="handleImgFallback(this, 'Tower Bridge & Tower of London')"
+                             alt="Tower Bridge over River Thames London" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="橫跨泰晤士河的維多利亞式雙塔懸索開啟橋<strong>倫敦塔橋（Tower Bridge，1894 年落成）</strong>是倫敦最舉世聞名的城市象徵；北岸緊鄰的千年世界遺產城堡<strong>倫敦塔（Tower of London）</strong>由征服者威廉始建於 1066 年，兼具皇宮、堡壘、監獄與皇家珍寶館多重傳奇歷史。" data-en="Spanning the Thames since 1894, Victorian bascule-and-suspension icon Tower Bridge stands beside the 1,000-year-old Tower of London—a UNESCO World Heritage fortress, royal palace, historic prison, and home of the Crown Jewels.">
+                        橫跨泰晤士河的維多利亞式雙塔懸索開啟橋<strong>倫敦塔橋（Tower Bridge，1894 年落成）</strong>是倫敦最舉世聞名的城市象徵；北岸緊鄰的千年世界遺產城堡<strong>倫敦塔（Tower of London）</strong>由征服者威廉始建於 1066 年，兼具皇宮、堡壘、監獄與皇家珍寶館多重傳奇歷史。
+                    </p>
+                    <div class="bg-[#f0eadf] p-2.5 rounded-lg border border-[#d2c8b6] text-[11px]">
+                        <strong class="text-[#8b1e24]" data-zh="👑 帝國王冠珠寶、御用渡鴉與高空玻璃步道：" data-en="👑 Crown Jewels, Ravens & High-Level Glass Walkways:">👑 帝國王冠珠寶、御用渡鴉與高空玻璃步道：</strong>
+                        <span data-zh="進入倫敦塔後建議直奔「珠寶館（Jewel House）」一睹鑲嵌 530 克拉非洲之星鑽石的權杖與帝國王冠，並參加幽默生動的御用衛士（Yeoman Warder）導覽；倫敦塔橋則可購票登上距河面 42 公尺的<strong>高空玻璃地板步道</strong>俯瞰船隻穿梭。" data-en="Head straight to the Jewel House inside the Tower to see the Imperial State Crown and Cullinan I diamond, join a Yeoman Warder tour, and walk Tower Bridge's 42-meter-high Glass Floor walkways.">
+                            進入倫敦塔後建議直奔「珠寶館（Jewel House）」一睹鑲嵌 530 克拉非洲之星鑽石的權杖與帝國王冠，並參加幽默生動的御用衛士（Yeoman Warder）導覽；倫敦塔橋則可購票登上距河面 42 公尺的<strong>高空玻璃地板步道</strong>俯瞰船隻穿梭。
+                        </span>
+                    </div>
+                    <a href="https://maps.app.goo.gl/bwkWiphN5MMS8KKJ7" target="_blank" class="block text-center bg-[#13293d] hover:bg-[#1b3650] text-[#f9e7b2] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：倫敦塔與倫敦塔橋導航" data-en="Open Google Maps: Tower of London & Tower Bridge">開啟 Google Maps：倫敦塔與倫敦塔橋導航</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 8: Destination 04 - The British Museum -->
+            <div class="page-slide flex-col space-y-3" data-page="8">
+                <div class="royal-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#8b1e24]" data-zh="Chapter 04 • 精選地標 [4/7]" data-en="Chapter 04 • Destination [4/7]">Chapter 04 • 精選地標 [4/7]</p>
+                    <h2 class="text-xl font-bold font-editorial text-[#0b1926]" data-zh="The British Museum (大英博物館)" data-en="The British Museum">The British Museum (大英博物館)</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-[#13293d] leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#d2c8b6]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR7H12LZ2i6ZDwA5-U6wnlREAl0B8obfLmW7i_KvB4sEg&s=10"
+                             onerror="handleImgFallback(this, 'The British Museum Great Court')"
+                             alt="The British Museum Great Court Glass Roof London" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="創立於 1753 年的<strong>大英博物館（The British Museum）</strong>是全球歷史最悠久的國家級公共博物館，館藏逾 800 萬件人類文明瑰寶。步入建築大師諾曼·福斯特設計的「大中庭（Great Court）」，由 3,312 塊三角形玻璃構成的穹頂天幕採光極美，堪稱古典與現代建築完美交融。" data-en="Founded in 1753, The British Museum houses over 8 million treasures spanning two million years of human history beneath Sir Norman Foster's breathtaking 3,312-pane glass roof in the Great Court.">
+                        創立於 1753 年的<strong>大英博物館（The British Museum）</strong>是全球歷史最悠久的國家級公共博物館，館藏逾 800 萬件人類文明瑰寶。步入建築大師諾曼·福斯特設計的「大中庭（Great Court）」，由 3,312 塊三角形玻璃構成的穹頂天幕採光極美，堪稱古典與現代建築完美交融。
+                    </p>
+                    <div class="bg-[#f0eadf] p-2.5 rounded-lg border border-[#d2c8b6] text-[11px]">
+                        <strong class="text-[#13293d]" data-zh="🏺 三大鎮館之寶與免費入場預約攻略：" data-en="🏺 Must-See Treasures & Free Timed Entry Tip:">🏺 三大鎮館之寶與免費入場預約攻略：</strong>
+                        <span data-zh="必看鎮館三寶：<strong>4 號展廳「羅塞塔石碑（Rosetta Stone）」</strong>、<strong>18 號展廳「希臘帕德嫩神廟大理石雕」</strong>與 <strong>62–63 號展廳「古埃及木乃伊館」</strong>（以及 33 號亞洲館大維德花瓶）。常設展<strong>完全免費</strong>，建議提前於官網預約 10:00 入場憑證省去排隊時間！" data-en="Prioritize <strong>Room 4 (Rosetta Stone)</strong>, <strong>Room 18 (Parthenon Sculptures)</strong>, and <strong>Rooms 62–63 (Egyptian Mummies)</strong>. General admission is <strong>free</strong>—book a 10:00 AM timed entry slot online to skip queues.">
+                            必看鎮館三寶：<strong>4 號展廳「羅塞塔石碑（Rosetta Stone）」</strong>、<strong>18 號展廳「希臘帕德嫩神廟大理石雕」</strong>與 <strong>62–63 號展廳「古埃及木乃伊館」</strong>（以及 33 號亞洲館大維德花瓶）。常設展<strong>完全免費</strong>，建議提前於官網預約 10:00 入場憑證省去排隊時間！
+                        </span>
+                    </div>
+                    <a href="https://maps.app.goo.gl/9oXBecJvzG2w2uYh8" target="_blank" class="block text-center bg-[#13293d] hover:bg-[#1b3650] text-[#f9e7b2] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：大英博物館導航" data-en="Open Google Maps: The British Museum">開啟 Google Maps：大英博物館導航</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 9: Destination 05 - St. Paul's Cathedral & Millennium Bridge -->
+            <div class="page-slide flex-col space-y-3" data-page="9">
+                <div class="royal-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#8b1e24]" data-zh="Chapter 04 • 精選地標 [5/7]" data-en="Chapter 04 • Destination [5/7]">Chapter 04 • 精選地標 [5/7]</p>
+                    <h2 class="text-xl font-bold font-editorial text-[#0b1926]" data-zh="St. Paul's Cathedral & Millennium Bridge (聖保羅座堂)" data-en="St. Paul's Cathedral & Millennium Bridge">St. Paul's Cathedral & Millennium Bridge (聖保羅座堂)</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-[#13293d] leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#d2c8b6]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS59t8cu9jcNnCXic5G9OlNIE-roeBtoX3LYNml2FkMcQ&s=10"
+                             onerror="handleImgFallback(this, 'St. Pauls Cathedral & Millennium Bridge')"
+                             alt="St Pauls Cathedral Dome from Millennium Bridge London" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="1666 年倫敦大火後由建築巨匠克里斯多佛·雷恩爵士（Sir Christopher Wren）設計重建的<strong>聖保羅座堂（St. Paul's Cathedral）</strong>，擁有高達 111 公尺的巴洛克式雙層大穹頂，二戰倫敦大轟炸期間奇蹟般屹立不倒，亦是 1981 年查爾斯王子與黛安娜王妃世紀婚禮舉辦地。" data-en="Rebuilt by Sir Christopher Wren after the 1666 Great Fire of London, St. Paul's Cathedral's 111-meter Baroque dome survived the Blitz and hosted the 1981 wedding of Prince Charles and Lady Diana Spencer.">
+                        1666 年倫敦大火後由建築巨匠克里斯多佛·雷恩爵士（Sir Christopher Wren）設計重建的<strong>聖保羅座堂（St. Paul's Cathedral）</strong>，擁有高達 111 公尺的巴洛克式雙層大穹頂，二戰倫敦大轟炸期間奇蹟般屹立不倒，亦是 1981 年查爾斯王子與黛安娜王妃世紀婚禮舉辦地。
+                    </p>
+                    <div class="bg-[#f0eadf] p-2.5 rounded-lg border border-[#d2c8b6] text-[11px]">
+                        <strong class="text-[#8b1e24]" data-zh="🔔 528 階金色畫廊全景與千禧橋構圖：" data-en="🔔 528-Step Golden Gallery & Millennium Bridge Shot:">🔔 528 階金色畫廊全景與千禧橋構圖：</strong>
+                        <span data-zh="沿旋轉階梯攀登 257 階可抵聲學奇觀「回音廊（Whispering Gallery）」，登頂 528 階的<strong>「金色畫廊（Golden Gallery）」</strong>更能 360 度俯瞰全倫敦天際線；教堂正南方的行人專用鋼索橋<strong>千禧橋（Millennium Bridge）</strong>則是拍攝聖保羅穹頂對稱絕景與《哈利波特》取景地的最佳位置。" data-en="Climb 257 steps to the acoustic Whispering Gallery and 528 steps to the outdoor Golden Gallery for 360° skyline views, then step onto pedestrian-only Millennium Bridge for the symmetrical dome vista.">
+                            沿旋轉階梯攀登 257 階可抵聲學奇觀「回音廊（Whispering Gallery）」，登頂 528 階的<strong>「金色畫廊（Golden Gallery）」</strong>更能 360 度俯瞰全倫敦天際線；教堂正南方的行人專用鋼索橋<strong>千禧橋（Millennium Bridge）</strong>則是拍攝聖保羅穹頂對稱絕景與《哈利波特》取景地的最佳位置。
+                        </span>
+                    </div>
+                    <a href="https://maps.app.goo.gl/dHdnnfdMUb2jpYfr6" target="_blank" class="block text-center bg-[#13293d] hover:bg-[#1b3650] text-[#f9e7b2] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：聖保羅座堂與千禧橋" data-en="Open Google Maps: St. Paul's Cathedral & Bridge">開啟 Google Maps：聖保羅座堂與千禧橋</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 10: Destination 06 - Borough Market & The Shard / Southbank -->
+            <div class="page-slide flex-col space-y-3" data-page="10">
+                <div class="royal-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#8b1e24]" data-zh="Chapter 04 • 精選地標 [6/7]" data-en="Chapter 04 • Destination [6/7]">Chapter 04 • 精選地標 [6/7]</p>
+                    <h2 class="text-xl font-bold font-editorial text-[#0b1926]" data-zh="Borough Market & Southbank (波羅市場與南岸)" data-en="Borough Market & The Shard / Southbank">Borough Market & Southbank (波羅市場與南岸)</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-[#13293d] leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#d2c8b6]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQeaVcwHGJiVq5tvctCkYK4KCmZbNrWcEJuZs-WZbo2kg&s=10"
+                             onerror="handleImgFallback(this, 'Borough Market & Southbank London')"
+                             alt="London Borough Market and Riverside Architecture" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="擁有超過一千年歷史的<strong>波羅市場（Borough Market）</strong>坐落於倫敦橋高架鐵道拱廊之下，是倫敦最古老且最具人氣的美食市集。緊鄰西歐最高建築之一、高 310 公尺的玻璃金字塔<strong>碎片塔（The Shard）</strong>，並與莎士比亞環球劇場、泰特現代美術館串連成充滿藝術氣息的泰晤士河南岸步道。" data-en="Tucked beneath Victorian railway viaducts by London Bridge for over 1,000 years, Borough Market is London's premier gourmet food market—sitting right beside the 310-meter Shard and the riverside cultural walk to Tate Modern.">
+                        擁有超過一千年歷史的<strong>波羅市場（Borough Market）</strong>坐落於倫敦橋高架鐵道拱廊之下，是倫敦最古老且最具人氣的美食市集。緊鄰西歐最高建築之一、高 310 公尺的玻璃金字塔<strong>碎片塔（The Shard）</strong>，並與莎士比亞環球劇場、泰特現代美術館串連成充滿藝術氣息的泰晤士河南岸步道。
+                    </p>
+                    <div class="bg-[#f0eadf] p-2.5 rounded-lg border border-[#d2c8b6] text-[11px]">
+                        <strong class="text-[#13293d]" data-zh="🦪 市場必吃排隊名店清單（週一公休注意）：" data-en="🦪 Must-Try Market Stalls (Note: Closed Mondays):">🦪 市場必吃排隊名店清單（週一公休注意）：</strong>
+                        <span data-zh="推薦現開蘇格蘭生蠔（Richard Haward's Oysters）、熱騰騰烤瑞士起司馬鈴薯（Kappacasein Raclette）、油封鴨肉漢堡、西班牙海鮮燉飯，最後來一杯倫敦精品咖啡始祖 <strong>Monmouth Coffee</strong> 搭配現烤肉桂捲！（註：波羅市場週二至週日營業，週一公休）。" data-en="Sample fresh Colchester/Scottish oysters, sizzling Kappacasein raclette over potatoes, duck confit rolls, and a flat white from <strong>Monmouth Coffee</strong>. (Note: Open Tue–Sun; closed Mondays).">
+                            推薦現開蘇格蘭生蠔（Richard Haward's Oysters）、熱騰騰烤瑞士起司馬鈴薯（Kappacasein Raclette）、油封鴨肉漢堡、西班牙海鮮燉飯，最後來一杯倫敦精品咖啡始祖 <strong>Monmouth Coffee</strong> 搭配現烤肉桂捲！（註：波羅市場週二至週日營業，週一公休）。
+                        </span>
+                    </div>
+                    <a href="https://maps.app.goo.gl/aa7RZC5LZeCFvAah6" target="_blank" class="block text-center bg-[#13293d] hover:bg-[#1b3650] text-[#f9e7b2] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：波羅市場與碎片塔導航" data-en="Open Google Maps: Borough Market & The Shard">開啟 Google Maps：波羅市場與碎片塔導航</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 11: Destination 07 - Covent Garden, Soho & West End -->
+            <div class="page-slide flex-col space-y-3" data-page="11">
+                <div class="royal-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#8b1e24]" data-zh="Chapter 04 • 精選地標 [7/7]" data-en="Chapter 04 • Destination [7/7]">Chapter 04 • 精選地標 [7/7]</p>
+                    <h2 class="text-xl font-bold font-editorial text-[#0b1926]" data-zh="Covent Garden, Soho & West End (柯芬園與西區)" data-en="Covent Garden, Soho & West End">Covent Garden, Soho & West End (柯芬園與西區)</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-[#13293d] leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#d2c8b6]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTSmlmrrv4UDh7dNsgWTqGK9E7po4BkM-BgpZ9tH5iN9g&s=10"
+                             onerror="handleImgFallback(this, 'Covent Garden & West End London')"
+                             alt="Covent Garden and Central London Street Life" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="昔日皇家果菜修道院花園蛻變而成的<strong>柯芬園（Covent Garden）</strong>，擁有優雅的新古典主義玻璃拱頂蘋果市集（Apple Market）、皇家歌劇院與全天候精彩街頭藝人表演；往西延伸至七晷區（Seven Dials）、蘇活區（Soho）與<strong>倫敦西區（West End）</strong>，則是與紐約百老匯齊名的世界級音樂劇與潮流文化心臟。" data-en="Once a historic fruit-and-vegetable market, Covent Garden buzzes with Apple Market artisans, street performers, and the Royal Opera House—flowing seamlessly into Seven Dials, Soho, and London's world-renowned West End theatre district.">
+                        昔日皇家果菜修道院花園蛻變而成的<strong>柯芬園（Covent Garden）</strong>，擁有優雅的新古典主義玻璃拱頂蘋果市集（Apple Market）、皇家歌劇院與全天候精彩街頭藝人表演；往西延伸至七晷區（Seven Dials）、蘇活區（Soho）與<strong>倫敦西區（West End）</strong>，則是與紐約百老匯齊名的世界級音樂劇與潮流文化心臟。
+                    </p>
+                    <div class="bg-[#f0eadf] p-2.5 rounded-lg border border-[#d2c8b6] text-[11px]">
+                        <strong class="text-[#8b1e24]" data-zh="🎭 彩色祕境 Neal's Yard 與西區購票秘訣：" data-en="🎭 Colorful Neal's Yard & West End Ticket Tips:">🎭 彩色祕境 Neal's Yard 與西區購票秘訣：</strong>
+                        <span data-zh="別錯過隱身小巷中的夢幻彩色庭院 <strong>Neal's Yard</strong>、都鐸半木結構建築 <strong>Liberty 百貨</strong>與卡納比街（Carnaby Street）；西區音樂劇可透過官方 <strong>TodayTix</strong> App 或萊斯特廣場 TKTS 亭搶購當日優惠 Rush 票！" data-en="Duck into vibrant courtyard <strong>Neal's Yard</strong>, Tudor-timbered <strong>Liberty London</strong>, and Carnaby Street; grab same-day West End Rush seats via <strong>TodayTix</strong> or the Leicester Square TKTS booth.">
+                            別錯過隱身小巷中的夢幻彩色庭院 <strong>Neal's Yard</strong>、都鐸半木結構建築 <strong>Liberty 百貨</strong>與卡納比街（Carnaby Street）；西區音樂劇可透過官方 <strong>TodayTix</strong> App 或萊斯特廣場 TKTS 亭搶購當日優惠 Rush 票！
+                        </span>
+                    </div>
+                    <a href="https://maps.app.goo.gl/GBdpaM2Jxa2XUJ6M8" target="_blank" class="block text-center bg-[#13293d] hover:bg-[#1b3650] text-[#f9e7b2] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：柯芬園、蘇活區與西區" data-en="Open Google Maps: Covent Garden, Soho & West End">開啟 Google Maps：柯芬園、蘇活區與西區</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 12: London Gastronomy & Afternoon Tea Culture -->
+            <div class="page-slide flex-col space-y-3" data-page="12">
+                <div class="royal-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#8b1e24]" data-zh="Chapter 05 • 經典英倫美饌與下午茶文化" data-en="Chapter 05 • Gastronomy & Afternoon Tea">Chapter 05 • 經典英倫美饌與下午茶文化</p>
+                    <h2 class="text-xl font-bold font-editorial text-[#0b1926]" data-zh="倫敦經典美食與英式下午茶文化" data-en="London Gastronomy & Afternoon Tea Culture">倫敦經典美食與英式下午茶文化</h2>
+                </div>
+
+                <div class="space-y-2 text-xs text-[#13293d] leading-relaxed overflow-y-auto max-h-[550px] pr-1">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#d2c8b6]">
+                        <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=900&q=80"
+                             onerror="handleImgFallback(this, 'Traditional English Afternoon Tea')"
+                             alt="Traditional British Afternoon Tea with Scones and Tiered Stand" class="w-full h-32 object-cover">
+                    </div>
+
+                    <!-- 1. Traditional Afternoon Tea -->
+                    <div class="bg-[#fffefb] p-2.5 rounded-lg border border-[#dcd2c0] shadow-sm space-y-0.5">
+                        <h3 class="font-editorial font-bold text-[#8b1e24] text-sm" data-zh="🫖 正統英式三層下午茶 (Afternoon Tea Etiquette)" data-en="🫖 Traditional Tiered Afternoon Tea & Etiquette">🫖 正統英式三層下午茶 (Afternoon Tea Etiquette)</h3>
+                        <p class="text-[11px]" data-zh="依循<strong>「由下而上、由鹹至甜」</strong>順序品嚐：底層為切邊小黃瓜與煙燻鮭魚手指三明治；中層是溫熱<strong>司康（Scones）搭配德文郡凝脂奶油（Clotted Cream）與草莓果醬</strong>（德文郡習慣先抹奶油再塗果醬，康瓦爾郡則相反）；頂層為精緻法式小甜點，佐以大吉嶺或伯爵紅茶。" data-en="Eat <strong>bottom to top, savory to sweet</strong>: finger sandwiches on the bottom; warm <strong>scones with Devonshire clotted cream & strawberry jam</strong> in the middle; delicate pastries on top—paired with Earl Grey or Darjeeling.">
+                            依循<strong>「由下而上、由鹹至甜」</strong>順序品嚐：底層為切邊小黃瓜與煙燻鮭魚手指三明治；中層是溫熱<strong>司康（Scones）搭配德文郡凝脂奶油（Clotted Cream）與草莓果醬</strong>（德文郡習慣先抹奶油再塗果醬，康瓦爾郡則相反）；頂層為精緻法式小甜點，佐以大吉嶺或伯爵紅茶。
+                        </p>
+                    </div>
+
+                    <!-- 2. Sunday Roast & Yorkshire Pudding -->
+                    <div class="bg-[#fffefb] p-2.5 rounded-lg border border-[#dcd2c0] shadow-sm space-y-0.5">
+                        <h3 class="font-editorial font-bold text-[#13293d] text-sm" data-zh="🥩 週日烤肉大餐 (Sunday Roast & Yorkshire Pudding)" data-en="🥩 Sunday Roast with Yorkshire Pudding">🥩 週日烤肉大餐 (Sunday Roast & Yorkshire Pudding)</h3>
+                        <p class="text-[11px]" data-zh="英國最具儀式感的週末傳統！金黃酥脆外皮的<strong>約克夏布丁（Yorkshire Pudding）</strong>盛裝鮮嫩烤牛排或羊腿、鴨油烤馬鈴薯、季節時蔬並淋滿濃郁肉汁（Gravy），走進百年英式酒館（Gastropub）點上一份最道地。" data-en="Britain's beloved weekend feast: tender roast beef or lamb served with golden puffy <strong>Yorkshire pudding</strong>, crispy roast potatoes, seasonal vegetables, and rich gravy inside a historic London gastropub.">
+                            英國最具儀式感的週末傳統！金黃酥脆外皮的<strong>約克夏布丁（Yorkshire Pudding）</strong>盛裝鮮嫩烤牛排或羊腿、鴨油烤馬鈴薯、季節時蔬並淋滿濃郁肉汁（Gravy），走進百年英式酒館（Gastropub）點上一份最道地。
+                        </p>
+                    </div>
+
+                    <!-- 3. Fish & Chips + Full English Breakfast -->
+                    <div class="bg-[#f0eadf] p-2.5 rounded-lg border border-[#d2c8b6] space-y-1">
+                        <h3 class="font-editorial font-bold text-[#0b1926] text-sm" data-zh="🐟 炸魚薯條、全套英式早餐與百年酒館文化" data-en="🐟 Fish & Chips, Full English & Historic Pubs">🐟 炸魚薯條、全套英式早餐與百年酒館文化</h3>
+                        <p class="text-[11px]" data-zh="現炸啤酒麵衣鱈魚搭配粗切薯條與豌豆泥（Mushy Peas），灑上麥芽醋與海鹽最對味；早晨則以培根、香腸、煎蛋、焗豆、烤番茄與黑布丁組成的 <strong>Full English Breakfast</strong> 開啟活力一日，傍晚再到 Ye Olde Cheshire Cheese 等百年酒館小酌生啤（Pint of Ale）。" data-en="Crisp beer-battered cod with thick chips, mushy peas, and malt vinegar; hearty <strong>Full English Breakfast</strong> (eggs, bacon, sausages, baked beans, grilled tomatoes); and a pint of cask ale in a centuries-old pub.">
+                            現炸啤酒麵衣鱈魚搭配粗切薯條與豌豆泥（Mushy Peas），灑上麥芽醋與海鹽最對味；早晨則以培根、香腸、煎蛋、焗豆、烤番茄與黑布丁組成的 <strong>Full English Breakfast</strong> 開啟活力一日，傍晚再到 Ye Olde Cheshire Cheese 等百年酒館小酌生啤（Pint of Ale）。
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 13: Personal Travel Notes & London Checklist -->
+            <div class="page-slide flex-col space-y-3" data-page="13">
+                <div class="royal-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#8b1e24]" data-zh="Chapter 06 • 個人旅遊筆記與行前清單" data-en="Chapter 06 • Travel Notes & Checklist">Chapter 06 • 個人旅遊筆記與行前清單</p>
+                    <h2 class="text-xl font-bold font-editorial text-[#0b1926]" data-zh="個人旅遊筆記與行前準備清單" data-en="Personal Travel Notes & London Checklist">個人旅遊筆記與行前準備清單</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-[#13293d] leading-relaxed overflow-y-auto max-h-[550px] pr-1">
+                    <!-- Interactive Pre-Departure Checklist -->
+                    <div class="bg-[#fffefb] p-3 rounded-xl border border-[#dcd2c0] shadow-sm space-y-2">
+                        <div class="flex justify-between items-center border-b border-[#f0eadf] pb-1.5">
+                            <h3 class="font-editorial font-bold text-[#13293d] text-sm" data-zh="✅ 倫敦三日行前檢核清單" data-en="✅ London 3-Day Packing & Booking Checklist">✅ 倫敦三日行前檢核清單</h3>
+                            <span id="checklist-counter" class="text-[10px] font-mono bg-[#f0eadf] text-[#8b1e24] px-2 py-0.5 rounded font-bold border border-[#d2c8b6]">0 / 6</span>
+                        </div>
+                        <div class="space-y-1.5 text-[11px]" id="checklist-items">
+                            <!-- Populated by JS with localStorage persistence -->
+                        </div>
+                    </div>
+
+                    <!-- Personal Travel Notes Scratchpad (localStorage) -->
+                    <div class="bg-[#fffefb] p-3 rounded-xl border-2 border-[#c59b27]/80 shadow-sm space-y-2">
+                        <label for="london-notes" class="font-editorial font-bold text-[#13293d] text-sm flex justify-between items-center">
+                            <span data-zh="✒️ 旅客私人筆記本 (自動本機保存)" data-en="✒️ Personal Travel Journal (Auto-Saved)">✒️ 旅客私人筆記本 (自動本機保存)</span>
+                            <span id="note-saved-badge" class="text-[10px] font-mono text-[#1f4060] hidden" data-zh="✓ 已儲存" data-en="✓ Saved">✓ 已儲存</span>
+                        </label>
+                        <textarea id="london-notes" rows="5"
+                            class="w-full p-2.5 rounded-lg border border-[#d2c8b6] bg-[#fbf9f4] text-xs text-[#13293d] focus:ring-2 focus:ring-[#c59b27] focus:outline-none resize-none"
+                            placeholder="記錄大英博物館 10:00 預約代號、Sky Garden 免費高空觀景時段、西區音樂劇座位與伴手禮清單（Fortnum & Mason 皇家茶葉、Whittard、Walkers 奶油酥餅）..."></textarea>
+                        <div class="flex space-x-2">
+                            <button onclick="saveNotes()" class="flex-1 bg-[#13293d] hover:bg-[#1b3650] text-[#f9e7b2] text-xs py-2 rounded-lg font-mono uppercase tracking-wider transition shadow-sm" data-zh="儲存筆記" data-en="Save Notes">
+                                儲存筆記
+                            </button>
+                            <button onclick="clearNotes()" class="bg-[#eae3d5] hover:bg-[#ddd4c3] text-[#0b1926] text-xs px-3.5 py-2 rounded-lg font-mono transition" data-zh="清除筆記" data-en="Clear">
+                                清除筆記
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#f0eadf] p-2.5 rounded-lg border border-[#d2c8b6] text-[11px] text-[#13293d] text-center">
+                        <span data-zh="祝您擁有一趟優雅難忘的倫敦三日旅程！Cheers & Safe Travels in London!" data-en="Wishing you a splendid 3-day London adventure! Cheers & Safe Travels!">
+                            祝您擁有一趟優雅難忘的倫敦三日旅程！Cheers & Safe Travels in London!
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Bottom Navigation Bar -->
+        <div class="bg-[#eae3d5] border-t border-[#d2c8b6] px-4 py-2.5 flex justify-between items-center z-20">
+            <button onclick="prevPage()" id="prev-btn" class="bg-[#fffefb] hover:bg-[#fbf9f4] text-[#13293d] px-3.5 py-2 rounded-lg text-xs font-mono font-bold shadow-sm border border-[#d2c8b6] disabled:opacity-40 transition-all" data-zh="◀ 上一頁" data-en="◀ Prev">
+                ◀ 上一頁
+            </button>
+            <div class="flex flex-col items-center">
+                <span class="text-xs font-mono font-bold text-[#13293d]" id="page-indicator">1 / 13</span>
+                <div class="w-24 h-1.5 bg-[#d2c8b6] rounded-full overflow-hidden mt-1">
+                    <div id="progress-bar" class="h-full bg-[#8b1e24] transition-all duration-300" style="width: 7.69%;"></div>
+                </div>
+            </div>
+            <button onclick="nextPage()" id="next-btn" class="bg-[#13293d] hover:bg-[#1b3650] text-[#f9e7b2] border border-[#c59b27]/85 px-3.5 py-2 rounded-lg text-xs font-mono font-bold shadow-sm transition-all" data-zh="下一頁 ▶" data-en="Next ▶">
+                下一頁 ▶
+            </button>
+        </div>
+
+        <!-- Floating Status Toast -->
+        <div id="toast-msg" class="hidden absolute bottom-16 left-1/2 transform -translate-x-1/2 bg-[#0b1926]/95 text-[#f9e7b2] border border-[#c59b27] text-[11px] font-mono px-3.5 py-1.5 rounded-full shadow-lg z-40 whitespace-nowrap"></div>
+
+    </div>
+
+    <!-- JavaScript for Interactive Pages, 12-Month Weather Selector, TOC, Checklist, LocalStorage Notes & Bilingual Toggle -->
+    <script>
+        let currentPage = 1;
+        const totalPages = 13;
+        let currentLang = 'zh';
+        let selectedMonthIndex = 4; // Default to May (Spring blossoms, mild weather & Chelsea Flower Show)
+
+        const tocData = [
+            { page: 1, zh: "封面 • 英國倫敦經典三日深度之旅", en: "Cover • London 3-Day Discovery" },
+            { page: 2, zh: "01. 倫敦城市介紹與地理位置", en: "01. City Overview & Geography" },
+            { page: 3, zh: "02. 倫敦 12 個月氣候與穿搭指南", en: "02. 12-Month Weather & Packing Guide" },
+            { page: 4, zh: "03. 倫敦經典三日深度行程總覽", en: "03. 3-Day Classic London Itinerary" },
+            { page: 5, zh: "04. 地標 [1/7] 大笨鐘、國會大廈與西敏寺", en: "04. [1/7] Big Ben & Westminster Abbey" },
+            { page: 6, zh: "05. 地標 [2/7] 白金漢宮與聖詹姆士公園", en: "05. [2/7] Buckingham Palace & St. James's Park" },
+            { page: 7, zh: "06. 地標 [3/7] 倫敦塔與倫敦塔橋", en: "06. [3/7] Tower of London & Tower Bridge" },
+            { page: 8, zh: "07. 地標 [4/7] 大英博物館", en: "07. [4/7] The British Museum" },
+            { page: 9, zh: "08. 地標 [5/7] 聖保羅座堂與千禧橋", en: "08. [5/7] St. Paul's Cathedral & Millennium Bridge" },
+            { page: 10, zh: "09. 地標 [6/7] 波羅市場與泰晤士河南岸", en: "09. [6/7] Borough Market & Southbank" },
+            { page: 11, zh: "10. 地標 [7/7] 柯芬園、蘇活區與倫敦西區", en: "10. [7/7] Covent Garden, Soho & West End" },
+            { page: 12, zh: "11. 倫敦經典美食與英式下午茶文化", en: "11. Gastronomy & Afternoon Tea Culture" },
+            { page: 13, zh: "12. 個人旅遊筆記與行前準備清單", en: "12. Travel Notes & London Checklist" }
+        ];
+
+        const monthlyWeatherData = [
+            {
+                mZh: "1月", mEn: "Jan", temp: "3°C ~ 8°C", weatherTag: "❄️ Crisp Winter & 8.5hr Daylight / 冬季折扣",
+                icon: "🧥",
+                highlightZh: "新年冬季大拍賣（January Sales）登場，各大免費博物館與西區劇院人潮較少、飯店房價最優惠。",
+                highlightEn: "January Sales across Oxford & Regent Street; quieter museums and best off-peak hotel rates.",
+                clothZh: "防風保暖羊毛大衣或羽絨衣、圍巾、手套、發熱內搭與防水短靴。",
+                clothEn: "Warm wool coat or down jacket, scarf, gloves, thermal base layer, and waterproof ankle boots."
+            },
+            {
+                mZh: "2月", mEn: "Feb", temp: "3°C ~ 9°C", weatherTag: "🌷 Early Snowdrops & Crocuses / 番紅花初綻",
+                icon: "🪻",
+                highlightZh: "邱園（Kew Gardens）蘭花節盛開，聖詹姆士公園與肯辛頓花園草地鋪滿紫色番紅花，充滿初春氣息。",
+                highlightEn: "Kew Gardens Orchid Festival blooms while purple crocuses carpet St. James's Park and Kensington Gardens.",
+                clothZh: "保暖防風大衣、針織毛衣、圍巾與輕便抗風折疊傘。",
+                clothEn: "Wind-resistant warm coat, knit sweater, scarf, and a sturdy compact umbrella."
+            },
+            {
+                mZh: "3月", mEn: "Mar", temp: "5°C ~ 12°C", weatherTag: "🌼 Daffodil Spring / 春水仙盛開",
+                icon: "🌼",
+                highlightZh: "日照延長至 12 小時，海德公園與綠色公園（Green Park）金黃水仙花海盛開，氣候轉趨溫和。",
+                highlightEn: "Daylight stretches to 12 hours as golden daffodils bloom across Green Park and Hyde Park.",
+                clothZh: "經典英倫風衣（Trench Coat）搭配薄毛衣或長袖襯衫、舒適步行鞋。",
+                clothEn: "Classic trench coat layered over a light sweater or shirt, plus comfortable walking shoes."
+            },
+            {
+                mZh: "4月", mEn: "Apr", temp: "7°C ~ 14°C", weatherTag: "🌸 Cherry Blossoms & April Showers / 櫻花季",
+                icon: "🌸",
+                highlightZh: "聖保羅座堂旁、格林威治公園與肯辛頓櫻花浪漫盛開，偶有短暫春雨後常現晴朗藍天。",
+                highlightEn: "Cherry blossoms bloom around St. Paul's Cathedral, Greenwich Park, and Kensington; crisp sunny spells.",
+                clothZh: "洋蔥式多層次穿搭、防潑水風衣外套、薄針織衫與抗風折疊傘。",
+                clothEn: "Layered outfits, water-repellent jacket, light knitwear, and a compact windproof umbrella."
+            },
+            {
+                mZh: "5月", mEn: "May", temp: "10°C ~ 18°C", weatherTag: "🌺 Chelsea Flower Show & 15.5hr Daylight / 最佳花季",
+                icon: "🌹",
+                highlightZh: "全年最宜人的黃金月份之一！切爾西花展（RHS Chelsea Flower Show）全城花藝爭豔，白晝長達 15.5 小時。",
+                highlightEn: "One of London's finest months: RHS Chelsea Flower Show, blooming rose gardens, and 15.5 hours of daylight.",
+                clothZh: "長袖襯衫或薄長袖搭配風衣／西裝外套、透氣長褲與好走運動鞋。",
+                clothEn: "Long-sleeve shirts with a light trench or blazer, breathable trousers, and cushioned walking shoes."
+            },
+            {
+                mZh: "6月", mEn: "Jun", temp: "13°C ~ 21°C", weatherTag: "👑 Trooping the Colour & 16.5hr Daylight / 皇家閱兵",
+                icon: "🎺",
+                highlightZh: "君主官方壽辰「皇家軍隊閱兵儀式（Trooping the Colour）」於林蔭大道盛大舉行，日照長達 16.5 小時。",
+                highlightEn: "The King's Birthday Parade (Trooping the Colour) marches down The Mall; sunny evenings last past 9:15 PM.",
+                clothZh: "短袖與薄長袖混搭、輕便薄外套（早晚微涼）、太陽眼鏡與防曬乳。",
+                clothEn: "Short- and long-sleeve layers, light evening jacket, sunglasses, and sunscreen."
+            },
+            {
+                mZh: "7月", mEn: "Jul", temp: "15°C ~ 24°C", weatherTag: "☀️ Warm Summer & Royal Parks / 盛夏陽光",
+                icon: "🍓",
+                highlightZh: "溫布頓網球錦標賽與海德公園夏季露天音樂節登場，白金漢宮國事廳通常於 7 月下旬起開放夏季參觀！",
+                highlightEn: "Wimbledon Championships, Hyde Park concerts, and Buckingham Palace State Rooms summer opening.",
+                clothZh: "透氣棉麻夏裝、薄開襟衫（地鐵或博物館冷氣房用）、太陽眼鏡與遮陽帽。",
+                clothEn: "Breathable summer attire, light cardigan for air-conditioned museums, sunglasses, and sun hat."
+            },
+            {
+                mZh: "8月", mEn: "Aug", temp: "15°C ~ 23°C", weatherTag: "🎭 Notting Hill Carnival / 諾丁丘嘉年華",
+                icon: "🎡",
+                highlightZh: "泰晤士河畔露天市集與諾丁丘嘉年華（Notting Hill Carnival）熱鬧非凡，白金漢宮國事廳開放參觀。",
+                highlightEn: "Vibrant Southbank summer festivals, Buckingham Palace State Rooms tours, and Notting Hill Carnival.",
+                clothZh: "夏季短袖穿搭、隨身薄防風雨衣（防午後陣雨）與透氣步行鞋。",
+                clothEn: "Summer outfits, packable rain shell for brief showers, and breathable walking shoes."
+            },
+            {
+                mZh: "9月", mEn: "Sep", temp: "12°C ~ 19°C", weatherTag: "🌤️ Crisp Early Autumn / 秋高氣爽",
+                icon: "🍂",
+                highlightZh: "倫敦設計節與泰晤士河節登場，暑氣消退、遊客比盛夏少，氣溫清爽最適合全天步行探索。",
+                highlightEn: "London Design Festival and Totally Thames celebrations; mild, comfortable temperatures for all-day walks.",
+                clothZh: "長袖上衣搭配風衣或針織開襟衫、長褲與防潑水休閒鞋。",
+                clothEn: "Long-sleeve tops with a trench coat or cardigan, trousers, and water-resistant sneakers."
+            },
+            {
+                mZh: "10月", mEn: "Oct", temp: "9°C ~ 15°C", weatherTag: "🍁 Golden Royal Parks / 皇家園林金秋",
+                icon: "🍁",
+                highlightZh: "海德公園、聖詹姆士公園與里士滿公園化為金紅交織的油畫森林，秋日英式下午茶氣氛滿分。",
+                highlightEn: "Hyde Park and St. James's Park glow with amber and russet autumn foliage—ideal for cozy afternoon tea.",
+                clothZh: "中厚風衣或夾克、羊毛針織衫、薄圍巾與防滑防水步行鞋。",
+                clothEn: "Mid-weight trench or jacket, wool sweater, light scarf, and water-resistant walking shoes."
+            },
+            {
+                mZh: "11月", mEn: "Nov", temp: "6°C ~ 11°C", weatherTag: "✨ Regent Street Lights & Fireworks / 聖誕點燈",
+                icon: "🎇",
+                highlightZh: "11月5日篝火之夜煙火秀，11月中旬起攝政街天使燈飾、牛津街與柯芬園聖誕巨樹璀璨點亮！",
+                highlightEn: "Bonfire Night fireworks (Nov 5) followed by Regent Street's iconic angel lights & Covent Garden Christmas tree.",
+                clothZh: "保暖羊毛大衣或輕羽絨外套、毛衣、圍巾、手套與抗風折疊傘。",
+                clothEn: "Warm wool overcoat or light puffer, sweater, scarf, gloves, and a sturdy compact umbrella."
+            },
+            {
+                mZh: "12月", mEn: "Dec", temp: "4°C ~ 9°C", weatherTag: "🎄 Winter Wonderland & Festive London / 聖誕盛典",
+                icon: "🎄",
+                highlightZh: "海德公園 Winter Wonderland 聖誕嘉年華、南岸聖誕市集熱紅酒與除夕泰晤士河跨年煙火盛典。",
+                highlightEn: "Hyde Park Winter Wonderland, Southbank mulled wine chalets, and New Year's Eve fireworks by the London Eye.",
+                clothZh: "防風保暖厚大衣、發熱內衣、毛帽、圍巾手套與保暖防滑靴。",
+                clothEn: "Heavy windproof winter coat, thermal layers, beanie, scarf, gloves, and warm non-slip boots."
+            }
+        ];
+
+        const defaultChecklist = [
+            { id: "lon1", zh: "護照（效期 6 個月以上）與英國電子旅行憑證（UK ETA）核准確認", en: "Passport (6+ months validity) & approved UK ETA (Electronic Travel Authorisation)" },
+            { id: "lon2", zh: "開通海外感應刷卡功能之信用卡 / Apple Pay（直接感應搭地鐵享每日上限）", en: "Contactless bank card or Apple/Google Pay enabled (for Tube & bus Daily Cap)" },
+            { id: "lon3", zh: "英規三腳扁頭轉接頭（Type G，230V）＋大容量隨身行動電源", en: "UK Type G three-pin plug adapter (230V) + portable power bank" },
+            { id: "lon4", zh: "防風防潑水風衣外套＋輕巧抗風折疊傘＋日行萬步好走運動鞋", en: "Water-resistant trench/jacket + sturdy compact umbrella + cushioned walking shoes" },
+            { id: "lon5", zh: "線上預約免費入場時段：大英博物館（10:00）與 Sky Garden 高空觀景台", en: "Pre-book free timed tickets: The British Museum (10:00 AM) & Sky Garden" },
+            { id: "lon6", zh: "預訂西敏寺、倫敦塔門票、英式三層下午茶及西區音樂劇座位", en: "Reserve Westminster Abbey, Tower of London, Afternoon Tea & West End show tickets" }
+        ];
+
+        function handleImgFallback(imgEl, label) {
+            imgEl.onerror = null;
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="0 0 800 420">
+                <defs>
+                    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#13293d"/>
+                        <stop offset="55%" stop-color="#8b1e24"/>
+                        <stop offset="100%" stop-color="#1f4060"/>
+                    </linearGradient>
+                </defs>
+                <rect width="800" height="420" fill="url(#g)"/>
+                <rect x="24" y="24" width="752" height="372" rx="16" fill="none" stroke="#c59b27" stroke-width="2" stroke-opacity="0.8"/>
+                <text x="400" y="195" fill="#f9e7b2" font-family="Georgia, serif" font-size="26" font-weight="bold" text-anchor="middle">${label}</text>
+                <text x="400" y="232" fill="#fbf9f4" font-family="monospace" font-size="14" text-anchor="middle">ROYAL LONDON & THAMES • 3-DAY DISCOVERY EDITION</text>
+            </svg>`;
+            imgEl.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+        }
+
+        function renderToc() {
+            const tocList = document.getElementById('toc-list');
+            if (!tocList) return;
+            tocList.innerHTML = tocData.map(item => `
+                <button onclick="goToPage(${item.page}); toggleToc();"
+                        class="text-left px-3 py-1.5 rounded-lg transition flex justify-between items-center ${item.page === currentPage ? 'bg-[#13293d] text-[#f9e7b2] font-bold border border-[#c59b27]' : 'bg-[#fffefb] hover:bg-[#f0eadf] text-[#13293d] border border-[#d2c8b6]'}">
+                    <span>${currentLang === 'zh' ? item.zh : item.en}</span>
+                    <span class="font-mono text-[10px] opacity-80">P.${item.page}</span>
+                </button>
+            `).join('');
+        }
+
+        function renderMonthSelector() {
+            const selector = document.getElementById('month-selector');
+            if (!selector) return;
+            selector.innerHTML = monthlyWeatherData.map((m, idx) => `
+                <button onclick="selectMonth(${idx})"
+                        class="py-1.5 px-1 rounded-lg font-mono text-[11px] transition border ${idx === selectedMonthIndex ? 'bg-[#8b1e24] text-[#f9e7b2] border-[#c59b27] font-bold shadow-sm' : 'bg-[#fffefb] hover:bg-[#f0eadf] text-[#13293d] border-[#d2c8b6]'}">
+                    ${currentLang === 'zh' ? m.mZh : m.mEn}
+                </button>
+            `).join('');
+            renderMonthDetail();
+        }
+
+        function renderMonthDetail() {
+            const card = document.getElementById('month-detail-card');
+            if (!card) return;
+            const m = monthlyWeatherData[selectedMonthIndex];
+            card.innerHTML = `
+                <div class="flex justify-between items-center border-b border-[#d2c8b6] pb-2">
+                    <div class="flex items-center space-x-2">
+                        <span class="text-2xl">${m.icon}</span>
+                        <div>
+                            <h3 class="font-editorial font-bold text-base text-[#0b1926]">${currentLang === 'zh' ? m.mZh + ' 氣候與盛事' : m.mEn + ' Climate & Events'}</h3>
+                            <span class="text-[10px] font-mono text-[#8b1e24]">${m.weatherTag}</span>
+                        </div>
+                    </div>
+                    <div class="bg-[#f0eadf] px-2.5 py-1 rounded-lg border border-[#d2c8b6] font-mono font-bold text-[#13293d] text-xs">
+                        ${m.temp}
+                    </div>
+                </div>
+                <div class="space-y-1.5">
+                    <div>
+                        <strong class="text-[#0b1926] font-editorial block text-[11px]">${currentLang === 'zh' ? '✨ 季節亮點：' : '✨ Seasonal Highlights:'}</strong>
+                        <p class="text-[#2a4a6b] text-[11px]">${currentLang === 'zh' ? m.highlightZh : m.highlightEn}</p>
+                    </div>
+                    <div>
+                        <strong class="text-[#0b1926] font-editorial block text-[11px]">${currentLang === 'zh' ? '🧥 穿搭與行李建議：' : '🧥 Clothing & Packing Advice:'}</strong>
+                        <p class="text-[#2a4a6b] text-[11px]">${currentLang === 'zh' ? m.clothZh : m.clothEn}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectMonth(idx) {
+            selectedMonthIndex = idx;
+            renderMonthSelector();
+        }
+
+        function renderChecklist() {
+            const container = document.getElementById('checklist-items');
+            const counter = document.getElementById('checklist-counter');
+            if (!container) return;
+
+            let savedState = {};
+            try {
+                savedState = JSON.parse(localStorage.getItem('london_checklist_state') || '{}');
+            } catch (e) {}
+
+            let checkedCount = 0;
+            container.innerHTML = defaultChecklist.map(item => {
+                const isChecked = !!savedState[item.id];
+                if (isChecked) checkedCount++;
+                return `
+                    <label class="flex items-start space-x-2 p-1.5 rounded-lg hover:bg-[#f0eadf]/80 cursor-pointer transition">
+                        <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleCheckItem('${item.id}')"
+                               class="mt-0.5 rounded text-[#8b1e24] focus:ring-[#c59b27]">
+                        <span class="${isChecked ? 'line-through text-[#6b7d8e]' : 'text-[#13293d]'}">
+                            ${currentLang === 'zh' ? item.zh : item.en}
+                        </span>
+                    </label>
+                `;
+            }).join('');
+
+            if (counter) {
+                counter.textContent = `${checkedCount} / ${defaultChecklist.length}`;
+            }
+        }
+
+        function toggleCheckItem(id) {
+            let savedState = {};
+            try {
+                savedState = JSON.parse(localStorage.getItem('london_checklist_state') || '{}');
+                savedState[id] = !savedState[id];
+                localStorage.setItem('london_checklist_state', JSON.stringify(savedState));
+            } catch (e) {}
+            renderChecklist();
+        }
+
+        function updateDisplay() {
+            const slides = document.querySelectorAll('.page-slide');
+            slides.forEach(slide => {
+                const pageNum = parseInt(slide.getAttribute('data-page'), 10);
+                if (pageNum === currentPage) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+
+            const pageLabel = `${currentPage} / ${totalPages}`;
+            const indicator = document.getElementById('page-indicator');
+            if (indicator) indicator.textContent = pageLabel;
+            const topIndicator = document.getElementById('top-page-indicator');
+            if (topIndicator) topIndicator.textContent = pageLabel;
+
+            const pct = `${(currentPage / totalPages) * 100}%`;
+            const progressBar = document.getElementById('progress-bar');
+            if (progressBar) progressBar.style.width = pct;
+            const topProgressBar = document.getElementById('top-progress-bar');
+            if (topProgressBar) topProgressBar.style.width = pct;
+
+            const prevBtn = document.getElementById('prev-btn');
+            if (prevBtn) {
+                prevBtn.disabled = (currentPage === 1);
+                prevBtn.textContent = (currentLang === 'zh') ? '◀ 上一頁' : '◀ Prev';
+            }
+
+            const nextBtn = document.getElementById('next-btn');
+            if (nextBtn) {
+                if (currentPage === totalPages) {
+                    nextBtn.textContent = (currentLang === 'zh') ? '回封面 ↺' : 'Cover ↺';
+                } else {
+                    nextBtn.textContent = (currentLang === 'zh') ? '下一頁 ▶' : 'Next ▶';
+                }
+            }
+
+            const bookArea = document.getElementById('book-content-area');
+            if (bookArea) {
+                bookArea.scrollTop = 0;
+            }
+
+            renderToc();
+        }
+
+        function nextPage() {
+            if (currentPage < totalPages) {
+                currentPage++;
+            } else {
+                currentPage = 1;
+            }
+            updateDisplay();
+        }
+
+        function prevPage() {
+            if (currentPage > 1) {
+                currentPage--;
+                updateDisplay();
+            }
+        }
+
+        function goToPage(page) {
+            if (page >= 1 && page <= totalPages) {
+                currentPage = page;
+                updateDisplay();
+            }
+        }
+
+        function toggleToc() {
+            const drawer = document.getElementById('toc-drawer');
+            if (!drawer) return;
+            if (drawer.classList.contains('hidden')) {
+                renderToc();
+                drawer.classList.remove('hidden');
+                drawer.classList.add('flex');
+            } else {
+                drawer.classList.add('hidden');
+                drawer.classList.remove('flex');
+            }
+        }
+
+        function toggleLanguage() {
+            currentLang = (currentLang === 'zh') ? 'en' : 'zh';
+            const htmlRoot = document.getElementById('html-root');
+            if (htmlRoot) htmlRoot.setAttribute('lang', currentLang === 'zh' ? 'zh-TW' : 'en');
+
+            const translatable = document.querySelectorAll('[data-zh][data-en]');
+            translatable.forEach(el => {
+                el.innerHTML = el.getAttribute(`data-${currentLang}`);
+            });
+
+            const notesEl = document.getElementById('london-notes');
+            if (notesEl) {
+                notesEl.placeholder = (currentLang === 'zh')
+                    ? '記錄大英博物館 10:00 預約代號、Sky Garden 免費高空觀景時段、西區音樂劇座位與伴手禮清單（Fortnum & Mason 皇家茶葉、Whittard、Walkers 奶油酥餅）...'
+                    : 'Jot down British Museum 10:00 AM booking code, Sky Garden slot, West End musical seats, or souvenirs (Fortnum & Mason tea, Whittard, Walkers shortbread)...';
+            }
+
+            renderMonthSelector();
+            renderChecklist();
+            updateDisplay();
+            showToast(currentLang === 'zh' ? '已切換為繁體中文介面' : 'Switched to English');
+        }
+
+        let isBookmarked = false;
+        function toggleBookmark() {
+            const icon = document.getElementById('bookmark-icon');
+            if (!icon) return;
+            isBookmarked = !isBookmarked;
+            if (isBookmarked) {
+                icon.setAttribute('fill', '#c59b27');
+                icon.setAttribute('stroke', '#c59b27');
+                showToast(currentLang === 'zh' ? `已加入第 ${currentPage} 頁書籤` : `Bookmarked Page ${currentPage}`);
+            } else {
+                icon.setAttribute('fill', 'none');
+                icon.setAttribute('stroke', 'currentColor');
+                showToast(currentLang === 'zh' ? '已移除書籤' : 'Bookmark removed');
+            }
+        }
+
+        function saveNotes() {
+            const notesEl = document.getElementById('london-notes');
+            if (!notesEl) return;
+            try {
+                localStorage.setItem('london_journey_notes', notesEl.value);
+                const badge = document.getElementById('note-saved-badge');
+                if (badge) {
+                    badge.classList.remove('hidden');
+                    setTimeout(() => badge.classList.add('hidden'), 2000);
+                }
+                showToast(currentLang === 'zh' ? '旅遊筆記已儲存！' : 'Travel notes saved!');
+            } catch (e) {
+                showToast(currentLang === 'zh' ? '無法存取本機儲存空間' : 'Storage unavailable');
+            }
+        }
+
+        function clearNotes() {
+            const notesEl = document.getElementById('london-notes');
+            if (!notesEl) return;
+            notesEl.value = '';
+            try {
+                localStorage.removeItem('london_journey_notes');
+            } catch (e) {}
+            showToast(currentLang === 'zh' ? '筆記已清除' : 'Notes cleared');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast-msg');
+            if (!toast) return;
+            toast.textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2200);
+        }
+
+        window.onload = function() {
+            try {
+                const savedNotes = localStorage.getItem('london_journey_notes');
+                const notesEl = document.getElementById('london-notes');
+                if (savedNotes && notesEl) {
+                    notesEl.value = savedNotes;
+                }
+            } catch (e) {}
+            renderMonthSelector();
+            renderChecklist();
+            updateDisplay();
+        };
+
+        // Keyboard Arrow Navigation Support
+        document.addEventListener('keydown', e => {
+            const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
+            if (activeTag === 'textarea' || activeTag === 'input') return;
+            if (e.key === 'ArrowRight') nextPage();
+            if (e.key === 'ArrowLeft') prevPage();
+        });
+
+        // Touch Swipe Navigation Support
+        let touchStartX = 0;
+        let touchEndX = 0;
+        const bookArea = document.getElementById('book-content-area');
+        if (bookArea) {
+            bookArea.addEventListener('touchstart', e => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+
+            bookArea.addEventListener('touchend', e => {
+                touchEndX = e.changedTouches[0].screenX;
+                const diff = touchEndX - touchStartX;
+                if (diff < -55) nextPage();
+                if (diff > 55) prevPage();
+            }, { passive: true });
+        }
+    </script>
+</body>
+</html>
