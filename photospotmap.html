@@ -239,6 +239,80 @@
     <span class="text-[10px] opacity-80">TRIP LIST</span>
   </span>
             </button>
+
+            let selectedCategories = new Set(['all']);
+
+function initCategoryMultiSelect() {
+  const filterButtons = document.querySelectorAll('#categoryFilter button');
+  if (!filterButtons.length) return;
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cat = btn.dataset.cat;
+      if (!cat) return;
+
+      if (cat === 'all') {
+        selectedCategories.clear();
+        selectedCategories.add('all');
+      } else {
+        selectedCategories.delete('all');
+
+        if (selectedCategories.has(cat)) {
+          selectedCategories.delete(cat);
+        } else {
+          selectedCategories.add(cat);
+        }
+
+        if (selectedCategories.size === 0) {
+          selectedCategories.add('all');
+        }
+      }
+
+      updateCategoryButtonStyles(filterButtons);
+      applyCategoryFilter();
+    });
+  });
+
+  updateCategoryButtonStyles(filterButtons);
+  applyCategoryFilter();
+}
+
+function updateCategoryButtonStyles(filterButtons) {
+  filterButtons.forEach((btn) => {
+    const cat = btn.dataset.cat;
+    const isActive = selectedCategories.has(cat);
+
+    btn.classList.toggle('bg-emerald-600', isActive);
+    btn.classList.toggle('text-white', isActive);
+    btn.classList.toggle('bg-transparent', !isActive);
+    btn.classList.toggle('text-slate-300', !isActive);
+  });
+}
+
+function applyCategoryFilter() {
+  if (typeof spots === 'undefined' || !Array.isArray(spots)) return;
+
+  const filtered = spots.filter((spot) => {
+    if (selectedCategories.has('all')) return true;
+
+    const spotCats = Array.isArray(spot.category)
+      ? spot.category
+      : [spot.category].filter(Boolean);
+
+    // 聯集（OR）：符合任一已選分類即顯示；若要改成「全部符合（AND）」可將 .some 改為 .every
+    return [...selectedCategories].some((selected) => spotCats.includes(selected));
+  });
+
+  if (typeof renderSpots === 'function') {
+    renderSpots(filtered);
+  }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initCategoryMultiSelect);
+} else {
+  initCategoryMultiSelect();
+}
             
             <!-- Category Filters -->
 <div class="pointer-events-auto flex items-center gap-1.5 overflow-x-auto no-scrollbar bg-slate-800/90 backdrop-blur p-1.5 rounded-xl border border-slate-700 shadow-lg" id="categoryFilter">
