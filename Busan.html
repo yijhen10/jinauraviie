@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="zh-TW" id="html-root">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>韓國釜山海港山城深度之旅電子書報 | Busan Coastal & Cultural Discovery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
+            background: radial-gradient(circle at top, #0b2942 0%, #071d30 55%, #051624 100%);
+            color: #10375c;
+            touch-action: pan-y;
+        }
+
+        .font-editorial {
+            font-family: 'Cormorant Garamond', 'Noto Serif TC', serif;
+        }
+
+        /* Warm Haeundae Sand & Camellia Cream Parchment (#fbf9f5 -> #f4efe6 -> #eae1d2) */
+        .sand-paper-bg {
+            background: linear-gradient(180deg, #fbf9f5 0%, #f4efe6 52%, #eae1d2 100%);
+        }
+
+        .harbor-header {
+            border-bottom: 3px double #d49b38;
+            border-top: 1px solid #d94e4e;
+        }
+
+        .drop-cap::first-letter {
+            font-size: 3.1rem;
+            float: left;
+            line-height: 0.82;
+            padding-right: 0.5rem;
+            padding-top: 0.2rem;
+            font-family: 'Cormorant Garamond', 'Noto Serif TC', serif;
+            font-weight: 700;
+            color: #d94e4e;
+        }
+
+        .page-slide {
+            display: none;
+            animation: fadeIn 0.35s ease-in-out forwards;
+        }
+        .page-slide.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #eae1d2;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1b6ca8;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body class="flex justify-center items-center min-h-screen py-0 sm:py-3 px-0 sm:px-4">
+
+    <!-- Vertical E-Book Frame (Mobile-First 430px Max Width) -->
+    <div class="w-full max-w-[430px] h-[100dvh] sm:h-[92vh] sm:max-h-[880px] sand-paper-bg shadow-2xl sm:rounded-2xl overflow-hidden border-0 sm:border sm:border-[#d5cbb8] flex flex-col justify-between relative select-none">
+
+        <!-- Persistent Top Navigation / Deep Marine Harbor Navy & Gwangandaegyo Sunset Gold Bar -->
+        <div class="bg-[#10375c] text-[#fbf9f5] px-3 py-2.5 text-xs flex justify-between items-center tracking-wider font-mono z-20 shadow-md border-b border-[#d49b38]/90">
+            <div class="flex items-center space-x-1.5 min-w-0">
+                <button onclick="toggleToc()" class="bg-[#d94e4e] hover:bg-[#e35b5b] text-white px-2 py-1 rounded text-[11px] flex items-center space-x-1 border border-[#d49b38]/75 transition shrink-0" title="Table of Contents / 目錄">
+                    <span class="font-bold leading-none">☰</span>
+                    <span data-zh="目錄" data-en="TOC">目錄</span>
+                </button>
+                <span class="text-[11px] font-editorial font-bold text-[#f6cf7f] truncate" data-zh="韓國釜山深度之旅" data-en="BUSAN EDITION">韓國釜山深度之旅</span>
+            </div>
+            <div class="flex items-center space-x-1.5 shrink-0">
+                <span class="bg-[#1b6ca8] text-[#fbf9f5] px-1.5 py-0.5 rounded text-[10px] font-bold border border-[#d49b38]/60" id="top-page-indicator">1 / 14</span>
+                <!-- Persistent Bilingual Toggle Button -->
+                <button onclick="toggleLanguage()" id="lang-btn" class="bg-[#d49b38] hover:bg-[#e2aa47] text-[#051624] px-2 py-1 rounded text-[10px] font-mono transition font-bold shadow-sm" title="Switch Language / 切換語言">
+                    EN / 繁中
+                </button>
+                <button onclick="toggleBookmark()" id="bookmark-btn" class="text-[#f6cf7f] hover:text-white transition-colors p-0.5" title="加入書籤 / Bookmark" aria-label="Bookmark">
+                    <svg id="bookmark-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Top Animated Progress Bar -->
+        <div class="w-full h-1 bg-[#ded5c5] z-20">
+            <div id="top-progress-bar" class="h-full bg-[#d94e4e] transition-all duration-300" style="width: 7.14%;"></div>
+        </div>
+
+        <!-- Slide-Out Table of Contents Drawer -->
+        <div id="toc-drawer" class="hidden absolute inset-x-0 top-[48px] bottom-[56px] bg-[#fbf9f5]/98 backdrop-blur-md z-30 flex-col justify-between p-4 overflow-y-auto border-b border-[#d5cbb8]">
+            <div class="space-y-2.5">
+                <div class="flex justify-between items-center border-b-2 border-[#d49b38] pb-2">
+                    <h3 class="font-editorial font-bold text-lg text-[#10375c]" data-zh="📖 釜山海港山城電子書報目錄" data-en="📖 Busan Edition Contents">📖 釜山海港山城電子書報目錄</h3>
+                    <button onclick="toggleToc()" class="text-[#10375c] hover:text-black font-mono text-xs px-2.5 py-1 bg-[#eae1d2] rounded border border-[#d5cbb8]">✕</button>
+                </div>
+                <div class="grid grid-cols-1 gap-1.5 text-xs" id="toc-list">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </div>
+            <div class="pt-3 text-center text-[10px] font-mono text-[#1b6ca8]">
+                Busan Harbor & Camellia Digital Edition • 14 Standalone Pages
+            </div>
+        </div>
+
+        <!-- Main Scrollable Content Container (14 Standalone Pages) -->
+        <div class="flex-1 overflow-y-auto px-5 py-4 space-y-4 relative" id="book-content-area">
+
+            <!-- PAGE 1: Editorial Cover -->
+            <div class="page-slide active flex-col justify-between h-full space-y-3" data-page="1">
+                <div class="text-center space-y-1 pt-0.5">
+                    <span class="bg-[#d94e4e] text-white border border-[#d49b38] text-[10px] px-3 py-0.5 font-mono tracking-widest rounded-full uppercase" data-zh="4-DAY COASTAL EDITION • BILINGUAL GUIDE" data-en="4-DAY COASTAL EDITION • BILINGUAL GUIDE">4-DAY COASTAL EDITION • BILINGUAL GUIDE</span>
+                    <h1 class="text-3xl font-bold font-editorial tracking-tight text-[#051624] leading-tight">
+                        <span class="text-[#10375c] tracking-widest text-2xl block">BUSAN</span>
+                        <span class="text-xl text-[#d94e4e] block mt-0.5" data-zh="韓國釜山：海港山城與藍色海岸線" data-en="Coastal & Cultural Discovery Guide">韓國釜山：海港山城與藍色海岸線</span>
+                    </h1>
+                    <p class="text-[11px] font-editorial italic text-[#1b6ca8]" data-zh="A Coastal & Cultural Discovery Guide" data-en="海雲台膠囊列車、廣安大橋夜景、甘川洞山城與海東龍宮寺">A Coastal & Cultural Discovery Guide</p>
+                </div>
+
+                <div class="relative rounded-xl overflow-hidden shadow-lg border border-[#d5cbb8] group">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQZYQrutl_iaHI7pg46W3hMCdz-w8UjAja6UfOONnujEQ&s=10"
+                         onerror="handleImgFallback(this, 'Busan Harbor & Gwangandaegyo Sunset')"
+                         alt="Busan Coastal Skyline and Gwangan Bridge at Sunset" class="w-full h-40 object-cover transform group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#051624]/92 via-[#051624]/45 to-transparent p-3 text-white">
+                        <p class="text-[10px] font-mono text-[#f6cf7f] uppercase tracking-wider" data-zh="BUSAN HARBOR • OCEAN & CAMELLIA SUNSET" data-en="BUSAN HARBOR • OCEAN & CAMELLIA SUNSET">BUSAN HARBOR • OCEAN & CAMELLIA SUNSET</p>
+                        <p class="text-xs font-medium" data-zh="海雲台、青沙浦天空膠囊、廣安大橋、甘川文化村與札嘎其市場" data-en="Haeundae, Cheongsapo Sky Capsule, Gwangan Bridge, Gamcheon & Jagalchi">海雲台、青沙浦天空膠囊、廣安大橋、甘川文化村與札嘎其市場</p>
+                    </div>
+                </div>
+
+                <!-- Featured Highlights Strip -->
+                <div class="grid grid-cols-3 gap-1.5 text-center font-mono text-[10px]">
+                    <div class="bg-[#10375c] text-[#f6cf7f] py-1.5 px-1 rounded-lg border border-[#d49b38]/60">
+                        <span class="block text-xs">🚃</span>
+                        <span data-zh="海岸天空膠囊" data-en="Sky Capsule">海岸天空膠囊</span>
+                    </div>
+                    <div class="bg-[#1b6ca8] text-white py-1.5 px-1 rounded-lg border border-[#d49b38]/60">
+                        <span class="block text-xs">🌉</span>
+                        <span data-zh="廣安大橋鑽石夜" data-en="Gwangan Bridge">廣安大橋鑽石夜</span>
+                    </div>
+                    <div class="bg-[#d94e4e] text-white py-1.5 px-1 rounded-lg border border-[#d49b38]/60">
+                        <span class="block text-xs">🍲</span>
+                        <span data-zh="豬肉湯飯與海景咖" data-en="Gukbap & Cafés">豬肉湯飯與海景咖</span>
+                    </div>
+                </div>
+
+                <div class="bg-[#f0e9dc] p-3 rounded-xl border border-[#d5cbb8] text-xs text-[#10375c] leading-relaxed shadow-sm">
+                    <p class="drop-cap" data-zh="歡迎翻閱《韓國釜山：海港山城與藍色海岸線》。依山傍海的釜山，擁有韓國最浪漫的金色沙灘、沿懸崖蜿蜒的藍色海岸列車、色彩斑斕的甘川洞階梯山城，以及香氣四溢的豬肉湯飯與漁港海鮮。本手冊完整收錄地理交通秘訣、十二個月氣候穿搭、四日經典山海行程與八大必訪勝地。" data-en="Welcome to Busan: Coastal & Cultural Discovery. Cradled between rugged coastal mountains and the East Sea, South Korea's vibrant port city blends golden beaches, cliffside Sky Capsules, pastel hillside villages, seaside temples, and world-famous seafood. Explore 14 standalone pages of itineraries, weather guides, and local culinary gems.">
+                        歡迎翻閱《韓國釜山：海港山城與藍色海岸線》。依山傍海的釜山，擁有韓國最浪漫的金色沙灘、沿懸崖蜿蜒的藍色海岸列車、色彩斑斕的甘川洞階梯山城，以及香氣四溢的豬肉湯飯與漁港海鮮。本手冊完整收錄地理交通秘訣、十二個月氣候穿搭、四日經典山海行程與八大必訪勝地。
+                    </p>
+                </div>
+
+                <div class="pt-0.5 text-center">
+                    <button onclick="goToPage(2)" class="w-full bg-[#10375c] hover:bg-[#174875] text-[#f6cf7f] border border-[#d49b38] text-xs py-2.5 rounded-lg font-mono uppercase tracking-widest shadow-md transition-all active:scale-95" data-zh="Start Reading / 開始翻閱 ➔" data-en="Start Reading / 開始翻閱 ➔">
+                        Start Reading / 開始翻閱 ➔
+                    </button>
+                </div>
+            </div>
+
+            <!-- PAGE 2: City Overview & Geographical Location -->
+            <div class="page-slide flex-col space-y-3" data-page="2">
+                <div class="harbor-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#d94e4e]" data-zh="Chapter 01 • 城市概況與地理位置" data-en="Chapter 01 • City Overview & Geography">Chapter 01 • 城市概況與地理位置</p>
+                    <h2 class="text-xl font-bold font-editorial text-[#051624]" data-zh="釜山城市概況與地理位置" data-en="City Overview & Geographical Location">釜山城市概況與地理位置</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-[#10375c] leading-relaxed overflow-y-auto max-h-[550px] pr-1">
+                    <!-- Quick Fact Grid -->
+                    <div class="grid grid-cols-2 gap-2 bg-[#f0e9dc] p-2.5 rounded-lg border border-[#d5cbb8] font-mono text-[11px]">
+                        <div>
+                            <span class="text-[#d94e4e] block text-[9px]" data-zh="地位與人口 / STATUS & POP" data-en="STATUS & POP">地位與人口 / STATUS & POP</span>
+                            <strong class="text-[#10375c]" data-zh="韓國第二大城 • 約 330 萬人" data-en="Korea's 2nd City • ~3.3M">韓國第二大城 • 約 330 萬人</strong>
+                        </div>
+                        <div>
+                            <span class="text-[#d94e4e] block text-[9px]" data-zh="市花與市鳥 / SYMBOLS" data-en="CITY SYMBOLS">市花與市鳥 / SYMBOLS</span>
+                            <strong class="text-[#051624]" data-zh="山茶花 (Camellia) & 海鷗" data-en="Camellia Flower & Seagull">山茶花 (Camellia) & 海鷗</strong>
+                        </div>
+                        <div>
+                            <span class="text-[#d94e4e] block text-[9px]" data-zh="貨幣與電壓 / CURRENCY & POWER" data-en="CURRENCY & POWER">貨幣與電壓 / CURRENCY & POWER</span>
+                            <strong class="text-[#051624]" data-zh="韓元 KRW (₩) • 220V 雙圓孔" data-en="KRW (₩) • 220V Type C/F">韓元 KRW (₩) • 220V 雙圓孔</strong>
+                        </div>
+                        <div>
+                            <span class="text-[#d94e4e] block text-[9px]" data-zh="海岸線與橋樑 / COAST & BRIDGES" data-en="COAST & BRIDGES">海岸線與橋樑 / COAST & BRIDGES</span>
+                            <strong class="text-[#051624]" data-zh="面對大韓海峽 • 7 座跨海大橋" data-en="Korea Strait • 7 Sea Bridges">面對大韓海峽 • 7 座跨海大橋</strong>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#fffefb] p-3 rounded-lg border border-[#dfd5c5] space-y-1.5 shadow-sm">
+                        <h3 class="font-editorial font-bold text-[#10375c] text-sm" data-zh="🌊 朝鮮半島東南角：山海交織的深水良港" data-en="🌊 Southeastern Tip of Korea: Mountains Meet the Sea">🌊 朝鮮半島東南角：山海交織的深水良港</h3>
+                        <p data-zh="釜山廣域市（Busan）坐落於朝鮮半島東南端，東臨東海（日本海）、南面大韓海峽與對馬島相望。太白山脈餘脈一路延伸至海岸，造就<strong>山丘、海灣、河口與島嶼緊密交錯</strong>的立體地形——西側為韓國最長河川<strong>洛東江（Nakdong River）</strong>入海三角洲，中部與東部則由<strong>廣安大橋（Gwangandaegyo）</strong>與<strong>釜山港大橋</strong>串聯起影島、南浦洞、廣安里與海雲台。" data-en="Located on the southeastern tip of the Korean Peninsula facing the East Sea and Korea Strait, Busan is shaped where the Taebaek Mountain foothills plunge into deep bays. From the western <strong>Nakdong River</strong> estuary to Yeongdo Island, Gwangalli, and Haeundae, seven dramatic sea bridges connect its coastal districts.">
+                            釜山廣域市（Busan）坐落於朝鮮半島東南端，東臨東海（日本海）、南面大韓海峽與對馬島相望。太白山脈餘脈一路延伸至海岸，造就<strong>山丘、海灣、河口與島嶼緊密交錯</strong>的立體地形——西側為韓國最長河川<strong>洛東江（Nakdong River）</strong>入海三角洲，中部與東部則由<strong>廣安大橋（Gwangandaegyo）</strong>與<strong>釜山港大橋</strong>串聯起影島、南浦洞、廣安里與海雲台。
+                        </p>
+                    </div>
+
+                    <div class="bg-[#fffefb] p-3 rounded-lg border border-[#dfd5c5] space-y-1.5 shadow-sm">
+                        <h3 class="font-editorial font-bold text-[#d94e4e] text-sm" data-zh="🚇 釜山地鐵 1–4 號線與海岸觀光列車" data-en="🚇 Busan Metro Lines 1–4 & Coastal Blue Line">🚇 釜山地鐵 1–4 號線與海岸觀光列車</h3>
+                        <p data-zh="<strong>地鐵 1 號線（橘線）</strong>貫穿老城南浦洞、札嘎其、釜山站與西面；<strong>地鐵 2 號線（綠線）</strong>串聯西面、廣安里、Centum City 與海雲台；東海線電鐵則可北上松亭與機張（海東龍宮寺）。搭配海雲台尾浦至松亭的<strong>海雲台藍線公園（Blue Line Park）</strong>海岸列車，輕鬆暢遊全城。" data-en="<strong>Metro Line 1 (Orange)</strong> links Nampo-dong, Jagalchi, Busan Station, and Seomyeon; <strong>Line 2 (Green)</strong> connects Seomyeon, Gwangalli, Centum City, and Haeundae; while the Donghae Line and <strong>Haeundae Blue Line Park</strong> trace the scenic eastern shore.">
+                            <strong>地鐵 1 號線（橘線）</strong>貫穿老城南浦洞、札嘎其、釜山站與西面；<strong>地鐵 2 號線（綠線）</strong>串聯西面、廣安里、Centum City 與海雲台；東海線電鐵則可北上松亭與機張（海東龍宮寺）。搭配海雲台尾浦至松亭的<strong>海雲台藍線公園（Blue Line Park）</strong>海岸列車，輕鬆暢遊全城。
+                        </p>
+                    </div>
+
+                    <div class="bg-[#f0e9dc] p-3 rounded-lg border border-[#d5cbb8] space-y-1">
+                        <h3 class="font-editorial font-bold text-[#1b6ca8] text-sm" data-zh="💳 T-money / WOWPASS 與 Naver Map 導航必備" data-en="💳 T-money / WOWPASS & Naver Map Essentials">💳 T-money / WOWPASS 與 Naver Map 導航必備</h3>
+                        <p data-zh="使用 <strong>T-money 卡</strong>或整合外幣換匯與交通卡功能的 <strong>WOWPASS</strong> 搭乘地鐵與公車（30 分鐘內轉乘享優惠）；韓國境內 Google Maps 步行導航受限，務必下載支援繁中／英文介面的 <strong>Naver Map</strong> 或 <strong>KakaoMap</strong>。" data-en="Tap a <strong>T-money</strong> or all-in-one <strong>WOWPASS</strong> card on buses and subways for seamless transfers. Since Google Maps walking directions are limited in Korea, download <strong>Naver Map</strong> or <strong>KakaoMap</strong> (both support English/Chinese).">
+                            使用 <strong>T-money 卡</strong>或整合外幣換匯與交通卡功能的 <strong>WOWPASS</strong> 搭乘地鐵與公車（30 分鐘內轉乘享優惠）；韓國境內 Google Maps 步行導航受限，務必下載支援繁中／英文介面的 <strong>Naver Map</strong> 或 <strong>KakaoMap</strong>。
+                        </p>
+                    </div>
+
+                    <a href="https://maps.app.goo.gl/jQhuwngVc4Ymp33d9" target="_blank" class="block text-center bg-[#10375c] hover:bg-[#174875] text-[#f6cf7f] py-2 rounded-lg font-mono text-[11px] transition shadow-sm">
+                        🗺️ <span data-zh="在 Google Maps 查看釜山港灣與海岸線地圖" data-en="View Busan Harbor & Coastline on Google Maps">在 Google Maps 查看釜山港灣與海岸線地圖</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 3: Interactive 12-Month Weather & Packing Guide -->
+            <div class="page-slide flex-col space-y-3" data-page="3">
+                <div class="harbor-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#d94e4e]" data-zh="Chapter 02 • 四季氣候與穿搭指南" data-en="Chapter 02 • 12-Month Weather & Packing">Chapter 02 • 四季氣候與穿搭指南</p>
+                    <h2 class="text-xl font-bold font-editorial text-[#051624]" data-zh="釜山四季氣候與穿搭指南 (1–12月)" data-en="Interactive 12-Month Weather & Packing">釜山四季氣候與穿搭指南 (1–12月)</h2>
+                </div>
+
+                <p class="text-[11px] text-[#1b6ca8]" data-zh="點擊下方月份按鈕（1月–12月），查看釜山平均高低溫、海風降雨提示、季節盛事（4月櫻花、盛夏海灘、10月釜山國際影展 BIFF）與穿搭建議：" data-en="Select any month (Jan–Dec) to view Busan's average temperatures, sea breeze & rainfall notes, cherry blossoms, summer beaches, BIFF film festival & packing advice:">
+                    點擊下方月份按鈕（1月–12月），查看釜山平均高低溫、海風降雨提示、季節盛事（4月櫻花、盛夏海灘、10月釜山國際影展 BIFF）與穿搭建議：
+                </p>
+
+                <!-- 12-Month Interactive Grid -->
+                <div class="grid grid-cols-4 gap-1.5" id="month-selector">
+                    <!-- Populated by JS -->
+                </div>
+
+                <!-- Dynamic Month Detail Card -->
+                <div id="month-detail-card" class="bg-[#fffefb] p-3.5 rounded-xl border-2 border-[#d49b38]/85 shadow-sm space-y-2 text-xs text-[#10375c]">
+                    <!-- Populated by JS -->
+                </div>
+
+                <div class="bg-[#f0e9dc] p-2.5 rounded-lg border border-[#d5cbb8] text-[11px] text-[#10375c] space-y-1">
+                    <strong class="text-[#d94e4e] block font-editorial" data-zh="🌬️ 海濱城市「防風外套＋好走山城鞋」法則" data-en="🌬️ Coastal Breeze Windbreaker & Hillside Footwear Rule">🌬️ 海濱城市「防風外套＋好走山城鞋」法則</strong>
+                    <p data-zh="釜山冬季比首爾溫暖少雪，但海雲台、廣安里與太宗台海風強勁，春秋冬務必隨身攜帶<strong>防風外套</strong>；造訪甘川洞文化村與海東龍宮寺需上下石階坡道，請穿著<strong>緩震防滑運動鞋</strong>。" data-en="Busan is milder than Seoul in winter, yet sea breezes along Haeundae, Gwangalli, and Taejongdae can feel brisk—always pack a <strong>windbreaker</strong> and <strong>cushioned, non-slip walking shoes</strong> for hillside stairs.">
+                        釜山冬季比首爾溫暖少雪，但海雲台、廣安里與太宗台海風強勁，春秋冬務必隨身攜帶<strong>防風外套</strong>；造訪甘川洞文化村與海東龍宮寺需上下石階坡道，請穿著<strong>緩震防滑運動鞋</strong>。
+                    </p>
+                </div>
+            </div>
+
+            <!-- PAGE 4: 4-Day Classic Busan Coastal & Cultural Itinerary -->
+            <div class="page-slide flex-col space-y-3" data-page="4">
+                <div class="harbor-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#d94e4e]" data-zh="Chapter 03 • 釜山四日經典山海行程" data-en="Chapter 03 • 4-Day Classic Busan Itinerary">Chapter 03 • 釜山四日經典山海行程</p>
+                    <h2 class="text-xl font-bold font-editorial text-[#051624]" data-zh="釜山四日經典山海行程總覽" data-en="4-Day Classic Busan Coastal & Cultural Itinerary">釜山四日經典山海行程總覽</h2>
+                </div>
+
+                <div class="space-y-2 text-xs overflow-y-auto max-h-[550px] pr-1">
+                    <!-- Day 1 -->
+                    <div class="bg-[#fffefb] p-2.5 rounded-lg border-l-4 border-[#1b6ca8] shadow-sm space-y-0.5">
+                        <div class="flex justify-between items-center">
+                            <span class="font-mono font-bold text-[#1b6ca8]">DAY 01 • HAEUNDAE & BLUE LINE</span>
+                          <a href="https://maps.app.goo.gl/1ZEEQoZd9b5qYwhQ8" target="_blank" class="text-[10px] font-mono text-[#d94e4e] hover:text-[#10375c] underline">🗺️ Day 1 Map</a>
+                        </div>  
+                        <h3 class="font-editorial font-bold text-[#051624] text-sm" data-zh="海雲台沙灘、冬柏島、天空膠囊與迎月路" data-en="Haeundae Beach, Dongbaekseom, Sky Capsule & Dalmaji Hill">海雲台沙灘、冬柏島、天空膠囊與迎月路</h3>
+                        <p class="text-[#274c6b] text-[11px]" data-zh="漫步<strong>海雲台海水浴場</strong>與<strong>冬柏島（APEC 世峰樓）</strong>海岸步道 ➔ 搭乘可愛復古的<strong>海雲台藍線公園天空膠囊</strong>至<strong>青沙浦</strong>紅白燈塔與踏石觀景台 ➔ 傍晚登上 <strong>BUSAN X the SKY</strong> 俯瞰海雲台夜景與<strong>迎月路（Dalmaji Hill）</strong>咖啡廳。" data-en="Stroll <strong>Haeundae Beach</strong> & <strong>Dongbaekseom Island (APEC House)</strong> ➔ Ride the colorful <strong>Blue Line Park Sky Capsule</strong> to <strong>Cheongsapo</strong> lighthouses ➔ Sunset views from <strong>BUSAN X the SKY</strong> & <strong>Dalmaji Hill</strong> cafés.">
+                            漫步<strong>海雲台海水浴場</strong>與<strong>冬柏島（APEC 世峰樓）</strong>海岸步道 ➔ 搭乘可愛復古的<strong>海雲台藍線公園天空膠囊</strong>至<strong>青沙浦</strong>紅白燈塔與踏石觀景台 ➔ 傍晚登上 <strong>BUSAN X the SKY</strong> 俯瞰海雲台夜景與<strong>迎月路（Dalmaji Hill）</strong>咖啡廳。
+                        </p>
+                    </div>
+
+                    <!-- Day 2 -->
+                    <div class="bg-[#fffefb] p-2.5 rounded-lg border-l-4 border-[#d49b38] shadow-sm space-y-0.5">
+                        <div class="flex justify-between items-center">
+                            <span class="font-mono font-bold text-[#9a6d1f]">DAY 02 • GWANGALLI & CENTUM CITY</span>
+                            <a href="https://maps.app.goo.gl/eHwbzF1zgmMfn3hH9" target="_blank" class="text-[10px] font-mono text-[#d94e4e] hover:text-[#10375c] underline">🗺️ Day 2 Map</a>
+                        </div>
+                        <h3 class="font-editorial font-bold text-[#051624] text-sm" data-zh="廣安里海灘、SPA Land 汗蒸幕與摩天港灣夜景" data-en="Gwangalli Beach, SPA Land Jjimjilbang & Marine City Skyline">廣安里海灘、SPA Land 汗蒸幕與摩天港灣夜景</h3>
+                        <p class="text-[#274c6b] text-[11px]" data-zh="上午享受<strong>廣安里海水浴場</strong>面海早午餐與 <strong>Millak The Market</strong> 文創海景市集 ➔ 午後前往世界最大百貨<strong>新世界 Centum City</strong> 體驗五星級 <strong>SPA Land 汗蒸幕</strong> ➔ 夜晚於 <strong>Marine City / The Bay 101</strong> 欣賞<strong>廣安大橋</strong>燈光秀。" data-en="Oceanfront brunch at <strong>Gwangalli Beach</strong> & <strong>Millak The Market</strong> ➔ Afternoon relaxation at <strong>Shinsegae Centum City SPA Land</strong> jjimjilbang ➔ Night skyline & <strong>Gwangan Bridge</strong> reflections at <strong>Marine City / The Bay 101</strong>.">
+                            上午享受<strong>廣安里海水浴場</strong>面海早午餐與 <strong>Millak The Market</strong> 文創海景市集 ➔ 午後前往世界最大百貨<strong>新世界 Centum City</strong> 體驗五星級 <strong>SPA Land 汗蒸幕</strong> ➔ 夜晚於 <strong>Marine City / The Bay 101</strong> 欣賞<strong>廣安大橋</strong>燈光秀。
+                        </p>
+                    </div>
+
+                    <!-- Day 3 -->
+                    <div class="bg-[#fffefb] p-2.5 rounded-lg border-l-4 border-[#d94e4e] shadow-sm space-y-0.5">
+                        <div class="flex justify-between items-center">
+                            <span class="font-mono font-bold text-[#d94e4e]">DAY 03 • GAMCHEON & JAGALCHI</span>
+                            <a href="https://maps.app.goo.gl/Y4ZXK3DFZ9NFPXQd9" target="_blank" class="text-[10px] font-mono text-[#d94e4e] hover:text-[#10375c] underline">🗺️ Day 3 Map</a>
+                        </div>
+                        <h3 class="font-editorial font-bold text-[#051624] text-sm" data-zh="甘川洞文化村、札嘎其海鮮市場與南浦洞商圈" data-en="Gamcheon Culture Village, Jagalchi Market & Busan Tower">甘川洞文化村、札嘎其海鮮市場與南浦洞商圈</h3>
+                        <p class="text-[#274c6b] text-[11px]" data-zh="上午走訪「韓國馬丘比丘」<strong>甘川洞文化村</strong>與小王子背影合影 ➔ 中午直奔<strong>札嘎其海鮮市場</strong>現挑活海鮮代客料理 ➔ 下午逛 <strong>BIFF 廣場</strong>吃堅果黑糖餅、<strong>國際市場</strong>尋寶，傍晚登<strong>龍頭山公園與釜山塔</strong>俯瞰港都。" data-en="Morning at pastel hillside <strong>Gamcheon Culture Village</strong> ➔ Fresh seafood lunch at <strong>Jagalchi Fish Market</strong> ➔ Street snacks at <strong>BIFF Square</strong>, <strong>Gukje Market</strong> & panoramic harbor sunset at <strong>Yongdusan Park / Busan Tower</strong>.">
+                            上午走訪「韓國馬丘比丘」<strong>甘川洞文化村</strong>與小王子背影合影 ➔ 中午直奔<strong>札嘎其海鮮市場</strong>現挑活海鮮代客料理 ➔ 下午逛 <strong>BIFF 廣場</strong>吃堅果黑糖餅、<strong>國際市場</strong>尋寶，傍晚登<strong>龍頭山公園與釜山塔</strong>俯瞰港都。
+                        </p>
+                    </div>
+
+                    <!-- Day 4 -->
+                    <div class="bg-[#fffefb] p-2.5 rounded-lg border-l-4 border-[#10375c] shadow-sm space-y-0.5">
+                        <div class="flex justify-between items-center">
+                            <span class="font-mono font-bold text-[#10375c]">DAY 04 • YONGGUNGSA & TAEJONGDAE</span>
+                            <a href="https://maps.app.goo.gl/JC6jdYaAh39fneUs6" target="_blank" class="text-[10px] font-mono text-[#d94e4e] hover:text-[#10375c] underline">🗺️ Day 4 Map</a>
+                        </div>
+                        <h3 class="font-editorial font-bold text-[#051624] text-sm" data-zh="海東龍宮寺、松亭衝浪咖啡街與太宗台懸崖公園" data-en="Haedong Yonggungsa Temple, Songjeong & Taejongdae Cliff Park">海東龍宮寺、松亭衝浪咖啡街與太宗台懸崖公園</h3>
+                        <p class="text-[#274c6b] text-[11px]" data-zh="清晨朝聖建於海濱礁岩上的<strong>海東龍宮寺</strong>迎接東海曙光 ➔ 順遊悠閒衝浪聖地<strong>松亭海水浴場咖啡街</strong> ➔ 午後前往影島最南端<strong>太宗台海岸懸崖公園</strong>搭乘<strong>Danubi 遊園列車</strong>賞海蝕奇岩，圓滿結束釜山之旅。" data-en="Morning visit to cliffside <strong>Haedong Yonggungsa Seaside Temple</strong> ➔ Relax along <strong>Songjeong Beach</strong> café street ➔ Afternoon ride on the <strong>Danubi Train</strong> around dramatic sea cliffs at <strong>Taejongdae Resort Park</strong>.">
+                            清晨朝聖建於海濱礁岩上的<strong>海東龍宮寺</strong>迎接東海曙光 ➔ 順遊悠閒衝浪聖地<strong>松亭海水浴場咖啡街</strong> ➔ 午後前往影島最南端<strong>太宗台海岸懸崖公園</strong>搭乘<strong>Danubi 遊園列車</strong>賞海蝕奇岩，圓滿結束釜山之旅。
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 5: Destination 1 - Haeundae Beach & Dongbaekseom -->
+            <div class="page-slide flex-col space-y-3" data-page="5">
+                <div class="harbor-header pb-2">
+                    <div class="flex justify-between items-center">
+                        <p class="text-[10px] font-mono uppercase tracking-widest text-[#d94e4e]" data-zh="Chapter 04 • 精選地標 [1/8]" data-en="Chapter 04 • Destination [1/8]">Chapter 04 • 精選地標 [1/8]</p>
+                        <span class="bg-[#1b6ca8]/15 text-[#10375c] text-[9px] font-mono px-2 py-0.5 rounded-full font-bold" data-zh="海雲台區 • HAEUNDAE-GU" data-en="HAEUNDAE-GU">海雲台區 • HAEUNDAE-GU</span>
+                    </div>
+                    <h2 class="text-xl font-bold font-editorial text-[#051624]" data-zh="Haeundae Beach & Dongbaekseom (海雲台與冬柏島)" data-en="Haeundae Beach & Dongbaekseom">Haeundae Beach & Dongbaekseom (海雲台與冬柏島)</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-[#10375c] leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#d5cbb8]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTuNVvTBgsA8ZzTIdcmehWyosCEKr1-SarWUz6lGmBknA&s=10"
+                             onerror="handleImgFallback(this, 'Haeundae Beach & Dongbaekseom')"
+                             alt="Haeundae Beach Golden Sand and Coastal Skyline Busan" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="綿延 1.5 公里新月形細白沙灘的<strong>海雲台海水浴場（Haeundae Beach）</strong>是韓國最具代表性的海濱度假勝地，背後摩天大樓群與湛藍東海交織出都會海灘奇景。西端緊鄰由陸連島演化而成的<strong>冬柏島（Dongbaekseom）</strong>，茂密黑松林與山茶花步道環繞全島，終點坐落著 2005 年舉辦亞太經合會的玻璃圓頂<strong>Nurimaru APEC 世峰樓</strong>。" data-en="Stretching 1.5 km in a crescent of golden sand, Haeundae Beach is South Korea's premier coastal resort backed by glittering skyscrapers. At its western tip lies wooded Dongbaekseom Island, circled by coastal pine trails leading to the glass-domed Nurimaru APEC House.">
+                        綿延 1.5 公里新月形細白沙灘的<strong>海雲台海水浴場（Haeundae Beach）</strong>是韓國最具代表性的海濱度假勝地，背後摩天大樓群與湛藍東海交織出都會海灘奇景。西端緊鄰由陸連島演化而成的<strong>冬柏島（Dongbaekseom）</strong>，茂密黑松林與山茶花步道環繞全島，終點坐落著 2005 年舉辦亞太經合會的玻璃圓頂<strong>Nurimaru APEC 世峰樓</strong>。
+                    </p>
+                    <div class="bg-[#f0e9dc] p-2.5 rounded-lg border border-[#d5cbb8] text-[11px]">
+                        <strong class="text-[#d94e4e]" data-zh="🌺 冬柏海岸散步路與人魚像遠眺：" data-en="🌺 Dongbaek Coastal Trail & Gwangan Bridge Vista:">🌺 冬柏海岸散步路與人魚像遠眺：</strong>
+                        <span data-zh="從海雲台威斯汀朝鮮飯店旁步入冬柏島木棧道，沿途可欣賞黃玉公主美人魚銅像，並從世峰樓戶外觀景台無死角遠眺廣安大橋；每年 11 月至隔年 4 月更能賞見釜山市花<strong>紅山茶花</strong>綻放！" data-en="Enter the boardwalk beside The Westin Josun Busan to spot the Hwangok Mermaid statue and unobstructed views of Gwangan Bridge from APEC House—framed by blooming red camellias from winter into spring.">
+                            從海雲台威斯汀朝鮮飯店旁步入冬柏島木棧道，沿途可欣賞黃玉公主美人魚銅像，並從世峰樓戶外觀景台無死角遠眺廣安大橋；每年 11 月至隔年 4 月更能賞見釜山市花<strong>紅山茶花</strong>綻放！
+                        </span>
+                    </div>
+                    <a href="https://maps.app.goo.gl/drZWzmKNAimJ5sa46" target="_blank" class="block text-center bg-[#10375c] hover:bg-[#174875] text-[#f6cf7f] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：海雲台海水浴場與冬柏島" data-en="Open Google Maps: Haeundae Beach & Dongbaekseom">開啟 Google Maps：海雲台海水浴場與冬柏島</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 6: Destination 2 - Haeundae Blue Line Park & Cheongsapo -->
+            <div class="page-slide flex-col space-y-3" data-page="6">
+                <div class="harbor-header pb-2">
+                    <div class="flex justify-between items-center">
+                        <p class="text-[10px] font-mono uppercase tracking-widest text-[#d94e4e]" data-zh="Chapter 04 • 精選地標 [2/8]" data-en="Chapter 04 • Destination [2/8]">Chapter 04 • 精選地標 [2/8]</p>
+                        <span class="bg-[#1b6ca8]/15 text-[#10375c] text-[9px] font-mono px-2 py-0.5 rounded-full font-bold" data-zh="尾浦–青沙浦–松亭 • BLUE LINE" data-en="MIPO – CHEONGSAPO">尾浦–青沙浦–松亭 • BLUE LINE</span>
+                    </div>
+                    <h2 class="text-xl font-bold font-editorial text-[#051624]" data-zh="Blue Line Park & Cheongsapo (天空膠囊與青沙浦)" data-en="Haeundae Blue Line Park & Cheongsapo">Blue Line Park & Cheongsapo (天空膠囊與青沙浦)</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-[#10375c] leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#d5cbb8]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSIQZeBi_Qebp4I418-egz6ijmWYXZjVNq81gMXQtqGKA&s"
+                             onerror="handleImgFallback(this, 'Haeundae Sky Capsule & Cheongsapo')"
+                             alt="Colorful Coastal Sky Capsule Train Overlooking Ocean in Busan" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="由廢棄東海南部線舊鐵道華麗轉身的<strong>海雲台藍線公園（Haeundae Blue Line Park）</strong>，是釜山近年人氣最高的海岸觀光體驗！紅、黃、綠、藍四色復古車廂的<strong>「天空膠囊列車（Sky Capsule）」</strong>沿著離地 7–10 公尺的空中高架軌道緩緩行駛 2 公里，從尾浦（Mipo）一路直抵純樸迷人的漁村<strong>青沙浦（Cheongsapo）</strong>。" data-en="Transformed from a historic coastal railway, Haeundae Blue Line Park features retro red, yellow, green, and blue Sky Capsules gliding 7–10 meters above the sea between Mipo and the picturesque fishing village of Cheongsapo.">
+                        由廢棄東海南部線舊鐵道華麗轉身的<strong>海雲台藍線公園（Haeundae Blue Line Park）</strong>，是釜山近年人氣最高的海岸觀光體驗！紅、黃、綠、藍四色復古車廂的<strong>「天空膠囊列車（Sky Capsule）」</strong>沿著離地 7–10 公尺的空中高架軌道緩緩行駛 2 公里，從尾浦（Mipo）一路直抵純樸迷人的漁村<strong>青沙浦（Cheongsapo）</strong>。
+                    </p>
+                    <div class="bg-[#f0e9dc] p-2.5 rounded-lg border border-[#d5cbb8] text-[11px]">
+                        <strong class="text-[#1b6ca8]" data-zh="🚃 黃金日落班次預約與「釜山版灌籃高手平交道」：" data-en="🚃 Sunset Ticket Tip & Oceanfront Railway Crossing:">🚃 黃金日落班次預約與「釜山版灌籃高手平交道」：</strong>
+                        <span data-zh="天空膠囊每車最多乘坐 4 人（獨立包廂不併車），日落前 1 小時場次極搶手，務必<strong>提前 2–3 週於官網預訂</strong>！抵達青沙浦站後，別忘了拍攝宛如《灌籃高手》場景的<strong>海景鐵道平交道</strong>、紅白雙子燈塔與透明地板的<strong>青沙浦踏石觀景台</strong>。" data-en="Private 4-seat Sky Capsules sell out fast—<strong>book 2–3 weeks ahead online</strong> for golden-hour slots! In Cheongsapo, capture the famous sea-view railway crossing, twin red-and-white lighthouses, and the glass-floored Daritdol Skywalk.">
+                            天空膠囊每車最多乘坐 4 人（獨立包廂不併車），日落前 1 小時場次極搶手，務必<strong>提前 2–3 週於官網預訂</strong>！抵達青沙浦站後，別忘了拍攝宛如《灌籃高手》場景的<strong>海景鐵道平交道</strong>、紅白雙子燈塔與透明地板的<strong>青沙浦踏石觀景台</strong>。
+                        </span>
+                    </div>
+                    <a href="https://maps.app.goo.gl/eK2SZiKc9nzPnV899" target="_blank" class="block text-center bg-[#10375c] hover:bg-[#174875] text-[#f6cf7f] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：海雲台藍線公園與青沙浦" data-en="Open Google Maps: Blue Line Park & Cheongsapo">開啟 Google Maps：海雲台藍線公園與青沙浦</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 7: Destination 3 - Gwangalli Beach & Gwangan Bridge -->
+            <div class="page-slide flex-col space-y-3" data-page="7">
+                <div class="harbor-header pb-2">
+                    <div class="flex justify-between items-center">
+                        <p class="text-[10px] font-mono uppercase tracking-widest text-[#d94e4e]" data-zh="Chapter 04 • 精選地標 [3/8]" data-en="Chapter 04 • Destination [3/8]">Chapter 04 • 精選地標 [3/8]</p>
+                        <span class="bg-[#1b6ca8]/15 text-[#10375c] text-[9px] font-mono px-2 py-0.5 rounded-full font-bold" data-zh="水營區 • GWANGALLI" data-en="SUYEONG-GU • GWANGALLI">水營區 • GWANGALLI</span>
+                    </div>
+                    <h2 class="text-xl font-bold font-editorial text-[#051624]" data-zh="Gwangalli Beach & Gwangan Bridge (廣安里與廣安大橋)" data-en="Gwangalli Beach & Gwangan Bridge">Gwangalli Beach & Gwangan Bridge (廣安里與廣安大橋)</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-[#10375c] leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#d5cbb8]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ01eQbuAEcS2whcOAta_uwaTd0lGjbMtlju-FAaBPtzw&s=10"
+                             onerror="handleImgFallback(this, 'Gwangalli Beach & Gwangan Bridge')"
+                             alt="Gwangalli Beach and Illuminated Gwangan Bridge at Night Busan" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="相較於海雲台的國際渡假風情，<strong>廣安里海水浴場（Gwangalli Beach）</strong>更受釜山年輕人與潮流咖啡迷喜愛！長達 1.4 公里的海灣正對著總長 7.4 公里的雙層海上懸索橋<strong>廣安大橋（Gwangandaegyo，又稱鑽石橋）</strong>，無論白天在沙灘玩立槳（SUP）或夜晚欣賞橋身超過十萬組 LED 變幻璀璨光影，皆浪漫至極。" data-en="Loved by locals and café-hoppers, Gwangalli Beach curves 1.4 km directly opposite the 7.4 km double-decker Gwangan Bridge (Diamond Bridge). By day, paddleboarders dot the bay; by night, over 100,000 LED lights turn the bridge into a dazzling light show.">
+                        相較於海雲台的國際渡假風情，<strong>廣安里海水浴場（Gwangalli Beach）</strong>更受釜山年輕人與潮流咖啡迷喜愛！長達 1.4 公里的海灣正對著總長 7.4 公里的雙層海上懸索橋<strong>廣安大橋（Gwangandaegyo，又稱鑽石橋）</strong>，無論白天在沙灘玩立槳（SUP）或夜晚欣賞橋身超過十萬組 LED 變幻璀璨光影，皆浪漫至極。
+                    </p>
+                    <div class="bg-[#f0e9dc] p-2.5 rounded-lg border border-[#d5cbb8] text-[11px]">
+                        <strong class="text-[#9a6d1f]" data-zh="✨ 週六無人機燈光秀與 Millak The Market：" data-en="✨ Saturday Drone Light Show & Millak The Market:">✨ 週六無人機燈光秀與 Millak The Market：</strong>
+                        <span data-zh="<strong>每週六晚間 20:00 與 22:00</strong>（冬季為 19:00 與 21:00），廣安里夜空會上演數百架「M 無人機燈光秀」，以廣安大橋為背景排演動態圖騰；海灘東側的複合式紅磚海景空間 <strong>Millak The Market</strong> 更是邊喝精釀啤酒邊賞橋景的絕佳去處。" data-en="Every <strong>Saturday night (8 PM & 10 PM; 7 PM & 9 PM in winter)</strong>, hundreds of synchronized drones perform above the bay against Gwangan Bridge. Head to waterfront brick complex <strong>Millak The Market</strong> for craft beer and panoramic seating.">
+                            <strong>每週六晚間 20:00 與 22:00</strong>（冬季為 19:00 與 21:00），廣安里夜空會上演數百架「M 無人機燈光秀」，以廣安大橋為背景排演動態圖騰；海灘東側的複合式紅磚海景空間 <strong>Millak The Market</strong> 更是邊喝精釀啤酒邊賞橋景的絕佳去處。
+                        </span>
+                    </div>
+                    <a href="https://maps.app.goo.gl/Y7pCwxxjTYXfM95b7" target="_blank" class="block text-center bg-[#10375c] hover:bg-[#174875] text-[#f6cf7f] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：廣安里海水浴場與廣安大橋" data-en="Open Google Maps: Gwangalli Beach & Gwangan Bridge">開啟 Google Maps：廣安里海水浴場與廣安大橋</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 8: Destination 4 - Gamcheon Culture Village -->
+            <div class="page-slide flex-col space-y-3" data-page="8">
+                <div class="harbor-header pb-2">
+                    <div class="flex justify-between items-center">
+                        <p class="text-[10px] font-mono uppercase tracking-widest text-[#d94e4e]" data-zh="Chapter 04 • 精選地標 [4/8]" data-en="Chapter 04 • Destination [4/8]">Chapter 04 • 精選地標 [4/8]</p>
+                        <span class="bg-[#d94e4e]/15 text-[#d94e4e] text-[9px] font-mono px-2 py-0.5 rounded-full font-bold" data-zh="沙下區山城 • GAMCHEON" data-en="SAHA-GU • GAMCHEON">沙下區山城 • GAMCHEON</span>
+                    </div>
+                    <h2 class="text-xl font-bold font-editorial text-[#051624]" data-zh="Gamcheon Culture Village (甘川洞文化村)" data-en="Gamcheon Culture Village">Gamcheon Culture Village (甘川洞文化村)</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-[#10375c] leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#d5cbb8]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcToknAlkp0EWvXGp0lXdkOREX74RTvVt6SsNkkMg9vMuw&s=10"
+                             onerror="handleImgFallback(this, 'Gamcheon Culture Village Busan')"
+                             alt="Colorful Hillside Houses of Gamcheon Culture Village Busan" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="被譽為「韓國的馬丘比丘」與「亞洲聖托里尼」的<strong>甘川洞文化村（Gamcheon Culture Village）</strong>，原為 1950 年代韓戰難民依山搭建的階梯式聚落，經藝術家與居民攜手進行「夢之釜山馬丘比丘」都市再生計畫後，粉藍、鵝黃、珊瑚紅的馬卡龍色小屋層層疊疊面向釜山港，壁畫與裝置藝術藏身每條小巷。" data-en="Dubbed 'Korea's Machu Picchu,' Gamcheon Culture Village began as a 1950s hillside refugee settlement before artists and residents transformed its terraced alleys into a vibrant mosaic of pastel houses, murals, and art installations overlooking Busan Harbor.">
+                        被譽為「韓國的馬丘比丘」與「亞洲聖托里尼」的<strong>甘川洞文化村（Gamcheon Culture Village）</strong>，原為 1950 年代韓戰難民依山搭建的階梯式聚落，經藝術家與居民攜手進行「夢之釜山馬丘比丘」都市再生計畫後，粉藍、鵝黃、珊瑚紅的馬卡龍色小屋層層疊疊面向釜山港，壁畫與裝置藝術藏身每條小巷。
+                    </p>
+                    <div class="bg-[#f0e9dc] p-2.5 rounded-lg border border-[#d5cbb8] text-[11px]">
+                        <strong class="text-[#d94e4e]" data-zh="🦊 小王子與沙漠狐狸機位＋社區公車小貼士：" data-en="🦊 Little Prince Photo Spot & Green Village Bus Tip:">🦊 小王子與沙漠狐狸機位＋社區公車小貼士：</strong>
+                        <span data-zh="建議於遊客中心購買蓋章地圖（₩2,000，集滿印章可兌換明信片），並於<strong>上午 09:30 前抵達</strong>，避開與「小王子與沙漠狐狸」雕像並肩俯瞰彩色屋頂的排隊人潮；從土城站（Toseong）6 號出口轉乘綠色社區公車 1-1、2 或 2-2 號僅需 8 分鐘即達村口。" data-en="Pick up a stamp map (₩2,000) at the entrance and <strong>arrive before 9:30 AM</strong> to photograph The Little Prince & Fox sculpture overlooking the rooftops without long queues. Take local green bus 1-1, 2, or 2-2 from Toseong Station Exit 6.">
+                            建議於遊客中心購買蓋章地圖（₩2,000，集滿印章可兌換明信片），並於<strong>上午 09:30 前抵達</strong>，避開與「小王子與沙漠狐狸」雕像並肩俯瞰彩色屋頂的排隊人潮；從土城站（Toseong）6 號出口轉乘綠色社區公車 1-1、2 或 2-2 號僅需 8 分鐘即達村口。
+                        </span>
+                    </div>
+                    <a href="https://maps.app.goo.gl/9E9ypW2YMUGNa6qa7" target="_blank" class="block text-center bg-[#10375c] hover:bg-[#174875] text-[#f6cf7f] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：甘川洞文化村導航" data-en="Open Google Maps: Gamcheon Culture Village">開啟 Google Maps：甘川洞文化村導航</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 9: Destination 5 - Haedong Yonggungsa Temple -->
+            <div class="page-slide flex-col space-y-3" data-page="9">
+                <div class="harbor-header pb-2">
+                    <div class="flex justify-between items-center">
+                        <p class="text-[10px] font-mono uppercase tracking-widest text-[#d94e4e]" data-zh="Chapter 04 • 精選地標 [5/8]" data-en="Chapter 04 • Destination [5/8]">Chapter 04 • 精選地標 [5/8]</p>
+                        <span class="bg-[#1b6ca8]/15 text-[#10375c] text-[9px] font-mono px-2 py-0.5 rounded-full font-bold" data-zh="機張郡海岸 • GIJANG-GUN" data-en="GIJANG-GUN COAST">機張郡海岸 • GIJANG-GUN</span>
+                    </div>
+                    <h2 class="text-xl font-bold font-editorial text-[#051624]" data-zh="Haedong Yonggungsa Temple (海東龍宮寺)" data-en="Haedong Yonggungsa Temple">Haedong Yonggungsa Temple (海東龍宮寺)</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-[#10375c] leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#d5cbb8]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBpYFvizvtPB463suUxhOuklap2CCInni39I3OMSFRbQ&s=10"
+                             onerror="handleImgFallback(this, 'Haedong Yonggungsa Seaside Temple')"
+                             alt="Haedong Yonggungsa Buddhist Temple Perched on Ocean Cliffs Busan" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="打破韓國寺廟多隱身深山慣例、罕見建於東海海岸懸崖礁岩之上的<strong>海東龍宮寺（Haedong Yonggungsa Temple）</strong>，始建於 1376 年高麗王朝時期。穿越十二生肖石像大道與 108 階長壽石階，飛簷彩繪的大雄寶殿、三層石塔與海水觀音大佛彷彿漂浮在拍岸白浪之上，被譽為韓國最美海濱古剎。" data-en="Unlike most Korean mountain temples, Haedong Yonggungsa was founded in 1376 directly atop jagged coastal cliffs facing the East Sea. Past twelve zodiac statues and 108 stone steps, ornate temple pavilions and a towering sea-gazing Avalokiteshvara statue rise above crashing waves.">
+                        打破韓國寺廟多隱身深山慣例、罕見建於東海海岸懸崖礁岩之上的<strong>海東龍宮寺（Haedong Yonggungsa Temple）</strong>，始建於 1376 年高麗王朝時期。穿越十二生肖石像大道與 108 階長壽石階，飛簷彩繪的大雄寶殿、三層石塔與海水觀音大佛彷彿漂浮在拍岸白浪之上，被譽為韓國最美海濱古剎。
+                    </p>
+                    <div class="bg-[#f0e9dc] p-2.5 rounded-lg border border-[#d5cbb8] text-[11px]">
+                        <strong class="text-[#1b6ca8]" data-zh="🌅 日出全景觀景台與四月櫻花隧道：" data-en="🌅 Sunrise Viewpoint & April Cherry Blossom Tunnel:">🌅 日出全景觀景台與四月櫻花隧道：</strong>
+                        <span data-zh="入寺過石橋前左轉小徑登上<strong>「日出岩觀景台」</strong>，可拍下整座寺廟建築群嵌在海岸峭壁上的明信片經典全景！每年 4 月初參道兩側櫻花盛開，5 月佛誕節前後更掛滿繽紛祈福燈籠。" data-en="Turn left before the stone bridge onto the <strong>Sunrise Rock viewpoint</strong> for the iconic panorama of the entire temple clinging to the sea cliffs. Early April brings cherry blossom tunnels, while May Buddha's Birthday drapes the temple in colorful lanterns.">
+                            入寺過石橋前左轉小徑登上<strong>「日出岩觀景台」</strong>，可拍下整座寺廟建築群嵌在海岸峭壁上的明信片經典全景！每年 4 月初參道兩側櫻花盛開，5 月佛誕節前後更掛滿繽紛祈福燈籠。
+                        </span>
+                    </div>
+                    <a href="https://maps.app.goo.gl/rKoBF5N6vyVYoFXFA" target="_blank" class="block text-center bg-[#10375c] hover:bg-[#174875] text-[#f6cf7f] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：海東龍宮寺導航" data-en="Open Google Maps: Haedong Yonggungsa Temple">開啟 Google Maps：海東龍宮寺導航</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 10: Destination 6 - Jagalchi Market & BIFF Square -->
+            <div class="page-slide flex-col space-y-3" data-page="10">
+                <div class="harbor-header pb-2">
+                    <div class="flex justify-between items-center">
+                        <p class="text-[10px] font-mono uppercase tracking-widest text-[#d94e4e]" data-zh="Chapter 04 • 精選地標 [6/8]" data-en="Chapter 04 • Destination [6/8]">Chapter 04 • 精選地標 [6/8]</p>
+                        <span class="bg-[#d94e4e]/15 text-[#d94e4e] text-[9px] font-mono px-2 py-0.5 rounded-full font-bold" data-zh="中區南浦洞 • NAMPO-DONG" data-en="JUNG-GU • NAMPO-DONG">中區南浦洞 • NAMPO-DONG</span>
+                    </div>
+                    <h2 class="text-xl font-bold font-editorial text-[#051624]" data-zh="Jagalchi Market & BIFF Square (札嘎其與BIFF廣場)" data-en="Jagalchi Market & BIFF Square">Jagalchi Market & BIFF Square (札嘎其與BIFF廣場)</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-[#10375c] leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#d5cbb8]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRV6uKU7AxGo_Y6Rk5USlGuPp7A9kcXanApAds2efDWfg&s=10"
+                             onerror="handleImgFallback(this, 'Jagalchi Seafood Market & BIFF Square')"
+                             alt="Bustling Korean Coastal Seafood Market and Street Food Busan" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="「來釜山沒到過札嘎其，就不算來過釜山！」韓國規模最大的水產市場<strong>札嘎其市場（Jagalchi Market）</strong>海鷗飛翔、漁船靠岸，一樓整齊排列數百攤現撈帝王蟹、比目魚、鮑魚、海鞘與盲鰻，二樓則提供即時生魚片與辣魚湯代客料理；過一條馬路即達釜山國際電影節發源地<strong>BIFF 廣場</strong>與百年老字號<strong>國際市場（Gukje Market）</strong>。" data-en="South Korea's largest seafood market, Jagalchi Market buzzes along the waterfront where diners select live king crab, flounder, abalone, and sea squirts downstairs to be prepared fresh upstairs—steps from BIFF Square's movie handprints and historic Gukje Market.">
+                        「來釜山沒到過札嘎其，就不算來過釜山！」韓國規模最大的水產市場<strong>札嘎其市場（Jagalchi Market）</strong>海鷗飛翔、漁船靠岸，一樓整齊排列數百攤現撈帝王蟹、比目魚、鮑魚、海鞘與盲鰻，二樓則提供即時生魚片與辣魚湯代客料理；過一條馬路即達釜山國際電影節發源地<strong>BIFF 廣場</strong>與百年老字號<strong>國際市場（Gukje Market）</strong>。
+                    </p>
+                    <div class="bg-[#f0e9dc] p-2.5 rounded-lg border border-[#d5cbb8] text-[11px]">
+                        <strong class="text-[#d94e4e]" data-zh="🥞 札嘎其頂樓免費觀景台與元祖堅果黑糖餅：" data-en="🥞 Jagalchi Rooftop Sky Park & Ssiat Hotteok:">🥞 札嘎其頂樓免費觀景台與元祖堅果黑糖餅：</strong>
+                        <span data-zh="大啖海鮮後別忘了搭電梯直上札嘎其市場 7 樓「Sky Park 空中花園」，免費 360 度俯瞰影島大橋與南港漁船進出；走進 BIFF 廣場則必排現煎外酥內軟、塞滿葵花籽與南瓜籽的<strong>元祖堅果黑糖餅（Ssiat Hotteok）</strong>！" data-en="Take the elevator to Jagalchi Market's 7th-floor Sky Park for free harbor panoramas of Yeongdo Bridge, then line up at BIFF Square for sizzling <strong>Ssiat Hotteok</strong> stuffed with brown sugar, sunflower, and pumpkin seeds.">
+                            大啖海鮮後別忘了搭電梯直上札嘎其市場 7 樓「Sky Park 空中花園」，免費 360 度俯瞰影島大橋與南港漁船進出；走進 BIFF 廣場則必排現煎外酥內軟、塞滿葵花籽與南瓜籽的<strong>元祖堅果黑糖餅（Ssiat Hotteok）</strong>！
+                        </span>
+                    </div>
+                    <a href="https://maps.app.goo.gl/y4zDQo4N81qGrFoU8" target="_blank" class="block text-center bg-[#10375c] hover:bg-[#174875] text-[#f6cf7f] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：札嘎其海鮮市場與BIFF廣場" data-en="Open Google Maps: Jagalchi Market & BIFF Square">開啟 Google Maps：札嘎其海鮮市場與BIFF廣場</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 11: Destination 7 - Taejongdae Resort Park -->
+            <div class="page-slide flex-col space-y-3" data-page="11">
+                <div class="harbor-header pb-2">
+                    <div class="flex justify-between items-center">
+                        <p class="text-[10px] font-mono uppercase tracking-widest text-[#d94e4e]" data-zh="Chapter 04 • 精選地標 [7/8]" data-en="Chapter 04 • Destination [7/8]">Chapter 04 • 精選地標 [7/8]</p>
+                        <span class="bg-[#1b6ca8]/15 text-[#10375c] text-[9px] font-mono px-2 py-0.5 rounded-full font-bold" data-zh="影島區南端 • YEONGDO" data-en="YEONGDO-GU">影島區南端 • YEONGDO</span>
+                    </div>
+                    <h2 class="text-xl font-bold font-editorial text-[#051624]" data-zh="Taejongdae Resort Park (太宗台海岸懸崖公園)" data-en="Taejongdae Resort Park">Taejongdae Resort Park (太宗台海岸懸崖公園)</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-[#10375c] leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#d5cbb8]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRTU3LicNFmn0ppFVJoIv7xmqDvtJnX6LpUjiFnx2oPXg&s=10"
+                             onerror="handleImgFallback(this, 'Taejongdae Sea Cliffs & Lighthouse')"
+                             alt="Dramatic Coastal Cliffs and Turquoise Ocean at Taejongdae Busan" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="位於影島最南端、入選「韓國觀光百選」的<strong>太宗台（Taejongdae）</strong>，相傳因新羅太宗武烈王射箭巡遊駐足讚嘆美景而得名。億萬年海浪拍擊雕刻出百公尺高的垂直花崗岩海蝕峭壁、神仙岩與望夫石，茂密黑松與山茶樹林間矗立著純白<strong>影島燈塔</strong>，天氣晴朗時更可遠眺 56 公里外的日本對馬島！" data-en="At the southern tip of Yeongdo Island, Taejongdae is celebrated for 100-meter granite sea cliffs carved by relentless waves, lush coastal pine and camellia forests, and the white Yeongdo Lighthouse—offering clear-day views across the strait toward Japan's Tsushima Island.">
+                        位於影島最南端、入選「韓國觀光百選」的<strong>太宗台（Taejongdae）</strong>，相傳因新羅太宗武烈王射箭巡遊駐足讚嘆美景而得名。億萬年海浪拍擊雕刻出百公尺高的垂直花崗岩海蝕峭壁、神仙岩與望夫石，茂密黑松與山茶樹林間矗立著純白<strong>影島燈塔</strong>，天氣晴朗時更可遠眺 56 公里外的日本對馬島！
+                    </p>
+                    <div class="bg-[#f0e9dc] p-2.5 rounded-lg border border-[#d5cbb8] text-[11px]">
+                        <strong class="text-[#1b6ca8]" data-zh="🚂 Danubi 遊園列車與太宗寺繡球花季：" data-en="🚂 Danubi Park Train & Summer Hydrangea Festival:">🚂 Danubi 遊園列車與太宗寺繡球花季：</strong>
+                        <span data-zh="園區環山步道全長逾 4 公里，建議購買可愛的<strong>「Danubi 遊園列車」</strong>車票（₩4,000，支援 Visit Busan Pass），可在「太宗台展望台」、「影島燈塔」與「太宗寺」隨上隨下；每年 6 月下旬至 7 月初<strong>太宗寺</strong>更會綻放上萬株五彩繡球花！" data-en="Ride the hop-on hop-off <strong>Danubi Train</strong> (₩4,000; included in Visit Busan Pass) along the 4 km coastal loop to stop at the Observatory, Yeongdo Lighthouse, and Taejongsa Temple—famous for its late-June to July hydrangea festival.">
+                            園區環山步道全長逾 4 公里，建議購買可愛的<strong>「Danubi 遊園列車」</strong>車票（₩4,000，支援 Visit Busan Pass），可在「太宗台展望台」、「影島燈塔」與「太宗寺」隨上隨下；每年 6 月下旬至 7 月初<strong>太宗寺</strong>更會綻放上萬株五彩繡球花！
+                        </span>
+                    </div>
+                    <a href="https://maps.app.goo.gl/N9YhcW2qPCVePmQo9" target="_blank" class="block text-center bg-[#10375c] hover:bg-[#174875] text-[#f6cf7f] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：太宗台海岸懸崖公園" data-en="Open Google Maps: Taejongdae Resort Park">開啟 Google Maps：太宗台海岸懸崖公園</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 12: Destination 8 - Shinsegae Centum City & SPA Land -->
+            <div class="page-slide flex-col space-y-3" data-page="12">
+                <div class="harbor-header pb-2">
+                    <div class="flex justify-between items-center">
+                        <p class="text-[10px] font-mono uppercase tracking-widest text-[#d94e4e]" data-zh="Chapter 04 • 精選地標 [8/8]" data-en="Chapter 04 • Destination [8/8]">Chapter 04 • 精選地標 [8/8]</p>
+                        <span class="bg-[#9a6d1f]/15 text-[#9a6d1f] text-[9px] font-mono px-2 py-0.5 rounded-full font-bold" data-zh="水營江畔 • CENTUM CITY" data-en="CENTUM CITY">水營江畔 • CENTUM CITY</span>
+                    </div>
+                    <h2 class="text-xl font-bold font-editorial text-[#051624]" data-zh="Shinsegae Centum City & SPA Land (新世界與汗蒸幕)" data-en="Shinsegae Centum City & SPA Land">Shinsegae Centum City & SPA Land (新世界與汗蒸幕)</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-[#10375c] leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#d5cbb8]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQpnDf24LIxeJBd9cI-JoyfEeipqgZuoh2RRJ7J7l5xzQ&s=10"
+                             onerror="handleImgFallback(this, 'Shinsegae Centum City & SPA Land')"
+                             alt="Luxury Korean Spa Bathhouse and Wellness Lounge Busan" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="榮獲金氏世界紀錄認證「全球最大百貨公司」的<strong>新世界百貨 Centum City（Shinsegae Centum City）</strong>，不僅雲集國際精品、韓國設計師潮牌、溜冰場與空中恐龍主題花園，一樓更隱藏著被譽為「韓國最奢華五星級汗蒸幕」的<strong>SPA Land Centum City</strong>，引進地下 1,000 公尺天然碳酸氫鈉與氯化鈉雙泉質溫泉。" data-en="Certified by Guinness World Records as the world's largest department store, Shinsegae Centum City houses luxury flagships, Korean designer labels, an ice rink, and <strong>SPA Land Centum City</strong>—a five-star jjimjilbang fed by two types of natural hot spring water.">
+                        榮獲金氏世界紀錄認證「全球最大百貨公司」的<strong>新世界百貨 Centum City（Shinsegae Centum City）</strong>，不僅雲集國際精品、韓國設計師潮牌、溜冰場與空中恐龍主題花園，一樓更隱藏著被譽為「韓國最奢華五星級汗蒸幕」的<strong>SPA Land Centum City</strong>，引進地下 1,000 公尺天然碳酸氫鈉與氯化鈉雙泉質溫泉。
+                    </p>
+                    <div class="bg-[#f0e9dc] p-2.5 rounded-lg border border-[#d5cbb8] text-[11px]">
+                        <strong class="text-[#9a6d1f]" data-zh="🧖 13 種主題汗蒸房、戶外足湯與甜米露（Sikhye）：" data-en="🧖 13 Themed Saunas, Outdoor Foot Bath & Sikhye:">🧖 13 種主題汗蒸房、戶外足湯與甜米露（Sikhye）：</strong>
+                        <span data-zh="SPA Land 單次入場可享 <strong>4 小時</strong>（持 Visit Busan Pass 可免費兌換入場！），體驗羅馬桑拿、芬蘭浴、金字塔蒸房、紅外線波浪房與戶外暖心足湯，最後在休息廳點一杯冰涼<strong>甜米露（Sikhye）＋烤麥飯石雞蛋</strong>，徹底消除山海健行疲勞。" data-en="Enjoy a <strong>4-hour session</strong> (free entry with Visit Busan Pass!) across 13 themed saunas—from Roman and Finnish baths to Pyramid rooms and an outdoor foot spa—topped off with iced <strong>Sikhye</strong> sweet rice punch and baked eggs.">
+                            SPA Land 單次入場可享 <strong>4 小時</strong>（持 Visit Busan Pass 可免費兌換入場！），體驗羅馬桑拿、芬蘭浴、金字塔蒸房、紅外線波浪房與戶外暖心足湯，最後在休息廳點一杯冰涼<strong>甜米露（Sikhye）＋烤麥飯石雞蛋</strong>，徹底消除山海健行疲勞。
+                        </span>
+                    </div>
+                    <a href="https://maps.app.goo.gl/mh4U4tE6zLdLZ8AU8" target="_blank" class="block text-center bg-[#10375c] hover:bg-[#174875] text-[#f6cf7f] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：新世界 Centum City 與 SPA Land" data-en="Open Google Maps: Shinsegae Centum City & SPA Land">開啟 Google Maps：新世界 Centum City 與 SPA Land</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 13: Busan Gastronomy & Café Culture -->
+            <div class="page-slide flex-col space-y-3" data-page="13">
+                <div class="harbor-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#d94e4e]" data-zh="Chapter 05 • 釜山在地美食與海景咖啡文化" data-en="Chapter 05 • Gastronomy & Coastal Café Culture">Chapter 05 • 釜山在地美食與海景咖啡文化</p>
+                    <h2 class="text-xl font-bold font-editorial text-[#051624]" data-zh="釜山在地美食與海景咖啡文化" data-en="Busan Gastronomy & Café Culture">釜山在地美食與海景咖啡文化</h2>
+                </div>
+
+                <div class="space-y-2 text-xs text-[#10375c] leading-relaxed overflow-y-auto max-h-[550px] pr-1">
+                    <!-- 1. Dwaeji Gukbap -->
+                    <div class="bg-[#fffefb] p-2.5 rounded-lg border border-[#dfd5c5] shadow-sm space-y-0.5">
+                        <h3 class="font-editorial font-bold text-[#d94e4e] text-sm" data-zh="🍲 釜山靈魂美食：豬肉湯飯 (Dwaeji Gukbap)" data-en="🍲 Busan Soul Food: Dwaeji Gukbap (Pork Rice Soup)">🍲 釜山靈魂美食：豬肉湯飯 (Dwaeji Gukbap)</h3>
+                        <p class="text-[11px]" data-zh="源於韓戰時期的暖心國民料理！大骨慢火熬出乳白鮮甜湯頭，豪邁鋪滿軟嫩五花肉與豬頸肉片。道地吃法是依序加入<strong>蝦醬（Saeujeot）提鮮、辣韭菜（Jeongguji）與韓式辣醬</strong>，西面豬肉湯飯一條街與海雲台老店皆 24 小時飄香。" data-en="Born during the Korean War, milky pork-bone broth loaded with tender pork slices is seasoned tableside with <strong>salted shrimp (saeujeot), spicy chives, and chili paste</strong>—best enjoyed along Seomyeon's Dwaeji Gukbap Alley.">
+                            源於韓戰時期的暖心國民料理！大骨慢火熬出乳白鮮甜湯頭，豪邁鋪滿軟嫩五花肉與豬頸肉片。道地吃法是依序加入<strong>蝦醬（Saeujeot）提鮮、辣韭菜（Jeongguji）與韓式辣醬</strong>，西面豬肉湯飯一條街與海雲台老店皆 24 小時飄香。
+                        </p>
+                    </div>
+
+                    <!-- 2. Milmyeon & Eomuk & Ssiat Hotteok -->
+                    <div class="bg-[#fffefb] p-2.5 rounded-lg border border-[#dfd5c5] shadow-sm space-y-0.5">
+                        <h3 class="font-editorial font-bold text-[#10375c] text-sm" data-zh="🍜 釜山小麥冷麵 (Milmyeon)、古來思魚板與堅果黑糖餅" data-en="🍜 Busan Milmyeon, Eomuk Fish Cakes & Ssiat Hotteok">🍜 釜山小麥冷麵 (Milmyeon)、古來思魚板與堅果黑糖餅</h3>
+                        <p class="text-[11px]" data-zh="<strong>小麥冷麵（Milmyeon）</strong>以 Q 彈小麥麵條搭配碎冰牛骨藥膳高湯或甜辣拌醬，清爽開胃；魚肉含量高達 70% 以上的<strong>釜山魚板（Eomuk，如三進魚板、古來思魚板）</strong>與 BIFF 廣場<strong>堅果黑糖餅（Ssiat Hotteok）</strong>則是街頭必吃雙絕。" data-en="<strong>Milmyeon</strong> pairs chewy wheat noodles with icy beef-and-herb broth; <strong>Busan Eomuk</strong> (Samjin & Goraesa fish cakes) and crispy seed-filled <strong>Ssiat Hotteok</strong> are unmissable street icons.">
+                            <strong>小麥冷麵（Milmyeon）</strong>以 Q 彈小麥麵條搭配碎冰牛骨藥膳高湯或甜辣拌醬，清爽開胃；魚肉含量高達 70% 以上的<strong>釜山魚板（Eomuk，如三進魚板、古來思魚板）</strong>與 BIFF 廣場<strong>堅果黑糖餅（Ssiat Hotteok）</strong>則是街頭必吃雙絕。
+                        </p>
+                    </div>
+
+                    <!-- 3. Grilled Eel & Raw Fish at Jagalchi / Cheongsapo -->
+                    <div class="bg-[#fffefb] p-2.5 rounded-lg border border-[#dfd5c5] shadow-sm space-y-0.5">
+                        <h3 class="font-editorial font-bold text-[#1b6ca8] text-sm" data-zh="🔥 青沙浦炭烤海鰻、盲鰻與札嘎其活海鮮" data-en="🔥 Cheongsapo Grilled Eel & Jagalchi Sashimi">🔥 青沙浦炭烤海鰻、盲鰻與札嘎其活海鮮</h3>
+                        <p class="text-[11px]" data-zh="傍晚在青沙浦海風中品嚐現殺<strong>炭烤海鰻（Jangeo-gui）</strong>與扇貝，海鰻烤至金黃微焦後用紫蘇葉包裹蒜片與辣醬入口；南浦洞富平罐頭市場與札嘎其周邊則以彈牙爽脆的<strong>辣炒盲鰻（Kkomjangeo）</strong>與綜合生魚片聞名。" data-en="Savor charcoal-grilled sea eel (Jangeo-gui) and scallops by the waves in Cheongsapo wrapped in perilla leaves, or try spicy stir-fried hagfish (Kkomjangeo) and fresh sashimi near Jagalchi.">
+                            傍晚在青沙浦海風中品嚐現殺<strong>炭烤海鰻（Jangeo-gui）</strong>與扇貝，海鰻烤至金黃微焦後用紫蘇葉包裹蒜片與辣醬入口；南浦洞富平罐頭市場與札嘎其周邊則以彈牙爽脆的<strong>辣炒盲鰻（Kkomjangeo）</strong>與綜合生魚片聞名。
+                        </p>
+                    </div>
+
+                    <!-- 4. Busan Specialty Coastal Cafés -->
+                    <div class="bg-[#f0e9dc] p-2.5 rounded-lg border border-[#d5cbb8] space-y-1">
+                        <h3 class="font-editorial font-bold text-[#051624] text-sm" data-zh="☕ 釜山精品海景咖啡文化：田浦咖啡街與機張／青沙浦烘焙坊" data-en="☕ Busan Specialty Café Culture: Jeonpo & Gijang Ocean Roasteries">☕ 釜山精品海景咖啡文化：田浦咖啡街與機張／青沙浦烘焙坊</h3>
+                        <p class="text-[11px]" data-zh="韓國世界咖啡師冠軍雲集的咖啡之都！市中心由五金街蛻變的<strong>西面田浦咖啡街（Jeonpo Café Street）</strong>充滿文青手沖與可頌甜點店；海岸線則以<strong>青沙浦（H.US Coffee / Diart）</strong>、<strong>機張（Waveon Coffee / Coralani）</strong>及<strong>影島（Momos Coffee 總店 / P.ARK）</strong>的 270 度無邊際海景咖啡廳最為驚豔。" data-en="Home to world barista champions, Busan shines from indie roasteries along <strong>Jeonpo Café Street</strong> to 270° oceanfront architectural cafés in <strong>Cheongsapo</strong>, <strong>Gijang (Waveon / Coralani)</strong>, and <strong>Yeongdo (Momos Coffee Flagship / P.ARK)</strong>.">
+                            韓國世界咖啡師冠軍雲集的咖啡之都！市中心由五金街蛻變的<strong>西面田浦咖啡街（Jeonpo Café Street）</strong>充滿文青手沖與可頌甜點店；海岸線則以<strong>青沙浦（H.US Coffee / Diart）</strong>、<strong>機張（Waveon Coffee / Coralani）</strong>及<strong>影島（Momos Coffee總店 / P.ARK）</strong>的 270 度無邊際海景咖啡廳最為驚豔。
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 14: Personal Travel Notes & Packing Checklist -->
+            <div class="page-slide flex-col space-y-3" data-page="14">
+                <div class="harbor-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#d94e4e]" data-zh="Chapter 06 • 旅人隨身筆記與行前清單" data-en="Chapter 06 • Travel Notes & Checklist">Chapter 06 • 旅人隨身筆記與行前清單</p>
+                    <h2 class="text-xl font-bold font-editorial text-[#051624]" data-zh="旅人隨身筆記與行前準備清單" data-en="Personal Travel Notes & Packing Checklist">旅人隨身筆記與行前準備清單</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-[#10375c] leading-relaxed overflow-y-auto max-h-[550px] pr-1">
+                    <!-- Interactive Pre-Departure Checklist -->
+                    <div class="bg-[#fffefb] p-3 rounded-xl border border-[#dfd5c5] shadow-sm space-y-2">
+                        <div class="flex justify-between items-center border-b border-[#f0e9dc] pb-1.5">
+                            <h3 class="font-editorial font-bold text-[#10375c] text-sm" data-zh="✅ 釜山行前必備檢核清單" data-en="✅ Busan Pre-Departure & Packing Checklist">✅ 釜山行前必備檢核清單</h3>
+                            <span id="checklist-counter" class="text-[10px] font-mono bg-[#f0e9dc] text-[#d94e4e] px-2 py-0.5 rounded font-bold border border-[#d5cbb8]">0 / 6</span>
+                        </div>
+                        <div class="space-y-1.5 text-[11px]" id="checklist-items">
+                            <!-- Populated by JS with localStorage persistence -->
+                        </div>
+                    </div>
+
+                    <!-- Personal Travel Notes Scratchpad (localStorage) -->
+                    <div class="bg-[#fffefb] p-3 rounded-xl border-2 border-[#d49b38]/85 shadow-sm space-y-2">
+                        <label for="busan-notes" class="font-editorial font-bold text-[#10375c] text-sm flex justify-between items-center">
+                            <span data-zh="✒️ 旅人隨身筆記本 (自動本機保存)" data-en="✒️ Personal Travel Memo Scratchpad">✒️ 旅人隨身筆記本 (自動本機保存)</span>
+                            <span id="note-saved-badge" class="text-[10px] font-mono text-[#1b6ca8] hidden" data-zh="✓ 已儲存" data-en="✓ Saved">✓ 已儲存</span>
+                        </label>
+                        <textarea id="busan-notes" rows="5"
+                            class="w-full p-2.5 rounded-lg border border-[#d5cbb8] bg-[#fbf9f5] text-xs text-[#10375c] focus:ring-2 focus:ring-[#d49b38] focus:outline-none resize-none"
+                            placeholder="記錄海雲台天空膠囊預約場次、Visit Busan Pass 兌換景點（SPA Land / BUSAN X the SKY / 松島海上纜車）、想吃的豬肉湯飯與伴手禮清單（古來思魚板、海雲台沙灘餅乾、Olive Young）..."></textarea>
+                        <div class="flex space-x-2">
+                            <button onclick="saveNotes()" class="flex-1 bg-[#10375c] hover:bg-[#174875] text-[#f6cf7f] text-xs py-2 rounded-lg font-mono uppercase tracking-wider transition shadow-sm" data-zh="儲存筆記" data-en="Save Notes">
+                                儲存筆記
+                            </button>
+                            <button onclick="clearNotes()" class="bg-[#eae1d2] hover:bg-[#ded3c0] text-[#051624] text-xs px-3.5 py-2 rounded-lg font-mono transition" data-zh="清除筆記" data-en="Clear">
+                                清除筆記
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#f0e9dc] p-2.5 rounded-lg border border-[#d5cbb8] text-[11px] text-[#10375c] text-center">
+                        <span data-zh="祝您擁有一趟浪漫難忘的釜山山海之旅！즐거운 부산 여행 되세요!" data-en="Wishing you an unforgettable Busan coastal journey! 즐거운 부산 여행 되세요!">
+                            祝您擁有一趟浪漫難忘的釜山山海之旅！즐거운 부산 여행 되세요!
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Bottom Navigation Bar -->
+        <div class="bg-[#eae1d2] border-t border-[#d5cbb8] px-4 py-2.5 flex justify-between items-center z-20">
+            <button onclick="prevPage()" id="prev-btn" class="bg-[#fffefb] hover:bg-[#fbf9f5] text-[#10375c] px-3.5 py-2 rounded-lg text-xs font-mono font-bold shadow-sm border border-[#d5cbb8] disabled:opacity-40 transition-all" data-zh="← 上一頁" data-en="← Prev">
+                ← 上一頁
+            </button>
+            <div class="flex flex-col items-center">
+                <span class="text-xs font-mono font-bold text-[#10375c]" id="page-indicator">1 / 14</span>
+                <div class="w-24 h-1.5 bg-[#d5cbb8] rounded-full overflow-hidden mt-1">
+                    <div id="progress-bar" class="h-full bg-[#d94e4e] transition-all duration-300" style="width: 7.14%;"></div>
+                </div>
+            </div>
+            <button onclick="nextPage()" id="next-btn" class="bg-[#10375c] hover:bg-[#174875] text-[#f6cf7f] border border-[#d49b38]/90 px-3.5 py-2 rounded-lg text-xs font-mono font-bold shadow-sm transition-all" data-zh="下一頁 →" data-en="Next →">
+                下一頁 →
+            </button>
+        </div>
+
+        <!-- Floating Status Toast -->
+        <div id="toast-msg" class="hidden absolute bottom-16 left-1/2 transform -translate-x-1/2 bg-[#051624]/95 text-[#f6cf7f] border border-[#d49b38] text-[11px] font-mono px-3.5 py-1.5 rounded-full shadow-lg z-40 whitespace-nowrap"></div>
+
+    </div>
+
+    <!-- JavaScript for Interactive Pages, 12-Month Weather Selector, TOC, Checklist, LocalStorage Notes & Persistent Bilingual Toggle -->
+    <script>
+        let currentPage = 1;
+        const totalPages = 14;
+        let currentLang = 'zh';
+        let selectedMonthIndex = 3; // Default to April (Cherry Blossoms at Oncheoncheon & Dalmaji Hill)
+
+        const tocData = [
+            { page: 1, zh: "封面 • 韓國釜山：海港山城與藍色海岸線", en: "Cover • Busan Coastal & Cultural Discovery" },
+            { page: 2, zh: "01. 釜山城市概況與地理位置", en: "01. City Overview & Geography" },
+            { page: 3, zh: "02. 釜山四季氣候與穿搭指南 (1–12月)", en: "02. 12-Month Weather & Packing Guide" },
+            { page: 4, zh: "03. 釜山四日經典山海行程總覽", en: "03. 4-Day Classic Busan Itinerary" },
+            { page: 5, zh: "04. 地標 [1/8] 海雲台海水浴場與冬柏島", en: "04. [1/8] Haeundae Beach & Dongbaekseom" },
+            { page: 6, zh: "05. 地標 [2/8] 海雲台藍線公園與青沙浦", en: "05. [2/8] Blue Line Park & Cheongsapo" },
+            { page: 7, zh: "06. 地標 [3/8] 廣安里海水浴場與廣安大橋", en: "06. [3/8] Gwangalli Beach & Gwangan Bridge" },
+            { page: 8, zh: "07. 地標 [4/8] 甘川洞文化村", en: "07. [4/8] Gamcheon Culture Village" },
+            { page: 9, zh: "08. 地標 [5/8] 海東龍宮寺", en: "08. [5/8] Haedong Yonggungsa Temple" },
+            { page: 10, zh: "09. 地標 [6/8] 札嘎其海鮮市場與BIFF廣場", en: "09. [6/8] Jagalchi Market & BIFF Square" },
+            { page: 11, zh: "10. 地標 [7/8] 太宗台海岸懸崖公園", en: "10. [7/8] Taejongdae Resort Park" },
+            { page: 12, zh: "11. 地標 [8/8] 新世界 Centum City 與 SPA Land", en: "11. [8/8] Shinsegae Centum City & SPA Land" },
+            { page: 13, zh: "12. 釜山在地美食與海景咖啡文化", en: "12. Busan Gastronomy & Café Culture" },
+            { page: 14, zh: "13. 旅人隨身筆記與行前準備清單", en: "13. Travel Notes & Packing Checklist" }
+        ];
+
+        const monthlyWeatherData = [
+            {
+                mZh: "1月", mEn: "Jan", temp: "-1°C ~ 8°C", weatherTag: "❄️ Crisp & Sunny / 東海日出與山茶花",
+                icon: "🌺",
+                highlightZh: "韓國少數冬季晴朗少雪的溫暖港都，冬柏島紅山茶花盛開，也是享受 SPA Land 溫泉汗蒸幕與熱騰騰豬肉湯飯的最佳季節。",
+                highlightEn: "Sunny, dry winter skies with red camellias blooming on Dongbaekseom—ideal for SPA Land hot springs and steaming Dwaeji Gukbap.",
+                clothZh: "防風羽絨外套、發熱衣、毛帽、圍巾與防滑步行鞋（海邊風大體感較低）。",
+                clothEn: "Windproof down jacket, thermal base layer, beanie, scarf, and grip walking shoes for coastal breezes."
+            },
+            {
+                mZh: "2月", mEn: "Feb", temp: "1°C ~ 10°C", weatherTag: "🌤️ Crisp Sea Breeze / 海岸晴空",
+                icon: "🌊",
+                highlightZh: "白晝逐漸變長，海雲台天空膠囊與青沙浦能見度極高，淡季遊客較少、海岸咖啡廳拍照最悠閒。",
+                highlightEn: "Crisp air and crystal-clear ocean horizons make Sky Capsule rides and oceanfront cafés peaceful and uncrowded.",
+                clothZh: "保暖防風大衣或厚夾克、針織毛衣、圍巾與好走運動鞋。",
+                clothEn: "Warm wind-resistant coat, knit sweater, scarf, and comfortable walking sneakers."
+            },
+            {
+                mZh: "3月", mEn: "Mar", temp: "5°C ~ 14°C", weatherTag: "🌼 Early Spring Blossoms / 梅花與迎春花",
+                icon: "🌱",
+                highlightZh: "三月下旬起金黃迎春花與粉白早櫻陸續綻放，白晝氣溫回升至十度以上，適合甘川洞山城漫步。",
+                highlightEn: "Golden forsythia and early blossoms appear in late March as daytime highs climb—great for hillside walks in Gamcheon.",
+                clothZh: "防風風衣或薄羽絨背心搭配長袖衛衣、長褲與舒適步行鞋。",
+                clothEn: "Windbreaker or light puffer vest layered over long sleeves, trousers, and cushioned walking shoes."
+            },
+            {
+                mZh: "4月", mEn: "Apr", temp: "10°C ~ 19°C", weatherTag: "🌸 Cherry Blossom Peak / 溫泉川與迎月路櫻花",
+                icon: "🌸",
+                highlightZh: "釜山最浪漫花季！3月底至4月上旬<strong>溫泉川市民公園、海雲台迎月路（Dalmaji Hill）與海東龍宮寺</strong>櫻花隧道盛開，氣候溫和晴朗。",
+                highlightEn: "Busan's premier spring spectacle: cherry blossoms blanket <strong>Oncheoncheon Stream, Dalmaji Hill, and Haedong Yonggungsa</strong> in early April.",
+                clothZh: "薄長袖或襯衫搭配防風針織開襟衫／風衣（早晚海風微涼）、太陽眼鏡。",
+                clothEn: "Light long-sleeve shirts with a cardigan or windbreaker for breezy evenings, plus sunglasses."
+            },
+            {
+                mZh: "5月", mEn: "May", temp: "14°C ~ 23°C", weatherTag: "☀️ Sunny & Dry / 沙灘節與最佳出遊月",
+                icon: "🏖️",
+                highlightZh: "全年最乾爽宜人的黃金旅遊月！海雲台沙雕節（Sand Festival）登場，藍天碧海最適合搭乘海岸列車與太宗台健行。",
+                highlightEn: "Arguably Busan's best weather month: warm sunshine, low rainfall, and the annual Haeundae Sand Festival.",
+                clothZh: "短袖上衣搭配薄防風外套、透氣長褲或長裙、遮陽帽與防曬乳。",
+                clothEn: "Short-sleeve tops with a light windbreaker, breathable pants/skirt, sun hat, and sunscreen."
+            },
+            {
+                mZh: "6月", mEn: "Jun", temp: "18°C ~ 25°C", weatherTag: "💠 Hydrangea Bloom / 太宗寺繡球花季",
+                icon: "💐",
+                highlightZh: "海雲台與廣安里海水浴場陸續開放戲水，6月下旬影島<strong>太宗寺（Taejongsa）五彩繡球花</strong>盛開，下旬偶有梅雨陣雨。",
+                highlightEn: "Beaches open for summer fun while <strong>Taejongsa Temple's hydrangeas</strong> burst into color in late June; pack a compact umbrella.",
+                clothZh: "透氣棉麻夏裝、輕薄防曬開襟衫、輕便折疊傘與防滑涼鞋／運動鞋。",
+                clothEn: "Breathable summer clothes, light UV cardigan, compact umbrella, and non-slip walking shoes."
+            },
+            {
+                mZh: "7月", mEn: "Jul", temp: "22°C ~ 28°C", weatherTag: "🌊 Summer Beach & Monsoon / 盛夏戲水",
+                icon: "🏄",
+                highlightZh: "盛夏海灘派對與松亭衝浪旺季！7月中上旬受梅雨鋒面影響降雨較多，7月下旬起轉為艷陽高照的南國海濱風情。",
+                highlightEn: "Peak beach and Songjeong surfing season; early-to-mid July sees summer rain showers before bright sunny days return.",
+                clothZh: "輕薄透氣夏裝、泳衣與海灘巾、晴雨兩用折疊傘、太陽眼鏡與高係數防曬。",
+                clothEn: "Lightweight summer wear, swimwear, UV/rain umbrella, sunglasses, and high-SPF sunscreen."
+            },
+            {
+                mZh: "8月", mEn: "Aug", temp: "24°C ~ 31°C", weatherTag: "☀️ Peak Summer Ocean / 釜山海洋節",
+                icon: "🌴",
+                highlightZh: "一年中最熱情奔放的盛夏月份！釜山海洋節（Busan Sea Festival）於各大海灘熱鬧舉行，夜晚廣安里吹海風小酌最愜意。",
+                highlightEn: "Busan's warmest month filled with Busan Sea Festival concerts, paddleboarding, and breezy evening drinks along Gwangalli.",
+                clothZh: "吸濕排汗短袖短褲、薄長袖防曬衫（百貨冷氣強）、太陽眼鏡與遮陽帽。",
+                clothEn: "Moisture-wicking summer outfits, light layer for strong indoor A/C, sunglasses, and sun hat."
+            },
+            {
+                mZh: "9月", mEn: "Sep", temp: "19°C ~ 26°C", weatherTag: "🌤️ Breezy Late Summer / 秋初海風",
+                icon: "⛵",
+                highlightZh: "酷暑退去、海風清爽舒適，9月中旬起秋高氣爽，適合海岸咖啡巡禮與甘川洞深度拍照（偶需留意秋颱動態）。",
+                highlightEn: "Summer humidity fades into crisp sea breezes—wonderful for coastal café hopping and photography.",
+                clothZh: "短袖或薄長袖上衣搭配輕薄襯衫外套、舒適步行鞋與隨身折疊傘。",
+                clothEn: "Short or light long sleeves with a breezy overshirt, comfortable walking shoes, and a compact umbrella."
+            },
+            {
+                mZh: "10月", mEn: "Oct", temp: "14°C ~ 22°C", weatherTag: "🎬 BIFF Film Festival / 釜山國際影展",
+                icon: "🎥",
+                highlightZh: "全年文化氛圍最巔峰！亞洲最大<strong>釜山國際電影節（BIFF）</strong>於電影殿堂與海雲台盛大登場，氣候乾爽晴朗、日夜微涼。",
+                highlightEn: "Asia's premier <strong>Busan International Film Festival (BIFF)</strong> lights up Centum City & Haeundae under crisp, sunny autumn skies.",
+                clothZh: "長袖上衣、針織毛衣或西裝／風衣外套（晚間海邊看露天電影需保暖）。",
+                clothEn: "Long-sleeve tops, knit sweater or trench jacket (bring an extra layer for evening outdoor screenings)."
+            },
+            {
+                mZh: "11月", mEn: "Nov", temp: "8°C ~ 16°C", weatherTag: "🍁 Autumn Foliage & Fireworks / 釜山煙火節",
+                icon: "🎆",
+                highlightZh: "梵魚寺與金井山楓葉轉紅，11月初廣安里通常舉辦震撼全韓的<strong>釜山煙火節（Busan Fireworks Festival）</strong>！",
+                highlightEn: "Autumn foliage peaks at Beomeosa Temple alongside the spectacular <strong>Busan Fireworks Festival</strong> over Gwangan Bridge.",
+                clothZh: "防風保暖大衣或輕羽絨外套、毛衣、圍巾與好走防滑步行鞋。",
+                clothEn: "Windproof warm coat or light down jacket, sweater, scarf, and sturdy walking shoes."
+            },
+            {
+                mZh: "12月", mEn: "Dec", temp: "1°C ~ 10°C", weatherTag: "🎄 Haeundae Light Festival / 海雲台燈光慶典",
+                icon: "✨",
+                highlightZh: "海雲台沙灘與龜南路化為夢幻銀河燈海「海雲台燈光慶典」，南浦洞聖誕樹文化節同步點亮冬夜港灣。",
+                highlightEn: "The Haeundae Light Festival transforms the beach and Gunam-ro into a glowing winter wonderland alongside Nampo-dong's Christmas lights.",
+                clothZh: "防風羽絨大衣、發熱內搭、毛衣、圍巾手套與保暖步行靴。",
+                clothEn: "Windproof winter puffer coat, thermal layers, sweater, scarf, gloves, and warm walking boots."
+            }
+        ];
+
+        const defaultChecklist = [
+            { id: "bus1", zh: "護照（效期 6 個月以上）＋韓國電子旅行許可 K-ETA / 入境卡確認", en: "Passport (6+ months validity) & Korea entry / K-ETA status verified" },
+            { id: "bus2", zh: "WOWPASS 或 T-money 交通卡＋韓國高速上網 eSIM / SIM 卡", en: "WOWPASS or T-money transit card + South Korea high-speed eSIM / SIM" },
+            { id: "bus3", zh: "手機下載 Naver Map 或 KakaoMap（支援中文/英文步行與公車導航）", en: "Download Naver Map or KakaoMap (essential for walking & bus routes in Korea)" },
+            { id: "bus4", zh: "提前預訂海雲台藍線公園天空膠囊（日落時段）與 Visit Busan Pass", en: "Pre-book Blue Line Park Sky Capsule (sunset slot) & Visit Busan Pass" },
+            { id: "bus5", zh: "韓國雙圓孔轉接頭（220V，Type C / F）＋隨身行動電源", en: "Korea 220V two-round-pin plug adapter (Type C/F) + portable power bank" },
+            { id: "bus6", zh: "海邊防風外套＋甘川洞／太宗台好走緩震防滑運動鞋", en: "Coastal windbreaker jacket + cushioned, non-slip shoes for Gamcheon & Taejongdae" }
+        ];
+
+        function handleImgFallback(imgEl, label) {
+            imgEl.onerror = null;
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="0 0 800 420">
+                <defs>
+                    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#10375c"/>
+                        <stop offset="55%" stop-color="#1b6ca8"/>
+                        <stop offset="100%" stop-color="#d94e4e"/>
+                    </linearGradient>
+                </defs>
+                <rect width="800" height="420" fill="url(#g)"/>
+                <rect x="24" y="24" width="752" height="372" rx="16" fill="none" stroke="#d49b38" stroke-width="2" stroke-opacity="0.85"/>
+                <text x="400" y="195" fill="#f6cf7f" font-family="Georgia, serif" font-size="25" font-weight="bold" text-anchor="middle">${label}</text>
+                <text x="400" y="232" fill="#fbf9f5" font-family="monospace" font-size="14" text-anchor="middle">BUSAN HARBOR & CAMELLIA COASTAL EDITION</text>
+            </svg>`;
+            imgEl.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+        }
+
+        function renderToc() {
+            const tocList = document.getElementById('toc-list');
+            if (!tocList) return;
+            tocList.innerHTML = tocData.map(item => `
+                <button onclick="goToPage(${item.page}); toggleToc();"
+                        class="text-left px-3 py-1.5 rounded-lg transition flex justify-between items-center ${item.page === currentPage ? 'bg-[#10375c] text-[#f6cf7f] font-bold border border-[#d49b38]' : 'bg-[#fffefb] hover:bg-[#f0e9dc] text-[#10375c] border border-[#d5cbb8]'}">
+                    <span>${currentLang === 'zh' ? item.zh : item.en}</span>
+                    <span class="font-mono text-[10px] opacity-80">P.${item.page}</span>
+                </button>
+            `).join('');
+        }
+
+        function renderMonthSelector() {
+            const selector = document.getElementById('month-selector');
+            if (!selector) return;
+            selector.innerHTML = monthlyWeatherData.map((m, idx) => `
+                <button onclick="selectMonth(${idx})"
+                        class="py-1.5 px-1 rounded-lg font-mono text-[11px] transition border ${idx === selectedMonthIndex ? 'bg-[#d94e4e] text-white border-[#d49b38] font-bold shadow-sm' : 'bg-[#fffefb] hover:bg-[#f0e9dc] text-[#10375c] border-[#d5cbb8]'}">
+                    ${currentLang === 'zh' ? m.mZh : m.mEn}
+                </button>
+            `).join('');
+            renderMonthDetail();
+        }
+
+        function renderMonthDetail() {
+            const card = document.getElementById('month-detail-card');
+            if (!card) return;
+            const m = monthlyWeatherData[selectedMonthIndex];
+            card.innerHTML = `
+                <div class="flex justify-between items-center border-b border-[#d5cbb8] pb-2">
+                    <div class="flex items-center space-x-2">
+                        <span class="text-2xl">${m.icon}</span>
+                        <div>
+                            <h3 class="font-editorial font-bold text-base text-[#051624]">${currentLang === 'zh' ? m.mZh + ' 氣候與盛事' : m.mEn + ' Climate & Events'}</h3>
+                            <span class="text-[10px] font-mono text-[#d94e4e]">${m.weatherTag}</span>
+                        </div>
+                    </div>
+                    <div class="bg-[#f0e9dc] px-2.5 py-1 rounded-lg border border-[#d5cbb8] font-mono font-bold text-[#10375c] text-xs">
+                        ${m.temp}
+                    </div>
+                </div>
+                <div class="space-y-1.5">
+                    <div>
+                        <strong class="text-[#051624] font-editorial block text-[11px]">${currentLang === 'zh' ? '✨ 季節亮點：' : '✨ Seasonal Highlights:'}</strong>
+                        <p class="text-[#274c6b] text-[11px]">${currentLang === 'zh' ? m.highlightZh : m.highlightEn}</p>
+                    </div>
+                    <div>
+                        <strong class="text-[#051624] font-editorial block text-[11px]">${currentLang === 'zh' ? '🧥 穿搭與行李建議：' : '🧥 Clothing & Packing Advice:'}</strong>
+                        <p class="text-[#274c6b] text-[11px]">${currentLang === 'zh' ? m.clothZh : m.clothEn}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectMonth(idx) {
+            selectedMonthIndex = idx;
+            renderMonthSelector();
+        }
+
+        function renderChecklist() {
+            const container = document.getElementById('checklist-items');
+            const counter = document.getElementById('checklist-counter');
+            if (!container) return;
+
+            let savedState = {};
+            try {
+                savedState = JSON.parse(localStorage.getItem('busan_checklist_state') || '{}');
+            } catch (e) {}
+
+            let checkedCount = 0;
+            container.innerHTML = defaultChecklist.map(item => {
+                const isChecked = !!savedState[item.id];
+                if (isChecked) checkedCount++;
+                return `
+                    <label class="flex items-start space-x-2 p-1.5 rounded-lg hover:bg-[#f0e9dc]/80 cursor-pointer transition">
+                        <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleCheckItem('${item.id}')"
+                               class="mt-0.5 rounded text-[#d94e4e] focus:ring-[#d49b38]">
+                        <span class="${isChecked ? 'line-through text-[#6b7d8e]' : 'text-[#10375c]'}">
+                            ${currentLang === 'zh' ? item.zh : item.en}
+                        </span>
+                    </label>
+                `;
+            }).join('');
+
+            if (counter) {
+                counter.textContent = `${checkedCount} / ${defaultChecklist.length}`;
+            }
+        }
+
+        function toggleCheckItem(id) {
+            let savedState = {};
+            try {
+                savedState = JSON.parse(localStorage.getItem('busan_checklist_state') || '{}');
+                savedState[id] = !savedState[id];
+                localStorage.setItem('busan_checklist_state', JSON.stringify(savedState));
+            } catch (e) {}
+            renderChecklist();
+        }
+
+        function updateDisplay() {
+            const slides = document.querySelectorAll('.page-slide');
+            slides.forEach(slide => {
+                const pageNum = parseInt(slide.getAttribute('data-page'), 10);
+                if (pageNum === currentPage) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+
+            const pageLabel = `${currentPage} / ${totalPages}`;
+            const indicator = document.getElementById('page-indicator');
+            if (indicator) indicator.textContent = pageLabel;
+            const topIndicator = document.getElementById('top-page-indicator');
+            if (topIndicator) topIndicator.textContent = pageLabel;
+
+            const pct = `${(currentPage / totalPages) * 100}%`;
+            const progressBar = document.getElementById('progress-bar');
+            if (progressBar) progressBar.style.width = pct;
+            const topProgressBar = document.getElementById('top-progress-bar');
+            if (topProgressBar) topProgressBar.style.width = pct;
+
+            const prevBtn = document.getElementById('prev-btn');
+            if (prevBtn) {
+                prevBtn.disabled = (currentPage === 1);
+                prevBtn.textContent = (currentLang === 'zh') ? '← 上一頁' : '← Prev';
+            }
+
+            const nextBtn = document.getElementById('next-btn');
+            if (nextBtn) {
+                if (currentPage === totalPages) {
+                    nextBtn.textContent = (currentLang === 'zh') ? '回封面 ↺' : 'Cover ↺';
+                } else {
+                    nextBtn.textContent = (currentLang === 'zh') ? '下一頁 →' : 'Next →';
+                }
+            }
+
+            const bookArea = document.getElementById('book-content-area');
+            if (bookArea) {
+                bookArea.scrollTop = 0;
+            }
+
+            renderToc();
+        }
+
+        function nextPage() {
+            if (currentPage < totalPages) {
+                currentPage++;
+            } else {
+                currentPage = 1;
+            }
+            updateDisplay();
+        }
+
+        function prevPage() {
+            if (currentPage > 1) {
+                currentPage--;
+                updateDisplay();
+            }
+        }
+
+        function goToPage(page) {
+            if (page >= 1 && page <= totalPages) {
+                currentPage = page;
+                updateDisplay();
+            }
+        }
+
+        function toggleToc() {
+            const drawer = document.getElementById('toc-drawer');
+            if (!drawer) return;
+            if (drawer.classList.contains('hidden')) {
+                renderToc();
+                drawer.classList.remove('hidden');
+                drawer.classList.add('flex');
+            } else {
+                drawer.classList.add('hidden');
+                drawer.classList.remove('flex');
+            }
+        }
+
+        function applyLanguageUI(showNotification) {
+            const htmlRoot = document.getElementById('html-root');
+            if (htmlRoot) htmlRoot.setAttribute('lang', currentLang === 'zh' ? 'zh-TW' : 'en');
+
+            const translatable = document.querySelectorAll('[data-zh][data-en]');
+            translatable.forEach(el => {
+                el.innerHTML = el.getAttribute(`data-${currentLang}`);
+            });
+
+            const notesEl = document.getElementById('busan-notes');
+            if (notesEl) {
+                notesEl.placeholder = (currentLang === 'zh')
+                    ? '記錄海雲台天空膠囊預約場次、Visit Busan Pass 兌換景點（SPA Land / BUSAN X the SKY / 松島海上纜車）、想吃的豬肉湯飯與伴手禮清單（古來思魚板、海雲台沙灘餅乾、Olive Young）...'
+                    : 'Jot down Sky Capsule booking time, Visit Busan Pass attractions (SPA Land, BUSAN X the SKY, Songdo Cable Car), Dwaeji Gukbap spots, or souvenirs...';
+            }
+
+            renderMonthSelector();
+            renderChecklist();
+            updateDisplay();
+
+            if (showNotification) {
+                showToast(currentLang === 'zh' ? '已切換為繁體中文介面' : 'Switched to English');
+            }
+        }
+
+        function toggleLanguage() {
+            currentLang = (currentLang === 'zh') ? 'en' : 'zh';
+            try {
+                localStorage.setItem('busan_preferred_lang', currentLang);
+            } catch (e) {}
+            applyLanguageUI(true);
+        }
+
+        let isBookmarked = false;
+        function toggleBookmark() {
+            const icon = document.getElementById('bookmark-icon');
+            if (!icon) return;
+            isBookmarked = !isBookmarked;
+            if (isBookmarked) {
+                icon.setAttribute('fill', '#d49b38');
+                icon.setAttribute('stroke', '#d49b38');
+                showToast(currentLang === 'zh' ? `已加入第 ${currentPage} 頁書籤` : `Bookmarked Page ${currentPage}`);
+            } else {
+                icon.setAttribute('fill', 'none');
+                icon.setAttribute('stroke', 'currentColor');
+                showToast(currentLang === 'zh' ? '已移除書籤' : 'Bookmark removed');
+            }
+        }
+
+        function saveNotes() {
+            const notesEl = document.getElementById('busan-notes');
+            if (!notesEl) return;
+            try {
+                localStorage.setItem('busan_journey_notes', notesEl.value);
+                const badge = document.getElementById('note-saved-badge');
+                if (badge) {
+                    badge.classList.remove('hidden');
+                    setTimeout(() => badge.classList.add('hidden'), 2000);
+                }
+                showToast(currentLang === 'zh' ? '旅遊筆記已儲存！' : 'Travel notes saved!');
+            } catch (e) {
+                showToast(currentLang === 'zh' ? '無法存取本機儲存空間' : 'Storage unavailable');
+            }
+        }
+
+        function clearNotes() {
+            const notesEl = document.getElementById('busan-notes');
+            if (!notesEl) return;
+            notesEl.value = '';
+            try {
+                localStorage.removeItem('busan_journey_notes');
+            } catch (e) {}
+            showToast(currentLang === 'zh' ? '筆記已清除' : 'Notes cleared');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast-msg');
+            if (!toast) return;
+            toast.textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2200);
+        }
+
+        window.onload = function() {
+            try {
+                const savedLang = localStorage.getItem('busan_preferred_lang');
+                if (savedLang === 'en' || savedLang === 'zh') {
+                    currentLang = savedLang;
+                }
+                const savedNotes = localStorage.getItem('busan_journey_notes');
+                const notesEl = document.getElementById('busan-notes');
+                if (savedNotes && notesEl) {
+                    notesEl.value = savedNotes;
+                }
+            } catch (e) {}
+            applyLanguageUI(false);
+        };
+
+        // Keyboard Arrow Navigation Support
+        document.addEventListener('keydown', e => {
+            const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
+            if (activeTag === 'textarea' || activeTag === 'input') return;
+            if (e.key === 'ArrowRight') nextPage();
+            if (e.key === 'ArrowLeft') prevPage();
+        });
+
+        // Touch Swipe Navigation Support
+        let touchStartX = 0;
+        let touchEndX = 0;
+        const bookArea = document.getElementById('book-content-area');
+        if (bookArea) {
+            bookArea.addEventListener('touchstart', e => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+
+            bookArea.addEventListener('touchend', e => {
+                touchEndX = e.changedTouches[0].screenX;
+                const diff = touchEndX - touchStartX;
+                if (diff < -55) nextPage();
+                if (diff > 55) prevPage();
+            }, { passive: true });
+        }
+    </script>
+</body>
+</html>
