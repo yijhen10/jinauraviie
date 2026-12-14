@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="zh-TW" id="html-root">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>義大利西西里島深度之旅電子書報 | Sicily Mediterranean & Baroque Discovery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
+            background: radial-gradient(circle at top, #123456 0%, #0a1f36 55%, #061322 100%);
+            color: #16324f;
+            touch-action: pan-y;
+        }
+
+        .font-editorial {
+            font-family: 'Cormorant Garamond', 'Noto Serif TC', serif;
+        }
+
+        /* Warm Sicilian Limestone & Almond Cream Parchment (#fcf9f2 -> #f5efe2 -> #ebe1ce) */
+        .sand-paper-bg {
+            background: linear-gradient(180deg, #fcf9f2 0%, #f5efe2 52%, #ebe1ce 100%);
+        }
+
+        .sicily-header {
+            border-bottom: 3px double #d49b38;
+            border-top: 1px solid #c84b31;
+        }
+
+        .drop-cap::first-letter {
+            font-size: 3.1rem;
+            float: left;
+            line-height: 0.82;
+            padding-right: 0.5rem;
+            padding-top: 0.2rem;
+            font-family: 'Cormorant Garamond', 'Noto Serif TC', serif;
+            font-weight: 700;
+            color: #c84b31;
+        }
+
+        .page-slide {
+            display: none;
+            animation: fadeIn 0.35s ease-in-out forwards;
+        }
+        .page-slide.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #ebe1ce;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1f5f8b;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body class="flex justify-center items-center min-h-screen py-0 sm:py-3 px-0 sm:px-4">
+
+    <!-- Vertical E-Book Frame (Mobile-First 430px Max Width) -->
+    <div class="w-full max-w-[430px] h-[100dvh] sm:h-[92vh] sm:max-h-[880px] sand-paper-bg shadow-2xl sm:rounded-2xl overflow-hidden border-0 sm:border sm:border-[#d6cab4] flex flex-col justify-between relative select-none">
+
+        <!-- Persistent Top Navigation / Tyrrhenian Navy & Sicilian Citrus Gold Bar -->
+        <div class="bg-[#16324f] text-[#fcf9f2] px-3 py-2.5 text-xs flex justify-between items-center tracking-wider font-mono z-20 shadow-md border-b border-[#d49b38]/90">
+            <div class="flex items-center space-x-1.5 min-w-0">
+                <button onclick="toggleToc()" class="bg-[#c84b31] hover:bg-[#d6573c] text-white px-2 py-1 rounded text-[11px] flex items-center space-x-1 border border-[#d49b38]/75 transition shrink-0" title="Table of Contents / 目錄">
+                    <span class="font-bold leading-none">☰</span>
+                    <span data-zh="目錄" data-en="TOC">目錄</span>
+                </button>
+                <span class="text-[11px] font-editorial font-bold text-[#f6cf7f] truncate" data-zh="義大利西西里深度之旅" data-en="SICILY EDITION">義大利西西里深度之旅</span>
+            </div>
+            <div class="flex items-center space-x-1.5 shrink-0">
+                <span class="bg-[#1f5f8b] text-[#fcf9f2] px-1.5 py-0.5 rounded text-[10px] font-bold border border-[#d49b38]/60" id="top-page-indicator">1 / 14</span>
+                <!-- Persistent Bilingual Toggle Button -->
+                <button onclick="toggleLanguage()" id="lang-btn" class="bg-[#d49b38] hover:bg-[#e2aa47] text-[#061322] px-2 py-1 rounded text-[10px] font-mono transition font-bold shadow-sm" title="Switch Language / 切換語言">
+                    EN / 繁中
+                </button>
+                <button onclick="toggleBookmark()" id="bookmark-btn" class="text-[#f6cf7f] hover:text-white transition-colors p-0.5" title="加入書籤 / Bookmark" aria-label="Bookmark">
+                    <svg id="bookmark-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Top Animated Progress Bar -->
+        <div class="w-full h-1 bg-[#dfd5c3] z-20">
+            <div id="top-progress-bar" class="h-full bg-[#c84b31] transition-all duration-300" style="width: 7.14%;"></div>
+        </div>
+
+        <!-- Slide-Out Table of Contents Drawer -->
+        <div id="toc-drawer" class="hidden absolute inset-x-0 top-[48px] bottom-[56px] bg-[#fcf9f2]/98 backdrop-blur-md z-30 flex-col justify-between p-4 overflow-y-auto border-b border-[#d6cab4]">
+            <div class="space-y-2.5">
+                <div class="flex justify-between items-center border-b-2 border-[#d49b38] pb-2">
+                    <h3 class="font-editorial font-bold text-lg text-[#16324f]" data-zh="📖 西西里島電子書報目錄" data-en="📖 Sicily Edition Contents">📖 西西里島電子書報目錄</h3>
+                    <button onclick="toggleToc()" class="text-[#16324f] hover:text-black font-mono text-xs px-2.5 py-1 bg-[#ebe1ce] rounded border border-[#d6cab4]">✕</button>
+                </div>
+                <div class="grid grid-cols-1 gap-1.5 text-xs" id="toc-list">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </div>
+            <div class="pt-3 text-center text-[10px] font-mono text-[#1f5f8b]">
+                Sicily Mediterranean & Baroque Digital Edition • 14 Standalone Pages
+            </div>
+        </div>
+
+        <!-- Main Scrollable Content Container (14 Standalone Pages) -->
+        <div class="flex-1 overflow-y-auto px-5 py-4 space-y-4 relative" id="book-content-area">
+
+            <!-- PAGE 1: Editorial Cover -->
+            <div class="page-slide active flex-col justify-between h-full space-y-3" data-page="1">
+                <div class="text-center space-y-1 pt-0.5">
+                    <span class="bg-[#c84b31] text-white border border-[#d49b38] text-[10px] px-3 py-0.5 font-mono tracking-widest rounded-full uppercase" data-zh="6-DAY GRAND ISLAND EDITION • BILINGUAL GUIDE" data-en="6-DAY GRAND ISLAND EDITION • BILINGUAL GUIDE">6-DAY GRAND ISLAND EDITION • BILINGUAL GUIDE</span>
+                    <h1 class="text-3xl font-bold font-editorial tracking-tight text-[#061322] leading-tight">
+                        <span class="text-[#16324f] tracking-widest text-2xl block">SICILIA</span>
+                        <span class="text-xl text-[#c84b31] block mt-0.5" data-zh="義大利西西里：地中海陽光與千年古城" data-en="Mediterranean, Volcano & Baroque Discovery">義大利西西里：地中海陽光與千年古城</span>
+                    </h1>
+                    <p class="text-[11px] font-editorial italic text-[#1f5f8b]" data-zh="A Mediterranean, Volcano & Baroque Discovery Guide" data-en="陶爾米納古劇場、埃特納火山、阿格里真托神殿谷與諾托巴洛克山城">A Mediterranean, Volcano & Baroque Discovery Guide</p>
+                </div>
+
+                <div class="relative rounded-xl overflow-hidden shadow-lg border border-[#d6cab4] group">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSc-y-AA4oITY0VW7bQVwol796MAlJOFn39AyTg8BK_HA&s=10"
+                         onerror="handleImgFallback(this, 'Taormina & Mount Etna, Sicily')"
+                         alt="Taormina Coastline and Mount Etna in Sicily Italy" class="w-full h-40 object-cover transform group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#061322]/92 via-[#061322]/45 to-transparent p-3 text-white">
+                        <p class="text-[10px] font-mono text-[#f6cf7f] uppercase tracking-wider" data-zh="TRINACRIA • MEDITERRANEAN HEARTLAND" data-en="TRINACRIA • MEDITERRANEAN HEARTLAND">TRINACRIA • MEDITERRANEAN HEARTLAND</p>
+                        <p class="text-xs font-medium" data-zh="陶爾米納、埃特納火山、巴勒莫、神殿之谷、錫拉庫薩與切法盧" data-en="Taormina, Mount Etna, Palermo, Valley of the Temples, Siracusa & Cefalù">陶爾米納、埃特納火山、巴勒莫、神殿之谷、錫拉庫薩與切法盧</p>
+                    </div>
+                </div>
+
+                <!-- Featured Highlights Strip -->
+                <div class="grid grid-cols-3 gap-1.5 text-center font-mono text-[10px]">
+                    <div class="bg-[#16324f] text-[#f6cf7f] py-1.5 px-1 rounded-lg border border-[#d49b38]/60">
+                        <span class="block text-xs">🌋</span>
+                        <span data-zh="埃特納活火山" data-en="Mount Etna">埃特納活火山</span>
+                    </div>
+                    <div class="bg-[#1f5f8b] text-white py-1.5 px-1 rounded-lg border border-[#d49b38]/60">
+                        <span class="block text-xs">🏛️</span>
+                        <span data-zh="希臘神殿與劇院" data-en="Greek Temples">希臘神殿與劇院</span>
+                    </div>
+                    <div class="bg-[#c84b31] text-white py-1.5 px-1 rounded-lg border border-[#d49b38]/60">
+                        <span class="block text-xs">🍋</span>
+                        <span data-zh="卡諾里與開心果" data-en="Cannoli & Citrus">卡諾里與開心果</span>
+                    </div>
+                </div>
+
+                <div class="bg-[#f1eadc] p-3 rounded-xl border border-[#d6cab4] text-xs text-[#16324f] leading-relaxed shadow-sm">
+                    <p class="drop-cap" data-zh="歡迎翻閱《義大利西西里：地中海陽光與千年古城》。歌德曾讚嘆：「如果不去西西里，就像沒有到過義大利；在西西里，才能找到義大利的美麗之源。」這座地中海最大島嶼融合古希臘、羅馬、阿拉伯與諾曼王朝輝煌文明，擁有歐洲最高活火山埃特納、湛藍愛奧尼亞海灣與香甜柑橘開心果美食。本手冊完整收錄環島交通秘訣、十二個月氣候穿搭、六日經典路線與八大世界遺產勝地。" data-en="Welcome to Sicily: Mediterranean, Volcano & Baroque Discovery. As Goethe famously wrote, 'To have seen Italy without having seen Sicily is not to have seen Italy at all, for Sicily is the clue to everything.' Explore 14 standalone pages covering Greek temples, Mount Etna, Baroque hill towns, monthly weather guides, and authentic Sicilian cuisine.">
+                        歡迎翻閱《義大利西西里：地中海陽光與千年古城》。歌德曾讚嘆：「如果不去西西里，就像沒有到過義大利；在西西里，才能找到義大利的美麗之源。」這座地中海最大島嶼融合古希臘、羅馬、阿拉伯與諾曼王朝輝煌文明，擁有歐洲最高活火山埃特納、湛藍愛奧尼亞海灣與香甜柑橘開心果美食。本手冊完整收錄環島交通秘訣、十二個月氣候穿搭、六日經典路線與八大世界遺產勝地。
+                    </p>
+                </div>
+
+                <div class="pt-0.5 text-center">
+                    <button onclick="goToPage(2)" class="w-full bg-[#16324f] hover:bg-[#1e4368] text-[#f6cf7f] border border-[#d49b38] text-xs py-2.5 rounded-lg font-mono uppercase tracking-widest shadow-md transition-all active:scale-95" data-zh="Start Reading / 開始翻閱 ➔" data-en="Start Reading / 開始翻閱 ➔">
+                        Start Reading / 開始翻閱 ➔
+                    </button>
+                </div>
+            </div>
+
+            <!-- PAGE 2: Island Overview & Geographical Location -->
+            <div class="page-slide flex-col space-y-3" data-page="2">
+                <div class="sicily-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#c84b31]" data-zh="Chapter 01 • 島嶼概況與地理位置" data-en="Chapter 01 • Island Overview & Geography">Chapter 01 • 島嶼概況與地理位置</p>
+                    <h2 class="text-xl font-bold font-editorial text-[#061322]" data-zh="西西里島概況與三海交匯地理" data-en="Island Overview & Geographical Location">西西里島概況與三海交匯地理</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-[#16324f] leading-relaxed overflow-y-auto max-h-[550px] pr-1">
+                    <!-- Quick Fact Grid -->
+                    <div class="grid grid-cols-2 gap-2 bg-[#f1eadc] p-2.5 rounded-lg border border-[#d6cab4] font-mono text-[11px]">
+                        <div>
+                            <span class="text-[#c84b31] block text-[9px]" data-zh="地位與首府 / STATUS & CAPITAL" data-en="STATUS & CAPITAL">地位與首府 / STATUS & CAPITAL</span>
+                            <strong class="text-[#16324f]" data-zh="地中海最大島 • 首府巴勒莫" data-en="Largest Med Island • Palermo">地中海最大島 • 首府巴勒莫</strong>
+                        </div>
+                        <div>
+                            <span class="text-[#c84b31] block text-[9px]" data-zh="象徵與遺產 / EMBLEM & UNESCO" data-en="EMBLEM & UNESCO">象徵與遺產 / EMBLEM & UNESCO</span>
+                            <strong class="text-[#061322]" data-zh="三曲腿圖 (Trinacria) • 7 處世遺" data-en="Trinacria Emblem • 7 UNESCO Sites">三曲腿圖 (Trinacria) • 7 處世遺</strong>
+                        </div>
+                        <div>
+                            <span class="text-[#c84b31] block text-[9px]" data-zh="貨幣與電壓 / CURRENCY & POWER" data-en="CURRENCY & POWER">貨幣與電壓 / CURRENCY & POWER</span>
+                            <strong class="text-[#061322]" data-zh="歐元 EUR (€) • 230V 雙圓/三圓孔" data-en="EUR (€) • 230V Type C/F/L">歐元 EUR (€) • 230V 雙圓/三圓孔</strong>
+                        </div>
+                        <div>
+                            <span class="text-[#c84b31] block text-[9px]" data-zh="三海環抱 / SURROUNDING SEAS" data-en="SURROUNDING SEAS">三海環抱 / SURROUNDING SEAS</span>
+                            <strong class="text-[#061322]" data-zh="第勒尼安海、愛奧尼亞海、地中海" data-en="Tyrrhenian, Ionian & Med Seas">第勒尼安海、愛奧尼亞海、地中海</strong>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#fffefb] p-3 rounded-lg border border-[#dfd5c5] space-y-1.5 shadow-sm">
+                        <h3 class="font-editorial font-bold text-[#16324f] text-sm" data-zh="🧭 義大利靴尖前的三角明珠：文明十字路口" data-en="🧭 Triangular Jewel at Italy's Toe: Crossroads of Civilizations">🧭 義大利靴尖前的三角明珠：文明十字路口</h3>
+                        <p data-zh="西西里島（Sicilia）呈獨特三角形，古希臘人稱之為<strong>「Trinacria（三角之地）」</strong>，東北隔著僅 3 公里寬的<strong>墨西拿海峽（Strait of Messina）</strong>與義大利本土卡拉布里亞相望，西南距離北非突尼西亞僅約 145 公里。得天獨厚的戰略位置使腓尼基、古希臘、古羅馬、拜占庭、阿拉伯、諾曼與西班牙王朝相繼在此留下無與倫比的建築與藝術瑰寶。" data-en="Shaped like a triangle—known in antiquity as <strong>Trinacria</strong>—Sicily sits just 3 km across the <strong>Strait of Messina</strong> from mainland Italy and 145 km from Tunisia. Phoenicians, Greeks, Romans, Byzantines, Arabs, Normans, and Spaniards all left extraordinary architectural and culinary legacies across the island.">
+                            西西里島（Sicilia）呈獨特三角形，古希臘人稱之為<strong>「Trinacria（三角之地）」</strong>，東北隔著僅 3 公里寬的<strong>墨西拿海峽（Strait of Messina）</strong>與義大利本土卡拉布里亞相望，西南距離北非突尼西亞僅約 145 公里。得天獨厚的戰略位置使腓尼基、古希臘、古羅馬、拜占庭、阿拉伯、諾曼與西班牙王朝相繼在此留下無與倫比的建築與藝術瑰寶。
+                        </p>
+                    </div>
+
+                    <div class="bg-[#fffefb] p-3 rounded-lg border border-[#dfd5c5] space-y-1.5 shadow-sm">
+                        <h3 class="font-editorial font-bold text-[#c84b31] text-sm" data-zh="✈️ 雙機場進出門戶與城際交通規劃" data-en="✈️ Dual Airport Gateways & Island Transit">✈️ 雙機場進出門戶與城際交通規劃</h3>
+                        <p data-zh="規劃環島最推薦<strong>「不同點進出」</strong>：西岸<strong>巴勒莫機場（PMO）</strong>適合探索西北岸、切法盧與神殿之谷；東岸<strong>卡塔尼亞機場（CTA）</strong>則是前往陶爾米納、埃特納火山、錫拉庫薩與諾托的最佳基地。城際移動可結合 <strong>Trenitalia 國鐵</strong>、<strong>Interbus／SAIS 城際巴士</strong>或自駕（注意古城 ZTL 限行區）。" data-en="For an effortless loop, fly open-jaw between <strong>Palermo (PMO)</strong> in the northwest and <strong>Catania (CTA)</strong> on the east coast. Connect major towns via <strong>Trenitalia</strong> coastal trains, <strong>Interbus / SAIS</strong> coaches, or rental car (watch for historic-center <strong>ZTL</strong> traffic zones).">
+                            規劃環島最推薦<strong>「不同點進出」</strong>：西岸<strong>巴勒莫機場（PMO）</strong>適合探索西北岸、切法盧與神殿之谷；東岸<strong>卡塔尼亞機場（CTA）</strong>則是前往陶爾米納、埃特納火山、錫拉庫薩與諾托的最佳基地。城際移動可結合 <strong>Trenitalia 國鐵</strong>、<strong>Interbus／SAIS 城際巴士</strong>或自駕（注意古城 ZTL 限行區）。
+                        </p>
+                    </div>
+
+                    <div class="bg-[#f1eadc] p-3 rounded-lg border border-[#d6cab4] space-y-1">
+                        <h3 class="font-editorial font-bold text-[#1f5f8b] text-sm" data-zh="🚶 ZTL 交通限行區與石板山城步行提醒" data-en="🚶 Historic ZTL Zones & Cobblestone Alley Tips">🚶 ZTL 交通限行區與石板山城步行提醒</h3>
+                        <p data-zh="巴勒莫、卡塔尼亞、陶爾米納與奧提伽古城中心均設有 <strong>ZTL（Zona a Traffico Limitato）電子攝影限行區</strong>，非住戶車輛誤入將被自動開罰；自駕旅客務必事先請飯店登記車牌或停放於城牆外公共停車場。" data-en="Historic centers in Palermo, Catania, Taormina, and Ortigia enforce camera-monitored <strong>ZTL restricted traffic zones</strong>. If driving, park outside city gates or have your hotel register your license plate in advance.">
+                            巴勒莫、卡塔尼亞、陶爾米納與奧提伽古城中心均設有 <strong>ZTL（Zona a Traffico Limitato）電子攝影限行區</strong>，非住戶車輛誤入將被自動開罰；自駕旅客務必事先請飯店登記車牌或停放於城牆外公共停車場。
+                        </p>
+                    </div>
+
+                    <a href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSc-y-AA4oITY0VW7bQVwol796MAlJOFn39AyTg8BK_HA&s=10" target="_blank" class="block text-center bg-[#16324f] hover:bg-[#1e4368] text-[#f6cf7f] py-2 rounded-lg font-mono text-[11px] transition shadow-sm">
+                        🗺️ <span data-zh="在 Google Maps 查看西西里島全島地圖" data-en="View Sicily Island Overview on Google Maps">在 Google Maps 查看西西里島全島地圖</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 3: Interactive 12-Month Weather & Packing Guide -->
+            <div class="page-slide flex-col space-y-3" data-page="3">
+                <div class="sicily-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#c84b31]" data-zh="Chapter 02 • 四季氣候與穿搭指南" data-en="Chapter 02 • 12-Month Weather & Packing">Chapter 02 • 四季氣候與穿搭指南</p>
+                    <h2 class="text-xl font-bold font-editorial text-[#061322]" data-zh="西西里四季氣候與穿搭指南 (1–12月)" data-en="Interactive 12-Month Weather & Packing">西西里四季氣候與穿搭指南 (1–12月)</h2>
+                </div>
+
+                <p class="text-[11px] text-[#1f5f8b]" data-zh="點擊下方月份按鈕（1月–12月），查看西西里沿海與山城氣溫、地中海日照降雨、季節盛事（2月杏花祭、5月諾托花毯節、9月葡萄採收）與穿搭建議：" data-en="Select any month (Jan–Dec) to view Sicily's coastal & mountain temperatures, almond blossoms, Noto Infiorata flower festival, grape harvest & packing advice:">
+                    點擊下方月份按鈕（1月–12月），查看西西里沿海與山城氣溫、地中海日照降雨、季節盛事（2月杏花祭、5月諾托花毯節、9月葡萄採收）與穿搭建議：
+                </p>
+
+                <!-- 12-Month Interactive Grid -->
+                <div class="grid grid-cols-4 gap-1.5" id="month-selector">
+                    <!-- Populated by JS -->
+                </div>
+
+                <!-- Dynamic Month Detail Card -->
+                <div id="month-detail-card" class="bg-[#fffefb] p-3.5 rounded-xl border-2 border-[#d49b38]/85 shadow-sm space-y-2 text-xs text-[#16324f]">
+                    <!-- Populated by JS -->
+                </div>
+
+                <div class="bg-[#f1eadc] p-2.5 rounded-lg border border-[#d6cab4] text-[11px] text-[#16324f] space-y-1">
+                    <strong class="text-[#c84b31] block font-editorial" data-zh="🌋 海岸暖陽 vs 埃特納高山溫差＋石板路鞋履法則" data-en="🌋 Coastal Sun vs. Mount Etna Chill & Cobblestone Shoe Rule">🌋 海岸暖陽 vs 埃特納高山溫差＋石板路鞋履法則</strong>
+                    <p data-zh="西西里為典型地中海型氣候，海岸四季溫和陽光充足，但海拔近 3,000 公尺的<strong>埃特納火山（Mount Etna）</strong>全年比平地低 15–20°C，登火山務必攜帶防風保暖外套；古城多光滑石灰岩階梯，請穿<strong>防滑平底涼鞋或緩震運動鞋</strong>。" data-en="While coastal Sicily enjoys mild Mediterranean sunshine, <strong>Mount Etna</strong> (nearly 3,000 m) runs 15–20°C cooler year-round—pack a windproof layer for volcano excursions and sturdy, non-slip shoes for polished limestone steps.">
+                        西西里為典型地中海型氣候，海岸四季溫和陽光充足，但海拔近 3,000 公尺的<strong>埃特納火山（Mount Etna）</strong>全年比平地低 15–20°C，登火山務必攜帶防風保暖外套；古城多光滑石灰岩階梯，請穿<strong>防滑平底涼鞋或緩震運動鞋</strong>。
+                    </p>
+                </div>
+            </div>
+
+            <!-- PAGE 4: 6-Day Grand Sicily Coastal & Heritage Itinerary -->
+            <div class="page-slide flex-col space-y-3" data-page="4">
+                <div class="sicily-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#c84b31]" data-zh="Chapter 03 • 西西里六日經典環島行程" data-en="Chapter 03 • 6-Day Grand Sicily Itinerary">Chapter 03 • 西西里六日經典環島行程</p>
+                    <h2 class="text-xl font-bold font-editorial text-[#061322]" data-zh="西西里六日經典環島行程總覽" data-en="6-Day Grand Sicily Coastal & Heritage Itinerary">西西里六日經典環島行程總覽</h2>
+                </div>
+
+                <div class="space-y-2 text-xs overflow-y-auto max-h-[550px] pr-1">
+                    <!-- Day 1-2 -->
+                    <div class="bg-[#fffefb] p-2.5 rounded-lg border-l-4 border-[#1f5f8b] shadow-sm space-y-0.5">
+                        <div class="flex justify-between items-center">
+                            <span class="font-mono font-bold text-[#1f5f8b]">DAY 01–02 • PALERMO, MONREALE & CEFALÙ</span>
+                            <a href="https://maps.app.goo.gl/rMLV9L7fbj4LbZaz6" target="_blank" class="text-[10px] font-mono text-[#c84b31] hover:text-[#16324f] underline">🗺️ NW Map</a>
+                        </div>
+                        <h3 class="font-editorial font-bold text-[#061322] text-sm" data-zh="巴勒莫阿拉伯諾曼建築、蒙雷阿萊金箔鑲嵌與切法盧漁港" data-en="Palermo Arab-Norman Gems, Monreale & Cefalù Beach Town">巴勒莫阿拉伯諾曼建築、蒙雷阿萊金箔鑲嵌與切法盧漁港</h3>
+                        <p class="text-[#274c6b] text-[11px]" data-zh="<strong>Day 1：</strong>漫步首府<strong>巴勒莫</strong>四首歌廣場、<strong>諾曼王宮與帕拉提納禮拜堂</strong>、馬西莫劇院與熱鬧的<strong>巴拉羅（Ballarò）傳統市集</strong>。<br><strong>Day 2：</strong>上午登<strong>蒙雷阿萊大教堂（Monreale）</strong>賞金色拜占庭馬賽克 ➔ 午後搭沿海火車前往童話海濱古城<strong>切法盧（Cefalù）</strong>。" data-en="<strong>Day 1:</strong> Explore <strong>Palermo</strong>'s Quattro Canti, <strong>Palatine Chapel</strong>, Teatro Massimo & lively <strong>Ballarò Market</strong>.<br><strong>Day 2:</strong> Morning golden mosaics at <strong>Monreale Cathedral</strong> ➔ Afternoon coastal train to seaside gem <strong>Cefalù</strong>.">
+                            <strong>Day 1：</strong>漫步首府<strong>巴勒莫</strong>四首歌廣場、<strong>諾曼王宮與帕拉提納禮拜堂</strong>、馬西莫劇院與熱鬧的<strong>巴拉羅（Ballarò）傳統市集</strong>。<br><strong>Day 2：</strong>上午登<strong>蒙雷阿萊大教堂（Monreale）</strong>賞金色拜占庭馬賽克 ➔ 午後搭沿海火車前往童話海濱古城<strong>切法盧（Cefalù）</strong>。
+                        </p>
+                    </div>
+
+                    <!-- Day 3 -->
+                    <div class="bg-[#fffefb] p-2.5 rounded-lg border-l-4 border-[#d49b38] shadow-sm space-y-0.5">
+                        <div class="flex justify-between items-center">
+                            <span class="font-mono font-bold text-[#9a6d1f]">DAY 03 • AGRIGENTO & TURKISH STEPS</span>
+                            <a href="https://maps.app.goo.gl/UsAy1rQw3LgyHqNL6" target="_blank" class="text-[10px] font-mono text-[#c84b31] hover:text-[#16324f] underline">🗺️ South Map</a>
+                        </div>
+                        <h3 class="font-editorial font-bold text-[#061322] text-sm" data-zh="阿格里真托神殿之谷與純白土耳其階梯" data-en="Agrigento Valley of the Temples & Scala dei Turchi">阿格里真托神殿之谷與純白土耳其階梯</h3>
+                        <p class="text-[#274c6b] text-[11px]" data-zh="南下地中海岸世界遺產<strong>阿格里真托神殿之谷（Valley of the Temples）</strong>，瞻仰保存最完好的古希臘多立克式<strong>協和神殿</strong> ➔ 午後前往雷阿爾蒙特欣賞如雪白階梯般伸入蔚藍大海的<strong>土耳其階梯（Scala dei Turchi）</strong>夕陽。" data-en="Head south to UNESCO-listed <strong>Valley of the Temples</strong> in Agrigento to admire the Doric <strong>Temple of Concordia</strong> ➔ Sunset views over the gleaming white marl cliffs of <strong>Scala dei Turchi</strong>.">
+                            南下地中海岸世界遺產<strong>阿格里真托神殿之谷（Valley of the Temples）</strong>，瞻仰保存最完好的古希臘多立克式<strong>協和神殿</strong> ➔ 午後前往雷阿爾蒙特欣賞如雪白階梯般伸入蔚藍大海的<strong>土耳其階梯（Scala dei Turchi）</strong>夕陽。
+                        </p>
+                    </div>
+
+                    <!-- Day 4 -->
+                    <div class="bg-[#fffefb] p-2.5 rounded-lg border-l-4 border-[#c84b31] shadow-sm space-y-0.5">
+                        <div class="flex justify-between items-center">
+                            <span class="font-mono font-bold text-[#c84b31]">DAY 04 • SIRACUSA (ORTIGIA) & NOTO</span>
+                            <a href="https://maps.app.goo.gl/s2o4w1gKsBSynBCW9" target="_blank" class="text-[10px] font-mono text-[#c84b31] hover:text-[#16324f] underline">🗺️ SE Map</a>
+                        </div>
+                        <h3 class="font-editorial font-bold text-[#061322] text-sm" data-zh="錫拉庫薩奧提伽島與諾托蜂蜜色巴洛克奇蹟" data-en="Siracusa's Ortigia Island & Honey-Hued Baroque Noto">錫拉庫薩奧提伽島與諾托蜂蜜色巴洛克奇蹟</h3>
+                        <p class="text-[#274c6b] text-[11px]" data-zh="上午走進電影《西西里的美麗傳說》取景地<strong>錫拉庫薩（Siracusa）奧提伽半島</strong>大教堂廣場與阿波羅神殿遺址 ➔ 午後前往「石頭花園」<strong>諾托（Noto）</strong>，在夕陽金光下欣賞蜜糖色石灰岩巴洛克教堂群。" data-en="Morning stroll across <strong>Ortigia Island</strong> in Siracusa (famed from <em>Malèna</em>) and its Piazza Duomo ➔ Afternoon in <strong>Noto</strong>, watching honey-toned Baroque palaces glow at golden hour.">
+                            上午走進電影《西西里的美麗傳說》取景地<strong>錫拉庫薩（Siracusa）奧提伽半島</strong>大教堂廣場與阿波羅神殿遺址 ➔ 午後前往「石頭花園」<strong>諾托（Noto）</strong>，在夕陽金光下欣賞蜜糖色石灰岩巴洛克教堂群。
+                        </p>
+                    </div>
+
+                    <!-- Day 5-6 -->
+                    <div class="bg-[#fffefb] p-2.5 rounded-lg border-l-4 border-[#16324f] shadow-sm space-y-0.5">
+                        <div class="flex justify-between items-center">
+                            <span class="font-mono font-bold text-[#16324f]">DAY 05–06 • MOUNT ETNA, TAORMINA & CATANIA</span>
+                            <a href="https://maps.app.goo.gl/RM4XiYXWLrAPDhu37" target="_blank" class="text-[10px] font-mono text-[#c84b31] hover:text-[#16324f] underline">🗺️ East Map</a>
+                        </div>
+                        <h3 class="font-editorial font-bold text-[#061322] text-sm" data-zh="埃特納活火山探險、陶爾米納古劇場與卡塔尼亞魚市" data-en="Mount Etna Crater Excursion, Taormina & Catania">埃特納活火山探險、陶爾米納古劇場與卡塔尼亞魚市</h3>
+                        <p class="text-[#274c6b] text-[11px]" data-zh="<strong>Day 5：</strong>上午搭乘纜車與四驅車登上歐洲最高活火山<strong>埃特納（Mount Etna）</strong>火山口與火山酒莊品酒 ➔ 傍晚漫步懸崖花城<strong>陶爾米納（Taormina）</strong>四月九日廣場。<br><strong>Day 6：</strong>參觀<strong>古希臘劇場</strong>與心形<strong>貝拉島（Isola Bella）</strong> ➔ 最後在火山岩黑城<strong>卡塔尼亞</strong>大象噴泉與魚市圓滿賦歸。" data-en="<strong>Day 5:</strong> Cable car & 4x4 ascent on <strong>Mount Etna</strong> plus volcanic wine tasting ➔ Sunset at <strong>Taormina</strong>'s Piazza IX Aprile.<br><strong>Day 6:</strong> <strong>Ancient Greek Theatre</strong> & <strong>Isola Bella</strong> cove ➔ Finale at <strong>Catania</strong>'s Elephant Fountain & fish market.">
+                            <strong>Day 5：</strong>上午搭乘纜車與四驅車登上歐洲最高活火山<strong>埃特納（Mount Etna）</strong>火山口與火山酒莊品酒 ➔ 傍晚漫步懸崖花城<strong>陶爾米納（Taormina）</strong>四月九日廣場。<br><strong>Day 6：</strong>參觀<strong>古希臘劇場</strong>與心形<strong>貝拉島（Isola Bella）</strong> ➔ 最後在火山岩黑城<strong>卡塔尼亞</strong>大象噴泉與魚市圓滿賦歸。
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 5: Destination 1 - Taormina & Ancient Greek Theatre -->
+            <div class="page-slide flex-col space-y-3" data-page="5">
+                <div class="sicily-header pb-2">
+                    <div class="flex justify-between items-center">
+                        <p class="text-[10px] font-mono uppercase tracking-widest text-[#c84b31]" data-zh="Chapter 04 • 精選地標 [1/8]" data-en="Chapter 04 • Destination [1/8]">Chapter 04 • 精選地標 [1/8]</p>
+                        <span class="bg-[#1f5f8b]/15 text-[#16324f] text-[9px] font-mono px-2 py-0.5 rounded-full font-bold" data-zh="愛奧尼亞海岸 • TAORMINA" data-en="IONIAN COAST • TAORMINA">愛奧尼亞海岸 • TAORMINA</span>
+                    </div>
+                    <h2 class="text-xl font-bold font-editorial text-[#061322]" data-zh="Taormina & Ancient Theatre (陶爾米納與古劇場)" data-en="Taormina & Ancient Greek Theatre">Taormina & Ancient Theatre (陶爾米納與古劇場)</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-[#16324f] leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#d6cab4]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR1Dvs9gNAXIMXydki2LfDoWeV2KWJbRi1KUes10wg4iQ&s=10"
+                             onerror="handleImgFallback(this, 'Taormina Ancient Theatre & Etna')"
+                             alt="Taormina Ancient Theatre Overlooking Sea and Mount Etna Sicily" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="法國作家莫泊桑曾盛讚<strong>陶爾米納（Taormina）</strong>：「如果有人只能在西西里待一天，問我該去哪裡，我會毫不猶豫回答陶爾米納。」這座高踞陶羅山（Monte Tauro） 200 公尺懸崖上的中世紀花城，擁有西西里最具代表性的<strong>古希臘羅馬劇場（Teatro Antico di Taormina）</strong>，圓弧形看台正對蔚藍愛奧尼亞海與白雪皚皚的埃特納火山，堪稱世界最美天然舞台。" data-en="French writer Guy de Maupassant declared that if someone had just one day in Sicily, it must be spent in Taormina. Perched 200 meters above the Ionian Sea, its 3rd-century BC Ancient Theatre frames snow-dusted Mount Etna and turquoise bays in one unforgettable panorama.">
+                        法國作家莫泊桑曾盛讚<strong>陶爾米納（Taormina）</strong>：「如果有人只能在西西里待一天，問我該去哪裡，我會毫不猶豫回答陶爾米納。」這座高踞陶羅山（Monte Tauro） 200 公尺懸崖上的中世紀花城，擁有西西里最具代表性的<strong>古希臘羅馬劇場（Teatro Antico di Taormina）</strong>，圓弧形看台正對蔚藍愛奧尼亞海與白雪皚皚的埃特納火山，堪稱世界最美天然舞台。
+                    </p>
+                    <div class="bg-[#f1eadc] p-2.5 rounded-lg border border-[#d6cab4] text-[11px]">
+                        <strong class="text-[#c84b31]" data-zh="🌿 四月九日廣場與貝拉島心形沙洲：" data-en="🌿 Piazza IX Aprile & Isola Bella Sandbar:">🌿 四月九日廣場與貝拉島心形沙洲：</strong>
+                        <span data-zh="沿著主街 <strong>Corso Umberto</strong> 漫步至黑白棋盤格地磚的<strong>四月九日廣場（Piazza IX Aprile）</strong>欣賞海岸全景，再搭乘高空纜車下山，涉水走過細礫沙洲登上「愛奧尼亞明珠」<strong>貝拉島（Isola Bella）</strong>自然保護區！" data-en="Stroll <strong>Corso Umberto</strong> to checkerboard-paved <strong>Piazza IX Aprile</strong> for sweeping coastal views, then ride the cable car down to wade across the pebble sandbar to nature reserve <strong>Isola Bella</strong>.">
+                            沿著主街 <strong>Corso Umberto</strong> 漫步至黑白棋盤格地磚的<strong>四月九日廣場（Piazza IX Aprile）</strong>欣賞海岸全景，再搭乘高空纜車下山，涉水走過細礫沙洲登上「愛奧尼亞明珠」<strong>貝拉島（Isola Bella）</strong>自然保護區！
+                        </span>
+                    </div>
+                    <a href="https://maps.app.goo.gl/dRofNU7GH8awaFJM9" target="_blank" class="block text-center bg-[#16324f] hover:bg-[#1e4368] text-[#f6cf7f] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：陶爾米納古劇場與貝拉島" data-en="Open Google Maps: Taormina Ancient Theatre">開啟 Google Maps：陶爾米納古劇場與貝拉島</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 6: Destination 2 - Mount Etna -->
+            <div class="page-slide flex-col space-y-3" data-page="6">
+                <div class="sicily-header pb-2">
+                    <div class="flex justify-between items-center">
+                        <p class="text-[10px] font-mono uppercase tracking-widest text-[#c84b31]" data-zh="Chapter 04 • 精選地標 [2/8]" data-en="Chapter 04 • Destination [2/8]">Chapter 04 • 精選地標 [2/8]</p>
+                        <span class="bg-[#c84b31]/15 text-[#c84b31] text-[9px] font-mono px-2 py-0.5 rounded-full font-bold" data-zh="世界自然遺產 • MOUNT ETNA" data-en="UNESCO HERITAGE • ETNA">世界自然遺產 • MOUNT ETNA</span>
+                    </div>
+                    <h2 class="text-xl font-bold font-editorial text-[#061322]" data-zh="Mount Etna (埃特納活火山與火山酒莊)" data-en="Mount Etna Volcano & Vineyards">Mount Etna (埃特納活火山與火山酒莊)</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-[#16324f] leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#d6cab4]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQjhLkGZ7O3SFEA_Ne1F4JdMe43aSbyVmOkzWUOTsDRduT4Peld99CeIo0g&s=10"
+                             onerror="handleImgFallback(this, 'Mount Etna Volcanic Craters, Sicily')"
+                             alt="Mount Etna Volcanic Landscape and Craters in Sicily" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="海拔約 3,357 公尺、被列入聯合國教科文組織世界自然遺產的<strong>埃特納火山（Mount Etna）</strong>，是歐洲最高且最活躍的層狀活火山，西西里人親切地稱她為「Mamma Etna（埃特納母親）」。從海平面仰望，山麓柑橘園與葡萄園青翠欲滴，高海拔則化為如月球表面般壯闊的黑褐色玄武岩熔岩流與噴氣側火山口。" data-en="Rising ~3,357 meters as Europe's tallest active volcano and a UNESCO World Heritage site, Mount Etna transitions from lush citrus groves and terraced vineyards on its lower slopes to moon-like black basalt lava fields and steaming craters near the summit.">
+                        海拔約 3,357 公尺、被列入聯合國教科文組織世界自然遺產的<strong>埃特納火山（Mount Etna）</strong>，是歐洲最高且最活躍的層狀活火山，西西里人親切地稱她為「Mamma Etna（埃特納母親）」。從海平面仰望，山麓柑橘園與葡萄園青翠欲滴，高海拔則化為如月球表面般壯闊的黑褐色玄武岩熔岩流與噴氣側火山口。
+                    </p>
+                    <div class="bg-[#f1eadc] p-2.5 rounded-lg border border-[#d6cab4] text-[11px]">
+                        <strong class="text-[#1f5f8b]" data-zh="🚡 2,900 公尺火山登頂路線與 Etna DOC 火山酒：" data-en="🚡 2,900m Summit Excursion & Etna DOC Wines:">🚡 2,900 公尺火山登頂路線與 Etna DOC 火山酒：</strong>
+                        <span data-zh="從南坡基地 <strong>Rifugio Sapienza（1,910m）</strong>可免費徒步環繞<strong>西爾維斯特里火山口（Crateri Silvestri）</strong>，或搭乘 Funivia 纜車＋四驅越野巴士直抵 <strong>Torre del Filosofo（2,900m）</strong>；下山後務必造訪山腰火山灰土壤孕育的酒莊，品嚐礦物感十足的 <strong>Etna Rosso 紅酒</strong>。" data-en="From south base <strong>Rifugio Sapienza (1,910m)</strong>, walk the rim of <strong>Silvestri Craters</strong> or ride the cable car + 4x4 Unimog to <strong>2,900m</strong>, then descend to taste mineral-rich <strong>Etna DOC</strong> volcanic wines.">
+                            從南坡基地 <strong>Rifugio Sapienza（1,910m）</strong>可免費徒步環繞<strong>西爾維斯特里火山口（Crateri Silvestri）</strong>，或搭乘 Funivia 纜車＋四驅越野巴士直抵 <strong>Torre del Filosofo（2,900m）</strong>；下山後務必造訪山腰火山灰土壤孕育的酒莊，品嚐礦物感十足的 <strong>Etna Rosso 紅酒</strong>。
+                        </span>
+                    </div>
+                    <a href="https://maps.app.goo.gl/N9EEDTbufLgTrw3U7" target="_blank" class="block text-center bg-[#16324f] hover:bg-[#1e4368] text-[#f6cf7f] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：埃特納火山南坡基地" data-en="Open Google Maps: Mount Etna Rifugio Sapienza">開啟 Google Maps：埃特納火山南坡基地</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 7: Destination 3 - Palermo & Monreale -->
+            <div class="page-slide flex-col space-y-3" data-page="7">
+                <div class="sicily-header pb-2">
+                    <div class="flex justify-between items-center">
+                        <p class="text-[10px] font-mono uppercase tracking-widest text-[#c84b31]" data-zh="Chapter 04 • 精選地標 [3/8]" data-en="Chapter 04 • Destination [3/8]">Chapter 04 • 精選地標 [3/8]</p>
+                        <span class="bg-[#1f5f8b]/15 text-[#16324f] text-[9px] font-mono px-2 py-0.5 rounded-full font-bold" data-zh="首府世遺群 • PALERMO" data-en="CAPITAL • PALERMO">首府世遺群 • PALERMO</span>
+                    </div>
+                    <h2 class="text-xl font-bold font-editorial text-[#061322]" data-zh="Palermo & Monreale (巴勒莫與蒙雷阿萊)" data-en="Palermo & Monreale Cathedral">Palermo & Monreale (巴勒莫與蒙雷阿萊)</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-[#16324f] leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#d6cab4]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQREgrx7KwWk8JbZenKTIFJisd5kSOvq9kqIfrug6w64w&s=10"
+                             onerror="handleImgFallback(this, 'Palermo Historic Architecture, Sicily')"
+                             alt="Historic Cathedral and Dome Architecture in Palermo Sicily" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="西西里首府<strong>巴勒莫（Palermo）</strong>是一座充滿戲劇張力與多層次歷史的活博物館，其<strong>「阿拉伯－諾曼建築群與蒙雷阿萊大教堂」</strong>名列世界文化遺產。諾曼國王魯傑羅二世集結拜占庭金箔馬賽克工匠、阿拉伯鐘乳石木雕師與拉丁建築師，打造出世界罕見的跨文明藝術結晶。" data-en="Sicily's vibrant capital, Palermo showcases the UNESCO-listed <strong>Arab-Norman architectural style</strong>—where Norman kings united Byzantine gold-mosaic masters, Arab muqarnas woodcarvers, and Latin builders into dazzling monuments like the Palatine Chapel and Monreale Cathedral.">
+                        西西里首府<strong>巴勒莫（Palermo）</strong>是一座充滿戲劇張力與多層次歷史的活博物館，其<strong>「阿拉伯－諾曼建築群與蒙雷阿萊大教堂」</strong>名列世界文化遺產。諾曼國王魯傑羅二世集結拜占庭金箔馬賽克工匠、阿拉伯鐘乳石木雕師與拉丁建築師，打造出世界罕見的跨文明藝術結晶。
+                    </p>
+                    <div class="bg-[#f1eadc] p-2.5 rounded-lg border border-[#d6cab4] text-[11px]">
+                        <strong class="text-[#9a6d1f]" data-zh="✨ 黃金馬賽克殿堂與《教父》馬西莫劇院：" data-en="✨ Golden Mosaics & Teatro Massimo Opera House:">✨ 黃金馬賽克殿堂與《教父》馬西莫劇院：</strong>
+                        <span data-zh="必訪<strong>諾曼王宮內的帕拉提納禮拜堂（Cappella Palatina）</strong>與郊區山丘<strong>蒙雷阿萊大教堂（6,500 平方公尺純金鑲嵌畫）</strong>；市中心則可串聯<strong>四首歌廣場（Quattro Canti）</strong>、<strong>普雷托利亞噴泉</strong>與電影《教父3》取景地<strong>馬西莫劇院（Teatro Massimo）</strong>。" data-en="Don't miss the glittering <strong>Palatine Chapel</strong> and hilltop <strong>Monreale Cathedral</strong> (6,500 m² of gold mosaics), paired with <strong>Quattro Canti</strong>, Fontana Pretoria, and <strong>Teatro Massimo</strong> (filming site of <em>The Godfather Part III</em>).">
+                            必訪<strong>諾曼王宮內的帕拉提納禮拜堂（Cappella Palatina）</strong>與郊區山丘<strong>蒙雷阿萊大教堂（6,500 平方公尺純金鑲嵌畫）</strong>；市中心則可串聯<strong>四首歌廣場（Quattro Canti）</strong>、<strong>普雷托利亞噴泉</strong>與電影《教父3》取景地<strong>馬西莫劇院（Teatro Massimo）</strong>。
+                        </span>
+                    </div>
+                    <a href="https://maps.app.goo.gl/9SQp3g5GahhWq1qv8" target="_blank" class="block text-center bg-[#16324f] hover:bg-[#1e4368] text-[#f6cf7f] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：巴勒莫與蒙雷阿萊大教堂" data-en="Open Google Maps: Palermo & Monreale">開啟 Google Maps：巴勒莫與蒙雷阿萊大教堂</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 8: Destination 4 - Valley of the Temples (Agrigento) -->
+            <div class="page-slide flex-col space-y-3" data-page="8">
+                <div class="sicily-header pb-2">
+                    <div class="flex justify-between items-center">
+                        <p class="text-[10px] font-mono uppercase tracking-widest text-[#c84b31]" data-zh="Chapter 04 • 精選地標 [4/8]" data-en="Chapter 04 • Destination [4/8]">Chapter 04 • 精選地標 [4/8]</p>
+                        <span class="bg-[#c84b31]/15 text-[#c84b31] text-[9px] font-mono px-2 py-0.5 rounded-full font-bold" data-zh="大希臘遺址 • AGRIGENTO" data-en="MAGNA GRAECIA • AGRIGENTO">大希臘遺址 • AGRIGENTO</span>
+                    </div>
+                    <h2 class="text-xl font-bold font-editorial text-[#061322]" data-zh="Valley of the Temples (阿格里真托神殿之谷)" data-en="Valley of the Temples, Agrigento">Valley of the Temples (阿格里真托神殿之谷)</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-[#16324f] leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#d6cab4]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR-BweSRgMyvxM6maHzMwSZFsY3vjXlE5DSjN3F3_R9HA&s=10"
+                             onerror="handleImgFallback(this, 'Valley of the Temples, Agrigento')"
+                             alt="Temple of Concordia at Valley of the Temples Agrigento Sicily" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="位於西西里南岸的<strong>阿格里真托神殿之谷（Valle dei Templi）</strong>，是希臘本土以外保存最壯觀的古希臘神廟建築群！西元前 5 世紀建於面向地中海的山脊之上，蜜金色凝灰岩打造的多立克式巨柱歷經 2,500 年風霜依然巍峨聳立，其中<strong>協和神殿（Temple of Concordia）</strong>更是全世界保存最完整的古希臘神殿之一。" data-en="Set along a ridge facing the Mediterranean Sea, Agrigento's UNESCO-listed Valley of the Temples preserves seven monumental 5th-century BC Doric temples—led by the remarkably intact Temple of Concordia, built from warm golden-hued tufa stone.">
+                        位於西西里南岸的<strong>阿格里真托神殿之谷（Valle dei Templi）</strong>，是希臘本土以外保存最壯觀的古希臘神廟建築群！西元前 5 世紀建於面向地中海的山脊之上，蜜金色凝灰岩打造的多立克式巨柱歷經 2,500 年風霜依然巍峨聳立，其中<strong>協和神殿（Temple of Concordia）</strong>更是全世界保存最完整的古希臘神殿之一。
+                    </p>
+                    <div class="bg-[#f1eadc] p-2.5 rounded-lg border border-[#d6cab4] text-[11px]">
+                        <strong class="text-[#c84b31]" data-zh="🌅 黃昏夜間點燈與順遊純白土耳其階梯：" data-en="🌅 Golden-Hour Illumination & Scala dei Turchi:">🌅 黃昏夜間點燈與順遊純白土耳其階梯：</strong>
+                        <span data-zh="強烈建議於<strong>日落前 2 小時由東門（Porta V / Juno 神殿）進場</strong>，一路順坡西行，欣賞夕陽將石柱染成琥珀金，入夜後神殿點亮暖黃燈光更顯神聖；距離神殿谷車程僅 20 分鐘便是雪白海蝕崖<strong>土耳其階梯（Scala dei Turchi）</strong>。" data-en="Enter at the <strong>eastern Juno Gate 2 hours before sunset</strong> to walk gently downhill as golden light and evening floodlights illuminate the columns—just 20 minutes from the snow-white marl cliffs of <strong>Scala dei Turchi</strong>.">
+                            強烈建議於<strong>日落前 2 小時由東門（Porta V / Juno 神殿）進場</strong>，一路順坡西行，欣賞夕陽將石柱染成琥珀金，入夜後神殿點亮暖黃燈光更顯神聖；距離神殿谷車程僅 20 分鐘便是雪白海蝕崖<strong>土耳其階梯（Scala dei Turchi）</strong>。
+                        </span>
+                    </div>
+                    <a href="https://maps.app.goo.gl/eoisQMXXSFbnjJn48" target="_blank" class="block text-center bg-[#16324f] hover:bg-[#1e4368] text-[#f6cf7f] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：阿格里真托神殿之谷" data-en="Open Google Maps: Valley of the Temples">開啟 Google Maps：阿格里真托神殿之谷</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 9: Destination 5 - Siracusa & Ortigia Island -->
+            <div class="page-slide flex-col space-y-3" data-page="9">
+                <div class="sicily-header pb-2">
+                    <div class="flex justify-between items-center">
+                        <p class="text-[10px] font-mono uppercase tracking-widest text-[#c84b31]" data-zh="Chapter 04 • 精選地標 [5/8]" data-en="Chapter 04 • Destination [5/8]">Chapter 04 • 精選地標 [5/8]</p>
+                        <span class="bg-[#1f5f8b]/15 text-[#16324f] text-[9px] font-mono px-2 py-0.5 rounded-full font-bold" data-zh="阿基米德故鄉 • SIRACUSA" data-en="SIRACUSA • ORTIGIA">阿基米德故鄉 • SIRACUSA</span>
+                    </div>
+                    <h2 class="text-xl font-bold font-editorial text-[#061322]" data-zh="Siracusa & Ortigia Island (錫拉庫薩與奧提伽島)" data-en="Siracusa & Ortigia Island">Siracusa & Ortigia Island (錫拉庫薩與奧提伽島)</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-[#16324f] leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#d6cab4]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSYa50ePPHKMJFbLC0U1rJS65BUipmGwgd4GZOhfrpmFw&s"
+                             onerror="handleImgFallback(this, 'Ortigia Island Waterfront, Siracusa')"
+                             alt="Ortigia Island Seafront and Baroque Buildings in Siracusa Sicily" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="古希臘數學家阿基米德的故鄉<strong>錫拉庫薩（Siracusa）</strong>，昔日曾是地中海與雅典並駕齊驅的繁榮城邦。跨越短橋步入歷史心臟<strong>奧提伽島（Ortigia）</strong>，象牙白大理石鋪就的<strong>大教堂廣場（Piazza Duomo）</strong>優雅開闊，主座教堂牆體內竟完整嵌著西元前 5 世紀古希臘雅典娜神殿的 26 根巨型石柱！" data-en="Birthplace of Archimedes and once rival to Athens, Siracusa centers on idyllic <strong>Ortigia Island</strong>—where Piazza Duomo's Baroque cathedral incorporates 26 original 5th-century BC Doric columns of the ancient Temple of Athena directly into its walls.">
+                        古希臘數學家阿基米德的故鄉<strong>錫拉庫薩（Siracusa）</strong>，昔日曾是地中海與雅典並駕齊驅的繁榮城邦。跨越短橋步入歷史心臟<strong>奧提伽島（Ortigia）</strong>，象牙白大理石鋪就的<strong>大教堂廣場（Piazza Duomo）</strong>優雅開闊，主座教堂牆體內竟完整嵌著西元前 5 世紀古希臘雅典娜神殿的 26 根巨型石柱！
+                    </p>
+                    <div class="bg-[#f1eadc] p-2.5 rounded-lg border border-[#d6cab4] text-[11px]">
+                        <strong class="text-[#1f5f8b]" data-zh="🎬 《西西里的美麗傳說》廣場與奧提伽早市：" data-en="🎬 Malèna Square, Ortigia Market & Ear of Dionysius:">🎬 《西西里的美麗傳說》廣場與奧提伽早市：</strong>
+                        <span data-zh="除了在莫妮卡·貝魯奇走過的 <strong>Piazza Duomo</strong> 喝杯咖啡，上午必逛<strong>奧提伽露天市集（Mercato di Ortigia）</strong>現吃海膽與開心果帕尼尼，並走訪本島考古公園的<strong>希臘劇場與「戴奧尼修斯之耳」迴音洞窟</strong>。" data-en="Sip espresso on <strong>Piazza Duomo</strong> (filming site of <em>Malèna</em>), browse the vibrant <strong>Ortigia morning food market</strong>, and visit the mainland <strong>Greek Theatre & acoustic Ear of Dionysius</strong>.">
+                            除了在莫妮卡·貝魯奇走過的 <strong>Piazza Duomo</strong> 喝杯咖啡，上午必逛<strong>奧提伽露天市集（Mercato di Ortigia）</strong>現吃海膽與開心果帕尼尼，並走訪本島考古公園的<strong>希臘劇場與「戴奧尼修斯之耳」迴音洞窟</strong>。
+                        </span>
+                    </div>
+                    <a href="https://maps.app.goo.gl/JQcLZKeYQLcok29AA" target="_blank" class="block text-center bg-[#16324f] hover:bg-[#1e4368] text-[#f6cf7f] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：錫拉庫薩奧提伽島" data-en="Open Google Maps: Ortigia Island, Siracusa">開啟 Google Maps：錫拉庫薩奧提伽島</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 10: Destination 6 - Noto & Val di Noto Baroque Towns -->
+            <div class="page-slide flex-col space-y-3" data-page="10">
+                <div class="sicily-header pb-2">
+                    <div class="flex justify-between items-center">
+                        <p class="text-[10px] font-mono uppercase tracking-widest text-[#c84b31]" data-zh="Chapter 04 • 精選地標 [6/8]" data-en="Chapter 04 • Destination [6/8]">Chapter 04 • 精選地標 [6/8]</p>
+                        <span class="bg-[#c84b31]/15 text-[#c84b31] text-[9px] font-mono px-2 py-0.5 rounded-full font-bold" data-zh="巴洛克世界遺產 • VAL DI NOTO" data-en="BAROQUE UNESCO • NOTO">巴洛克世界遺產 • VAL DI NOTO</span>
+                    </div>
+                    <h2 class="text-xl font-bold font-editorial text-[#061322]" data-zh="Noto & Val di Noto (諾托與東南巴洛克山城)" data-en="Noto & Val di Noto Baroque Towns">Noto & Val di Noto (諾托與東南巴洛克山城)</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-[#16324f] leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#d6cab4]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTuOGatSkmXZn1TGu-Uwk3pCySyRIeiMnmSuGnLS4wPsw&s=10"
+                             onerror="handleImgFallback(this, 'Baroque Cathedral of Noto, Sicily')"
+                             alt="Honey-Colored Sicilian Baroque Cathedral in Noto Sicily" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="1693 年一場大地震摧毀了西西里東南部城鎮，當地貴族與建築師趁勢運用本地特有的<strong>蜜糖色石灰岩（Pietra di Noto）</strong>全面重建，誕生了華麗浪漫的「西西里巴洛克」風格！<strong>諾托（Noto）</strong>、<strong>莫迪卡（Modica）</strong>與<strong>拉古薩（Ragusa Ibla）</strong>共同列入世界文化遺產，整座城鎮宛如一座露天劇場。" data-en="Rebuilt from golden local limestone after the 1693 earthquake, the UNESCO towns of <strong>Val di Noto</strong>—led by <strong>Noto</strong>, <strong>Modica</strong>, and <strong>Ragusa Ibla</strong>—form an open-air stage of curving church facades, carved cherub balconies, and grand staircases.">
+                        1693 年一場大地震摧毀了西西里東南部城鎮，當地貴族與建築師趁勢運用本地特有的<strong>蜜糖色石灰岩（Pietra di Noto）</strong>全面重建，誕生了華麗浪漫的「西西里巴洛克」風格！<strong>諾托（Noto）</strong>、<strong>莫迪卡（Modica）</strong>與<strong>拉古薩（Ragusa Ibla）</strong>共同列入世界文化遺產，整座城鎮宛如一座露天劇場。
+                    </p>
+                    <div class="bg-[#f1eadc] p-2.5 rounded-lg border border-[#d6cab4] text-[11px]">
+                        <strong class="text-[#c84b31]" data-zh="🍧 Caffè Sicilia 杏仁冰沙與莫迪卡古法巧克力：" data-en="🍧 Caffè Sicilia Almond Granita & Modica Chocolate:">🍧 Caffè Sicilia 杏仁冰沙與莫迪卡古法巧克力：</strong>
+                        <span data-zh="漫步諾托主街 <strong>Corso Vittorio Emanuele</strong> 仰望宏偉的<strong>諾托主座教堂</strong>階梯後，必訪《主廚的餐桌》名店 <strong>Caffè Sicilia</strong> 品嚐阿沃拉杏仁冰沙（Granita di Mandorla）；順遊莫迪卡則別錯過傳承阿茲特克低溫冷製工藝的<strong>沙粒感黑巧克力</strong>！" data-en="Admire <strong>Noto Cathedral</strong>'s grand staircase along <strong>Corso Vittorio Emanuele</strong>, savor almond granita at legendary <strong>Caffè Sicilia</strong>, and sample ancient cold-worked <strong>Modica chocolate</strong> nearby.">
+                            漫步諾托主街 <strong>Corso Vittorio Emanuele</strong> 仰望宏偉的<strong>諾托主座教堂</strong>階梯後，必訪《主廚的餐桌》名店 <strong>Caffè Sicilia</strong> 品嚐阿沃拉杏仁冰沙（Granita di Mandorla）；順遊莫迪卡則別錯過傳承阿茲特克低溫冷製工藝的<strong>沙粒感黑巧克力</strong>！
+                        </span>
+                    </div>
+                    <a href="https://maps.app.goo.gl/ZAc4gtqMCis81KNa6" target="_blank" class="block text-center bg-[#16324f] hover:bg-[#1e4368] text-[#f6cf7f] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：諾托主座教堂與巴洛克大街" data-en="Open Google Maps: Noto Cathedral & Corso">開啟 Google Maps：諾托主座教堂與巴洛克大街</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 11: Destination 7 - Cefalù Coastal Town -->
+            <div class="page-slide flex-col space-y-3" data-page="11">
+                <div class="sicily-header pb-2">
+                    <div class="flex justify-between items-center">
+                        <p class="text-[10px] font-mono uppercase tracking-widest text-[#c84b31]" data-zh="Chapter 04 • 精選地標 [7/8]" data-en="Chapter 04 • Destination [7/8]">Chapter 04 • 精選地標 [7/8]</p>
+                        <span class="bg-[#1f5f8b]/15 text-[#16324f] text-[9px] font-mono px-2 py-0.5 rounded-full font-bold" data-zh="第勒尼安海濱 • CEFALÙ" data-en="TYRRHENIAN COAST • CEFALÙ">第勒尼安海濱 • CEFALÙ</span>
+                    </div>
+                    <h2 class="text-xl font-bold font-editorial text-[#061322]" data-zh="Cefalù (切法盧海濱古城與羅卡巨岩)" data-en="Cefalù Coastal Town & La Rocca">Cefalù (切法盧海濱古城與羅卡巨岩)</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-[#16324f] leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#d6cab4]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSPWTzvsX9x1Tc5-q-3-W1j5knKdV3hn2lj5fc7r1gvNw&s=10"
+                             onerror="handleImgFallback(this, 'Cefalu Beach & Cathedral, Sicily')"
+                             alt="Cefalu Golden Beach and Medieval Town Beneath La Rocca Cliff Sicily" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="距離巴勒莫以東僅 50 分鐘火車車程的<strong>切法盧（Cefalù）</strong>，依偎在高達 268 公尺的<strong>羅卡巨岩（La Rocca）</strong>腳下，紅瓦中世紀石屋緊貼著半月形金色沙灘與清澈見底的第勒尼安海，亦是奧斯卡經典電影《新天堂樂園（Cinema Paradiso）》與影集《白蓮花大飯店》第 2 季的浪漫取景地。" data-en="Just 50 minutes east of Palermo by train, <strong>Cefalù</strong> nestles beneath the 268-meter limestone crag of <strong>La Rocca</strong>—where terracotta-roofed medieval lanes meet a crescent golden beach and world-heritage Norman twin towers.">
+                        距離巴勒莫以東僅 50 分鐘火車車程的<strong>切法盧（Cefalù）</strong>，依偎在高達 268 公尺的<strong>羅卡巨岩（La Rocca）</strong>腳下，紅瓦中世紀石屋緊貼著半月形金色沙灘與清澈見底的第勒尼安海，亦是奧斯卡經典電影《新天堂樂園（Cinema Paradiso）》與影集《白蓮花大飯店》第 2 季的浪漫取景地。
+                    </p>
+                    <div class="bg-[#f1eadc] p-2.5 rounded-lg border border-[#d6cab4] text-[11px]">
+                        <strong class="text-[#1f5f8b]" data-zh="⛪ 諾曼雙塔大教堂、中世紀洗衣場與登頂俯瞰：" data-en="⛪ Norman Cathedral, Medieval Washhouse & La Rocca Hike:">⛪ 諾曼雙塔大教堂、中世紀洗衣場與登頂俯瞰：</strong>
+                        <span data-zh="參觀列名世界遺產的<strong>切法盧主座教堂</strong>拜占庭基督鑲嵌畫與阿拉伯時期遺跡<strong>中世紀洗衣場（Lavatoio Medievale）</strong>；體力充沛者可花 40 分鐘登上<strong>La Rocca 觀景步道</strong>，將整片紅瓦海灣與沙灘全景盡收眼底。" data-en="Step inside the UNESCO-listed <strong>Cefalù Cathedral</strong> and the rock-carved <strong>Medieval Washhouse</strong>, then hike 40 minutes up <strong>La Rocca</strong> for postcard panoramas of the terracotta rooftops and bay.">
+                            參觀列名世界遺產的<strong>切法盧主座教堂</strong>拜占庭基督鑲嵌畫與阿拉伯時期遺跡<strong>中世紀洗衣場（Lavatoio Medievale）</strong>；體力充沛者可花 40 分鐘登上<strong>La Rocca 觀景步道</strong>，將整片紅瓦海灣與沙灘全景盡收眼底。
+                        </span>
+                    </div>
+                    <a href="https://maps.app.goo.gl/4VUEVSHUomSN1LVt7" target="_blank" class="block text-center bg-[#16324f] hover:bg-[#1e4368] text-[#f6cf7f] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：切法盧海灘與主座教堂" data-en="Open Google Maps: Cefalù Beach & Cathedral">開啟 Google Maps：切法盧海灘與主座教堂</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 12: Destination 8 - Catania & Erice / Zingaro -->
+            <div class="page-slide flex-col space-y-3" data-page="12">
+                <div class="sicily-header pb-2">
+                    <div class="flex justify-between items-center">
+                        <p class="text-[10px] font-mono uppercase tracking-widest text-[#c84b31]" data-zh="Chapter 04 • 精選地標 [8/8]" data-en="Chapter 04 • Destination [8/8]">Chapter 04 • 精選地標 [8/8]</p>
+                        <span class="bg-[#9a6d1f]/15 text-[#9a6d1f] text-[9px] font-mono px-2 py-0.5 rounded-full font-bold" data-zh="火山岩黑城 • CATANIA" data-en="LAVA BAROQUE • CATANIA">火山岩黑城 • CATANIA</span>
+                    </div>
+                    <h2 class="text-xl font-bold font-editorial text-[#061322]" data-zh="Catania & La Pescheria (卡塔尼亞與火山岩黑城)" data-en="Catania & La Pescheria Fish Market">Catania & La Pescheria (卡塔尼亞與火山岩黑城)</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-[#16324f] leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#d6cab4]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRQzM3RYBadTvWfnix1fatg3WXsERMXF0sFpdVh6s_Xkw&s=10"
+                             onerror="handleImgFallback(this, 'Piazza del Duomo, Catania Sicily')"
+                             alt="Catania Piazza del Duomo and Baroque Facade in Sicily" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="坐落於埃特納火山山腳下的西西里第二大城<strong>卡塔尼亞（Catania）</strong>，歷經多次火山熔岩與地震洗禮後以「浴火鳳凰」為城徽，善用深灰色<strong>埃特納火山玄武岩</strong>搭配白色石灰岩雕花，打造出獨樹一幟的「黑與白火山巴洛克」建築群，充滿生命力與庶民熱情。" data-en="At the foot of Mount Etna, Sicily's second-largest city <strong>Catania</strong> carries the phoenix as its emblem—rebuilt with dramatic dark volcanic basalt trimmed in white limestone, creating a bold 'black-and-white Baroque' cityscape.">
+                        坐落於埃特納火山山腳下的西西里第二大城<strong>卡塔尼亞（Catania）</strong>，歷經多次火山熔岩與地震洗禮後以「浴火鳳凰」為城徽，善用深灰色<strong>埃特納火山玄武岩</strong>搭配白色石灰岩雕花，打造出獨樹一幟的「黑與白火山巴洛克」建築群，充滿生命力與庶民熱情。
+                    </p>
+                    <div class="bg-[#f1eadc] p-2.5 rounded-lg border border-[#d6cab4] text-[11px]">
+                        <strong class="text-[#9a6d1f]" data-zh="🐘 火山岩大象噴泉與熱鬧百年魚市 La Pescheria：" data-en="🐘 Lava Elephant Fountain & La Pescheria Fish Market:">🐘 火山岩大象噴泉與熱鬧百年魚市 La Pescheria：</strong>
+                        <span data-zh="地標<strong>大教堂廣場（Piazza del Duomo）</strong>中央矗立著黑色火山岩雕刻的微笑大象噴泉（u Liotru），廣場旁階梯走下去便是充滿叫賣聲的<strong>卡塔尼亞魚市（La Pescheria）</strong>，中午直接坐在遮陽傘下大啖現炸綜合海鮮紙杯（Frittura di Paranza）與劍魚排！" data-en="In <strong>Piazza del Duomo</strong> stands the iconic lava-stone Elephant Fountain (<em>u Liotru</em>); just steps below lies the theatrical <strong>La Pescheria fish market</strong>, where outdoor stalls serve crispy seafood cones and grilled swordfish.">
+                            地標<strong>大教堂廣場（Piazza del Duomo）</strong>中央矗立著黑色火山岩雕刻的微笑大象噴泉（u Liotru），廣場旁階梯走下去便是充滿叫賣聲的<strong>卡塔尼亞魚市（La Pescheria）</strong>，中午直接坐在遮陽傘下大啖現炸綜合海鮮紙杯（Frittura di Paranza）與劍魚排！
+                        </span>
+                    </div>
+                    <a href="https://maps.app.goo.gl/PLfcGn6HnWDPGb4d6" target="_blank" class="block text-center bg-[#16324f] hover:bg-[#1e4368] text-[#f6cf7f] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：卡塔尼亞大象噴泉與魚市" data-en="Open Google Maps: Catania Piazza Duomo">開啟 Google Maps：卡塔尼亞大象噴泉與魚市</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 13: Sicilian Gastronomy & Café Culture -->
+            <div class="page-slide flex-col space-y-3" data-page="13">
+                <div class="sicily-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#c84b31]" data-zh="Chapter 05 • 西西里道地美食與甜點巡禮" data-en="Chapter 05 • Sicilian Gastronomy & Pastry Culture">Chapter 05 • 西西里道地美食與甜點巡禮</p>
+                    <h2 class="text-xl font-bold font-editorial text-[#061322]" data-zh="西西里道地美食與百年甜點文化" data-en="Sicilian Gastronomy & Pastry Culture">西西里道地美食與百年甜點文化</h2>
+                </div>
+
+                <div class="space-y-2 text-xs text-[#16324f] leading-relaxed overflow-y-auto max-h-[550px] pr-1">
+                    <!-- 1. Arancini & Street Food -->
+                    <div class="bg-[#fffefb] p-2.5 rounded-lg border border-[#dfd5c5] shadow-sm space-y-0.5">
+                        <h3 class="font-editorial font-bold text-[#c84b31] text-sm" data-zh="🍙 國民街頭靈魂：西西里炸飯糰 (Arancini / Arancine)" data-en="🍙 Street Food Icon: Sicilian Arancini Rice Balls">🍙 國民街頭靈魂：西西里炸飯糰 (Arancini / Arancine)</h3>
+                        <p class="text-[11px]" data-zh="外表炸得金黃酥脆的番紅花燉飯球，內餡包入濃郁肉醬碗豆、火腿莫札瑞拉起司或埃特納開心果醬！有趣的是，西岸巴勒莫稱陰性圓球形的「Arancina」，東岸卡塔尼亞則稱陽性火山錐形的「Arancino」。" data-en="Golden crispy saffron risotto balls stuffed with ragù and peas, ham & mozzarella, or Bronte pistachio cream—shaped round (<em>arancina</em>) in Palermo and cone-shaped like Mount Etna (<em>arancino</em>) in Catania.">
+                            外表炸得金黃酥脆的番紅花燉飯球，內餡包入濃郁肉醬碗豆、火腿莫札瑞拉起司或埃特納開心果醬！有趣的是，西岸巴勒莫稱陰性圓球形的「Arancina」，東岸卡塔尼亞則稱陽性火山錐形的「Arancino」。
+                        </p>
+                    </div>
+
+                    <!-- 2. Pasta alla Norma & Seafood -->
+                    <div class="bg-[#fffefb] p-2.5 rounded-lg border border-[#dfd5c5] shadow-sm space-y-0.5">
+                        <h3 class="font-editorial font-bold text-[#16324f] text-sm" data-zh="🍝 諾瑪義大利麵 (Pasta alla Norma) 與沙丁魚茴香麵" data-en="🍝 Pasta alla Norma & Pasta con le Sarde">🍝 諾瑪義大利麵 (Pasta alla Norma) 與沙丁魚茴香麵</h3>
+                        <p class="text-[11px]" data-zh="發源於卡塔尼亞的<strong>諾瑪義大利麵</strong>以炸茄子、新鮮番茄醬、羅勒與刨絲<strong>陳年鹹瑞可塔起司（Ricotta Salata）</strong>交織出絕妙酸香；巴勒莫經典<strong>沙丁魚義大利麵（Pasta con le Sarde）</strong>則融合野生茴香、松子與葡萄乾，盡顯阿拉伯香料底蘊。" data-en="Catania's <strong>Pasta alla Norma</strong> pairs fried eggplant, tomato, basil, and grated <strong>ricotta salata</strong>; Palermo's <strong>Pasta con le Sarde</strong> blends fresh sardines, wild fennel, pine nuts, and raisins.">
+                            發源於卡塔尼亞的<strong>諾瑪義大利麵</strong>以炸茄子、新鮮番茄醬、羅勒與刨絲<strong>陳年鹹瑞可塔起司（Ricotta Salata）</strong>交織出絕妙酸香；巴勒莫經典<strong>沙丁魚義大利麵（Pasta con le Sarde）</strong>則融合野生茴香、松子與葡萄乾，盡顯阿拉伯香料底蘊。
+                        </p>
+                    </div>
+
+                    <!-- 3. Cannoli & Cassata -->
+                    <div class="bg-[#fffefb] p-2.5 rounded-lg border border-[#dfd5c5] shadow-sm space-y-0.5">
+                        <h3 class="font-editorial font-bold text-[#1f5f8b] text-sm" data-zh="🥐 西西里瑞可塔起司捲 (Cannoli) 與卡薩塔蛋糕" data-en="🥐 Sicilian Cannoli & Cassata Siciliana">🥐 西西里瑞可塔起司捲 (Cannoli) 與卡薩塔蛋糕</h3>
+                        <p class="text-[11px]" data-zh="電影《教父》經典名言「Leave the gun, take the cannoli」的主角！現點現擠的綿密羊奶<strong>瑞可塔（Ricotta）乳酪內餡</strong>填入香脆油炸麵皮筒，兩端沾滿翠綠<strong>布龍泰開心果碎（Pistacchio di Bronte）</strong>與糖漬血橙皮，甜而不膩。" data-en="Immortalized in <em>The Godfather</em>, crisp fried pastry shells are filled to order with sweet sheep's-milk <strong>ricotta</strong> cream and dipped in crushed green <strong>Bronte pistachios</strong> and candied orange peel.">
+                            電影《教父》經典名言「Leave the gun, take the cannoli」的主角！現點現擠的綿密羊奶<strong>瑞可塔（Ricotta）乳酪內餡</strong>填入香脆油炸麵皮筒，兩端沾滿翠綠<strong>布龍泰開心果碎（Pistacchio di Bronte）</strong>與糖漬血橙皮，甜而不膩。
+                        </p>
+                    </div>
+
+                    <!-- 4. Granita con Brioche & Marsala Wine -->
+                    <div class="bg-[#f1eadc] p-2.5 rounded-lg border border-[#d6cab4] space-y-1">
+                        <h3 class="font-editorial font-bold text-[#061322] text-sm" data-zh="🍧 西西里人的夏季早餐：冰沙配小圓麵包 (Granita con Brioche)" data-en="🍧 Classic Sicilian Breakfast: Granita con Brioche">🍧 西西里人的夏季早餐：冰沙配小圓麵包 (Granita con Brioche)</h3>
+                        <p class="text-[11px]" data-zh="盛夏早晨在露天咖啡座點一杯絲滑綿密的<strong>杏仁、桑椹（Gelsi）、檸檬或開心果 Granita 水果冰沙</strong>，撕開溫熱鬆軟的圓頂牛奶麵包 <strong>Brioche col tuppo</strong> 沾著冰沙一起享用，是西西里最道地的生活儀式！" data-en="Start a sunny morning at a piazza café by dipping warm, pillowy <strong>brioche col tuppo</strong> into silky <strong>almond, mulberry, lemon, or pistachio granita</strong>—the quintessential Sicilian ritual.">
+                            盛夏早晨在露天咖啡座點一杯絲滑綿密的<strong>杏仁、桑椹（Gelsi）、檸檬或開心果 Granita 水果冰沙</strong>，撕開溫熱鬆軟的圓頂牛奶麵包 <strong>Brioche col tuppo</strong> 沾著冰沙一起享用，是西西里最道地的生活儀式！
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 14: Personal Travel Notes & Packing Checklist -->
+            <div class="page-slide flex-col space-y-3" data-page="14">
+                <div class="sicily-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#c84b31]" data-zh="Chapter 06 • 旅人隨身筆記與行前清單" data-en="Chapter 06 • Travel Notes & Checklist">Chapter 06 • 旅人隨身筆記與行前清單</p>
+                    <h2 class="text-xl font-bold font-editorial text-[#061322]" data-zh="旅人隨身筆記與行前準備清單" data-en="Personal Travel Notes & Packing Checklist">旅人隨身筆記與行前準備清單</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-[#16324f] leading-relaxed overflow-y-auto max-h-[550px] pr-1">
+                    <!-- Interactive Pre-Departure Checklist -->
+                    <div class="bg-[#fffefb] p-3 rounded-xl border border-[#dfd5c5] shadow-sm space-y-2">
+                        <div class="flex justify-between items-center border-b border-[#f1eadc] pb-1.5">
+                            <h3 class="font-editorial font-bold text-[#16324f] text-sm" data-zh="✅ 西西里行前必備檢核清單" data-en="✅ Sicily Pre-Departure & Packing Checklist">✅ 西西里行前必備檢核清單</h3>
+                            <span id="checklist-counter" class="text-[10px] font-mono bg-[#f1eadc] text-[#c84b31] px-2 py-0.5 rounded font-bold border border-[#d6cab4]">0 / 6</span>
+                        </div>
+                        <div class="space-y-1.5 text-[11px]" id="checklist-items">
+                            <!-- Populated by JS with localStorage persistence -->
+                        </div>
+                    </div>
+
+                    <!-- Personal Travel Notes Scratchpad (localStorage) -->
+                    <div class="bg-[#fffefb] p-3 rounded-xl border-2 border-[#d49b38]/85 shadow-sm space-y-2">
+                        <label for="sicily-notes" class="font-editorial font-bold text-[#16324f] text-sm flex justify-between items-center">
+                            <span data-zh="✒️ 旅人隨身筆記本 (自動本機保存)" data-en="✒️ Personal Travel Memo Scratchpad">✒️ 旅人隨身筆記本 (自動本機保存)</span>
+                            <span id="note-saved-badge" class="text-[10px] font-mono text-[#1f5f8b] hidden" data-zh="✓ 已儲存" data-en="✓ Saved">✓ 已儲存</span>
+                        </label>
+                        <textarea id="sicily-notes" rows="5"
+                            class="w-full p-2.5 rounded-lg border border-[#d6cab4] bg-[#fcf9f2] text-xs text-[#16324f] focus:ring-2 focus:ring-[#d49b38] focus:outline-none resize-none"
+                            placeholder="記錄巴勒莫／卡塔尼亞航班時刻、埃特納火山團集合地點、神殿之谷門票預約，或想採買的伴手禮（布龍泰開心果醬、莫迪卡巧克力、西西里彩繪陶瓷 Moors' Heads、Etna DOC 紅酒）..."></textarea>
+                        <div class="flex space-x-2">
+                            <button onclick="saveNotes()" class="flex-1 bg-[#16324f] hover:bg-[#1e4368] text-[#f6cf7f] text-xs py-2 rounded-lg font-mono uppercase tracking-wider transition shadow-sm" data-zh="儲存筆記" data-en="Save Notes">
+                                儲存筆記
+                            </button>
+                            <button onclick="clearNotes()" class="bg-[#ebe1ce] hover:bg-[#dfd3bc] text-[#061322] text-xs px-3.5 py-2 rounded-lg font-mono transition" data-zh="清除筆記" data-en="Clear">
+                                清除筆記
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#f1eadc] p-2.5 rounded-lg border border-[#d6cab4] text-[11px] text-[#16324f] text-center">
+                        <span data-zh="祝您擁有一趟陽光燦爛的西西里地中海之旅！Buon viaggio in Sicilia!" data-en="Wishing you a sun-drenched Mediterranean journey! Buon viaggio in Sicilia!">
+                            祝您擁有一趟陽光燦爛的西西里地中海之旅！Buon viaggio in Sicilia!
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Bottom Navigation Bar -->
+        <div class="bg-[#ebe1ce] border-t border-[#d6cab4] px-4 py-2.5 flex justify-between items-center z-20">
+            <button onclick="prevPage()" id="prev-btn" class="bg-[#fffefb] hover:bg-[#fcf9f2] text-[#16324f] px-3.5 py-2 rounded-lg text-xs font-mono font-bold shadow-sm border border-[#d6cab4] disabled:opacity-40 transition-all" data-zh="← 上一頁" data-en="← Prev">
+                ← 上一頁
+            </button>
+            <div class="flex flex-col items-center">
+                <span class="text-xs font-mono font-bold text-[#16324f]" id="page-indicator">1 / 14</span>
+                <div class="w-24 h-1.5 bg-[#d6cab4] rounded-full overflow-hidden mt-1">
+                    <div id="progress-bar" class="h-full bg-[#c84b31] transition-all duration-300" style="width: 7.14%;"></div>
+                </div>
+            </div>
+            <button onclick="nextPage()" id="next-btn" class="bg-[#16324f] hover:bg-[#1e4368] text-[#f6cf7f] border border-[#d49b38]/90 px-3.5 py-2 rounded-lg text-xs font-mono font-bold shadow-sm transition-all" data-zh="下一頁 →" data-en="Next →">
+                下一頁 →
+            </button>
+        </div>
+
+        <!-- Floating Status Toast -->
+        <div id="toast-msg" class="hidden absolute bottom-16 left-1/2 transform -translate-x-1/2 bg-[#061322]/95 text-[#f6cf7f] border border-[#d49b38] text-[11px] font-mono px-3.5 py-1.5 rounded-full shadow-lg z-40 whitespace-nowrap"></div>
+
+    </div>
+
+    <!-- JavaScript for Interactive Pages, 12-Month Weather Selector, TOC, Checklist, LocalStorage Notes & Persistent Bilingual Toggle -->
+    <script>
+        let currentPage = 1;
+        const totalPages = 14;
+        let currentLang = 'zh';
+        let selectedMonthIndex = 4; // Default to May (Noto Infiorata Flower Festival & Ideal Mediterranean Sunshine)
+
+        const tocData = [
+            { page: 1, zh: "封面 • 義大利西西里：地中海陽光與千年古城", en: "Cover • Sicily Mediterranean & Baroque Discovery" },
+            { page: 2, zh: "01. 西西里島概況與三海交匯地理", en: "01. Island Overview & Geography" },
+            { page: 3, zh: "02. 西西里四季氣候與穿搭指南 (1–12月)", en: "02. 12-Month Weather & Packing Guide" },
+            { page: 4, zh: "03. 西西里六日經典環島行程總覽", en: "03. 6-Day Grand Sicily Itinerary" },
+            { page: 5, zh: "04. 地標 [1/8] 陶爾米納與古希臘劇場", en: "04. [1/8] Taormina & Ancient Theatre" },
+            { page: 6, zh: "05. 地標 [2/8] 埃特納活火山與火山酒莊", en: "05. [2/8] Mount Etna Volcano & Vineyards" },
+            { page: 7, zh: "06. 地標 [3/8] 巴勒莫與蒙雷阿萊大教堂", en: "06. [3/8] Palermo & Monreale Cathedral" },
+            { page: 8, zh: "07. 地標 [4/8] 阿格里真托神殿之谷", en: "07. [4/8] Valley of the Temples, Agrigento" },
+            { page: 9, zh: "08. 地標 [5/8] 錫拉庫薩與奧提伽島", en: "08. [5/8] Siracusa & Ortigia Island" },
+            { page: 10, zh: "09. 地標 [6/8] 諾托與東南巴洛克山城", en: "09. [6/8] Noto & Val di Noto Baroque" },
+            { page: 11, zh: "10. 地標 [7/8] 切法盧海濱古城與羅卡巨岩", en: "10. [7/8] Cefalù Coastal Town" },
+            { page: 12, zh: "11. 地標 [8/8] 卡塔尼亞與火山岩黑城", en: "11. [8/8] Catania & La Pescheria" },
+            { page: 13, zh: "12. 西西里道地美食與百年甜點文化", en: "12. Sicilian Gastronomy & Pastry Culture" },
+            { page: 14, zh: "13. 旅人隨身筆記與行前準備清單", en: "13. Travel Notes & Packing Checklist" }
+        ];
+
+        const monthlyWeatherData = [
+            {
+                mZh: "1月", mEn: "Jan", temp: "8°C ~ 15°C", weatherTag: "🍊 Blood Orange Harvest / 血橙盛產與白雪火山",
+                icon: "🍊",
+                highlightZh: "西西里冬季溫和少霜，正值紅寶石般的<strong>西西里血橙（Arancia Rossa）</strong>盛產季，白雪覆蓋的埃特納火山與海岸柑橘園形成絕美對比。",
+                highlightEn: "Mild coastal winter skies meet peak <strong>Sicilian blood orange harvest</strong> and snow-capped Mount Etna views.",
+                clothZh: "防風保暖夾克或大衣、針織毛衣、圍巾與防滑步行鞋（登埃特納火山需羽絨服）。",
+                clothEn: "Windproof jacket or coat, knit sweater, scarf, and grip walking shoes (pack a down jacket for Mount Etna)."
+            },
+            {
+                mZh: "2月", mEn: "Feb", temp: "8°C ~ 15°C", weatherTag: "🌸 Almond Blossom Festival / 神殿谷杏花祭",
+                icon: "🌸",
+                highlightZh: "春信最早抵達歐洲之地！阿格里真托神殿之谷舉辦傳統<strong>杏花祭（Sagra del Mandorlo in Fiore）</strong>，粉白杏花襯托千年希臘石柱。",
+                highlightEn: "Spring arrives early in Agrigento with the <strong>Almond Blossom Festival</strong> framing the ancient Doric temples.",
+                clothZh: "中厚外套或風衣、長袖上衣、長褲與舒適石板路步行鞋。",
+                clothEn: "Medium-weight coat or trench, long-sleeve tops, trousers, and cushioned cobblestone shoes."
+            },
+            {
+                mZh: "3月", mEn: "Mar", temp: "10°C ~ 17°C", weatherTag: "🌿 Wildflowers & Citrus / 春日野花與古城漫步",
+                icon: "🌼",
+                highlightZh: "白晝漸長、陽光明媚，原野開滿金黃酢漿草與野花，遊客尚少，最適合悠閒探索巴勒莫與錫拉庫薩古蹟。",
+                highlightEn: "Sunny, uncrowded days with wildflowers blooming across hillsides—ideal for exploring Palermo and Siracusa.",
+                clothZh: "薄風衣或針織開襟衫搭配長袖襯衫、太陽眼鏡與好走運動鞋。",
+                clothEn: "Light windbreaker or cardigan layered over long sleeves, sunglasses, and comfortable sneakers."
+            },
+            {
+                mZh: "4月", mEn: "Apr", temp: "12°C ~ 20°C", weatherTag: "☀️ Ideal Spring Sunshine / 復活節聖週慶典",
+                icon: "🏛️",
+                highlightZh: "全年最佳旅遊月份之一！氣候乾爽宜人，各地舉行莊嚴壯觀的聖週宗教遊行，神殿谷與陶爾米納綠意盎然。",
+                highlightEn: "One of the finest months to visit: crisp sunshine, dramatic Holy Week processions, and lush coastal views.",
+                clothZh: "薄長袖或短袖搭配薄外套（早晚海風微涼）、遮陽帽與防曬乳。",
+                clothEn: "Light layers with a breezy jacket for cool evenings, sun hat, and sunscreen."
+            },
+            {
+                mZh: "5月", mEn: "May", temp: "16°C ~ 24°C", weatherTag: "🌺 Noto Infiorata / 諾托巴洛克花毯節",
+                icon: "💐",
+                highlightZh: "五月中旬巴洛克名城<strong>諾托（Noto）舉辦盛大「花毯節（Infiorata）」</strong>，整條斜坡街道鋪滿數十萬朵鮮花拼成的藝術巨畫，海水也開始轉暖。",
+                highlightEn: "Mid-May brings <strong>Noto's famous Infiorata</strong>, carpeting an entire street in intricate flower-petal murals under warm skies.",
+                clothZh: "透氣棉麻短袖或薄長袖、輕薄防曬開襟衫、太陽眼鏡與好走平底涼鞋／球鞋。",
+                clothEn: "Breathable cotton/linen outfits, light cardigan, sunglasses, and comfortable walking sandals or sneakers."
+            },
+            {
+                mZh: "6月", mEn: "Jun", temp: "20°C ~ 28°C", weatherTag: "🏖️ Early Summer Sea / 切法盧與貝拉島戲水",
+                icon: "⛵",
+                highlightZh: "地中海盛夏序幕拉開！降雨極少、日照長達 14 小時，海水清澈溫暖，尚未進入八月歐洲假期擁擠高峰。",
+                highlightEn: "Dry, sun-drenched days with warm turquoise waters at Cefalù and Isola Bella before peak August crowds.",
+                clothZh: "輕薄夏裝、泳衣與海灘巾、寬沿遮陽帽、太陽眼鏡與高係數防曬。",
+                clothEn: "Lightweight summer clothes, swimwear, wide-brim sun hat, sunglasses, and high-SPF sunscreen."
+            },
+            {
+                mZh: "7月", mEn: "Jul", temp: "23°C ~ 32°C", weatherTag: "☀️ Classic Mediterranean Sun / 仲夏夜劇場季",
+                icon: "🌞",
+                highlightZh: "艷陽高照的典型地中海盛夏，陶爾米納與錫拉庫薩古劇場夜間輪番上演歌劇、音樂會與古希臘悲劇演出。",
+                highlightEn: "Blazing Mediterranean sunshine by day; open-air operas and classical plays under the stars in Taormina & Siracusa.",
+                clothZh: "吸濕排汗亞麻衣物、涼鞋、防曬噴霧、保冷隨身水壺（午間 13:00–16:00 宜避暑午休）。",
+                clothEn: "Breathable linen wear, walking sandals, sunscreen, and a refillable water bottle (take a midday siesta)."
+            },
+            {
+                mZh: "8月", mEn: "Aug", temp: "24°C ~ 33°C", weatherTag: "🌊 Ferragosto Holiday / 聖母升天節海灘季",
+                icon: "🍧",
+                highlightZh: "全年最炎熱且海灘最熱鬧的月份，8 月 15 日<strong>聖母升天節（Ferragosto）</strong>沿海小鎮施放煙火，清晨必吃 Granita 冰沙消暑。",
+                highlightEn: "Peak summer heat and lively beach clubs culminating in <strong>Ferragosto (Aug 15)</strong> coastal fireworks.",
+                clothZh: "極輕薄透氣夏裝、泳裝、太陽眼鏡、遮陽帽（登埃特納火山仍需攜帶薄長袖）。",
+                clothEn: "Ultra-light summer attire, swimwear, sunglasses, sun hat (still pack a light layer for Mount Etna)."
+            },
+            {
+                mZh: "9月", mEn: "Sep", temp: "21°C ~ 28°C", weatherTag: "🍇 Grape & Pistachio Harvest / 葡萄與開心果採收",
+                icon: "🍷",
+                highlightZh: "酷暑退去但海水依然溫暖如夏！埃特納山麓迎來<strong>葡萄採收（Vendemmia）與布龍泰開心果節</strong>，堪稱美食與海灘雙享黃金月。",
+                highlightEn: "Warm sea temperatures meet <strong>Etna grape harvests and Bronte's Pistachio Festival</strong>—a dream month for food & beaches.",
+                clothZh: "短袖夏裝搭配晚間薄長袖襯衫、泳衣、太陽眼鏡與舒適步行鞋。",
+                clothEn: "Summer tops with a light evening shirt, swimwear, sunglasses, and comfortable walking shoes."
+            },
+            {
+                mZh: "10月", mEn: "Oct", temp: "17°C ~ 24°C", weatherTag: "🌤️ Golden Autumn / 金秋暖陽與橄欖採收",
+                icon: "🫒",
+                highlightZh: "西西里最溫柔的「第二個夏天」！白晝依舊溫暖可下海，橄欖園開始榨取新綠橄欖油，古蹟參觀舒適度滿分。",
+                highlightEn: "Sicily's golden 'second summer': pleasant warmth, olive oil harvests, and comfortable sightseeing everywhere.",
+                clothZh: "短袖或薄長袖上衣搭配針織衫／薄風衣、隨身折疊傘與好走運動鞋。",
+                clothEn: "Short or light long sleeves with a cardigan or light jacket, compact umbrella, and walking shoes."
+            },
+            {
+                mZh: "11月", mEn: "Nov", temp: "13°C ~ 19°C", weatherTag: "🍂 Autumn Foliage & Truffles / 埃特納秋楓與松露",
+                icon: "🍁",
+                highlightZh: "埃特納山坡栗樹與橡樹染上金紅秋色，山城舉辦新酒與白松露美食節，飯店與機票價格最為親民。",
+                highlightEn: "Autumn foliage colors Mount Etna's chestnut forests alongside new-wine tastings and quiet heritage towns.",
+                clothZh: "防風夾克或風衣、長袖毛衣、長褲、折疊傘與防滑步行鞋。",
+                clothEn: "Windproof jacket or trench coat, sweater, trousers, compact umbrella, and sturdy walking shoes."
+            },
+            {
+                mZh: "12月", mEn: "Dec", temp: "9°C ~ 16°C", weatherTag: "🎄 Sicilian Presepi / 巴洛克聖誕馬槽節",
+                icon: "✨",
+                highlightZh: "巴洛克教堂與洞穴小鎮（如 Custonaci 活人馬槽）點亮溫暖聖誕燈飾，市集飄散現炸杏仁甜餅與熱紅酒香氣。",
+                highlightEn: "Baroque piazzas glow with festive lights and traditional nativity scenes (<em>presepi</em>) under mild winter sun.",
+                clothZh: "保暖防風大衣、針織毛衣、圍巾與防滑步行鞋（登火山需厚羽絨）。",
+                clothEn: "Warm wind-resistant coat, knit sweater, scarf, and non-slip walking shoes (puffer jacket for Etna)."
+            }
+        ];
+
+        const defaultChecklist = [
+            { id: "sic1", zh: "護照（效期 6 個月以上）＋申根區免簽／ETIAS 入境規定確認", en: "Passport (6+ months validity) & Schengen entry / ETIAS status verified" },
+            { id: "sic2", zh: "歐元現金（傳統市集、咖啡吧與小費好用）＋海外高回饋信用卡", en: "Euro cash (handy for street markets & espresso bars) + travel credit card" },
+            { id: "sic3", zh: "歐洲／義大利高速上網 eSIM 或 SIM 卡（方便查詢 Trenitalia 火車時刻）", en: "Italy / Europe high-speed eSIM or SIM (for Trenitalia & Google Maps)" },
+            { id: "sic4", zh: "義大利雙圓孔／三圓孔轉接頭（230V，Type C / F / L）＋行動電源", en: "Italy 230V plug adapter (Type C/F/L) + portable power bank" },
+            { id: "sic5", zh: "提前預訂埃特納火山導覽團、陶爾米納古劇場與神殿之谷黃昏門票", en: "Pre-book Mount Etna excursion, Taormina Theatre & Valley of the Temples tickets" },
+            { id: "sic6", zh: "埃特納火山防風保暖外套＋古城石灰岩階梯防滑好走步行鞋", en: "Windproof warm jacket for Mount Etna + non-slip walking shoes for cobblestones" }
+        ];
+
+        function handleImgFallback(imgEl, label) {
+            imgEl.onerror = null;
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="0 0 800 420">
+                <defs>
+                    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#16324f"/>
+                        <stop offset="55%" stop-color="#1f5f8b"/>
+                        <stop offset="100%" stop-color="#c84b31"/>
+                    </linearGradient>
+                </defs>
+                <rect width="800" height="420" fill="url(#g)"/>
+                <rect x="24" y="24" width="752" height="372" rx="16" fill="none" stroke="#d49b38" stroke-width="2" stroke-opacity="0.85"/>
+                <text x="400" y="195" fill="#f6cf7f" font-family="Georgia, serif" font-size="25" font-weight="bold" text-anchor="middle">${label}</text>
+                <text x="400" y="232" fill="#fcf9f2" font-family="monospace" font-size="14" text-anchor="middle">SICILIA • MEDITERRANEAN & BAROQUE EDITION</text>
+            </svg>`;
+            imgEl.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+        }
+
+        function renderToc() {
+            const tocList = document.getElementById('toc-list');
+            if (!tocList) return;
+            tocList.innerHTML = tocData.map(item => `
+                <button onclick="goToPage(${item.page}); toggleToc();"
+                        class="text-left px-3 py-1.5 rounded-lg transition flex justify-between items-center ${item.page === currentPage ? 'bg-[#16324f] text-[#f6cf7f] font-bold border border-[#d49b38]' : 'bg-[#fffefb] hover:bg-[#f1eadc] text-[#16324f] border border-[#d6cab4]'}">
+                    <span>${currentLang === 'zh' ? item.zh : item.en}</span>
+                    <span class="font-mono text-[10px] opacity-80">P.${item.page}</span>
+                </button>
+            `).join('');
+        }
+
+        function renderMonthSelector() {
+            const selector = document.getElementById('month-selector');
+            if (!selector) return;
+            selector.innerHTML = monthlyWeatherData.map((m, idx) => `
+                <button onclick="selectMonth(${idx})"
+                        class="py-1.5 px-1 rounded-lg font-mono text-[11px] transition border ${idx === selectedMonthIndex ? 'bg-[#c84b31] text-white border-[#d49b38] font-bold shadow-sm' : 'bg-[#fffefb] hover:bg-[#f1eadc] text-[#16324f] border-[#d6cab4]'}">
+                    ${currentLang === 'zh' ? m.mZh : m.mEn}
+                </button>
+            `).join('');
+            renderMonthDetail();
+        }
+
+        function renderMonthDetail() {
+            const card = document.getElementById('month-detail-card');
+            if (!card) return;
+            const m = monthlyWeatherData[selectedMonthIndex];
+            card.innerHTML = `
+                <div class="flex justify-between items-center border-b border-[#d6cab4] pb-2">
+                    <div class="flex items-center space-x-2">
+                        <span class="text-2xl">${m.icon}</span>
+                        <div>
+                            <h3 class="font-editorial font-bold text-base text-[#061322]">${currentLang === 'zh' ? m.mZh + ' 氣候與盛事' : m.mEn + ' Climate & Events'}</h3>
+                            <span class="text-[10px] font-mono text-[#c84b31]">${m.weatherTag}</span>
+                        </div>
+                    </div>
+                    <div class="bg-[#f1eadc] px-2.5 py-1 rounded-lg border border-[#d6cab4] font-mono font-bold text-[#16324f] text-xs">
+                        ${m.temp}
+                    </div>
+                </div>
+                <div class="space-y-1.5">
+                    <div>
+                        <strong class="text-[#061322] font-editorial block text-[11px]">${currentLang === 'zh' ? '✨ 季節亮點：' : '✨ Seasonal Highlights:'}</strong>
+                        <p class="text-[#274c6b] text-[11px]">${currentLang === 'zh' ? m.highlightZh : m.highlightEn}</p>
+                    </div>
+                    <div>
+                        <strong class="text-[#061322] font-editorial block text-[11px]">${currentLang === 'zh' ? '🧥 穿搭與行李建議：' : '🧥 Clothing & Packing Advice:'}</strong>
+                        <p class="text-[#274c6b] text-[11px]">${currentLang === 'zh' ? m.clothZh : m.clothEn}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectMonth(idx) {
+            selectedMonthIndex = idx;
+            renderMonthSelector();
+        }
+
+        function renderChecklist() {
+            const container = document.getElementById('checklist-items');
+            const counter = document.getElementById('checklist-counter');
+            if (!container) return;
+
+            let savedState = {};
+            try {
+                savedState = JSON.parse(localStorage.getItem('sicily_checklist_state') || '{}');
+            } catch (e) {}
+
+            let checkedCount = 0;
+            container.innerHTML = defaultChecklist.map(item => {
+                const isChecked = !!savedState[item.id];
+                if (isChecked) checkedCount++;
+                return `
+                    <label class="flex items-start space-x-2 p-1.5 rounded-lg hover:bg-[#f1eadc]/80 cursor-pointer transition">
+                        <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleCheckItem('${item.id}')"
+                               class="mt-0.5 rounded text-[#c84b31] focus:ring-[#d49b38]">
+                        <span class="${isChecked ? 'line-through text-[#6b7d8e]' : 'text-[#16324f]'}">
+                            ${currentLang === 'zh' ? item.zh : item.en}
+                        </span>
+                    </label>
+                `;
+            }).join('');
+
+            if (counter) {
+                counter.textContent = `${checkedCount} / ${defaultChecklist.length}`;
+            }
+        }
+
+        function toggleCheckItem(id) {
+            let savedState = {};
+            try {
+                savedState = JSON.parse(localStorage.getItem('sicily_checklist_state') || '{}');
+                savedState[id] = !savedState[id];
+                localStorage.setItem('sicily_checklist_state', JSON.stringify(savedState));
+            } catch (e) {}
+            renderChecklist();
+        }
+
+        function updateDisplay() {
+            const slides = document.querySelectorAll('.page-slide');
+            slides.forEach(slide => {
+                const pageNum = parseInt(slide.getAttribute('data-page'), 10);
+                if (pageNum === currentPage) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+
+            const pageLabel = `${currentPage} / ${totalPages}`;
+            const indicator = document.getElementById('page-indicator');
+            if (indicator) indicator.textContent = pageLabel;
+            const topIndicator = document.getElementById('top-page-indicator');
+            if (topIndicator) topIndicator.textContent = pageLabel;
+
+            const pct = `${(currentPage / totalPages) * 100}%`;
+            const progressBar = document.getElementById('progress-bar');
+            if (progressBar) progressBar.style.width = pct;
+            const topProgressBar = document.getElementById('top-progress-bar');
+            if (topProgressBar) topProgressBar.style.width = pct;
+
+            const prevBtn = document.getElementById('prev-btn');
+            if (prevBtn) {
+                prevBtn.disabled = (currentPage === 1);
+                prevBtn.textContent = (currentLang === 'zh') ? '← 上一頁' : '← Prev';
+            }
+
+            const nextBtn = document.getElementById('next-btn');
+            if (nextBtn) {
+                if (currentPage === totalPages) {
+                    nextBtn.textContent = (currentLang === 'zh') ? '回封面 ↺' : 'Cover ↺';
+                } else {
+                    nextBtn.textContent = (currentLang === 'zh') ? '下一頁 →' : 'Next →';
+                }
+            }
+
+            const bookArea = document.getElementById('book-content-area');
+            if (bookArea) {
+                bookArea.scrollTop = 0;
+            }
+
+            renderToc();
+        }
+
+        function nextPage() {
+            if (currentPage < totalPages) {
+                currentPage++;
+            } else {
+                currentPage = 1;
+            }
+            updateDisplay();
+        }
+
+        function prevPage() {
+            if (currentPage > 1) {
+                currentPage--;
+                updateDisplay();
+            }
+        }
+
+        function goToPage(page) {
+            if (page >= 1 && page <= totalPages) {
+                currentPage = page;
+                updateDisplay();
+            }
+        }
+
+        function toggleToc() {
+            const drawer = document.getElementById('toc-drawer');
+            if (!drawer) return;
+            if (drawer.classList.contains('hidden')) {
+                renderToc();
+                drawer.classList.remove('hidden');
+                drawer.classList.add('flex');
+            } else {
+                drawer.classList.add('hidden');
+                drawer.classList.remove('flex');
+            }
+        }
+
+        function applyLanguageUI(showNotification) {
+            const htmlRoot = document.getElementById('html-root');
+            if (htmlRoot) htmlRoot.setAttribute('lang', currentLang === 'zh' ? 'zh-TW' : 'en');
+
+            const translatable = document.querySelectorAll('[data-zh][data-en]');
+            translatable.forEach(el => {
+                el.innerHTML = el.getAttribute(`data-${currentLang}`);
+            });
+
+            const notesEl = document.getElementById('sicily-notes');
+            if (notesEl) {
+                notesEl.placeholder = (currentLang === 'zh')
+                    ? '記錄巴勒莫／卡塔尼亞航班時刻、埃特納火山團集合地點、神殿之谷門票預約，或想採買的伴手禮（布龍泰開心果醬、莫迪卡巧克力、西西里彩繪陶瓷 Moors\' Heads、Etna DOC 紅酒）...'
+                    : 'Jot down Palermo/Catania flight details, Mount Etna tour pickup, Valley of the Temples tickets, or souvenirs (Bronte pistachio spread, Modica chocolate, Sicilian ceramics, Etna DOC wine)...';
+            }
+
+            renderMonthSelector();
+            renderChecklist();
+            updateDisplay();
+
+            if (showNotification) {
+                showToast(currentLang === 'zh' ? '已切換為繁體中文介面' : 'Switched to English');
+            }
+        }
+
+        function toggleLanguage() {
+            currentLang = (currentLang === 'zh') ? 'en' : 'zh';
+            try {
+                localStorage.setItem('sicily_preferred_lang', currentLang);
+            } catch (e) {}
+            applyLanguageUI(true);
+        }
+
+        let isBookmarked = false;
+        function toggleBookmark() {
+            const icon = document.getElementById('bookmark-icon');
+            if (!icon) return;
+            isBookmarked = !isBookmarked;
+            if (isBookmarked) {
+                icon.setAttribute('fill', '#d49b38');
+                icon.setAttribute('stroke', '#d49b38');
+                showToast(currentLang === 'zh' ? `已加入第 ${currentPage} 頁書籤` : `Bookmarked Page ${currentPage}`);
+            } else {
+                icon.setAttribute('fill', 'none');
+                icon.setAttribute('stroke', 'currentColor');
+                showToast(currentLang === 'zh' ? '已移除書籤' : 'Bookmark removed');
+            }
+        }
+
+        function saveNotes() {
+            const notesEl = document.getElementById('sicily-notes');
+            if (!notesEl) return;
+            try {
+                localStorage.setItem('sicily_journey_notes', notesEl.value);
+                const badge = document.getElementById('note-saved-badge');
+                if (badge) {
+                    badge.classList.remove('hidden');
+                    setTimeout(() => badge.classList.add('hidden'), 2000);
+                }
+                showToast(currentLang === 'zh' ? '旅遊筆記已儲存！' : 'Travel notes saved!');
+            } catch (e) {
+                showToast(currentLang === 'zh' ? '無法存取本機儲存空間' : 'Storage unavailable');
+            }
+        }
+
+        function clearNotes() {
+            const notesEl = document.getElementById('sicily-notes');
+            if (!notesEl) return;
+            notesEl.value = '';
+            try {
+                localStorage.removeItem('sicily_journey_notes');
+            } catch (e) {}
+            showToast(currentLang === 'zh' ? '筆記已清除' : 'Notes cleared');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast-msg');
+            if (!toast) return;
+            toast.textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2200);
+        }
+
+        window.onload = function() {
+            try {
+                const savedLang = localStorage.getItem('sicily_preferred_lang');
+                if (savedLang === 'en' || savedLang === 'zh') {
+                    currentLang = savedLang;
+                }
+                const savedNotes = localStorage.getItem('sicily_journey_notes');
+                const notesEl = document.getElementById('sicily-notes');
+                if (savedNotes && notesEl) {
+                    notesEl.value = savedNotes;
+                }
+            } catch (e) {}
+            applyLanguageUI(false);
+        };
+
+        // Keyboard Arrow Navigation Support
+        document.addEventListener('keydown', e => {
+            const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
+            if (activeTag === 'textarea' || activeTag === 'input') return;
+            if (e.key === 'ArrowRight') nextPage();
+            if (e.key === 'ArrowLeft') prevPage();
+        });
+
+        // Touch Swipe Navigation Support
+        let touchStartX = 0;
+        let touchEndX = 0;
+        const bookArea = document.getElementById('book-content-area');
+        if (bookArea) {
+            bookArea.addEventListener('touchstart', e => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+
+            bookArea.addEventListener('touchend', e => {
+                touchEndX = e.changedTouches[0].screenX;
+                const diff = touchEndX - touchStartX;
+                if (diff < -55) nextPage();
+                if (diff > 55) prevPage();
+            }, { passive: true });
+        }
+    </script>
+</body>
+</html>
