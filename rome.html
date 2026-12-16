@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="zh-TW" id="html-root">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>義大利羅馬深度之旅電子書報 | Rome Eternal City & Renaissance Discovery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
+            background: radial-gradient(circle at top, #3b171b 0%, #240d10 55%, #140608 100%);
+            color: #2c1810;
+            touch-action: pan-y;
+        }
+
+        .font-editorial {
+            font-family: 'Cormorant Garamond', 'Noto Serif TC', serif;
+        }
+
+        /* Warm Roman Travertine Marble & Antique Parchment (#fcf9f3 -> #f5efe3 -> #eae0cd) */
+        .sand-paper-bg {
+            background: linear-gradient(180deg, #fcf9f3 0%, #f5efe3 52%, #eae0cd 100%);
+        }
+
+        .rome-header {
+            border-bottom: 3px double #c99638;
+            border-top: 1px solid #8c2323;
+        }
+
+        .drop-cap::first-letter {
+            font-size: 3.1rem;
+            float: left;
+            line-height: 0.82;
+            padding-right: 0.5rem;
+            padding-top: 0.2rem;
+            font-family: 'Cormorant Garamond', 'Noto Serif TC', serif;
+            font-weight: 700;
+            color: #8c2323;
+        }
+
+        .page-slide {
+            display: none;
+            animation: fadeIn 0.35s ease-in-out forwards;
+        }
+        .page-slide.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #eae0cd;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #8c2323;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body class="flex justify-center items-center min-h-screen py-0 sm:py-3 px-0 sm:px-4">
+
+    <!-- Vertical E-Book Frame (Mobile-First 430px Max Width) -->
+    <div class="w-full max-w-[430px] h-[100dvh] sm:h-[92vh] sm:max-h-[880px] sand-paper-bg shadow-2xl sm:rounded-2xl overflow-hidden border-0 sm:border sm:border-[#d5c8b0] flex flex-col justify-between relative select-none">
+
+        <!-- Persistent Top Navigation / Roman Imperial Crimson & Papal Gold Bar -->
+        <div class="bg-[#5c1619] text-[#fcf9f3] px-3 py-2.5 text-xs flex justify-between items-center tracking-wider font-mono z-20 shadow-md border-b border-[#c99638]/90">
+            <div class="flex items-center space-x-1.5 min-w-0">
+                <button onclick="toggleToc()" class="bg-[#8c2323] hover:bg-[#a32929] text-white px-2 py-1 rounded text-[11px] flex items-center space-x-1 border border-[#c99638]/75 transition shrink-0" title="Table of Contents / 目錄">
+                    <span class="font-bold leading-none">☰</span>
+                    <span data-zh="目錄" data-en="TOC">目錄</span>
+                </button>
+                <span class="text-[11px] font-editorial font-bold text-[#f6d388] truncate" data-zh="義大利羅馬深度之旅" data-en="ROMA EDITION">義大利羅馬深度之旅</span>
+            </div>
+            <div class="flex items-center space-x-1.5 shrink-0">
+                <span class="bg-[#2c3e50] text-[#fcf9f3] px-1.5 py-0.5 rounded text-[10px] font-bold border border-[#c99638]/60" id="top-page-indicator">1 / 14</span>
+                <!-- Persistent Bilingual Toggle Button -->
+                <button onclick="toggleLanguage()" id="lang-btn" class="bg-[#c99638] hover:bg-[#dba644] text-[#140608] px-2 py-1 rounded text-[10px] font-mono transition font-bold shadow-sm" title="Switch Language / 切換語言">
+                    EN / 繁中
+                </button>
+                <button onclick="toggleBookmark()" id="bookmark-btn" class="text-[#f6d388] hover:text-white transition-colors p-0.5" title="加入書籤 / Bookmark" aria-label="Bookmark">
+                    <svg id="bookmark-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Top Animated Progress Bar -->
+        <div class="w-full h-1 bg-[#dfd4bf] z-20">
+            <div id="top-progress-bar" class="h-full bg-[#8c2323] transition-all duration-300" style="width: 7.14%;"></div>
+        </div>
+
+        <!-- Slide-Out Table of Contents Drawer -->
+        <div id="toc-drawer" class="hidden absolute inset-x-0 top-[48px] bottom-[56px] bg-[#fcf9f3]/98 backdrop-blur-md z-30 flex-col justify-between p-4 overflow-y-auto border-b border-[#d5c8b0]">
+            <div class="space-y-2.5">
+                <div class="flex justify-between items-center border-b-2 border-[#c99638] pb-2">
+                    <h3 class="font-editorial font-bold text-lg text-[#5c1619]" data-zh="📖 羅馬永恆之城電子書報目錄" data-en="📖 Rome Edition Contents">📖 羅馬永恆之城電子書報目錄</h3>
+                    <button onclick="toggleToc()" class="text-[#5c1619] hover:text-black font-mono text-xs px-2.5 py-1 bg-[#eae0cd] rounded border border-[#d5c8b0]">✕</button>
+                </div>
+                <div class="grid grid-cols-1 gap-1.5 text-xs" id="toc-list">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </div>
+            <div class="pt-3 text-center text-[10px] font-mono text-[#8c2323]">
+                Roma Eternal City & Renaissance Digital Edition • 14 Standalone Pages
+            </div>
+        </div>
+
+        <!-- Main Scrollable Content Container (14 Standalone Pages) -->
+        <div class="flex-1 overflow-y-auto px-5 py-4 space-y-4 relative" id="book-content-area">
+
+            <!-- PAGE 1: Editorial Cover -->
+            <div class="page-slide active flex-col justify-between h-full space-y-3" data-page="1">
+                <div class="text-center space-y-1 pt-0.5">
+                    <span class="bg-[#8c2323] text-white border border-[#c99638] text-[10px] px-3 py-0.5 font-mono tracking-widest rounded-full uppercase" data-zh="4-DAY ETERNAL CITY EDITION • BILINGUAL GUIDE" data-en="4-DAY ETERNAL CITY EDITION • BILINGUAL GUIDE">4-DAY ETERNAL CITY EDITION • BILINGUAL GUIDE</span>
+                    <h1 class="text-3xl font-bold font-editorial tracking-tight text-[#140608] leading-tight">
+                        <span class="text-[#5c1619] tracking-widest text-2xl block">ROMA</span>
+                        <span class="text-xl text-[#8c2323] block mt-0.5" data-zh="義大利羅馬：永恆之城與帝國榮光" data-en="Eternal City & Renaissance Discovery">義大利羅馬：永恆之城與帝國榮光</span>
+                    </h1>
+                    <p class="text-[11px] font-editorial italic text-[#6b4c35]" data-zh="An Eternal City, Imperial & Baroque Discovery Guide" data-en="羅馬競技場、梵蒂岡聖彼得大教堂、萬神殿、特雷維噴泉與特拉斯提弗列">An Eternal City, Imperial & Baroque Discovery Guide</p>
+                </div>
+
+                <div class="relative rounded-xl overflow-hidden shadow-lg border border-[#d5c8b0] group">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ-9S8bto4_xz1PMVKB5T1xwMLROhpl6Vc8kiOiyummCQ&s=10"
+                         onerror="handleImgFallback(this, 'Colosseum & Roman Skyline at Golden Hour')"
+                         alt="Roman Colosseum at Sunset in Rome Italy" class="w-full h-40 object-cover transform group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#140608]/92 via-[#140608]/45 to-transparent p-3 text-white">
+                        <p class="text-[10px] font-mono text-[#f6d388] uppercase tracking-wider" data-zh="SPQR • CAPUT MUNDI • ETERNAL ROME" data-en="SPQR • CAPUT MUNDI • ETERNAL ROME">SPQR • CAPUT MUNDI • ETERNAL ROME</p>
+                        <p class="text-xs font-medium" data-zh="羅馬競技場、梵蒂岡博物館、萬神殿、許願池、西班牙階梯與聖天使堡" data-en="Colosseum, Vatican Museums, Pantheon, Trevi Fountain, Spanish Steps & Castel Sant'Angelo">羅馬競技場、梵蒂岡博物館、萬神殿、許願池、西班牙階梯與聖天使堡</p>
+                    </div>
+                </div>
+
+                <!-- Featured Highlights Strip -->
+                <div class="grid grid-cols-3 gap-1.5 text-center font-mono text-[10px]">
+                    <div class="bg-[#5c1619] text-[#f6d388] py-1.5 px-1 rounded-lg border border-[#c99638]/60">
+                        <span class="block text-xs">🏛️</span>
+                        <span data-zh="千年帝國遺跡" data-en="Imperial Ruins">千年帝國遺跡</span>
+                    </div>
+                    <div class="bg-[#2c3e50] text-white py-1.5 px-1 rounded-lg border border-[#c99638]/60">
+                        <span class="block text-xs">⛪</span>
+                        <span data-zh="梵蒂岡藝術殿堂" data-en="Vatican Masterworks">梵蒂岡藝術殿堂</span>
+                    </div>
+                    <div class="bg-[#8c2323] text-white py-1.5 px-1 rounded-lg border border-[#c99638]/60">
+                        <span class="block text-xs">🍝</span>
+                        <span data-zh="四大經典羅馬麵" data-en="Roman Pasta & Gelato">四大經典羅馬麵</span>
+                    </div>
+                </div>
+
+                <div class="bg-[#f1e9d8] p-3 rounded-xl border border-[#d5c8b0] text-xs text-[#2c1810] leading-relaxed shadow-sm">
+                    <p class="drop-cap" data-zh="歡迎翻閱《義大利羅馬：永恆之城與帝國榮光》。跨越台伯河兩岸的羅馬，是一座不設圍牆的露天博物館——轉角處可能是兩千年前的古羅馬神廟石柱、文藝復興大師拉斐爾與米開朗基羅的壁畫穹頂，或是巴洛克噴泉水聲與現磨濃縮咖啡香氣。本手冊完整收錄七丘地理與預約攻略、十二個月氣候穿搭、四日經典漫步與八大必訪地標。" data-en="Welcome to Rome: Eternal City & Renaissance Discovery. Straddling the Tiber River, Rome is an open-air museum where ancient amphitheaters, Renaissance frescoes, Baroque fountains, and lively trattorias meet at every cobblestone turn. Explore 14 standalone pages of itineraries, monthly weather guides, booking tips, and classic Roman cuisine.">
+                        歡迎翻閱《義大利羅馬：永恆之城與帝國榮光》。跨越台伯河兩岸的羅馬，是一座不設圍牆的露天博物館——轉角處可能是兩千年前的古羅馬神廟石柱、文藝復興大師拉斐爾與米開朗基羅的壁畫穹頂，或是巴洛克噴泉水聲與現磨濃縮咖啡香氣。本手冊完整收錄七丘地理與預約攻略、十二個月氣候穿搭、四日經典漫步與八大必訪地標。
+                    </p>
+                </div>
+
+                <div class="pt-0.5 text-center">
+                    <button onclick="goToPage(2)" class="w-full bg-[#5c1619] hover:bg-[#731c20] text-[#f6d388] border border-[#c99638] text-xs py-2.5 rounded-lg font-mono uppercase tracking-widest shadow-md transition-all active:scale-95" data-zh="Start Reading / 開始翻閱 ➔" data-en="Start Reading / 開始翻閱 ➔">
+                        Start Reading / 開始翻閱 ➔
+                    </button>
+                </div>
+            </div>
+
+            <!-- PAGE 2: City Overview & Geographical Location -->
+            <div class="page-slide flex-col space-y-3" data-page="2">
+                <div class="rome-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#8c2323]" data-zh="Chapter 01 • 城市概況與地理位置" data-en="Chapter 01 • City Overview & Geography">Chapter 01 • 城市概況與地理位置</p>
+                    <h2 class="text-xl font-bold font-editorial text-[#140608]" data-zh="羅馬城市概況與台伯河七丘地理" data-en="City Overview & Geographical Location">羅馬城市概況與台伯河七丘地理</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-[#2c1810] leading-relaxed overflow-y-auto max-h-[550px] pr-1">
+                    <!-- Quick Fact Grid -->
+                    <div class="grid grid-cols-2 gap-2 bg-[#f1e9d8] p-2.5 rounded-lg border border-[#d5c8b0] font-mono text-[11px]">
+                        <div>
+                            <span class="text-[#8c2323] block text-[9px]" data-zh="地位與國中之國 / STATUS" data-en="STATUS & ENCLAVE">地位與國中之國 / STATUS</span>
+                            <strong class="text-[#5c1619]" data-zh="義大利首都 • 城內包圍梵蒂岡" data-en="Capital of Italy • Encloses Vatican">義大利首都 • 城內包圍梵蒂岡</strong>
+                        </div>
+                        <div>
+                            <span class="text-[#8c2323] block text-[9px]" data-zh="古徽與象徵 / MOTTO & EMBLEM" data-en="MOTTO & EMBLEM">古徽與象徵 / MOTTO & EMBLEM</span>
+                            <strong class="text-[#140608]" data-zh="SPQR • 母狼育雙子與七丘" data-en="SPQR • Capitoline Wolf & 7 Hills">SPQR • 母狼育雙子與七丘</strong>
+                        </div>
+                        <div>
+                            <span class="text-[#8c2323] block text-[9px]" data-zh="貨幣與電壓 / CURRENCY & POWER" data-en="CURRENCY & POWER">貨幣與電壓 / CURRENCY & POWER</span>
+                            <strong class="text-[#140608]" data-zh="歐元 EUR (€) • 230V 雙圓/三圓孔" data-en="EUR (€) • 230V Type C/F/L">歐元 EUR (€) • 230V 雙圓/三圓孔</strong>
+                        </div>
+                        <div>
+                            <span class="text-[#8c2323] block text-[9px]" data-zh="主要門戶 / AIRPORT & RAIL HUB" data-en="AIRPORT & RAIL HUB">主要門戶 / AIRPORT & RAIL HUB</span>
+                            <strong class="text-[#140608]" data-zh="菲烏米奇諾 (FCO) • Termini 車站" data-en="Fiumicino (FCO) • Roma Termini">菲烏米奇諾 (FCO) • Termini 車站</strong>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#fffefb] p-3 rounded-lg border border-[#dfd5c5] space-y-1.5 shadow-sm">
+                        <h3 class="font-editorial font-bold text-[#5c1619] text-sm" data-zh="🏛️ 台伯河畔的七座山丘：西方文明心臟" data-en="🏛️ Seven Hills Along the Tiber: Heart of Western Civilization">🏛️ 台伯河畔的七座山丘：西方文明心臟</h3>
+                        <p data-zh="羅馬（Roma）位於義大利半島中西部拉齊奧大區，距離第勒尼安海約 24 公里，自西元前 753 年傳說建城起沿著<strong>台伯河（Tiber River）</strong>與著名的<strong>羅馬七丘</strong>（帕拉蒂尼山、卡比托利歐山等）發展。東岸聚集古羅馬遺跡與巴洛克噴泉老城區，西岸則坐落全球最小主權國家<strong>梵蒂岡城國</strong>與波希米亞風情的<strong>特拉斯提弗列（Trastevere）</strong>。" data-en="Positioned along the <strong>Tiber River</strong> in central Italy's Lazio region, Rome grew from its legendary 753 BC founding atop the <strong>Seven Hills</strong>. Its eastern bank holds Imperial forums and Baroque piazzas, while the western bank houses <strong>Vatican City</strong> and bohemian <strong>Trastevere</strong>.">
+                            羅馬（Roma）位於義大利半島中西部拉齊奧大區，距離第勒尼安海約 24 公里，自西元前 753 年傳說建城起沿著<strong>台伯河（Tiber River）</strong>與著名的<strong>羅馬七丘</strong>（帕拉蒂尼山、卡比托利歐山等）發展。東岸聚集古羅馬遺跡與巴洛克噴泉老城區，西岸則坐落全球最小主權國家<strong>梵蒂岡城國</strong>與波希米亞風情的<strong>特拉斯提弗列（Trastevere）</strong>。
+                        </p>
+                    </div>
+
+                    <div class="bg-[#fffefb] p-3 rounded-lg border border-[#dfd5c5] space-y-1.5 shadow-sm">
+                        <h3 class="font-editorial font-bold text-[#8c2323] text-sm" data-zh="🚇 機場快線 Leonardo Express 與地鐵 A / B 線" data-en="🚇 Leonardo Express & Metro Lines A / B">🚇 機場快線 Leonardo Express 與地鐵 A / B 線</h3>
+                        <p data-zh="從國際機場<strong>菲烏米奇諾（FCO）</strong>搭乘直達快車 <strong>Leonardo Express</strong> 僅需 32 分鐘即達市中心交通樞紐 <strong>Roma Termini 車站</strong>。市區地鐵分為<strong>紅線（Line A）</strong>（串聯 Termini、西班牙階梯、人民廣場與梵蒂岡）與<strong>藍線（Line B）</strong>（直達羅馬競技場與聖保羅大殿），並支援感應式信用卡直接刷卡進站（Tap & Go）。" data-en="From <strong>Fiumicino Airport (FCO)</strong>, the non-stop <strong>Leonardo Express</strong> reaches <strong>Roma Termini</strong> in 32 minutes. Two main metro lines—<strong>Line A (Red)</strong> for Spanish Steps & Vatican, and <strong>Line B (Blue)</strong> for the Colosseum—support contactless Tap & Go credit cards.">
+                            從國際機場<strong>菲烏米奇諾（FCO）</strong>搭乘直達快車 <strong>Leonardo Express</strong> 僅需 32 分鐘即達市中心交通樞紐 <strong>Roma Termini 車站</strong>。市區地鐵分為<strong>紅線（Line A）</strong>（串聯 Termini、西班牙階梯、人民廣場與梵蒂岡）與<strong>藍線（Line B）</strong>（直達羅馬競技場與聖保羅大殿），並支援感應式信用卡直接刷卡進站（Tap & Go）。
+                        </p>
+                    </div>
+
+                    <div class="bg-[#f1e9d8] p-3 rounded-lg border border-[#d5c8b0] space-y-1">
+                        <h3 class="font-editorial font-bold text-[#2c3e50] text-sm" data-zh="💧 免費飲水噴泉 Nasone 與熱門景點提前預約" data-en="💧 Free Nasone Water Fountains & Advance Ticket Rule">💧 免費飲水噴泉 Nasone 與熱門景點提前預約</h3>
+                        <p data-zh="羅馬街頭隨處可見鑄鐵圓柱飲水噴泉<strong>「Nasone（大鼻子）」</strong>，自古羅馬引水道流出的清涼山泉水可直接裝瓶飲用；此外<strong>羅馬競技場、梵蒂岡博物館、博爾蓋塞美術館與萬神殿</strong>人潮眾多，務必提前 2–4 週於官方網站實名預訂時段票。" data-en="Refill your bottle free at Rome's iconic cast-iron <strong>Nasone</strong> street fountains flowing with fresh aqueduct water. Always book timed-entry tickets 2–4 weeks ahead on official websites for the <strong>Colosseum, Vatican Museums, Borghese Gallery, and Pantheon</strong>.">
+                            羅馬街頭隨處可見鑄鐵圓柱飲水噴泉<strong>「Nasone（大鼻子）」</strong>，自古羅馬引水道流出的清涼山泉水可直接裝瓶飲用；此外<strong>羅馬競技場、梵蒂岡博物館、博爾蓋塞美術館與萬神殿</strong>人潮眾多，務必提前 2–4 週於官方網站實名預訂時段票。
+                        </p>
+                    </div>
+
+                    <a href="https://maps.app.goo.gl/ckeH6KWuTDfThR4D9" target="_blank" class="block text-center bg-[#5c1619] hover:bg-[#731c20] text-[#f6d388] py-2 rounded-lg font-mono text-[11px] transition shadow-sm">
+                        🗺️ <span data-zh="在 Google Maps 查看羅馬歷史中心地圖" data-en="View Historic Center of Rome on Google Maps">在 Google Maps 查看羅馬歷史中心地圖</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 3: Interactive 12-Month Weather & Packing Guide -->
+            <div class="page-slide flex-col space-y-3" data-page="3">
+                <div class="rome-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#8c2323]" data-zh="Chapter 02 • 四季氣候與穿搭指南" data-en="Chapter 02 • 12-Month Weather & Packing">Chapter 02 • 四季氣候與穿搭指南</p>
+                    <h2 class="text-xl font-bold font-editorial text-[#140608]" data-zh="羅馬四季氣候與穿搭指南 (1–12月)" data-en="Interactive 12-Month Weather & Packing">羅馬四季氣候與穿搭指南 (1–12月)</h2>
+                </div>
+
+                <p class="text-[11px] text-[#6b4c35]" data-zh="點擊下方月份按鈕（1月–12月），查看羅馬平均高低溫、地中海日照降雨、季節盛事（4月羅馬建城日、6月台伯河夏夜、10月金秋暖陽）與穿搭建議：" data-en="Select any month (Jan–Dec) to view Rome's average temperatures, rainfall notes, Natale di Roma festival, summer Tiber nights & packing advice:">
+                    點擊下方月份按鈕（1月–12月），查看羅馬平均高低溫、地中海日照降雨、季節盛事（4月羅馬建城日、6月台伯河夏夜、10月金秋暖陽）與穿搭建議：
+                </p>
+
+                <!-- 12-Month Interactive Grid -->
+                <div class="grid grid-cols-4 gap-1.5" id="month-selector">
+                    <!-- Populated by JS -->
+                </div>
+
+                <!-- Dynamic Month Detail Card -->
+                <div id="month-detail-card" class="bg-[#fffefb] p-3.5 rounded-xl border-2 border-[#c99638]/85 shadow-sm space-y-2 text-xs text-[#2c1810]">
+                    <!-- Populated by JS -->
+                </div>
+
+                <div class="bg-[#f1e9d8] p-2.5 rounded-lg border border-[#d5c8b0] text-[11px] text-[#2c1810] space-y-1">
+                    <strong class="text-[#8c2323] block font-editorial" data-zh="👟 教堂服裝禮儀＋玄武岩鵝卵石「Sampietrini」鞋履法則" data-en="👟 Church Dress Code & Cobblestone 'Sampietrini' Shoe Rule">👟 教堂服裝禮儀＋玄武岩鵝卵石「Sampietrini」鞋履法則</strong>
+                    <p data-zh="進入<strong>聖彼得大教堂與羅馬各大教堂</strong>須遮蓋肩膀與膝蓋（夏季隨身帶條輕薄披肩最方便）；老城區鋪滿火山玄武岩方石<strong>「Sampietrini」</strong>，每日步行常達 1.5 萬步，請務必穿著<strong>厚底緩震防滑運動鞋</strong>。" data-en="<strong>St. Peter's Basilica</strong> and Roman churches enforce strict dress codes covering shoulders and knees (carry a light scarf in summer). Ancient basalt cobblestones (<strong>Sampietrini</strong>) demand <strong>cushioned, thick-soled walking shoes</strong>.">
+                        進入<strong>聖彼得大教堂與羅馬各大教堂</strong>須遮蓋肩膀與膝蓋（夏季隨身帶條輕薄披肩最方便）；老城區鋪滿火山玄武岩方石<strong>「Sampietrini」</strong>，每日步行常達 1.5 萬步，請務必穿著<strong>厚底緩震防滑運動鞋</strong>。
+                    </p>
+                </div>
+            </div>
+
+            <!-- PAGE 4: 4-Day Classic Rome Imperial & Baroque Itinerary -->
+            <div class="page-slide flex-col space-y-3" data-page="4">
+                <div class="rome-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#8c2323]" data-zh="Chapter 03 • 羅馬四日經典漫步行程" data-en="Chapter 03 • 4-Day Classic Rome Itinerary">Chapter 03 • 羅馬四日經典漫步行程</p>
+                    <h2 class="text-xl font-bold font-editorial text-[#140608]" data-zh="羅馬四日經典古蹟與藝術行程總覽" data-en="4-Day Classic Rome Imperial & Baroque Itinerary">羅馬四日經典古蹟與藝術行程總覽</h2>
+                </div>
+
+                <div class="space-y-2 text-xs overflow-y-auto max-h-[550px] pr-1">
+                    <!-- Day 1 -->
+                    <div class="bg-[#fffefb] p-2.5 rounded-lg border-l-4 border-[#8c2323] shadow-sm space-y-0.5">
+                        <div class="flex justify-between items-center">
+                            <span class="font-mono font-bold text-[#8c2323]">DAY 01 • IMPERIAL ROME & CAPITOLINE</span>
+                            <a href="https://maps.app.goo.gl/4d8h86SPx26Q2fQN7" target="_blank" class="text-[10px] font-mono text-[#5c1619] hover:text-[#8c2323] underline">🗺️ Day 1 Map</a>
+                        </div>
+                        <h3 class="font-editorial font-bold text-[#140608] text-sm" data-zh="羅馬競技場、古羅馬廣場、帕拉蒂尼山與威尼斯廣場" data-en="Colosseum, Roman Forum, Palatine Hill & Piazza Venezia">羅馬競技場、古羅馬廣場、帕拉蒂尼山與威尼斯廣場</h3>
+                        <p class="text-[#4a3222] text-[11px]" data-zh="上午持聯票參觀<strong>羅馬競技場（Colosseum）</strong> ➔ 漫步帝國政治心臟<strong>古羅馬廣場（Roman Forum）</strong>與創城聖地<strong>帕拉蒂尼山</strong> ➔ 午後登<strong>卡比托利歐廣場</strong>俯瞰遺跡，最後造訪<strong>威尼斯廣場（維托里亞諾紀念堂）</strong>。" data-en="Morning entry to the <strong>Colosseum</strong> ➔ Walk through the <strong>Roman Forum</strong> & <strong>Palatine Hill</strong> ➔ Afternoon panorama from Michelangelo's <strong>Piazza del Campidoglio</strong> & grand <strong>Piazza Venezia</strong>.">
+                            上午持聯票參觀<strong>羅馬競技場（Colosseum）</strong> ➔ 漫步帝國政治心臟<strong>古羅馬廣場（Roman Forum）</strong>與創城聖地<strong>帕拉蒂尼山</strong> ➔ 午後登<strong>卡比托利歐廣場</strong>俯瞰遺跡，最後造訪<strong>威尼斯廣場（維托里亞諾紀念堂）</strong>。
+                        </p>
+                    </div>
+
+                    <!-- Day 2 -->
+                    <div class="bg-[#fffefb] p-2.5 rounded-lg border-l-4 border-[#c99638] shadow-sm space-y-0.5">
+                        <div class="flex justify-between items-center">
+                            <span class="font-mono font-bold text-[#9a6d1f]">DAY 02 • VATICAN CITY & CASTEL SANT'ANGELO</span>
+                            <a href="https://maps.app.goo.gl/eG8VuwR3YFoeVumi7" target="_blank" class="text-[10px] font-mono text-[#5c1619] hover:text-[#8c2323] underline">🗺️ Day 2 Map</a>
+                        </div>
+                        <h3 class="font-editorial font-bold text-[#140608] text-sm" data-zh="梵蒂岡博物館、西斯汀禮拜堂、聖彼得大教堂與聖天使堡" data-en="Vatican Museums, Sistine Chapel, St. Peter's & Castel Sant'Angelo">梵蒂岡博物館、西斯汀禮拜堂、聖彼得大教堂與聖天使堡</h3>
+                        <p class="text-[#4a3222] text-[11px]" data-zh="清晨入場<strong>梵蒂岡博物館</strong>欣賞拉斐爾畫室與米開朗基羅《創世紀》<strong>西斯汀禮拜堂</strong> ➔ 進入世界最大教堂<strong>聖彼得大教堂（St. Peter's Basilica）</strong>並登穹頂俯瞰鑰匙孔廣場 ➔ 傍晚沿協和大道至<strong>聖天使堡（Castel Sant'Angelo）</strong>賞台伯河夕陽。" data-en="Early entry to <strong>Vatican Museums</strong> & Michelangelo's <strong>Sistine Chapel</strong> ➔ <strong>St. Peter's Basilica</strong> & dome climb ➔ Sunset stroll along Via della Conciliazione to <strong>Castel Sant'Angelo</strong>.">
+                            清晨入場<strong>梵蒂岡博物館</strong>欣賞拉斐爾畫室與米開朗基羅《創世紀》<strong>西斯汀禮拜堂</strong> ➔ 進入世界最大教堂<strong>聖彼得大教堂（St. Peter's Basilica）</strong>並登穹頂俯瞰鑰匙孔廣場 ➔ 傍晚沿協和大道至<strong>聖天使堡（Castel Sant'Angelo）</strong>賞台伯河夕陽。
+                        </p>
+                    </div>
+
+                    <!-- Day 3 -->
+                    <div class="bg-[#fffefb] p-2.5 rounded-lg border-l-4 border-[#2c3e50] shadow-sm space-y-0.5">
+                        <div class="flex justify-between items-center">
+                            <span class="font-mono font-bold text-[#2c3e50]">DAY 03 • BAROQUE PIAZZAS & CENTRO STORICO</span>
+                            <a href="https://maps.app.goo.gl/9Excq9YH5nJRTKcg8" target="_blank" class="text-[10px] font-mono text-[#5c1619] hover:text-[#8c2323] underline">🗺️ Day 3 Map</a>
+                        </div>
+                        <h3 class="font-editorial font-bold text-[#140608] text-sm" data-zh="萬神殿、納沃納廣場、特雷維噴泉與西班牙階梯" data-en="Pantheon, Piazza Navona, Trevi Fountain & Spanish Steps">萬神殿、納沃納廣場、特雷維噴泉與西班牙階梯</h3>
+                        <p class="text-[#4a3222] text-[11px]" data-zh="上午仰望無柱混凝土穹頂奇蹟<strong>萬神殿（Pantheon）</strong>與金杯咖啡 ➔ 漫步貝尼尼四河噴泉所在的<strong>納沃納廣場（Piazza Navona）</strong> ➔ 午後前往<strong>特雷維噴泉（許願池）</strong>投硬幣許願，再經<strong>西班牙階梯</strong>登上<strong>蘋丘（Pincio）</strong>賞日落。" data-en="Morning visit to the <strong>Pantheon</strong> & Tazza d'Oro espresso ➔ <strong>Piazza Navona</strong>'s Fountain of the Four Rivers ➔ Toss a coin at the <strong>Trevi Fountain</strong>, then walk up the <strong>Spanish Steps</strong> to <strong>Pincio Terrace</strong>.">
+                            上午仰望無柱混凝土穹頂奇蹟<strong>萬神殿（Pantheon）</strong>與金杯咖啡 ➔ 漫步貝尼尼四河噴泉所在的<strong>納沃納廣場（Piazza Navona）</strong> ➔ 午後前往<strong>特雷維噴泉（許願池）</strong>投硬幣許願，再經<strong>西班牙階梯</strong>登上<strong>蘋丘（Pincio）</strong>賞日落。
+                        </p>
+                    </div>
+
+                    <!-- Day 4 -->
+                    <div class="bg-[#fffefb] p-2.5 rounded-lg border-l-4 border-[#5c1619] shadow-sm space-y-0.5">
+                        <div class="flex justify-between items-center">
+                            <span class="font-mono font-bold text-[#5c1619]">DAY 04 • BORGHESE, AVENTINE & TRASTEVERE</span>
+                            <a href="https://maps.app.goo.gl/vXUthRE7Haw3bK3i8" target="_blank" class="text-[10px] font-mono text-[#5c1619] hover:text-[#8c2323] underline">🗺️ Day 4 Map</a>
+                        </div>
+                        <h3 class="font-editorial font-bold text-[#140608] text-sm" data-zh="博爾蓋塞美術館、真理之口、鑰匙孔與特拉斯提弗列" data-en="Borghese Gallery, Mouth of Truth & Trastevere">博爾蓋塞美術館、真理之口、鑰匙孔與特拉斯提弗列</h3>
+                        <p class="text-[#4a3222] text-[11px]" data-zh="上午參觀<strong>博爾蓋塞美術館（Galleria Borghese）</strong>貝尼尼大理石雕塑 ➔ 午後走訪《羅馬假期》<strong>真理之口</strong>、阿文提諾山<strong>馬爾他騎士團鑰匙孔</strong>與橘子園 ➔ 夜晚深入常春藤石板巷<strong>特拉斯提弗列</strong>享用道地羅馬晚餐。" data-en="Morning sculptures at <strong>Galleria Borghese</strong> ➔ Afternoon at the <strong>Mouth of Truth</strong> & Aventine Hill's <strong>Knights of Malta Keyhole</strong> ➔ Atmospheric dinner in ivy-draped <strong>Trastevere</strong>.">
+                            上午參觀<strong>博爾蓋塞美術館（Galleria Borghese）</strong>貝尼尼大理石雕塑 ➔ 午後走訪《羅馬假期》<strong>真理之口</strong>、阿文提諾山<strong>馬爾他騎士團鑰匙孔</strong>與橘子園 ➔ 夜晚深入常春藤石板巷<strong>特拉斯提弗列</strong>享用道地羅馬晚餐。
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 5: Destination 1 - Colosseum & Roman Forum -->
+            <div class="page-slide flex-col space-y-3" data-page="5">
+                <div class="rome-header pb-2">
+                    <div class="flex justify-between items-center">
+                        <p class="text-[10px] font-mono uppercase tracking-widest text-[#8c2323]" data-zh="Chapter 04 • 精選地標 [1/8]" data-en="Chapter 04 • Destination [1/8]">Chapter 04 • 精選地標 [1/8]</p>
+                        <span class="bg-[#8c2323]/15 text-[#5c1619] text-[9px] font-mono px-2 py-0.5 rounded-full font-bold" data-zh="世界新七大奇蹟 • COLOSSEUM" data-en="NEW 7 WONDERS • COLOSSEUM">世界新七大奇蹟 • COLOSSEUM</span>
+                    </div>
+                    <h2 class="text-xl font-bold font-editorial text-[#140608]" data-zh="Colosseum & Roman Forum (羅馬競技場與古羅馬廣場)" data-en="Colosseum & Roman Forum">Colosseum & Roman Forum (羅馬競技場與古羅馬廣場)</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-[#2c1810] leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#d5c8b0]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSODYBgaqnNYwAiZH-NivRu5cUIh0S8Z7hDgXXLo2kNNw&s=10"
+                             onerror="handleImgFallback(this, 'Colosseum & Roman Forum, Rome')"
+                             alt="Roman Colosseum Stone Arches in Rome Italy" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="建於西元 72–80 年弗拉維王朝時期的<strong>羅馬競技場（Colosseum）</strong>，是古羅馬帝國規模最宏偉的橢圓形露天劇場，可容納逾五萬名觀眾欣賞角鬥士決鬥與海戰演練。一旁緊鄰帝國元老院、凱旋門與神廟雲集的<strong>古羅馬廣場（Roman Forum）</strong>，以及羅慕路斯建城之地<strong>帕拉蒂尼山（Palatine Hill）</strong>。" data-en="Completed in AD 80 under the Flavian emperors, the <strong>Colosseum</strong> seated over 50,000 spectators for gladiatorial contests and public spectacles. Just beside it stretch the triumphal arches and temple ruins of the <strong>Roman Forum</strong> and <strong>Palatine Hill</strong>.">
+                        建於西元 72–80 年弗拉維王朝時期的<strong>羅馬競技場（Colosseum）</strong>，是古羅馬帝國規模最宏偉的橢圓形露天劇場，可容納逾五萬名觀眾欣賞角鬥士決鬥與海戰演練。一旁緊鄰帝國元老院、凱旋門與神廟雲集的<strong>古羅馬廣場（Roman Forum）</strong>，以及羅慕路斯建城之地<strong>帕拉蒂尼山（Palatine Hill）</strong>。
+                    </p>
+                    <div class="bg-[#f1e9d8] p-2.5 rounded-lg border border-[#d5c8b0] text-[11px]">
+                        <strong class="text-[#8c2323]" data-zh="🎟️ 競技場中央舞台層（Arena）與卡比托利歐隱藏機位：" data-en="🎟️ Arena Floor Access & Via Monte Tarpeo Viewpoint:">🎟️ 競技場中央舞台層（Arena）與卡比托利歐隱藏機位：</strong>
+                        <span data-zh="預訂官方聯票時推薦加購<strong>「Full Experience Arena」</strong>，可踏上中央競技舞台仰望四層拱廊；參觀完古羅馬廣場後，步行至卡比托利歐山後的 <strong>Via Monte Tarpeo 觀景台</strong>，能拍下整片遺跡與遠方競技場同框的史詩畫面！" data-en="Upgrade to the <strong>Full Experience Arena ticket</strong> to stand directly on the gladiator floor, and walk behind Piazza del Campidoglio to <strong>Via Monte Tarpeo</strong> for a sweeping panorama over the Forum toward the Colosseum.">
+                            預訂官方聯票時推薦加購<strong>「Full Experience Arena」</strong>，可踏上中央競技舞台仰望四層拱廊；參觀完古羅馬廣場後，步行至卡比托利歐山後的 <strong>Via Monte Tarpeo 觀景台</strong>，能拍下整片遺跡與遠方競技場同框的史詩畫面！
+                        </span>
+                    </div>
+                    <a href="https://maps.app.goo.gl/JhSL3wkfbk7mhozr6" target="_blank" class="block text-center bg-[#5c1619] hover:bg-[#731c20] text-[#f6d388] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：羅馬競技場與古羅馬廣場" data-en="Open Google Maps: Colosseum & Roman Forum">開啟 Google Maps：羅馬競技場與古羅馬廣場</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 6: Destination 2 - Vatican Museums & St. Peter's Basilica -->
+            <div class="page-slide flex-col space-y-3" data-page="6">
+                <div class="rome-header pb-2">
+                    <div class="flex justify-between items-center">
+                        <p class="text-[10px] font-mono uppercase tracking-widest text-[#8c2323]" data-zh="Chapter 04 • 精選地標 [2/8]" data-en="Chapter 04 • Destination [2/8]">Chapter 04 • 精選地標 [2/8]</p>
+                        <span class="bg-[#c99638]/20 text-[#5c1619] text-[9px] font-mono px-2 py-0.5 rounded-full font-bold" data-zh="世界文化遺產 • VATICAN CITY" data-en="UNESCO STATE • VATICAN CITY">世界文化遺產 • VATICAN CITY</span>
+                    </div>
+                    <h2 class="text-xl font-bold font-editorial text-[#140608]" data-zh="Vatican Museums & St. Peter's (梵蒂岡與聖彼得大教堂)" data-en="Vatican Museums & St. Peter's Basilica">Vatican Museums & St. Peter's (梵蒂岡與聖彼得大教堂)</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-[#2c1810] leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#d5c8b0]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBNMzqZMfHFOe5HepPObMDcf2QdGga2kWHnHAPzf8kSA&s=10"
+                             onerror="handleImgFallback(this, 'St. Peter\'s Basilica & Square, Vatican')"
+                             alt="St. Peter's Basilica Dome and Bernini Colonnade in Vatican City" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="全球面積最小的主權國家<strong>梵蒂岡城國（Vatican City）</strong>，濃縮了文藝復興與巴洛克藝術巔峰。<strong>梵蒂岡博物館</strong>珍藏《拉奧孔群像》、地圖畫廊、拉斐爾名作《雅典學院》，以及壓軸震撼的<strong>西斯汀禮拜堂（Sistine Chapel）</strong>米開朗基羅穹頂壁畫《創世紀》與《最後的審判》；一旁的<strong>聖彼得大教堂</strong>則由貝尼尼環形柱廊擁抱。" data-en="The world's smallest sovereign state, <strong>Vatican City</strong> houses Renaissance masterpieces across the <strong>Vatican Museums</strong>—culminating in Raphael's <em>School of Athens</em> and Michelangelo's <strong>Sistine Chapel</strong> ceiling—beside Bernini's embracing colonnade at <strong>St. Peter's Basilica</strong>.">
+                        全球面積最小的主權國家<strong>梵蒂岡城國（Vatican City）</strong>，濃縮了文藝復興與巴洛克藝術巔峰。<strong>梵蒂岡博物館</strong>珍藏《拉奧孔群像》、地圖畫廊、拉斐爾名作《雅典學院》，以及壓軸震撼的<strong>西斯汀禮拜堂（Sistine Chapel）</strong>米開朗基羅穹頂壁畫《創世紀》與《最後的審判》；一旁的<strong>聖彼得大教堂</strong>則由貝尼尼環形柱廊擁抱。
+                    </p>
+                    <div class="bg-[#f1e9d8] p-2.5 rounded-lg border border-[#d5c8b0] text-[11px]">
+                        <strong class="text-[#9a6d1f]" data-zh="🔑 聖彼得大教堂登頂俯瞰「鑰匙孔」與服裝檢查：" data-en="🔑 St. Peter's Dome Climb & Strict Dress Code:">🔑 聖彼得大教堂登頂俯瞰「鑰匙孔」與服裝檢查：</strong>
+                        <span data-zh="聖彼得大教堂本身<strong>免費入場</strong>（僅安檢排隊），強烈推薦購買登頂門票（電梯＋320 階石梯），從 136 公尺高空俯瞰貝尼尼設計成「天國鑰匙」形狀的聖彼得廣場；記得<strong>無袖上衣與短褲短裙一律禁止入內</strong>。" data-en="Entry to <strong>St. Peter's Basilica is free</strong> (security queue only); pay a small fee to climb the 136m dome for sweeping views over Bernini's keyhole-shaped square. <strong>Shoulders and knees must be covered</strong>.">
+                            聖彼得大教堂本身<strong>免費入場</strong>（僅安檢排隊），強烈推薦購買登頂門票（電梯＋320 階石梯），從 136 公尺高空俯瞰貝尼尼設計成「天國鑰匙」形狀的聖彼得廣場；記得<strong>無袖上衣與短褲短裙一律禁止入內</strong>。
+                        </span>
+                    </div>
+                    <a href="https://maps.app.goo.gl/pZkf14GKLv9QMyoj9" target="_blank" class="block text-center bg-[#5c1619] hover:bg-[#731c20] text-[#f6d388] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：梵蒂岡與聖彼得大教堂" data-en="Open Google Maps: St. Peter's Basilica & Vatican">開啟 Google Maps：梵蒂岡與聖彼得大教堂</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 7: Destination 3 - Pantheon -->
+            <div class="page-slide flex-col space-y-3" data-page="7">
+                <div class="rome-header pb-2">
+                    <div class="flex justify-between items-center">
+                        <p class="text-[10px] font-mono uppercase tracking-widest text-[#8c2323]" data-zh="Chapter 04 • 精選地標 [3/8]" data-en="Chapter 04 • Destination [3/8]">Chapter 04 • 精選地標 [3/8]</p>
+                        <span class="bg-[#2c3e50]/15 text-[#2c3e50] text-[9px] font-mono px-2 py-0.5 rounded-full font-bold" data-zh="建築工程奇蹟 • PANTHEON" data-en="ARCHITECTURAL ICON • PANTHEON">建築工程奇蹟 • PANTHEON</span>
+                    </div>
+                    <h2 class="text-xl font-bold font-editorial text-[#140608]" data-zh="Pantheon (萬神殿與羅通達廣場)" data-en="The Pantheon & Piazza della Rotonda">Pantheon (萬神殿與羅通達廣場)</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-[#2c1810] leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#d5c8b0]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMffahfs_xy6mwn8yqNb3vPGAGqj-jHU1WUdn07PdszQ&s=10"
+                             onerror="handleImgFallback(this, 'The Pantheon Oculus & Portico, Rome')"
+                             alt="Historic Pantheon Facade and Columns in Piazza della Rotonda Rome" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="由羅馬皇帝哈德良於西元 126 年重建完成、米開朗基羅讚譽為「天使的設計」的<strong>萬神殿（Pantheon）</strong>，是保存最完好的古羅馬建築。其直徑與高度同為 43.3 公尺的巨大無鋼筋混凝土穹頂至今仍是世界之最，中央直徑 9 公尺的圓形天窗<strong>「Oculus（萬神殿之眼）」</strong>將陽光與雨水直接引入神聖殿堂。" data-en="Rebuilt by Emperor Hadrian around AD 126 and hailed by Michelangelo as 'angelic rather than human design,' the <strong>Pantheon</strong> features the world's largest unreinforced concrete dome (43.3 m wide and tall), lit solely by its open 9-meter central <strong>oculus</strong>.">
+                        由羅馬皇帝哈德良於西元 126 年重建完成、米開朗基羅讚譽為「天使的設計」的<strong>萬神殿（Pantheon）</strong>，是保存最完好的古羅馬建築。其直徑與高度同為 43.3 公尺的巨大無鋼筋混凝土穹頂至今仍是世界之最，中央直徑 9 公尺的圓形天窗<strong>「Oculus（萬神殿之眼）」</strong>將陽光與雨水直接引入神聖殿堂。
+                    </p>
+                    <div class="bg-[#f1e9d8] p-2.5 rounded-lg border border-[#d5c8b0] text-[11px]">
+                        <strong class="text-[#8c2323]" data-zh="🎨 拉斐爾長眠之所與金杯咖啡（La Casa del Caffè Tazza d'Oro）：" data-en="🎨 Raphael's Tomb & Tazza d'Oro Espresso:">🎨 拉斐爾長眠之所與金杯咖啡（La Casa del Caffè Tazza d'Oro）：</strong>
+                        <span data-zh="殿內大理石牆龕安葬著文藝復興三傑之一<strong>拉斐爾（Raphael）</strong>與義大利統一首任國王；步出萬神殿轉角即達傳奇名店<strong>金杯咖啡（Tazza d'Oro）</strong>，必點招牌碎冰濃縮咖啡佐鮮奶油（Granita di Caffè con Panna）！" data-en="Inside rest Renaissance master <strong>Raphael</strong> and Italy's first king; just steps outside, stop at legendary <strong>Tazza d'Oro</strong> for their signature <em>Granita di Caffè con Panna</em> (espresso slush topped with whipped cream).">
+                            殿內大理石牆龕安葬著文藝復興三傑之一<strong>拉斐爾（Raphael）</strong>與義大利統一首任國王；步出萬神殿轉角即達傳奇名店<strong>金杯咖啡（Tazza d'Oro）</strong>，必點招牌碎冰濃縮咖啡佐鮮奶油（Granita di Caffè con Panna）！
+                        </span>
+                    </div>
+                    <a href="https://maps.app.goo.gl/25qszLQ1La52cDq66" target="_blank" class="block text-center bg-[#5c1619] hover:bg-[#731c20] text-[#f6d388] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：羅馬萬神殿" data-en="Open Google Maps: The Pantheon, Rome">開啟 Google Maps：羅馬萬神殿</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 8: Destination 4 - Trevi Fountain -->
+            <div class="page-slide flex-col space-y-3" data-page="8">
+                <div class="rome-header pb-2">
+                    <div class="flex justify-between items-center">
+                        <p class="text-[10px] font-mono uppercase tracking-widest text-[#8c2323]" data-zh="Chapter 04 • 精選地標 [4/8]" data-en="Chapter 04 • Destination [4/8]">Chapter 04 • 精選地標 [4/8]</p>
+                        <span class="bg-[#8c2323]/15 text-[#5c1619] text-[9px] font-mono px-2 py-0.5 rounded-full font-bold" data-zh="巴洛克噴泉之王 • TREVI" data-en="BAROQUE MASTERPIECE • TREVI">巴洛克噴泉之王 • TREVI</span>
+                    </div>
+                    <h2 class="text-xl font-bold font-editorial text-[#140608]" data-zh="Trevi Fountain (特雷維噴泉／羅馬許願池)" data-en="Trevi Fountain (Fontana di Trevi)">Trevi Fountain (特雷維噴泉／羅馬許願池)</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-[#2c1810] leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#d5c8b0]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRPQ0MwSwUB6aPBcfTBQWV0kP093j0qF5Q6YSW0vdFExg&s=10"
+                             onerror="handleImgFallback(this, 'Fontana di Trevi, Rome')"
+                             alt="Baroque Sculptures and Turquoise Pool of Trevi Fountain Rome" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="隱身於老城狹窄街巷盡頭、轉角瞬間映入眼簾的<strong>特雷維噴泉（Fontana di Trevi）</strong>，高 26 公尺、寬 49 公尺，是羅馬最宏偉的巴洛克噴泉。建築師薩爾維以波利宮牆面為舞台，雕刻海神俄刻阿諾斯駕馭雙海馬戰車破浪而出，碧綠池水來自西元前 19 年興建的處女引水道（Acqua Vergine）。" data-en="Tucked into a dramatic piazza reveal, the 26-meter-high <strong>Trevi Fountain</strong> depicts Oceanus riding a shell chariot drawn by seahorses over cascading turquoise waters fed by an ancient 19 BC Roman aqueduct.">
+                        隱身於老城狹窄街巷盡頭、轉角瞬間映入眼簾的<strong>特雷維噴泉（Fontana di Trevi）</strong>，高 26 公尺、寬 49 公尺，是羅馬最宏偉的巴洛克噴泉。建築師薩爾維以波利宮牆面為舞台，雕刻海神俄刻阿諾斯駕馭雙海馬戰車破浪而出，碧綠池水來自西元前 19 年興建的處女引水道（Acqua Vergine）。
+                    </p>
+                    <div class="bg-[#f1e9d8] p-2.5 rounded-lg border border-[#d5c8b0] text-[11px]">
+                        <strong class="text-[#8c2323]" data-zh="🪙 正確背身拋幣法與清晨無人群秘訣：" data-en="🪙 Coin-Tossing Tradition & Crowd-Free Dawn Visit:">🪙 正確背身拋幣法與清晨無人群秘訣：</strong>
+                        <span data-zh="傳說背對噴泉、<strong>用右手越過左肩將硬幣拋入池中</strong>：投 1 枚代表重返羅馬、2 枚遇見真愛、3 枚步入婚姻（每年撈起逾百萬歐元全數捐贈慈善機構）；想獨享空景建議<strong>清晨 06:30–07:30</strong> 前往！" data-en="Stand with your back to the fountain and toss a coin with your <strong>right hand over your left shoulder</strong> (one coin ensures a return to Rome; all proceeds support local charities). Visit around <strong>6:30–7:30 AM</strong> for serene photos.">
+                            傳說背對噴泉、<strong>用右手越過左肩將硬幣拋入池中</strong>：投 1 枚代表重返羅馬、2 枚遇見真愛、3 枚步入婚姻（每年撈起逾百萬歐元全數捐贈慈善機構）；想獨享空景建議<strong>清晨 06:30–07:30</strong> 前往！
+                        </span>
+                    </div>
+                    <a href="https://maps.app.goo.gl/E6rR2fUvWwEN6bBc8" target="_blank" class="block text-center bg-[#5c1619] hover:bg-[#731c20] text-[#f6d388] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：特雷維噴泉（許願池）" data-en="Open Google Maps: Trevi Fountain, Rome">開啟 Google Maps：特雷維噴泉（許願池）</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 9: Destination 5 - Piazza Navona -->
+            <div class="page-slide flex-col space-y-3" data-page="9">
+                <div class="rome-header pb-2">
+                    <div class="flex justify-between items-center">
+                        <p class="text-[10px] font-mono uppercase tracking-widest text-[#8c2323]" data-zh="Chapter 04 • 精選地標 [5/8]" data-en="Chapter 04 • Destination [5/8]">Chapter 04 • 精選地標 [5/8]</p>
+                        <span class="bg-[#2c3e50]/15 text-[#2c3e50] text-[9px] font-mono px-2 py-0.5 rounded-full font-bold" data-zh="巴洛克舞台廣場 • NAVONA" data-en="BAROQUE PIAZZA • NAVONA">巴洛克舞台廣場 • NAVONA</span>
+                    </div>
+                    <h2 class="text-xl font-bold font-editorial text-[#140608]" data-zh="Piazza Navona (納沃納廣場與四河噴泉)" data-en="Piazza Navona & Fountain of the Four Rivers">Piazza Navona (納沃納廣場與四河噴泉)</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-[#2c1810] leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#d5c8b0]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQJjqbF92hw1Dx4Agp-wWdZD8i-RTStoQqtFbfaATQgw&s=10"
+                             onerror="handleImgFallback(this, 'Piazza Navona & Four Rivers Fountain, Rome')"
+                             alt="Piazza Navona Baroque Architecture and Fountain in Rome" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="優雅長橢圓形的<strong>納沃納廣場（Piazza Navona）</strong>保留了西元 86 年圖密善競技場的完整跑道輪廓，是羅馬最具生活氣息的露天客廳。廣場中央矗立著巴洛克雕刻大師貝尼尼的傑作<strong>「四河噴泉（Fontana dei Quattro Fiumi）」</strong>，以四尊巨型大理石河神象徵尼羅河、恆河、多瑙河與拉普拉塔河。" data-en="Tracing the elongated footprint of Emperor Domitian's 1st-century stadium, <strong>Piazza Navona</strong> is Rome's liveliest Baroque square—anchored by Bernini's <strong>Fountain of the Four Rivers</strong> representing the Nile, Ganges, Danube, and Río de la Plata.">
+                        優雅長橢圓形的<strong>納沃納廣場（Piazza Navona）</strong>保留了西元 86 年圖密善競技場的完整跑道輪廓，是羅馬最具生活氣息的露天客廳。廣場中央矗立著巴洛克雕刻大師貝尼尼的傑作<strong>「四河噴泉（Fontana dei Quattro Fiumi）」</strong>，以四尊巨型大理石河神象徵尼羅河、恆河、多瑙河與拉普拉塔河。
+                    </p>
+                    <div class="bg-[#f1e9d8] p-2.5 rounded-lg border border-[#d5c8b0] text-[11px]">
+                        <strong class="text-[#9a6d1f]" data-zh="⚔️ 貝尼尼 vs 博羅米尼建築宿敵故事與黑松露冰淇淋：" data-en="⚔️ Bernini vs. Borromini Rivalry & Tartufo Gelato:">⚔️ 貝尼尼 vs 博羅米尼建築宿敵故事與黑松露冰淇淋：</strong>
+                        <span data-zh="四河噴泉正對著宿敵博羅米尼設計的<strong>聖阿涅塞教堂（Sant'Agnese in Agone）</strong>，民間趣談河神舉手遮眼正是調侃教堂立面！傍晚在街頭畫家與音樂聲中，別忘了到廣場南端老店 <strong>Tre Scalini</strong> 品嚐經典黑巧克力松露冰淇淋（Tartufo）。" data-en="Admire the playful rivalry between Bernini's fountain and rival Borromini's concave <strong>Sant'Agnese in Agone</strong> facade right opposite, then treat yourself to dark-chocolate <em>Tartufo</em> gelato at historic <strong>Tre Scalini</strong>.">
+                            四河噴泉正對著宿敵博羅米尼設計的<strong>聖阿涅塞教堂（Sant'Agnese in Agone）</strong>，民間趣談河神舉手遮眼正是調侃教堂立面！傍晚在街頭畫家與音樂聲中，別忘了到廣場南端老店 <strong>Tre Scalini</strong> 品嚐經典黑巧克力松露冰淇淋（Tartufo）。
+                        </span>
+                    </div>
+                    <a href="https://maps.app.goo.gl/nxnSVfF6rS71vZCk7" target="_blank" class="block text-center bg-[#5c1619] hover:bg-[#731c20] text-[#f6d388] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：納沃納廣場" data-en="Open Google Maps: Piazza Navona, Rome">開啟 Google Maps：納沃納廣場</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 10: Destination 6 - Spanish Steps & Villa Borghese -->
+            <div class="page-slide flex-col space-y-3" data-page="10">
+                <div class="rome-header pb-2">
+                    <div class="flex justify-between items-center">
+                        <p class="text-[10px] font-mono uppercase tracking-widest text-[#8c2323]" data-zh="Chapter 04 • 精選地標 [6/8]" data-en="Chapter 04 • Destination [6/8]">Chapter 04 • 精選地標 [6/8]</p>
+                        <span class="bg-[#8c2323]/15 text-[#5c1619] text-[9px] font-mono px-2 py-0.5 rounded-full font-bold" data-zh="羅馬假期經典 • SPAGNA" data-en="ROMAN HOLIDAY • SPAGNA">羅馬假期經典 • SPAGNA</span>
+                    </div>
+                    <h2 class="text-xl font-bold font-editorial text-[#140608]" data-zh="Spanish Steps & Borghese (西班牙階梯與博爾蓋塞)" data-en="Spanish Steps & Villa Borghese">Spanish Steps & Borghese (西班牙階梯與博爾蓋塞)</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-[#2c1810] leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#d5c8b0]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ03KKkeK2oCFhq4yyiM2WVngFHl4PHZEQfW5khuZmO5g&s=10"
+                             onerror="handleImgFallback(this, 'Spanish Steps & Trinita dei Monti, Rome')"
+                             alt="Spanish Steps and Trinita dei Monti Church in Rome Italy" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="135 級優雅如蝴蝶展翅的石灰華石階，連接著山腳的<strong>西班牙廣場（Piazza di Spagna）</strong>破船噴泉與山丘頂端的法國雙塔教堂<strong>山上天主聖三教堂（Trinità dei Monti）</strong>。自奥黛麗·赫本在《羅馬假期》中於台階上吃冰淇淋以來，這裡便成為全世界旅人心目中最浪漫的羅馬地標。" data-en="Sweeping gracefully in 135 travertine steps between the boat-shaped <strong>Barcaccia Fountain</strong> and twin-towered <strong>Trinità dei Monti</strong> church, the <strong>Spanish Steps</strong> became an eternal romantic icon after Audrey Hepburn's <em>Roman Holiday</em>.">
+                        135 級優雅如蝴蝶展翅的石灰華石階，連接著山腳的<strong>西班牙廣場（Piazza di Spagna）</strong>破船噴泉與山丘頂端的法國雙塔教堂<strong>山上天主聖三教堂（Trinità dei Monti）</strong>。自奥黛麗·赫本在《羅馬假期》中於台階上吃冰淇淋以來，這裡便成為全世界旅人心目中最浪漫的羅馬地標。
+                    </p>
+                    <div class="bg-[#f1e9d8] p-2.5 rounded-lg border border-[#d5c8b0] text-[11px]">
+                        <strong class="text-[#8c2323]" data-zh="🚫 台階禁止飲食坐臥提醒與蘋丘（Pincio）日落露台：" data-en="🚫 No Sitting/Eating Rule & Pincio Sunset Terrace:">🚫 台階禁止飲食坐臥提醒與蘋丘（Pincio）日落露台：</strong>
+                        <span data-zh="為保護古蹟，羅馬市政府規定<strong>不可在西班牙階梯上坐臥或飲食</strong>（違者會被巡警吹哨勸離或開罰）；登上階梯頂端左轉漫步至<strong>博爾蓋塞別墅公園內的蘋丘露台（Terrazza del Pincio）</strong>，可俯瞰人民廣場與聖彼得大教堂絕美夕陽。" data-en="To protect the monument, <strong>sitting or eating on the Spanish Steps is prohibited</strong>. Walk left from the top terrace into <strong>Villa Borghese's Pincio Belvedere</strong> for golden sunset views over Piazza del Popolo and St. Peter's dome.">
+                            為保護古蹟，羅馬市政府規定<strong>不可在西班牙階梯上坐臥或飲食</strong>（違者會被巡警吹哨勸離或開罰）；登上階梯頂端左轉漫步至<strong>博爾蓋塞別墅公園內的蘋丘露台（Terrazza del Pincio）</strong>，可俯瞰人民廣場與聖彼得大教堂絕美夕陽。
+                        </span>
+                    </div>
+                    <a href="https://maps.app.goo.gl/LTK3w6Ka2itnWQn29" target="_blank" class="block text-center bg-[#5c1619] hover:bg-[#731c20] text-[#f6d388] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：西班牙階梯與博爾蓋塞公園" data-en="Open Google Maps: Spanish Steps, Rome">開啟 Google Maps：西班牙階梯與博爾蓋塞公園</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 11: Destination 7 - Castel Sant'Angelo -->
+            <div class="page-slide flex-col space-y-3" data-page="11">
+                <div class="rome-header pb-2">
+                    <div class="flex justify-between items-center">
+                        <p class="text-[10px] font-mono uppercase tracking-widest text-[#8c2323]" data-zh="Chapter 04 • 精選地標 [7/8]" data-en="Chapter 04 • Destination [7/8]">Chapter 04 • 精選地標 [7/8]</p>
+                        <span class="bg-[#2c3e50]/15 text-[#2c3e50] text-[9px] font-mono px-2 py-0.5 rounded-full font-bold" data-zh="台伯河畔堡壘 • SANT'ANGELO" data-en="TIBER FORTRESS • SANT'ANGELO">台伯河畔堡壘 • SANT'ANGELO</span>
+                    </div>
+                    <h2 class="text-xl font-bold font-editorial text-[#140608]" data-zh="Castel Sant'Angelo (聖天使堡與聖天使橋)" data-en="Castel Sant'Angelo & Ponte Sant'Angelo">Castel Sant'Angelo (聖天使堡與聖天使橋)</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-[#2c1810] leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#d5c8b0]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSNLywR3s8T-QbbsW9km3qyDaWo84tviHt7k3m3kHFO7g&s=10"
+                             onerror="handleImgFallback(this, 'Castel Sant\'Angelo & Tiber Bridge, Rome')"
+                             alt="Castel Sant'Angelo and Angel Statues Along Tiber River Rome" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="橫跨台伯河的<strong>聖天使橋（Ponte Sant'Angelo）</strong>兩側矗立著貝尼尼及其弟子雕刻的十尊潔白受難天使像，橋盡頭便是圓柱形雄偉堡壘<strong>聖天使堡（Castel Sant'Angelo）</strong>。最初建於西元 139 年作為哈德良皇帝陵墓，中世紀改建為教宗避難要塞，並有秘密高架通道「Passetto di Borgo」直通梵蒂岡。" data-en="Approached across <strong>Ponte Sant'Angelo</strong>—lined with ten Baroque angel statues designed by Bernini—cylindrical <strong>Castel Sant'Angelo</strong> began in AD 139 as Emperor Hadrian's mausoleum before becoming a papal fortress linked to the Vatican by a secret elevated passage.">
+                        橫跨台伯河的<strong>聖天使橋（Ponte Sant'Angelo）</strong>兩側矗立著貝尼尼及其弟子雕刻的十尊潔白受難天使像，橋盡頭便是圓柱形雄偉堡壘<strong>聖天使堡（Castel Sant'Angelo）</strong>。最初建於西元 139 年作為哈德良皇帝陵墓，中世紀改建為教宗避難要塞，並有秘密高架通道「Passetto di Borgo」直通梵蒂岡。
+                    </p>
+                    <div class="bg-[#f1e9d8] p-2.5 rounded-lg border border-[#d5c8b0] text-[11px]">
+                        <strong class="text-[#2c3e50]" data-zh="🌅 《天使與魔鬼》場景與頂樓天使露台咖啡廳：" data-en="🌅 Angels & Demons Setting & Rooftop Terrace Views:">🌅 《天使與魔鬼》場景與頂樓天使露台咖啡廳：</strong>
+                        <span data-zh="這座古堡亦是普契尼歌劇《托斯卡》終幕與丹·布朗小說《天使與魔鬼》的關鍵場景；登上頂層持劍大天使米迦勒銅像旁的<strong>「天使露台（Terrazza dell'Angelo）」</strong>，可將台伯河蜿蜒水色與梵蒂岡穹頂盡收眼底。" data-en="Featured in Puccini's opera <em>Tosca</em> and Dan Brown's <em>Angels & Demons</em>, its top <strong>Terrazza dell'Angelo</strong> beneath the bronze Archangel Michael offers unmatched 360° sunset vistas over the Tiber and St. Peter's.">
+                            這座古堡亦是普契尼歌劇《托斯卡》終幕與丹·布朗小說《天使與魔鬼》的關鍵場景；登上頂層持劍大天使米迦勒銅像旁的<strong>「天使露台（Terrazza dell'Angelo）」</strong>，可將台伯河蜿蜒水色與梵蒂岡穹頂盡收眼底。
+                        </span>
+                    </div>
+                    <a href="https://maps.app.goo.gl/peFsJngNbVeApcdk6" target="_blank" class="block text-center bg-[#5c1619] hover:bg-[#731c20] text-[#f6d388] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：聖天使堡與聖天使橋" data-en="Open Google Maps: Castel Sant'Angelo, Rome">開啟 Google Maps：聖天使堡與聖天使橋</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 12: Destination 8 - Trastevere & Aventine Keyhole -->
+            <div class="page-slide flex-col space-y-3" data-page="12">
+                <div class="rome-header pb-2">
+                    <div class="flex justify-between items-center">
+                        <p class="text-[10px] font-mono uppercase tracking-widest text-[#8c2323]" data-zh="Chapter 04 • 精選地標 [8/8]" data-en="Chapter 04 • Destination [8/8]">Chapter 04 • 精選地標 [8/8]</p>
+                        <span class="bg-[#9a6d1f]/15 text-[#9a6d1f] text-[9px] font-mono px-2 py-0.5 rounded-full font-bold" data-zh="老城生活美學 • TRASTEVERE" data-en="BOHEMIAN ROME • TRASTEVERE">老城生活美學 • TRASTEVERE</span>
+                    </div>
+                    <h2 class="text-xl font-bold font-editorial text-[#140608]" data-zh="Trastevere (特拉斯提弗列老城區)" data-en="Trastevere Cobblestone Quarter">Trastevere (特拉斯提弗列老城區)</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-[#2c1810] leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#d5c8b0]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTww3WbNN2zztQzYenrVxon9GNscroRQc8XFpXtTGE4aQ&s=10"
+                             onerror="handleImgFallback(this, 'Trastevere Cobblestone Lanes, Rome')"
+                             alt="Ivy-Covered Trastevere Alleys and Trattorias in Rome" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="拉丁文意為「台伯河對岸」的<strong>特拉斯提弗列（Trastevere）</strong>，保留了中世紀羅馬最純粹的迷人風情——赭紅與蜜黃色斑駁老牆爬滿翠綠常春藤與九重葛，頭頂掛著鄰里晾曬衣物，入夜後百年小酒館（Trattoria）與手工精釀酒吧點亮溫暖燈串，充滿道地羅馬人情味。" data-en="Meaning 'beyond the Tiber,' <strong>Trastevere</strong> preserves Rome's most enchanting medieval character—ochre plaster walls draped in ivy and bougainvillea, narrow cobblestone lanes, and warm candlelight spilling from family-run trattorias after dusk.">
+                        拉丁文意為「台伯河對岸」的<strong>特拉斯提弗列（Trastevere）</strong>，保留了中世紀羅馬最純粹的迷人風情——赭紅與蜜黃色斑駁老牆爬滿翠綠常春藤與九重葛，頭頂掛著鄰里晾曬衣物，入夜後百年小酒館（Trattoria）與手工精釀酒吧點亮溫暖燈串，充滿道地羅馬人情味。
+                    </p>
+                    <div class="bg-[#f1e9d8] p-2.5 rounded-lg border border-[#d5c8b0] text-[11px]">
+                        <strong class="text-[#9a6d1f]" data-zh="✨ 聖母大殿金箔馬賽克與賈尼科洛山（Gianicolo）夜色：" data-en="✨ Santa Maria in Trastevere & Gianicolo Hill Views:">✨ 聖母大殿金箔馬賽克與賈尼科洛山（Gianicolo）夜色：</strong>
+                        <span data-zh="區內心臟<strong>特拉斯提弗列聖母大殿（Santa Maria in Trastevere）</strong>擁有 12 世紀璀璨金色馬賽克立面；晚餐前可順步登上西側的<strong>賈尼科洛山丘（Passeggiata del Gianicolo）</strong>，欣賞整座羅馬城華燈初上的金色天際線。" data-en="Visit 12th-century golden mosaics at <strong>Basilica di Santa Maria in Trastevere</strong>, and stroll up nearby <strong>Gianicolo Hill</strong> before dinner for a panoramic sweep of Rome's illuminated domes and rooftops.">
+                            區內心臟<strong>特拉斯提弗列聖母大殿（Santa Maria in Trastevere）</strong>擁有 12 世紀璀璨金色馬賽克立面；晚餐前可順步登上西側的<strong>賈尼科洛山丘（Passeggiata del Gianicolo）</strong>，欣賞整座羅馬城華燈初上的金色天際線。
+                        </span>
+                    </div>
+                    <a href="https://maps.app.goo.gl/vBdRpn1r1SBKJ9FM6" target="_blank" class="block text-center bg-[#5c1619] hover:bg-[#731c20] text-[#f6d388] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：特拉斯提弗列聖母廣場" data-en="Open Google Maps: Trastevere, Rome">開啟 Google Maps：特拉斯提弗列聖母廣場</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 13: Roman Gastronomy & Espresso Culture -->
+            <div class="page-slide flex-col space-y-3" data-page="13">
+                <div class="rome-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#8c2323]" data-zh="Chapter 05 • 羅馬道地美食與咖啡文化" data-en="Chapter 05 • Roman Gastronomy & Café Culture">Chapter 05 • 羅馬道地美食與咖啡文化</p>
+                    <h2 class="text-xl font-bold font-editorial text-[#140608]" data-zh="羅馬四大經典麵食與百年咖啡文化" data-en="Roman Gastronomy & Espresso Culture">羅馬四大經典麵食與百年咖啡文化</h2>
+                </div>
+
+                <div class="space-y-2 text-xs text-[#2c1810] leading-relaxed overflow-y-auto max-h-[550px] pr-1">
+                    <!-- 1. The Four Classic Roman Pastas -->
+                    <div class="bg-[#fffefb] p-2.5 rounded-lg border border-[#dfd5c5] shadow-sm space-y-0.5">
+                        <h3 class="font-editorial font-bold text-[#8c2323] text-sm" data-zh="🍝 羅馬餐桌靈魂：四大經典義大利麵" data-en="🍝 Soul of Roman Trattorias: The Four Classic Pastas">🍝 羅馬餐桌靈魂：四大經典義大利麵</h3>
+                        <p class="text-[11px]" data-zh="來羅馬必點四大傳奇麵食：<strong>Carbonara（培根蛋黃起司麵）</strong>以風乾豬頰肉（Guanciale）、羅馬羊奶起司（Pecorino Romano）與蛋黃乳化而成（絕不加鮮奶油！）；<strong>Cacio e Pepe（黑胡椒羊奶起司麵）</strong>；<strong>Amatriciana（番茄豬頰肉麵）</strong>；以及<strong>Gricia（白醬豬頰肉起司麵）</strong>。" data-en="Master the four pillars of Roman pasta: <strong>Carbonara</strong> (guanciale, Pecorino Romano, egg yolk & black pepper—never cream!), <strong>Cacio e Pepe</strong> (Pecorino & toasted pepper), tomato-rich <strong>Amatriciana</strong>, and <strong>Alla Gricia</strong>.">
+                            來羅馬必點四大傳奇麵食：<strong>Carbonara（培根蛋黃起司麵）</strong>以風乾豬頰肉（Guanciale）、羅馬羊奶起司（Pecorino Romano）與蛋黃乳化而成（絕不加鮮奶油！）；<strong>Cacio e Pepe（黑胡椒羊奶起司麵）</strong>；<strong>Amatriciana（番茄豬頰肉麵）</strong>；以及<strong>Gricia（白醬豬頰肉起司麵）</strong>。
+                        </p>
+                    </div>
+
+                    <!-- 2. Supplì & Pizza al Taglio -->
+                    <div class="bg-[#fffefb] p-2.5 rounded-lg border border-[#dfd5c5] shadow-sm space-y-0.5">
+                        <h3 class="font-editorial font-bold text-[#5c1619] text-sm" data-zh="🍕 羅馬街頭雙絕：牽絲炸飯糰 (Supplì) 與方形切片披薩" data-en="🍕 Street Icons: Supplì al Telefono & Pizza al Taglio">🍕 羅馬街頭雙絕：牽絲炸飯糰 (Supplì) 與方形切片披薩</h3>
+                        <p class="text-[11px]" data-zh="<strong>Supplì al Telefono</strong> 是番茄肉醬燉飯包入莫札瑞拉起司油炸，掰開時起司拉出宛如舊式電話線的長絲；<strong>Pizza al Taglio（秤重方形披薩）</strong>外脆內鬆軟，推薦前往鮮花廣場旁百年老店 <strong>Forno Campo de' Fiori</strong> 品嚐現烤迷迭香白披薩（Pizza Bianca）。" data-en="<strong>Supplì al Telefono</strong> are crispy tomato-risotto croquettes whose melted mozzarella stretches like a telephone cord; sample crusty <strong>Pizza al Taglio</strong> or rosemary <em>Pizza Bianca</em> at historic <strong>Forno Campo de' Fiori</strong>.">
+                            <strong>Supplì al Telefono</strong> 是番茄肉醬燉飯包入莫札瑞拉起司油炸，掰開時起司拉出宛如舊式電話線的長絲；<strong>Pizza al Taglio（秤重方形披薩）</strong>外脆內鬆軟，推薦前往鮮花廣場旁百年老店 <strong>Forno Campo de' Fiori</strong> 品嚐現烤迷迭香白披薩（Pizza Bianca）。
+                        </p>
+                    </div>
+
+                    <!-- 3. Carciofi alla Giudia & Saltimbocca -->
+                    <div class="bg-[#fffefb] p-2.5 rounded-lg border border-[#dfd5c5] shadow-sm space-y-0.5">
+                        <h3 class="font-editorial font-bold text-[#2c3e50] text-sm" data-zh="🌿 猶太酥炸朝鮮薊 (Carciofi alla Giudia) 與嫩煎小牛肉" data-en="🌿 Jewish-Style Fried Artichokes & Saltimbocca alla Romana">🌿 猶太酥炸朝鮮薊 (Carciofi alla Giudia) 與嫩煎小牛肉</h3>
+                        <p class="text-[11px]" data-zh="走進羅馬猶太區（Ghetto Ebraico）必嚐整朵朝鮮薊油炸成如金色向日葵般酥脆的<strong>猶太炸朝鮮薊（Carciofi alla Giudia）</strong>；主菜則推薦鼠尾草與帕瑪火腿嫩煎而成的<strong>羅馬跳進嘴裡小牛肉（Saltimbocca alla Romana）</strong>。" data-en="In Rome's historic Jewish Ghetto, order <strong>Carciofi alla Giudia</strong>—whole artichokes deep-fried into crispy golden blossoms—followed by sage-and-prosciutto veal cutlets (<strong>Saltimbocca alla Romana</strong>).">
+                            走進羅馬猶太區（Ghetto Ebraico）必嚐整朵朝鮮薊油炸成如金色向日葵般酥脆的<strong>猶太炸朝鮮薊（Carciofi alla Giudia）</strong>；主菜則推薦鼠尾草與帕瑪火腿嫩煎而成的<strong>羅馬跳進嘴裡小牛肉（Saltimbocca alla Romana）</strong>。
+                        </p>
+                    </div>
+
+                    <!-- 4. Maritozzo, Gelato & Standing Espresso Bar -->
+                    <div class="bg-[#f1e9d8] p-2.5 rounded-lg border border-[#d5c8b0] space-y-1">
+                        <h3 class="font-editorial font-bold text-[#140608] text-sm" data-zh="☕ 站立吧台濃縮咖啡、生乳包 (Maritozzo) 與手工義式冰淇淋" data-en="☕ Standing Espresso Bars, Maritozzo Cream Buns & Artisanal Gelato">☕ 站立吧台濃縮咖啡、生乳包 (Maritozzo) 與手工義式冰淇淋</h3>
+                        <p class="text-[11px]" data-zh="學羅馬人早晨在吧台站著（al banco，價格比坐桌便宜一半！）喝杯 Espresso 配夾滿鮮奶油的百年國民甜點 <strong>Maritozzo（推薦 Regoli 餅店）</strong>；下午則走進<strong>金杯咖啡、聖尤斯塔基奧（Sant'Eustachio）</strong>或 <strong>Giolitti / Frigidarium</strong> 享受純天然開心果與沙巴雍口味義式冰淇淋（Gelato）。" data-en="Stand at the counter (<em>al banco</em>) like a local for an espresso and whipped-cream-filled <strong>Maritozzo</strong> bun (famous at <strong>Pasticceria Regoli</strong>), and cool off with artisanal pistachio or zabaione gelato at <strong>Giolitti</strong> or <strong>Frigidarium</strong>.">
+                            學羅馬人早晨在吧台站著（al banco，價格比坐桌便宜一半！）喝杯 Espresso 配夾滿鮮奶油的百年國民甜點 <strong>Maritozzo（推薦 Regoli 餅店）</strong>；下午則走進<strong>金杯咖啡、聖尤斯塔基奧（Sant'Eustachio）</strong>或 <strong>Giolitti / Frigidarium</strong> 享受純天然開心果與沙巴雍口味義式冰淇淋（Gelato）。
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 14: Personal Travel Notes & Packing Checklist -->
+            <div class="page-slide flex-col space-y-3" data-page="14">
+                <div class="rome-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#8c2323]" data-zh="Chapter 06 • 旅人隨身筆記與行前清單" data-en="Chapter 06 • Travel Notes & Checklist">Chapter 06 • 旅人隨身筆記與行前清單</p>
+                    <h2 class="text-xl font-bold font-editorial text-[#140608]" data-zh="旅人隨身筆記與行前準備清單" data-en="Personal Travel Notes & Packing Checklist">旅人隨身筆記與行前準備清單</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-[#2c1810] leading-relaxed overflow-y-auto max-h-[550px] pr-1">
+                    <!-- Interactive Pre-Departure Checklist -->
+                    <div class="bg-[#fffefb] p-3 rounded-xl border border-[#dfd5c5] shadow-sm space-y-2">
+                        <div class="flex justify-between items-center border-b border-[#f1e9d8] pb-1.5">
+                            <h3 class="font-editorial font-bold text-[#5c1619] text-sm" data-zh="✅ 羅馬行前必備檢核清單" data-en="✅ Rome Pre-Departure & Packing Checklist">✅ 羅馬行前必備檢核清單</h3>
+                            <span id="checklist-counter" class="text-[10px] font-mono bg-[#f1e9d8] text-[#8c2323] px-2 py-0.5 rounded font-bold border border-[#d5c8b0]">0 / 6</span>
+                        </div>
+                        <div class="space-y-1.5 text-[11px]" id="checklist-items">
+                            <!-- Populated by JS with localStorage persistence -->
+                        </div>
+                    </div>
+
+                    <!-- Personal Travel Notes Scratchpad (localStorage) -->
+                    <div class="bg-[#fffefb] p-3 rounded-xl border-2 border-[#c99638]/85 shadow-sm space-y-2">
+                        <label for="rome-notes" class="font-editorial font-bold text-[#5c1619] text-sm flex justify-between items-center">
+                            <span data-zh="✒️ 旅人隨身筆記本 (自動本機保存)" data-en="✒️ Personal Travel Memo Scratchpad">✒️ 旅人隨身筆記本 (自動本機保存)</span>
+                            <span id="note-saved-badge" class="text-[10px] font-mono text-[#2c3e50] hidden" data-zh="✓ 已儲存" data-en="✓ Saved">✓ 已儲存</span>
+                        </label>
+                        <textarea id="rome-notes" rows="5"
+                            class="w-full p-2.5 rounded-lg border border-[#d5c8b0] bg-[#fcf9f3] text-xs text-[#2c1810] focus:ring-2 focus:ring-[#c99638] focus:outline-none resize-none"
+                            placeholder="記錄羅馬競技場與梵蒂岡博物館預約場次、Leonardo Express 機場快線時間、想吃的 Carbonara 小酒館（Roscioli / Tonnarello / Da Enzo），或金杯咖啡豆與 Marvis 牙膏伴手禮清單..."></textarea>
+                        <div class="flex space-x-2">
+                            <button onclick="saveNotes()" class="flex-1 bg-[#5c1619] hover:bg-[#731c20] text-[#f6d388] text-xs py-2 rounded-lg font-mono uppercase tracking-wider transition shadow-sm" data-zh="儲存筆記" data-en="Save Notes">
+                                儲存筆記
+                            </button>
+                            <button onclick="clearNotes()" class="bg-[#eae0cd] hover:bg-[#ded2bc] text-[#140608] text-xs px-3.5 py-2 rounded-lg font-mono transition" data-zh="清除筆記" data-en="Clear">
+                                清除筆記
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#f1e9d8] p-2.5 rounded-lg border border-[#d5c8b0] text-[11px] text-[#2c1810] text-center">
+                        <span data-zh="祝您擁有一趟永生難忘的羅馬永恆之城之旅！Buon viaggio a Roma!" data-en="Wishing you an unforgettable journey in the Eternal City! Buon viaggio a Roma!">
+                            祝您擁有一趟永生難忘的羅馬永恆之城之旅！Buon viaggio a Roma!
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Bottom Navigation Bar -->
+        <div class="bg-[#eae0cd] border-t border-[#d5c8b0] px-4 py-2.5 flex justify-between items-center z-20">
+            <button onclick="prevPage()" id="prev-btn" class="bg-[#fffefb] hover:bg-[#fcf9f3] text-[#5c1619] px-3.5 py-2 rounded-lg text-xs font-mono font-bold shadow-sm border border-[#d5c8b0] disabled:opacity-40 transition-all" data-zh="← 上一頁" data-en="← Prev">
+                ← 上一頁
+            </button>
+            <div class="flex flex-col items-center">
+                <span class="text-xs font-mono font-bold text-[#5c1619]" id="page-indicator">1 / 14</span>
+                <div class="w-24 h-1.5 bg-[#d5c8b0] rounded-full overflow-hidden mt-1">
+                    <div id="progress-bar" class="h-full bg-[#8c2323] transition-all duration-300" style="width: 7.14%;"></div>
+                </div>
+            </div>
+            <button onclick="nextPage()" id="next-btn" class="bg-[#5c1619] hover:bg-[#731c20] text-[#f6d388] border border-[#c99638]/90 px-3.5 py-2 rounded-lg text-xs font-mono font-bold shadow-sm transition-all" data-zh="下一頁 →" data-en="Next →">
+                下一頁 →
+            </button>
+        </div>
+
+        <!-- Floating Status Toast -->
+        <div id="toast-msg" class="hidden absolute bottom-16 left-1/2 transform -translate-x-1/2 bg-[#140608]/95 text-[#f6d388] border border-[#c99638] text-[11px] font-mono px-3.5 py-1.5 rounded-full shadow-lg z-40 whitespace-nowrap"></div>
+
+    </div>
+
+    <!-- JavaScript for Interactive Pages, 12-Month Weather Selector, TOC, Checklist, LocalStorage Notes & Persistent Bilingual Toggle -->
+    <script>
+        let currentPage = 1;
+        const totalPages = 14;
+        let currentLang = 'zh';
+        let selectedMonthIndex = 3; // Default to April (Natale di Roma Anniversary & Ideal Spring Weather)
+
+        const tocData = [
+            { page: 1, zh: "封面 • 義大利羅馬：永恆之城與帝國榮光", en: "Cover • Rome Eternal City & Renaissance Discovery" },
+            { page: 2, zh: "01. 羅馬城市概況與台伯河七丘地理", en: "01. City Overview & Geography" },
+            { page: 3, zh: "02. 羅馬四季氣候與穿搭指南 (1–12月)", en: "02. 12-Month Weather & Packing Guide" },
+            { page: 4, zh: "03. 羅馬四日經典古蹟與藝術行程總覽", en: "03. 4-Day Classic Rome Itinerary" },
+            { page: 5, zh: "04. 地標 [1/8] 羅馬競技場與古羅馬廣場", en: "04. [1/8] Colosseum & Roman Forum" },
+            { page: 6, zh: "05. 地標 [2/8] 梵蒂岡博物館與聖彼得大教堂", en: "05. [2/8] Vatican Museums & St. Peter's" },
+            { page: 7, zh: "06. 地標 [3/8] 萬神殿與羅通達廣場", en: "06. [3/8] The Pantheon & Piazza della Rotonda" },
+            { page: 8, zh: "07. 地標 [4/8] 特雷維噴泉（羅馬許願池）", en: "07. [4/8] Trevi Fountain (Fontana di Trevi)" },
+            { page: 9, zh: "08. 地標 [5/8] 納沃納廣場與四河噴泉", en: "08. [5/8] Piazza Navona & Four Rivers" },
+            { page: 10, zh: "09. 地標 [6/8] 西班牙階梯與博爾蓋塞公園", en: "09. [6/8] Spanish Steps & Villa Borghese" },
+            { page: 11, zh: "10. 地標 [7/8] 聖天使堡與聖天使橋", en: "10. [7/8] Castel Sant'Angelo & Bridge" },
+            { page: 12, zh: "11. 地標 [8/8] 特拉斯提弗列老城區", en: "11. [8/8] Trastevere Cobblestone Quarter" },
+            { page: 13, zh: "12. 羅馬四大經典麵食與百年咖啡文化", en: "12. Roman Gastronomy & Espresso Culture" },
+            { page: 14, zh: "13. 旅人隨身筆記與行前準備清單", en: "13. Travel Notes & Packing Checklist" }
+        ];
+
+        const monthlyWeatherData = [
+            {
+                mZh: "1月", mEn: "Jan", temp: "3°C ~ 12°C", weatherTag: "❄️ Crisp & Quiet / 淡季清朗古蹟巡禮",
+                icon: "🏛️",
+                highlightZh: "全年遊客最少的寧靜季節！晴朗冬陽照耀古羅馬石柱，梵蒂岡博物館與萬神殿排隊時間大幅縮短，正值猶太區新鮮朝鮮薊（Carciofi）盛產季。",
+                highlightEn: "Rome's quietest month with crisp sunny days, shorter museum lines, and peak winter artichoke season.",
+                clothZh: "保暖防風大衣或羽絨外套、針織毛衣、圍巾與防滑步行鞋（早晚氣溫低）。",
+                clothEn: "Warm windproof coat or down jacket, knit sweater, scarf, and sturdy walking shoes."
+            },
+            {
+                mZh: "2月", mEn: "Feb", temp: "4°C ~ 14°C", weatherTag: "🎭 Carnevale Romano / 羅馬狂歡節與暖陽",
+                icon: "🎭",
+                highlightZh: "白晝逐漸變長、陽光日益和煦，科爾索大道（Via del Corso）與人民廣場舉行色彩繽紛的羅馬狂歡節遊行與馬術表演。",
+                highlightEn: "Brightening February days bring festive Carnevale parades around Piazza del Popolo and Via del Corso.",
+                clothZh: "中厚毛呢大衣或防風夾克、長袖上衣、圍巾與舒適鵝卵石路步行鞋。",
+                clothEn: "Medium-weight coat or windproof jacket, long sleeves, scarf, and cushioned cobblestone shoes."
+            },
+            {
+                mZh: "3月", mEn: "Mar", temp: "6°C ~ 16°C", weatherTag: "🌸 Spring Blossoms / 博爾蓋塞春花初綻",
+                icon: "🌼",
+                highlightZh: "春回大地！博爾蓋塞別墅公園與帕拉蒂尼山野花與櫻花悄然綻放，白晝氣候溫和舒適，最適合全日徒步探索老城。",
+                highlightEn: "Spring blossoms appear in Villa Borghese and on Palatine Hill under mild, pleasant walking temperatures.",
+                clothZh: "防風風衣或針織開襟衫搭配長袖襯衫、太陽眼鏡與好走運動鞋。",
+                clothEn: "Trench coat or cardigan layered over long-sleeve shirts, sunglasses, and walking sneakers."
+            },
+            {
+                mZh: "4月", mEn: "Apr", temp: "9°C ~ 19°C", weatherTag: "🎂 Natale di Roma / 4月21日羅馬建城紀念日",
+                icon: "⚔️",
+                highlightZh: "全年最經典黃金旅遊月！<strong>4 月 21 日「羅馬建城日（Natale di Roma）」</strong>大競技場上演盛大古羅馬軍團與角鬥士歷史重演遊行，西班牙階梯亦鋪滿粉紅杜鵑花。",
+                highlightEn: "Peak spring splendor: <strong>Natale di Roma (Apr 21)</strong> celebrates Rome's 753 BC founding with legionnaire parades, while azaleas blanket the Spanish Steps.",
+                clothZh: "薄長袖或短袖搭配薄風衣／西裝外套（入夜微涼）、遮教堂肩膀披肩與防曬乳。",
+                clothEn: "Light layers with a windbreaker for cool evenings, a shoulder-covering scarf for churches, and sunscreen."
+            },
+            {
+                mZh: "5月", mEn: "May", temp: "13°C ~ 24°C", weatherTag: "🌹 Rose Garden Bloom / 阿文提諾玫瑰園盛開",
+                icon: "🌹",
+                highlightZh: "陽光燦爛且降雨稀少！大競技場旁的<strong>羅馬市立玫瑰園（Roseto Comunale）</strong>逾千種玫瑰盛放，白晝長達 14.5 小時，露天餐桌氣氛滿分。",
+                highlightEn: "Warm, dry sunshine and 14+ hours of daylight as over 1,000 rose varieties bloom at the Aventine Rose Garden.",
+                clothZh: "透氣棉麻短袖或薄長袖、輕薄防曬開襟衫、太陽眼鏡與厚底緩震步行鞋。",
+                clothEn: "Breathable cotton/linen outfits, light cardigan, sunglasses, and cushioned walking shoes."
+            },
+            {
+                mZh: "6月", mEn: "Jun", temp: "17°C ~ 28°C", weatherTag: "☀️ Early Summer & Tiber / 6月29日聖彼得保祿節",
+                icon: "🎆",
+                highlightZh: "地中海盛夏序幕！台伯河畔搭建夏季河岸市集與露天酒吧（Lungo il Tevere），<strong>6 月 29 日羅馬主保聖人節</strong>聖天使堡施放璀璨煙火。",
+                highlightEn: "Summer pops along the Tiber River banks (<em>Lungo il Tevere</em>) with fireworks over Castel Sant'Angelo on <strong>June 29</strong>.",
+                clothZh: "輕薄透氣夏裝、遮教堂披肩、寬沿遮陽帽、太陽眼鏡與保冷隨身水壺。",
+                clothEn: "Lightweight summer clothes, light church shawl, sun hat, sunglasses, and refillable bottle for Nasone fountains."
+            },
+            {
+                mZh: "7月", mEn: "Jul", temp: "20°C ~ 32°C", weatherTag: "🌞 Peak Roman Summer / 卡拉卡拉浴場夏季歌劇",
+                icon: "🎭",
+                highlightZh: "乾燥晴朗的盛夏艷陽天，古老的<strong>卡拉卡拉浴場（Baths of Caracalla）</strong>舉辦星空下露天歌劇與芭蕾演出，夜間特拉斯提弗列愈夜愈熱鬧。",
+                highlightEn: "Dry, sun-drenched days and starlit open-air operas staged inside the ancient <strong>Baths of Caracalla</strong>.",
+                clothZh: "吸濕排汗亞麻衣物、防曬乳、太陽眼鏡、遮肩披肩（午間 13:00–16:00 宜安排室內博物館避暑）。",
+                clothEn: "Breathable linen wear, sunscreen, sunglasses, church shawl (visit indoor museums during midday heat)."
+            },
+            {
+                mZh: "8月", mEn: "Aug", temp: "20°C ~ 33°C", weatherTag: "🍨 Ferragosto Summer / 仲夏夜與手工 Gelato",
+                icon: "🍨",
+                highlightZh: "一年中最炎熱的月份，8 月 15 日<strong>聖母升天節（Ferragosto）</strong>許多家族老店放暑假休假，各大古蹟與大型博物館仍照常開放。",
+                highlightEn: "Rome's warmest month; major monuments stay open while some neighborhood trattorias close around <strong>Ferragosto (Aug 15)</strong>.",
+                clothZh: "極輕薄透氣夏裝、遮陽帽、太陽眼鏡、輕薄披肩與防滑涼鞋／透氣球鞋。",
+                clothEn: "Ultra-light summer attire, sun hat, sunglasses, light church scarf, and breathable walking shoes."
+            },
+            {
+                mZh: "9月", mEn: "Sep", temp: "16°C ~ 27°C", weatherTag: "🍇 Golden Late Summer / 初秋暖陽與新酒季",
+                icon: "🍷",
+                highlightZh: "酷暑漸退、晚風清爽！周邊卡斯特利羅馬尼（Castelli Romani）酒鄉迎來葡萄採收季，日照依然充足，旅遊舒適度大幅回升。",
+                highlightEn: "Summer heat softens into balmy evenings alongside nearby Castelli Romani grape harvests.",
+                clothZh: "短袖夏裝搭配晚間薄長袖襯衫或針織衫、太陽眼鏡與舒適步行鞋。",
+                clothEn: "Summer tops with a light evening shirt or cardigan, sunglasses, and comfortable walking shoes."
+            },
+            {
+                mZh: "10月", mEn: "Oct", temp: "12°C ~ 22°C", weatherTag: "🍂 Ottobrate Romane / 羅馬傳奇金秋十月",
+                icon: "🍂",
+                highlightZh: "義大利人最推崇的<strong>「羅馬金秋十月（Ottobrate Romane）」</strong>！秋高氣爽、金黃夕陽灑滿台伯河與梧桐大道，並舉辦羅馬國際電影節。",
+                highlightEn: "Celebrated locally as <strong>Ottobrate Romane</strong>: crisp air, golden October sunsets along the Tiber, and the Rome Film Fest.",
+                clothZh: "長袖襯衫或薄針織衫搭配風衣／西裝外套、隨身折疊傘與好走運動鞋。",
+                clothEn: "Long-sleeve shirts or light knitwear with a trench/blazer, compact umbrella, and walking shoes."
+            },
+            {
+                mZh: "11月", mEn: "Nov", temp: "7°C ~ 16°C", weatherTag: "🌰 Roasted Chestnuts / 街頭糖炒栗子與白松露",
+                icon: "🌰",
+                highlightZh: "羅馬街頭飄起現烤栗子香氣，餐廳推出秋季白松露與牛肝菌限定菜單；11 月降雨略增但美術館人潮明顯減少。",
+                highlightEn: "Roasted chestnut stalls appear on piazzas while trattorias serve seasonal white truffles and porcini mushrooms.",
+                clothZh: "防風保暖大衣或風衣、毛衣、長褲、折疊傘與防滑步行鞋。",
+                clothEn: "Windproof coat or trench, sweater, trousers, compact umbrella, and non-slip walking shoes."
+            },
+            {
+                mZh: "12月", mEn: "Dec", temp: "4°C ~ 13°C", weatherTag: "🎄 Christmas in Rome / 梵蒂岡聖誕樹與百年馬槽",
+                icon: "🎄",
+                highlightZh: "聖彼得廣場豎立巨型聖誕樹與真人比例耶穌誕生馬槽，人民廣場舉辦「百座國際馬槽展」，科爾索大道燈海璀璨溫馨。",
+                highlightEn: "St. Peter's Square unveils its giant Christmas tree and nativity scene alongside festive lights along Via del Corso.",
+                clothZh: "保暖防風大衣、針織毛衣、圍巾與防滑步行鞋。",
+                clothEn: "Warm wind-resistant coat, knit sweater, scarf, and sturdy walking shoes."
+            }
+        ];
+
+        const defaultChecklist = [
+            { id: "rom1", zh: "護照（效期 6 個月以上）＋申根區免簽／ETIAS 入境規定確認", en: "Passport (6+ months validity) & Schengen entry / ETIAS status verified" },
+            { id: "rom2", zh: "官方網站提前預訂：羅馬競技場、梵蒂岡博物館、萬神殿與博爾蓋塞美術館", en: "Official timed tickets booked: Colosseum, Vatican Museums, Pantheon & Borghese" },
+            { id: "rom3", zh: "歐洲／義大利高速上網 eSIM 或 SIM 卡＋感應式信用卡（地鐵 Tap & Go）", en: "Italy high-speed eSIM/SIM + contactless credit card (for Metro Tap & Go)" },
+            { id: "rom4", zh: "義大利雙圓孔／三圓孔轉接頭（230V，Type C / F / L）＋行動電源", en: "Italy 230V plug adapter (Type C/F/L) + portable power bank" },
+            { id: "rom5", zh: "教堂服裝禮儀披肩／長褲（遮蓋肩膀與膝蓋）＋可重複裝水瓶（Nasone 噴泉）", en: "Shoulder/knee-covering scarf for churches + refillable bottle for Nasone fountains" },
+            { id: "rom6", zh: "玄武岩鵝卵石老城專用「厚底緩震防滑運動鞋」＋防盜斜背包", en: "Thick-soled cushioned walking shoes for cobblestones + anti-theft crossbody bag" }
+        ];
+
+        function handleImgFallback(imgEl, label) {
+            imgEl.onerror = null;
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="0 0 800 420">
+                <defs>
+                    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#5c1619"/>
+                        <stop offset="55%" stop-color="#8c2323"/>
+                        <stop offset="100%" stop-color="#2c3e50"/>
+                    </linearGradient>
+                </defs>
+                <rect width="800" height="420" fill="url(#g)"/>
+                <rect x="24" y="24" width="752" height="372" rx="16" fill="none" stroke="#c99638" stroke-width="2" stroke-opacity="0.85"/>
+                <text x="400" y="195" fill="#f6d388" font-family="Georgia, serif" font-size="25" font-weight="bold" text-anchor="middle">${label}</text>
+                <text x="400" y="232" fill="#fcf9f3" font-family="monospace" font-size="14" text-anchor="middle">SPQR • ROMA ETERNAL CITY EDITION</text>
+            </svg>`;
+            imgEl.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+        }
+
+        function renderToc() {
+            const tocList = document.getElementById('toc-list');
+            if (!tocList) return;
+            tocList.innerHTML = tocData.map(item => `
+                <button onclick="goToPage(${item.page}); toggleToc();"
+                        class="text-left px-3 py-1.5 rounded-lg transition flex justify-between items-center ${item.page === currentPage ? 'bg-[#5c1619] text-[#f6d388] font-bold border border-[#c99638]' : 'bg-[#fffefb] hover:bg-[#f1e9d8] text-[#2c1810] border border-[#d5c8b0]'}">
+                    <span>${currentLang === 'zh' ? item.zh : item.en}</span>
+                    <span class="font-mono text-[10px] opacity-80">P.${item.page}</span>
+                </button>
+            `).join('');
+        }
+
+        function renderMonthSelector() {
+            const selector = document.getElementById('month-selector');
+            if (!selector) return;
+            selector.innerHTML = monthlyWeatherData.map((m, idx) => `
+                <button onclick="selectMonth(${idx})"
+                        class="py-1.5 px-1 rounded-lg font-mono text-[11px] transition border ${idx === selectedMonthIndex ? 'bg-[#8c2323] text-white border-[#c99638] font-bold shadow-sm' : 'bg-[#fffefb] hover:bg-[#f1e9d8] text-[#2c1810] border-[#d5c8b0]'}">
+                    ${currentLang === 'zh' ? m.mZh : m.mEn}
+                </button>
+            `).join('');
+            renderMonthDetail();
+        }
+
+        function renderMonthDetail() {
+            const card = document.getElementById('month-detail-card');
+            if (!card) return;
+            const m = monthlyWeatherData[selectedMonthIndex];
+            card.innerHTML = `
+                <div class="flex justify-between items-center border-b border-[#d5c8b0] pb-2">
+                    <div class="flex items-center space-x-2">
+                        <span class="text-2xl">${m.icon}</span>
+                        <div>
+                            <h3 class="font-editorial font-bold text-base text-[#140608]">${currentLang === 'zh' ? m.mZh + ' 氣候與盛事' : m.mEn + ' Climate & Events'}</h3>
+                            <span class="text-[10px] font-mono text-[#8c2323]">${m.weatherTag}</span>
+                        </div>
+                    </div>
+                    <div class="bg-[#f1e9d8] px-2.5 py-1 rounded-lg border border-[#d5c8b0] font-mono font-bold text-[#5c1619] text-xs">
+                        ${m.temp}
+                    </div>
+                </div>
+                <div class="space-y-1.5">
+                    <div>
+                        <strong class="text-[#140608] font-editorial block text-[11px]">${currentLang === 'zh' ? '✨ 季節亮點：' : '✨ Seasonal Highlights:'}</strong>
+                        <p class="text-[#4a3222] text-[11px]">${currentLang === 'zh' ? m.highlightZh : m.highlightEn}</p>
+                    </div>
+                    <div>
+                        <strong class="text-[#140608] font-editorial block text-[11px]">${currentLang === 'zh' ? '🧥 穿搭與行李建議：' : '🧥 Clothing & Packing Advice:'}</strong>
+                        <p class="text-[#4a3222] text-[11px]">${currentLang === 'zh' ? m.clothZh : m.clothEn}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectMonth(idx) {
+            selectedMonthIndex = idx;
+            renderMonthSelector();
+        }
+
+        function renderChecklist() {
+            const container = document.getElementById('checklist-items');
+            const counter = document.getElementById('checklist-counter');
+            if (!container) return;
+
+            let savedState = {};
+            try {
+                savedState = JSON.parse(localStorage.getItem('rome_checklist_state') || '{}');
+            } catch (e) {}
+
+            let checkedCount = 0;
+            container.innerHTML = defaultChecklist.map(item => {
+                const isChecked = !!savedState[item.id];
+                if (isChecked) checkedCount++;
+                return `
+                    <label class="flex items-start space-x-2 p-1.5 rounded-lg hover:bg-[#f1e9d8]/80 cursor-pointer transition">
+                        <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleCheckItem('${item.id}')"
+                               class="mt-0.5 rounded text-[#8c2323] focus:ring-[#c99638]">
+                        <span class="${isChecked ? 'line-through text-[#7c6a5c]' : 'text-[#2c1810]'}">
+                            ${currentLang === 'zh' ? item.zh : item.en}
+                        </span>
+                    </label>
+                `;
+            }).join('');
+
+            if (counter) {
+                counter.textContent = `${checkedCount} / ${defaultChecklist.length}`;
+            }
+        }
+
+        function toggleCheckItem(id) {
+            let savedState = {};
+            try {
+                savedState = JSON.parse(localStorage.getItem('rome_checklist_state') || '{}');
+                savedState[id] = !savedState[id];
+                localStorage.setItem('rome_checklist_state', JSON.stringify(savedState));
+            } catch (e) {}
+            renderChecklist();
+        }
+
+        function updateDisplay() {
+            const slides = document.querySelectorAll('.page-slide');
+            slides.forEach(slide => {
+                const pageNum = parseInt(slide.getAttribute('data-page'), 10);
+                if (pageNum === currentPage) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+
+            const pageLabel = `${currentPage} / ${totalPages}`;
+            const indicator = document.getElementById('page-indicator');
+            if (indicator) indicator.textContent = pageLabel;
+            const topIndicator = document.getElementById('top-page-indicator');
+            if (topIndicator) topIndicator.textContent = pageLabel;
+
+            const pct = `${(currentPage / totalPages) * 100}%`;
+            const progressBar = document.getElementById('progress-bar');
+            if (progressBar) progressBar.style.width = pct;
+            const topProgressBar = document.getElementById('top-progress-bar');
+            if (topProgressBar) topProgressBar.style.width = pct;
+
+            const prevBtn = document.getElementById('prev-btn');
+            if (prevBtn) {
+                prevBtn.disabled = (currentPage === 1);
+                prevBtn.textContent = (currentLang === 'zh') ? '← 上一頁' : '← Prev';
+            }
+
+            const nextBtn = document.getElementById('next-btn');
+            if (nextBtn) {
+                if (currentPage === totalPages) {
+                    nextBtn.textContent = (currentLang === 'zh') ? '回封面 ↺' : 'Cover ↺';
+                } else {
+                    nextBtn.textContent = (currentLang === 'zh') ? '下一頁 →' : 'Next →';
+                }
+            }
+
+            const bookArea = document.getElementById('book-content-area');
+            if (bookArea) {
+                bookArea.scrollTop = 0;
+            }
+
+            renderToc();
+        }
+
+        function nextPage() {
+            if (currentPage < totalPages) {
+                currentPage++;
+            } else {
+                currentPage = 1;
+            }
+            updateDisplay();
+        }
+
+        function prevPage() {
+            if (currentPage > 1) {
+                currentPage--;
+                updateDisplay();
+            }
+        }
+
+        function goToPage(page) {
+            if (page >= 1 && page <= totalPages) {
+                currentPage = page;
+                updateDisplay();
+            }
+        }
+
+        function toggleToc() {
+            const drawer = document.getElementById('toc-drawer');
+            if (!drawer) return;
+            if (drawer.classList.contains('hidden')) {
+                renderToc();
+                drawer.classList.remove('hidden');
+                drawer.classList.add('flex');
+            } else {
+                drawer.classList.add('hidden');
+                drawer.classList.remove('flex');
+            }
+        }
+
+        function applyLanguageUI(showNotification) {
+            const htmlRoot = document.getElementById('html-root');
+            if (htmlRoot) htmlRoot.setAttribute('lang', currentLang === 'zh' ? 'zh-TW' : 'en');
+
+            const translatable = document.querySelectorAll('[data-zh][data-en]');
+            translatable.forEach(el => {
+                el.innerHTML = el.getAttribute(`data-${currentLang}`);
+            });
+
+            const notesEl = document.getElementById('rome-notes');
+            if (notesEl) {
+                notesEl.placeholder = (currentLang === 'zh')
+                    ? '記錄羅馬競技場與梵蒂岡博物館預約場次、Leonardo Express 機場快線時間、想吃的 Carbonara 小酒館（Roscioli / Tonnarello / Da Enzo），或金杯咖啡豆與 Marvis 牙膏伴手禮清單...'
+                    : 'Jot down Colosseum & Vatican timed-entry slots, Leonardo Express times, Carbonara trattorias (Roscioli, Tonnarello, Da Enzo), or souvenirs (Tazza d\'Oro coffee, Marvis toothpaste)...';
+            }
+
+            renderMonthSelector();
+            renderChecklist();
+            updateDisplay();
+
+            if (showNotification) {
+                showToast(currentLang === 'zh' ? '已切換為繁體中文介面' : 'Switched to English');
+            }
+        }
+
+        function toggleLanguage() {
+            currentLang = (currentLang === 'zh') ? 'en' : 'zh';
+            try {
+                localStorage.setItem('rome_preferred_lang', currentLang);
+            } catch (e) {}
+            applyLanguageUI(true);
+        }
+
+        let isBookmarked = false;
+        function toggleBookmark() {
+            const icon = document.getElementById('bookmark-icon');
+            if (!icon) return;
+            isBookmarked = !isBookmarked;
+            if (isBookmarked) {
+                icon.setAttribute('fill', '#c99638');
+                icon.setAttribute('stroke', '#c99638');
+                showToast(currentLang === 'zh' ? `已加入第 ${currentPage} 頁書籤` : `Bookmarked Page ${currentPage}`);
+            } else {
+                icon.setAttribute('fill', 'none');
+                icon.setAttribute('stroke', 'currentColor');
+                showToast(currentLang === 'zh' ? '已移除書籤' : 'Bookmark removed');
+            }
+        }
+
+        function saveNotes() {
+            const notesEl = document.getElementById('rome-notes');
+            if (!notesEl) return;
+            try {
+                localStorage.setItem('rome_journey_notes', notesEl.value);
+                const badge = document.getElementById('note-saved-badge');
+                if (badge) {
+                    badge.classList.remove('hidden');
+                    setTimeout(() => badge.classList.add('hidden'), 2000);
+                }
+                showToast(currentLang === 'zh' ? '旅遊筆記已儲存！' : 'Travel notes saved!');
+            } catch (e) {
+                showToast(currentLang === 'zh' ? '無法存取本機儲存空間' : 'Storage unavailable');
+            }
+        }
+
+        function clearNotes() {
+            const notesEl = document.getElementById('rome-notes');
+            if (!notesEl) return;
+            notesEl.value = '';
+            try {
+                localStorage.removeItem('rome_journey_notes');
+            } catch (e) {}
+            showToast(currentLang === 'zh' ? '筆記已清除' : 'Notes cleared');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast-msg');
+            if (!toast) return;
+            toast.textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2200);
+        }
+
+        window.onload = function() {
+            try {
+                const savedLang = localStorage.getItem('rome_preferred_lang');
+                if (savedLang === 'en' || savedLang === 'zh') {
+                    currentLang = savedLang;
+                }
+                const savedNotes = localStorage.getItem('rome_journey_notes');
+                const notesEl = document.getElementById('rome-notes');
+                if (savedNotes && notesEl) {
+                    notesEl.value = savedNotes;
+                }
+            } catch (e) {}
+            applyLanguageUI(false);
+        };
+
+        // Keyboard Arrow Navigation Support
+        document.addEventListener('keydown', e => {
+            const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
+            if (activeTag === 'textarea' || activeTag === 'input') return;
+            if (e.key === 'ArrowRight') nextPage();
+            if (e.key === 'ArrowLeft') prevPage();
+        });
+
+        // Touch Swipe Navigation Support
+        let touchStartX = 0;
+        let touchEndX = 0;
+        const bookArea = document.getElementById('book-content-area');
+        if (bookArea) {
+            bookArea.addEventListener('touchstart', e => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+
+            bookArea.addEventListener('touchend', e => {
+                touchEndX = e.changedTouches[0].screenX;
+                const diff = touchEndX - touchStartX;
+                if (diff < -55) nextPage();
+                if (diff > 55) prevPage();
+            }, { passive: true });
+        }
+    </script>
+</body>
+</html>
