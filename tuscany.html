@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="zh-TW" id="html-root">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>義大利托斯卡尼與古城深度之旅電子書報 | Tuscany & Central Italy Discovery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Plus Jakarta Sans', 'Noto Serif TC', serif;
+            background-color: #1f1713;
+            color: #2b211c;
+            touch-action: pan-y;
+        }
+
+        .font-editorial {
+            font-family: 'Playfair Display', 'Noto Serif TC', serif;
+        }
+
+        /* Tuscan Terracotta, Olive Gold & Warm Parchment Editorial Theme */
+        .tuscan-header {
+            border-bottom: 3px double #a67c37;
+            border-top: 1px solid #a67c37;
+        }
+
+        .drop-cap::first-letter {
+            font-size: 3.1rem;
+            float: left;
+            line-height: 0.82;
+            padding-right: 0.5rem;
+            padding-top: 0.2rem;
+            font-family: 'Playfair Display', 'Noto Serif TC', serif;
+            font-weight: 700;
+            color: #8c3b2b;
+        }
+
+        .page-slide {
+            display: none;
+            animation: fadeIn 0.35s ease-in-out forwards;
+        }
+        .page-slide.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fbf8f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #a67c37;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body class="flex justify-center items-center min-h-screen py-0 sm:py-3 px-0 sm:px-4">
+
+    <!-- Vertical E-Book Frame (Mobile-First 430px Max Width) -->
+    <div class="w-full max-w-[430px] h-[100dvh] sm:h-[92vh] sm:max-h-[880px] bg-[#fbf8f1] shadow-2xl sm:rounded-2xl overflow-hidden border-0 sm:border sm:border-[#d6c5a3] flex flex-col justify-between relative select-none">
+
+        <!-- Persistent Top Navigation Bar -->
+        <div class="bg-[#8c3b2b] text-[#fbf8f1] px-3.5 py-2.5 text-xs flex justify-between items-center tracking-wider font-mono z-20 shadow-md border-b border-[#d4af37]/40">
+            <div class="flex items-center space-x-2">
+                <button onclick="toggleToc()" class="bg-[#68281c] hover:bg-[#501d13] text-[#f5e6c8] px-2 py-1 rounded text-[11px] flex items-center space-x-1 border border-[#d4af37]/40 transition" title="Table of Contents / 目錄">
+                    <span>☰</span>
+                    <span data-zh="目錄" data-en="TOC">目錄</span>
+                </button>
+                <span class="bg-[#68281c]/80 text-[#f0d082] px-2 py-0.5 rounded text-[10px] font-bold border border-[#d4af37]/30" id="top-page-indicator">1 / 14</span>
+            </div>
+            <div class="flex items-center space-x-2">
+                <!-- Persistent Bilingual Toggle Button -->
+                <button onclick="toggleLanguage()" id="lang-btn" class="bg-[#c99b42] hover:bg-[#b08431] text-[#1f1713] px-2.5 py-1 rounded text-[10px] font-mono transition font-bold shadow-sm" title="Switch Language / 切換語言">
+                    EN / 繁中
+                </button>
+                <button onclick="toggleBookmark()" id="bookmark-btn" class="text-[#f5e6c8] hover:text-white transition-colors text-sm" title="加入書籤 / Bookmark">
+                    🔖
+                </button>
+            </div>
+        </div>
+
+        <!-- Slide-Out Table of Contents Drawer -->
+        <div id="toc-drawer" class="hidden absolute inset-x-0 top-[44px] bottom-[56px] bg-[#fbf8f1]/98 backdrop-blur-md z-30 flex-col justify-between p-4 overflow-y-auto border-b border-[#d6c5a3]">
+            <div class="space-y-2.5">
+                <div class="flex justify-between items-center border-b-2 border-[#a67c37] pb-2">
+                    <h3 class="font-editorial font-bold text-lg text-[#8c3b2b]" data-zh="📖 義大利電子書報目錄" data-en="📖 Italy Edition Contents">📖 義大利電子書報目錄</h3>
+                    <button onclick="toggleToc()" class="text-stone-600 hover:text-stone-900 font-mono text-xs px-2.5 py-1 bg-[#efe7d6] rounded border border-[#d6c5a3]">✕</button>
+                </div>
+                <div class="grid grid-cols-1 gap-1.5 text-xs font-serif" id="toc-list">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </div>
+            <div class="pt-3 text-center text-[10px] font-mono text-stone-500">
+                Tuscany & Central Italy Edition • 14 Standalone Pages
+            </div>
+        </div>
+
+        <!-- Main Scrollable Content Container (14 Standalone Pages) -->
+        <div class="flex-1 overflow-y-auto px-5 py-4 space-y-4 relative" id="book-content-area">
+
+            <!-- PAGE 1: Editorial Cover Page -->
+            <div class="page-slide active flex-col justify-between h-full space-y-3" data-page="1">
+                <div class="text-center space-y-1.5 pt-1">
+                    <span class="bg-[#8c3b2b] text-[#f5e6c8] border border-[#c99b42] text-[10px] px-3 py-0.5 font-mono tracking-widest rounded-full uppercase" data-zh="義大利中北部經典典藏版 2026" data-en="Central Italy & Tuscany Edition 2026">義大利中北部經典典藏版 2026</span>
+                    <h1 class="text-3xl font-bold font-editorial tracking-tight text-stone-900 leading-tight">
+                        <span class="text-[#8c3b2b] tracking-widest text-2xl block">TUSCANY • 義大利托斯卡尼</span>
+                        <span class="text-xl text-stone-900 block mt-0.5" data-zh="溫泉瀑布、絲柏山丘與中世紀古城" data-en="Thermal Falls, Cypress Hills & Hilltop Towns">溫泉瀑布、絲柏山丘與中世紀古城</span>
+                    </h1>
+                    <p class="text-[11px] font-editorial italic text-[#8a6424]" data-zh="Thermal Falls, Cypress Hills & Hilltop Towns" data-en="溫泉瀑布、絲柏山丘與中世紀古城">Thermal Falls, Cypress Hills & Hilltop Towns</p>
+                </div>
+
+                <div class="relative rounded-xl overflow-hidden shadow-lg border border-[#d6c5a3] group">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTbo_ZWyDt5OU9giM3ve1WWHPrXm1W6dBOdwLQ3jlxgEQ&s=10"
+                         onerror="this.src='https://placehold.co/600x400/8c3b2b/f5e6c8?text=Tuscany+Val+d+Orcia'"
+                         alt="Tuscany Rolling Hills" class="w-full h-44 object-cover transform group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#1f1713]/90 via-[#1f1713]/45 to-transparent p-3 text-white">
+                        <p class="text-[10px] font-mono text-[#f0d082] uppercase tracking-wider" data-zh="文藝復興搖籃 • UNESCO WORLD HERITAGE" data-en="CRADLE OF RENAISSANCE • UNESCO HERITAGE">文藝復興搖籃 • UNESCO WORLD HERITAGE</p>
+                        <p class="text-xs font-serif font-medium" data-zh="磨坊溫泉、奧爾恰山谷、佛羅倫斯、比薩與天空之城" data-en="Cascate del Mulino, Val d'Orcia, Firenze, Pisa & Civita">磨坊溫泉、奧爾恰山谷、佛羅倫斯、比薩與天空之城</p>
+                    </div>
+                </div>
+
+                <div class="bg-[#f4ede0] p-3.5 rounded-xl border border-[#d6c5a3] text-xs text-stone-800 leading-relaxed space-y-1.5">
+                    <p class="drop-cap" data-zh="歡迎翻閱《義大利托斯卡尼與古城深度之旅》。本路線串聯托斯卡尼南部天然硫磺溫泉、連綿起伏的奧爾恰山谷絲柏大道、錫耶納與聖吉米尼亞諾等中世紀塔城、文藝復興首都佛羅倫斯，最後延伸至奧爾維耶托與「天空之城」白露里治奧古城。" data-en="Welcome to Tuscany & Central Italy Discovery. This 14-page bilingual guide takes you through natural thermal cascades, rolling Val d'Orcia hills, medieval towns of Siena and San Gimignano, Pisa, Lucca, Renaissance Florence, Orvieto, and the 'Dying City' Civita di Bagnoregio.">
+                        歡迎翻閱《義大利托斯卡尼與古城深度之旅》。本路線串聯托斯卡尼南部天然硫磺溫泉、連綿起伏的奧爾恰山谷絲柏大道、錫耶納與聖吉米尼亞諾等中世紀塔城、文藝復興首都佛羅倫斯，最後延伸至奧爾維耶托與「天空之城」白露里治奧古城。
+                    </p>
+                </div>
+
+                <div class="pt-0.5 text-center">
+                    <button onclick="goToPage(2)" class="w-full bg-[#8c3b2b] hover:bg-[#68281c] text-[#f5e6c8] border border-[#c99b42] text-xs py-3 rounded-lg font-mono uppercase tracking-widest shadow-md transition-all active:scale-95" data-zh="開始閱讀 / Start Reading ➔" data-en="Start Reading / 開始閱讀 ➔">
+                        開始閱讀 / Start Reading ➔
+                    </button>
+                </div>
+            </div>
+
+            <!-- PAGE 2: Tuscany & Central Italy Overview -->
+            <div class="page-slide flex-col space-y-3" data-page="2">
+                <div class="tuscan-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#8a6424]" data-zh="Chapter 01 • 區域與地理概況" data-en="Chapter 01 • Region & Geography">Chapter 01 • 區域與地理概況</p>
+                    <h2 class="text-xl font-bold font-editorial text-stone-900" data-zh="托斯卡尼與義大利中部地理概況" data-en="Tuscany & Central Italy Overview">托斯卡尼與義大利中部地理概況</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-stone-800 leading-relaxed overflow-y-auto max-h-[550px] pr-1">
+                    <!-- Quick Fact Grid -->
+                    <div class="grid grid-cols-2 gap-2 bg-[#f4ede0] p-2.5 rounded-lg border border-[#d6c5a3] font-mono text-[11px]">
+                        <div>
+                            <span class="text-stone-500 block text-[9px]" data-zh="國家與大區 / REGION" data-en="REGION">國家與大區 / REGION</span>
+                            <strong class="text-[#8c3b2b]" data-zh="托斯卡尼 / 翁布里亞 / 拉齊奧" data-en="Tuscany / Umbria / Lazio">托斯卡尼 / 翁布里亞 / 拉齊奧</strong>
+                        </div>
+                        <div>
+                            <span class="text-stone-500 block text-[9px]" data-zh="主要城市 / HUB" data-en="MAIN HUB">主要城市 / HUB</span>
+                            <strong class="text-stone-900" data-zh="佛羅倫斯 (Firenze)" data-en="Florence (Firenze)">佛羅倫斯 (Firenze)</strong>
+                        </div>
+                        <div>
+                            <span class="text-stone-500 block text-[9px]" data-zh="流通貨幣 / CURRENCY" data-en="CURRENCY">流通貨幣 / CURRENCY</span>
+                            <strong class="text-stone-900" data-zh="歐元 Euro (€)" data-en="Euro (€)">歐元 Euro (€)</strong>
+                        </div>
+                        <div>
+                            <span class="text-stone-500 block text-[9px]" data-zh="官方語言 / LANGUAGE" data-en="LANGUAGE">官方語言 / LANGUAGE</span>
+                            <strong class="text-stone-900" data-zh="義大利語 (Italiano)" data-en="Italian (Italiano)">義大利語 (Italiano)</strong>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-3 rounded-lg border border-[#e3d7be] space-y-1.5 shadow-sm">
+                        <h3 class="font-editorial font-bold text-[#8c3b2b] text-sm" data-zh="🧭 亞平寧山脈與第勒尼安海之間的明珠" data-en="🧭 Between Apennines & Tyrrhenian Sea">🧭 亞平寧山脈與第勒尼安海之間的明珠</h3>
+                        <p data-zh="本行程橫跨義大利中部三大魅力區域：以藝術與丘陵聞名的<strong>托斯卡尼（Tuscany）</strong>、靜謐古老的<strong>翁布里亞（Umbria）</strong>，以及北拉齊奧（Lazio）火山岩台地。自駕是最能深入奧爾恰山谷、溫泉瀑布與山頂古城的推薦方式。" data-en="This route spans three captivating regions of central Italy: Tuscany's art and rolling hills, serene Umbria, and northern Lazio's volcanic plateaus. Driving is ideal for exploring Val d'Orcia, thermal springs, and hilltop villages.">
+                            本行程橫跨義大利中部三大魅力區域：以藝術與丘陵聞名的<strong>托斯卡尼（Tuscany）</strong>、靜謐古老的<strong>翁布里亞（Umbria）</strong>，以及北拉齊奧（Lazio）火山岩台地。自駕是最能深入奧爾恰山谷、溫泉瀑布與山頂古城的推薦方式。
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-3 rounded-lg border border-[#e3d7be] space-y-1.5 shadow-sm">
+                        <h3 class="font-editorial font-bold text-[#8c3b2b] text-sm" data-zh="🏛️ 密集的聯合國世界文化遺產" data-en="🏛️ Dense UNESCO World Heritage Sites">🏛️ 密集的聯合國世界文化遺產</h3>
+                        <p data-zh="托斯卡尼擁有全球最密集的文藝復興與中世紀遺產，包含佛羅倫斯歷史中心、比薩奇蹟廣場、錫耶納古城、聖吉米尼亞諾塔群與奧爾恰山谷，加上鄰近的奧爾維耶托與天空之城，構成一趟極致的建築與自然饗宴。" data-en="Tuscany boasts an extraordinary concentration of UNESCO sites: Florence's Historic Center, Pisa's Piazza dei Miracoli, Siena, San Gimignano, and Val d'Orcia, paired seamlessly with Orvieto and Civita di Bagnoregio.">
+                            托斯卡尼擁有全球最密集的文藝復興與中世紀遺產，包含佛羅倫斯歷史中心、比薩奇蹟廣場、錫耶納古城、聖吉米尼亞諾塔群與奧爾恰山谷，加上鄰近的奧爾維耶托與天空之城，構成一趟極致的建築與自然饗宴。
+                        </p>
+                    </div>
+
+                    <a href="https://maps.app.goo.gl/APP2pZrmFx9rDrBAA" target="_blank" class="block text-center bg-[#8c3b2b] hover:bg-[#68281c] text-[#f5e6c8] py-2 rounded-lg font-mono text-[11px] transition shadow-sm">
+                        🗺️ <span data-zh="在 Google Maps 查看托斯卡尼地圖" data-en="View Tuscany on Google Maps">在 Google Maps 查看托斯卡尼地圖</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 3: Interactive 12-Month Weather & Clothing Guide -->
+            <div class="page-slide flex-col space-y-3" data-page="3">
+                <div class="tuscan-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#8a6424]" data-zh="Chapter 02 • 四季氣候與穿搭" data-en="Chapter 02 • Weather & Clothing">Chapter 02 • 四季氣候與穿搭</p>
+                    <h2 class="text-xl font-bold font-editorial text-stone-900" data-zh="托斯卡尼四季氣候與穿搭指南" data-en="Interactive 12-Month Weather & Packing">托斯卡尼四季氣候與穿搭指南</h2>
+                </div>
+
+                <p class="text-[11px] text-stone-600 font-serif" data-zh="點擊下方月份（1月–12月），查看高低均溫、季節景觀與穿搭建議：" data-en="Tap any month (Jan–Dec) to view temperatures, seasonal sights & attire:">
+                    點擊下方月份（1月–12月），查看高低均溫、季節景觀與穿搭建議：
+                </p>
+
+                <!-- 12-Month Interactive Grid -->
+                <div class="grid grid-cols-4 gap-1.5" id="month-selector">
+                    <!-- Populated by JS -->
+                </div>
+
+                <!-- Dynamic Month Detail Card -->
+                <div id="month-detail-card" class="bg-white p-3.5 rounded-xl border-2 border-[#a67c37]/50 shadow-sm space-y-2 text-xs text-stone-800">
+                    <!-- Populated by JS -->
+                </div>
+
+                <div class="bg-[#f4ede0] p-2.5 rounded-lg border border-[#d6c5a3] text-[11px] text-stone-700 space-y-1">
+                    <strong class="text-[#8c3b2b] block font-editorial" data-zh="👟 山城石板路與溫泉裝備提醒" data-en="👟 Hilltop Towns & Thermal Spring Tips">👟 山城石板路與溫泉裝備提醒</strong>
+                    <p data-zh="托斯卡尼山城多為起伏石板路，務必穿著抓地力佳的舒適步行鞋；前往磨坊溫泉瀑布請記得攜帶深色泳裝（避免硫磺染色）、浴巾與防滑水陸鞋。" data-en="Wear supportive walking shoes for cobblestone hill towns. For Cascate del Mulino, bring dark swimwear (sulfur can discolor light fabrics), towels, and water shoes.">
+                        托斯卡尼山城多為起伏石板路，務必穿著抓地力佳的舒適步行鞋；前往磨坊溫泉瀑布請記得攜帶深色泳裝（避免硫磺染色）、浴巾與防滑水陸鞋。
+                    </p>
+                </div>
+            </div>
+
+            <!-- PAGE 4: Destination 1 - Manciano: Cascate del Mulino -->
+            <div class="page-slide flex-col space-y-3" data-page="4">
+                <div class="tuscan-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#8a6424]" data-zh="Chapter 03 • 精選景點 [1/9]" data-en="Chapter 03 • Destination [1/9]">Chapter 03 • 精選景點 [1/9]</p>
+                    <h2 class="text-xl font-bold font-editorial text-stone-900" data-zh="1. Manciano : Cascate del Mulino (磨坊溫泉瀑布)" data-en="1. Manciano: Cascate del Mulino">1. Manciano : Cascate del Mulino (磨坊溫泉瀑布)</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-stone-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#d6c5a3]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDJSuLsokMERdj8trA7Td28VZHqNXgf30yr0NfmXionA&s=10"
+                             onerror="this.src='https://placehold.co/600x360/8c3b2b/f5e6c8?text=Cascate+del+Mulino'"
+                             alt="Cascate del Mulino Thermal Falls" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="位於托斯卡尼南部曼恰諾（Manciano）薩圖爾尼亞（Saturnia）地區的<strong>磨坊溫泉瀑布（Cascate del Mulino）</strong>，是全義大利最夢幻的天然野溪硫磺溫泉。泉水長年維持在舒適的 <strong>37.5°C</strong>，層層疊疊的白色石灰華水池如同棉花堡般錯落於古磨坊旁，免費且 24 小時開放。" data-en="Nestled in Manciano near Saturnia, Cascate del Mulino is Italy's most iconic free natural thermal waterfall. Rich in sulfur minerals and maintained year-round at a soothing 37.5°C, the milky-blue water cascades down white travertine limestone pools beside an old stone mill.">
+                        位於托斯卡尼南部曼恰諾（Manciano）薩圖爾尼亞（Saturnia）地區的<strong>磨坊溫泉瀑布（Cascate del Mulino）</strong>，是全義大利最夢幻的天然野溪硫磺溫泉。泉水長年維持在舒適的 <strong>37.5°C</strong>，層層疊疊的白色石灰華水池如同棉花堡般錯落於古磨坊旁，免費且 24 小時開放。
+                    </p>
+                    <div class="bg-[#f4ede0] p-2.5 rounded-lg border border-[#d6c5a3] text-[11px]">
+                        <strong class="text-[#8c3b2b]" data-zh="♨️ 造訪秘訣：" data-en="♨️ Visitor Tip:">♨️ 造訪秘訣：</strong>
+                        <span data-zh="建議清晨日出前抵達以避開人潮，晨霧與乳藍色泉水交織最為絕美。硫磺泉氣味較濃且容易使銀飾氧化，下水前請取下飾品並穿著溯溪鞋避免岩石滑倒。" data-en="Arrive at sunrise for tranquil pools and magical morning mist. Remove silver jewelry before bathing (sulfur tarnishes it) and wear water shoes on the travertine rocks.">
+                            建議清晨日出前抵達以避開人潮，晨霧與乳藍色泉水交織最為絕美。硫磺泉氣味較濃且容易使銀飾氧化，下水前請取下飾品並穿著溯溪鞋避免岩石滑倒。
+                        </span>
+                    </div>
+                    <a href="https://maps.app.goo.gl/BbKCkTwDuw7iJ25LA" target="_blank" class="block text-center bg-[#8c3b2b] hover:bg-[#68281c] text-[#f5e6c8] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：磨坊溫泉瀑布導航" data-en="Open Google Maps: Cascate del Mulino">開啟 Google Maps：磨坊溫泉瀑布導航</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 5: Destination 2 - Montalcino & Val d'Orcia -->
+            <div class="page-slide flex-col space-y-3" data-page="5">
+                <div class="tuscan-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#8a6424]" data-zh="Chapter 03 • 精選景點 [2/9]" data-en="Chapter 03 • Destination [2/9]">Chapter 03 • 精選景點 [2/9]</p>
+                    <h2 class="text-xl font-bold font-editorial text-stone-900" data-zh="2. Montalcino : Val d'Orcia (蒙塔奇諾與奧爾恰山谷)" data-en="2. Montalcino: Val d'Orcia">2. Montalcino : Val d'Orcia (蒙塔奇諾與奧爾恰山谷)</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-stone-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#d6c5a3]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_GsJbDfuuNAQ745LYmXHirjTlTzNXa9-xQMlqvj8Cxw&s=10"
+                             onerror="this.src='https://placehold.co/600x360/8c3b2b/f5e6c8?text=Val+d+Orcia+Montalcino'"
+                             alt="Val d'Orcia Rolling Hills and Cypress Trees" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="獲列入世界文化遺產的<strong>奧爾恰山谷（Val d'Orcia）</strong>是托斯卡尼明信片的經典化身——連綿起伏的丘陵、蜿蜒的絲柏樹大道、孤立的石造農莊與金黃麥田（春夏轉為翠綠）。山丘上的古城<strong>蒙塔奇諾（Montalcino）</strong>則以義大利頂級紅酒<strong>Brunello di Montalcino</strong>聞名於世。" data-en="The UNESCO-listed Val d'Orcia is the quintessential Tuscan postcard: undulating hills, winding cypress alleys, golden wheat fields, and solitary farmhouses. Perched above sits Montalcino, famed globally for its prestigious Brunello di Montalcino red wine.">
+                        獲列入世界文化遺產的<strong>奧爾恰山谷（Val d'Orcia）</strong>是托斯卡尼明信片的經典化身——連綿起伏的丘陵、蜿蜒的絲柏樹大道、孤立的石造農莊與金黃麥田（春夏轉為翠綠）。山丘上的古城<strong>蒙塔奇諾（Montalcino）</strong>則以義大利頂級紅酒<strong>Brunello di Montalcino</strong>聞名於世。
+                    </p>
+                    <div class="bg-[#f4ede0] p-2.5 rounded-lg border border-[#d6c5a3] text-[11px]">
+                        <strong class="text-[#8c3b2b]" data-zh="📸 絕景攝影點：" data-en="📸 Iconic Photo Spots:">📸 絕景攝影點：</strong>
+                        <span data-zh="順路必停聖奎里科（San Quirico）的「絲柏樹群 Cypresses of San Quirico」、維塔萊塔小聖堂（Cappella di Vitaleta）與蒙塔奇諾城堡（Fortezza）酒莊品酒。" data-en="Stop by the famous Cypresses of San Quirico, Cappella di Vitaleta, and enjoy a Brunello tasting inside Montalcino's medieval Fortezza.">
+                            順路必停聖奎里科（San Quirico）的「絲柏樹群 Cypresses of San Quirico」、維塔萊塔小聖堂（Cappella di Vitaleta）與蒙塔奇諾城堡（Fortezza）酒莊品酒。
+                        </span>
+                    </div>
+                    <a href="https://maps.app.goo.gl/pVcnjXnJk6mACcCp7" target="_blank" class="block text-center bg-[#8c3b2b] hover:bg-[#68281c] text-[#f5e6c8] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：蒙塔奇諾與奧爾恰山谷" data-en="Open Google Maps: Montalcino & Val d'Orcia">開啟 Google Maps：蒙塔奇諾與奧爾恰山谷</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 6: Destination 3 - Siena -->
+            <div class="page-slide flex-col space-y-3" data-page="6">
+                <div class="tuscan-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#8a6424]" data-zh="Chapter 03 • 精選景點 [3/9]" data-en="Chapter 03 • Destination [3/9]">Chapter 03 • 精選景點 [3/9]</p>
+                    <h2 class="text-xl font-bold font-editorial text-stone-900" data-zh="3. Siena 錫耶納：康波廣場與主教座堂" data-en="3. Siena: Piazza del Campo & Duomo">3. Siena 錫耶納：康波廣場與主教座堂</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-stone-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#d6c5a3]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT4c0Y44ZG9_U9bM53UYUGQUm6M9lM12UTbCT87FMdFpg&s=10"
+                             onerror="this.src='https://placehold.co/600x360/8c3b2b/f5e6c8?text=Siena+Piazza+del+Campo'"
+                             alt="Siena Piazza del Campo" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="<strong>錫耶納（Siena）</strong>保存了義大利最完整的中世紀哥德式風貌。城市中心<strong>康波廣場（Piazza del Campo）</strong>呈獨特的傾斜扇形貝殼狀，每年夏季舉辦震撼人心的賽馬節（Palio）；而<strong>錫耶納主教座堂（Duomo di Siena）</strong>以黑白條紋大理石與繁複鑲嵌地板堪稱建築奇蹟。" data-en="Siena preserves Italy's finest medieval Gothic cityscape. Its shell-shaped Piazza del Campo hosts the historic Palio horse race, while the Duomo di Siena astounds visitors with black-and-white striped marble and intricate inlaid floors.">
+                        <strong>錫耶納（Siena）</strong>保存了義大利最完整的中世紀哥德式風貌。城市中心<strong>康波廣場（Piazza del Campo）</strong>呈獨特的傾斜扇形貝殼狀，每年夏季舉辦震撼人心的賽馬節（Palio）；而<strong>錫耶納主教座堂（Duomo di Siena）</strong>以黑白條紋大理石與繁複鑲嵌地板堪稱建築奇蹟。
+                    </p>
+                    <div class="bg-[#f4ede0] p-2.5 rounded-lg border border-[#d6c5a3] text-[11px]">
+                        <strong class="text-[#8c3b2b]" data-zh="✨ 曼賈塔登頂與皮科洛米尼圖書館：" data-en="✨ Torre del Mangia & Piccolomini Library:">✨ 曼賈塔登頂與皮科洛米尼圖書館：</strong>
+                        <span data-zh="登上廣場旁高 88 公尺的曼賈塔俯瞰整片紅磚屋頂；進入主教座堂時別錯過色彩極為鮮豔的「皮科洛米尼圖書館（Piccolomini Library）」。" data-en="Climb the 88m Torre del Mangia for sweeping terracotta rooftop views, and step inside the vibrant frescoed Piccolomini Library inside the Duomo.">
+                            登上廣場旁高 88 公尺的曼賈塔俯瞰整片紅磚屋頂；進入主教座堂時別錯過色彩極為鮮豔的「皮科洛米尼圖書館（Piccolomini Library）」。
+                        </span>
+                    </div>
+                    <a href="https://maps.google.com/?q=Piazza+del+Campo,+Siena,+Italy" target="_blank" class="block text-center bg-[#8c3b2b] hover:bg-[#68281c] text-[#f5e6c8] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：錫耶納康波廣場與大教堂" data-en="Open Google Maps: Siena Piazza del Campo">開啟 Google Maps：錫耶納康波廣場與大教堂</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 7: Destination 4 - San Gimignano -->
+            <div class="page-slide flex-col space-y-3" data-page="7">
+                <div class="tuscan-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#8a6424]" data-zh="Chapter 03 • 精選景點 [4/9]" data-en="Chapter 03 • Destination [4/9]">Chapter 03 • 精選景點 [4/9]</p>
+                    <h2 class="text-xl font-bold font-editorial text-stone-900" data-zh="4. San Gimignano (聖吉米尼亞諾千塔之城)" data-en="4. San Gimignano">4. San Gimignano (聖吉米尼亞諾千塔之城)</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-stone-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#d6c5a3]">
+                        <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=900&q=80"
+                             onerror="this.src='https://placehold.co/600x360/8c3b2b/f5e6c8?text=San+Gimignano+Towers'"
+                             alt="San Gimignano Medieval Towers" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="有「中世紀曼哈頓」與「千塔之城」美譽的<strong>聖吉米尼亞諾（San Gimignano）</strong>，昔日貴族家族為了彰顯財力與防禦而建造了多達 72 座石塔，至今仍保存著 14 座高聳入雲的塔樓，構成獨一無二的天際線，整座古城獲列入世界文化遺產。" data-en="Dubbed the 'Medieval Manhattan,' UNESCO-listed San Gimignano is famous for its skyline of 14 surviving stone towers—once 72—built by rival noble families to showcase wealth and power.">
+                        有「中世紀曼哈頓」與「千塔之城」美譽的<strong>聖吉米尼亞諾（San Gimignano）</strong>，昔日貴族家族為了彰顯財力與防禦而建造了多達 72 座石塔，至今仍保存著 14 座高聳入雲的塔樓，構成獨一無二的天際線，整座古城獲列入世界文化遺產。
+                    </p>
+                    <div class="bg-[#f4ede0] p-2.5 rounded-lg border border-[#d6c5a3] text-[11px]">
+                        <strong class="text-[#8c3b2b]" data-zh="🍦 世界冠軍冰淇淋與白葡萄酒：" data-en="🍦 Champion Gelato & Vernaccia Wine:">🍦 世界冠軍冰淇淋與白葡萄酒：</strong>
+                        <span data-zh="來到水井廣場（Piazza della Cisterna），絕不能錯過曾榮獲世界冠軍的 <strong>Gelateria Dondoli</strong> 手工義式冰淇淋，以及當地特產清爽白酒 Vernaccia di San Gimignano。" data-en="At Piazza della Cisterna, treat yourself to award-winning gelato at Gelateria Dondoli and sample a crisp glass of local Vernaccia di San Gimignano white wine.">
+                            來到水井廣場（Piazza della Cisterna），絕不能錯過曾榮獲世界冠軍的 <strong>Gelateria Dondoli</strong> 手工義式冰淇淋，以及當地特產清爽白酒 Vernaccia di San Gimignano。
+                        </span>
+                    </div>
+                    <a href="https://maps.app.goo.gl/7x9nsrjWitEVdYSTA" target="_blank" class="block text-center bg-[#8c3b2b] hover:bg-[#68281c] text-[#f5e6c8] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：聖吉米尼亞諾導航" data-en="Open Google Maps: San Gimignano">開啟 Google Maps：聖吉米尼亞諾導航</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 8: Destination 5 - Pisa -->
+            <div class="page-slide flex-col space-y-3" data-page="8">
+                <div class="tuscan-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#8a6424]" data-zh="Chapter 03 • 精選景點 [5/9]" data-en="Chapter 03 • Destination [5/9]">Chapter 03 • 精選景點 [5/9]</p>
+                    <h2 class="text-xl font-bold font-editorial text-stone-900" data-zh="5. Pisa 比薩：比薩斜塔與主教座堂" data-en="5. Pisa: Leaning Tower & Duomo">5. Pisa 比薩：比薩斜塔與主教座堂</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-stone-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#d6c5a3]">
+                        <img src="https://images.unsplash.com/photo-1543429776-2782fc8e1acd?auto=format&fit=crop&w=900&q=80"
+                             onerror="this.src='https://placehold.co/600x360/8c3b2b/f5e6c8?text=Leaning+Tower+of+Pisa'"
+                             alt="Leaning Tower of Pisa and Duomo" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="坐落於奇蹟廣場（Piazza dei Miracoli）翠綠草坪上的<strong>比薩斜塔（Torre pendente di Pisa）</strong>與<strong>比薩主教座堂（Duomo di Pisa）</strong>，潔白大理石在托斯卡尼陽光下耀眼奪目。這座原作為鐘樓的圓塔因地基鬆軟而傾斜，卻意外成為全球最具代表性的建築地標。" data-en="Set on the lush lawns of Piazza dei Miracoli, the white marble Leaning Tower of Pisa and Duomo di Pisa form one of the world's most iconic architectural ensembles. Intended as a cathedral bell tower, soft subsoil gave the tower its legendary tilt.">
+                        坐落於奇蹟廣場（Piazza dei Miracoli）翠綠草坪上的<strong>比薩斜塔（Torre pendente di Pisa）</strong>與<strong>比薩主教座堂（Duomo di Pisa）</strong>，潔白大理石在托斯卡尼陽光下耀眼奪目。這座原作為鐘樓的圓塔因地基鬆軟而傾斜，卻意外成為全球最具代表性的建築地標。
+                    </p>
+                    <div class="bg-[#f4ede0] p-2.5 rounded-lg border border-[#d6c5a3] text-[11px]">
+                        <strong class="text-[#8c3b2b]" data-zh="🎟️ 登塔與參觀提醒：" data-en="🎟️ Climbing & Ticket Tip:">🎟️ 登塔與參觀提醒：</strong>
+                        <span data-zh="比薩斜塔登塔門票採嚴格場次制，建議提前線上預訂；主教座堂通常免費入場但需先領取免費時段票，別忘了欣賞內部金光燦爛的馬賽克穹頂與喬瓦尼·皮薩諾講壇。" data-en="Timed tickets for climbing the Leaning Tower sell out fast—book online in advance. Also step inside the Duomo to admire its gilded apse mosaic and sculpted pulpit.">
+                            比薩斜塔登塔門票採嚴格場次制，建議提前線上預訂；主教座堂通常免費入場但需先領取免費時段票，別忘了欣賞內部金光燦爛的馬賽克穹頂與喬瓦尼·皮薩諾講壇。
+                        </span>
+                    </div>
+                    <a href="https://maps.app.goo.gl/pJoce7A11Mf2KVYP6" target="_blank" class="block text-center bg-[#8c3b2b] hover:bg-[#68281c] text-[#f5e6c8] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：比薩斜塔與主教座堂" data-en="Open Google Maps: Leaning Tower of Pisa">開啟 Google Maps：比薩斜塔與主教座堂</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 9: Destination 6 - Lucca -->
+            <div class="page-slide flex-col space-y-3" data-page="9">
+                <div class="tuscan-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#8a6424]" data-zh="Chapter 03 • 精選景點 [6/9]" data-en="Chapter 03 • Destination [6/9]">Chapter 03 • 精選景點 [6/9]</p>
+                    <h2 class="text-xl font-bold font-editorial text-stone-900" data-zh="6. Lucca 盧卡：圓形競技場廣場" data-en="6. Lucca: Piazza dell'Anfiteatro">6. Lucca 盧卡：圓形競技場廣場</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-stone-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#d6c5a3]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRClDsduOAAjOjBdCgiKfDB63JgUgn7fA9g1x2CdJLXTQ&s=10"
+                             onerror="this.src='https://placehold.co/600x360/8c3b2b/f5e6c8?text=Lucca+Piazza+dell+Anfiteatro'"
+                             alt="Lucca Piazza dell'Anfiteatro" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="以保存完整的文藝復興城牆聞名的<strong>盧卡（Lucca）</strong>，是托斯卡尼最優雅悠閒的古城之一。其地標<strong>圓形競技場廣場（Piazza dell'Anfiteatro）</strong>建於西元 2 世紀古羅馬競技場的遺跡之上，中世紀民宅順著橢圓形地基環繞而建，溫暖的鵝黃與橘紅外牆極具生活韻味。" data-en="Encircled by intact Renaissance walls, Lucca is one of Tuscany's most charming towns. Its famous Piazza dell'Anfiteatro follows the exact oval footprint of a 2nd-century Roman amphitheater, now ringed with warm ochre houses, cafés, and boutiques.">
+                        以保存完整的文藝復興城牆聞名的<strong>盧卡（Lucca）</strong>，是托斯卡尼最優雅悠閒的古城之一。其地標<strong>圓形競技場廣場（Piazza dell'Anfiteatro）</strong>建於西元 2 世紀古羅馬競技場的遺跡之上，中世紀民宅順著橢圓形地基環繞而建，溫暖的鵝黃與橘紅外牆極具生活韻味。
+                    </p>
+                    <div class="bg-[#f4ede0] p-2.5 rounded-lg border border-[#d6c5a3] text-[11px]">
+                        <strong class="text-[#8c3b2b]" data-zh="🚲 城牆單車與樹頂高塔：" data-en="🚲 Wall Cycling & Torre Guinigi:">🚲 城牆單車與樹頂高塔：</strong>
+                        <span data-zh="非常推薦在盧卡租一台腳踏車，騎乘在綠蔭扶疏的 4.2 公里城牆大道上，再去登頂屋頂長著百年聖橡樹的「圭尼吉塔（Torre Guinigi）」。" data-en="Rent a bicycle to ride along the tree-lined 4.2 km Renaissance ramparts, and climb Torre Guinigi—famous for the oak trees growing right atop its summit.">
+                            非常推薦在盧卡租一台腳踏車，騎乘在綠蔭扶疏的 4.2 公里城牆大道上，再去登頂屋頂長著百年聖橡樹的「圭尼吉塔（Torre Guinigi）」。
+                        </span>
+                    </div>
+                    <a href="https://maps.app.goo.gl/nP4uejs1xe7AGMDv5" target="_blank" class="block text-center bg-[#8c3b2b] hover:bg-[#68281c] text-[#f5e6c8] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：盧卡圓形競技場廣場" data-en="Open Google Maps: Lucca Piazza dell'Anfiteatro">開啟 Google Maps：盧卡圓形競技場廣場</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 10: Destination 7 - Firenze (Florence) -->
+            <div class="page-slide flex-col space-y-3" data-page="10">
+                <div class="tuscan-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#8a6424]" data-zh="Chapter 03 • 精選景點 [7/9]" data-en="Chapter 03 • Destination [7/9]">Chapter 03 • 精選景點 [7/9]</p>
+                    <h2 class="text-xl font-bold font-editorial text-stone-900" data-zh="7. Firenze 佛羅倫斯：四大經典地標" data-en="7. Firenze (Florence): Icons">7. Firenze 佛羅倫斯：四大經典地標</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-stone-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#d6c5a3]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR9Vunv44x_zf9xYelxWhqq0uOK5CzV0a-0JlzsSZzusQ&s=10"
+                             onerror="this.src='https://placehold.co/600x360/8c3b2b/f5e6c8?text=Florence+Duomo+Skyline'"
+                             alt="Florence Duomo" class="w-full h-36 object-cover">
+                    </div>
+                    <div class="grid grid-cols-1 gap-1.5 text-[11px]">
+                        <div class="bg-white p-2 rounded-lg border border-[#e3d7be]">
+                            <strong class="text-[#8c3b2b]">① 聖母百花大教堂 (Duomo)：</strong>
+                            <span data-zh="布魯內萊斯基設計的巨型紅磚圓頂與喬托鐘樓，構成文藝復興最壯麗的天際線。" data-en="Brunelleschi's iconic terracotta dome and Giotto's Campanile dominate the Renaissance skyline.">布魯內萊斯基設計的巨型紅磚圓頂與喬托鐘樓，構成文藝復興最壯麗的天際線。</span>
+                        </div>
+                        <div class="bg-white p-2 rounded-lg border border-[#e3d7be]">
+                            <strong class="text-[#8c3b2b]">② 老橋 (Ponte Vecchio)：</strong>
+                            <span data-zh="橫跨阿諾河的古老石橋，橋上林立著歷史悠久的金飾與珠寶工坊，黃昏光影極為浪漫。" data-en="Florence's oldest stone bridge over the Arno River, lined with centuries-old goldsmith and jewelry shops.">橫跨阿諾河的古老石橋，橋上林立著歷史悠久的金飾與珠寶工坊，黃昏光影極為浪漫。</span>
+                        </div>
+                        <div class="bg-white p-2 rounded-lg border border-[#e3d7be]">
+                            <strong class="text-[#8c3b2b]">③ 米開朗基羅廣場 (Piazzale Michelangelo)：</strong>
+                            <span data-zh="俯瞰整座佛羅倫斯百花大教堂、老橋與托斯卡尼遠山的最佳日落全景露台。" data-en="The finest panoramic terrace overlooking Florence's Duomo, Arno bridges, and distant Tuscan hills at sunset.">俯瞰整座佛羅倫斯百花大教堂、老橋與托斯卡尼遠山的最佳日落全景露台。</span>
+                        </div>
+                        <div class="bg-white p-2 rounded-lg border border-[#e3d7be]">
+                            <strong class="text-[#8c3b2b]">④ SMN 聖瑪利亞諾維拉：</strong>
+                            <span data-zh="包含文藝復興代表「新聖母大殿（Santa Maria Novella）」與擁有數百年歷史的世界最古老藥妝香氛品牌 <strong>Officina Profumo-Farmaceutica di Santa Maria Novella</strong>。" data-en="Home to the stunning Santa Maria Novella basilica and the world's oldest historic apothecary & perfumery founded by Dominican friars.">包含文藝復興代表「新聖母大殿（Santa Maria Novella）」與擁有數百年歷史的世界最古老藥妝香氛品牌 <strong>Officina Profumo-Farmaceutica di Santa Maria Novella</strong>。</span>
+                        </div>
+                    </div>
+                    <a href="https://maps.app.goo.gl/7r4haruVtKWKLJ8t8" target="_blank" class="block text-center bg-[#8c3b2b] hover:bg-[#68281c] text-[#f5e6c8] py-2 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：佛羅倫斯市中心導航" data-en="Open Google Maps: Florence Duomo">開啟 Google Maps：佛羅倫斯市中心導航</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 11: Destination 8 - Orvieto -->
+            <div class="page-slide flex-col space-y-3" data-page="11">
+                <div class="tuscan-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#8a6424]" data-zh="Chapter 03 • 精選景點 [8/9]" data-en="Chapter 03 • Destination [8/9]">Chapter 03 • 精選景點 [8/9]</p>
+                    <h2 class="text-xl font-bold font-editorial text-stone-900" data-zh="8. Orvieto 奧爾維耶托" data-en="8. Orvieto: Duomo, Well & Underground">8. Orvieto 奧爾維耶托</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-stone-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#d6c5a3]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSsIMlRKe2XC9ijyIwVTlAmr6Gp3XpNGN2XBJgHVgWefA&s=10"
+                             onerror="this.src='https://placehold.co/600x360/8c3b2b/f5e6c8?text=Orvieto+Duomo'"
+                             alt="Orvieto Duomo" class="w-full h-36 object-cover">
+                    </div>
+                    <p data-zh="矗立於陡峭凝灰岩台地上的翁布里亞古城<strong>奧爾維耶托（Orvieto）</strong>，擁有三大震撼人心的地標：" data-en="Perched atop a dramatic volcanic tuff cliff in Umbria, Orvieto captivates visitors with three remarkable landmarks:">
+                        矗立於陡峭凝灰岩台地上的翁布里亞古城<strong>奧爾維耶托（Orvieto）</strong>，擁有三大震撼人心的地標：
+                    </p>
+                    <div class="space-y-1.5 text-[11px]">
+                        <div class="bg-white p-2 rounded-lg border border-[#e3d7be]">
+                            <strong class="text-[#8c3b2b]">① 奧爾維耶托主教座堂 (Duomo di Orvieto)：</strong>
+                            <span data-zh="義大利最華麗的哥德式大教堂之一，正面鑲嵌璀璨金箔馬賽克，內部「聖布里齊奧禮拜堂」壁畫極為震撼。" data-en="One of Italy's finest Gothic cathedrals, glittering with gold mosaics on its facade and dramatic Renaissance frescoes inside.">義大利最華麗的哥德式大教堂之一，正面鑲嵌璀璨金箔馬賽克，內部「聖布里齊奧禮拜堂」壁畫極為震撼。</span>
+                        </div>
+                        <div class="bg-white p-2 rounded-lg border border-[#e3d7be]">
+                            <strong class="text-[#8c3b2b]">② 聖派翠克之井 (Pozzo di San Patrizio)：</strong>
+                            <span data-zh="深達 53 公尺的 16 世紀工程奇蹟，擁有「雙螺旋階梯」設計，讓取水驢隻上下行互不交會。" data-en="A 16th-century engineering marvel descending 53m via two interlocking double-helix staircases so donkeys carrying water never crossed paths.">深達 53 公尺的 16 世紀工程奇蹟，擁有「雙螺旋階梯」設計，讓取水驢隻上下行互不交會。</span>
+                        </div>
+                        <div class="bg-white p-2 rounded-lg border border-[#e3d7be]">
+                            <strong class="text-[#8c3b2b]">③ 奧爾維耶托地下城 (Orvieto Underground)：</strong>
+                            <span data-zh="古城下方隱藏超過 1,200 個由伊特魯里亞人開鑿的洞穴、橄欖油磨坊與蓄水井，建議參加導覽一窺神祕地底世界。" data-en="A labyrinth of over 1,200 Etruscan-era caves, olive oil mills, and pigeon lofts carved beneath the city—explored via guided tour.">古城下方隱藏超過 1,200 個由伊特魯里亞人開鑿的洞穴、橄欖油磨坊與蓄水井，建議參加導覽一窺神祕地底世界。</span>
+                        </div>
+                    </div>
+                    <a href="https://maps.app.goo.gl/kynsnuwjPeGMZypK9" target="_blank" class="block text-center bg-[#8c3b2b] hover:bg-[#68281c] text-[#f5e6c8] py-2 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：奧爾維耶托導航" data-en="Open Google Maps: Orvieto">開啟 Google Maps：奧爾維耶托導航</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 12: Destination 9 - Civita di Bagnoregio -->
+            <div class="page-slide flex-col space-y-3" data-page="12">
+                <div class="tuscan-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#8a6424]" data-zh="Chapter 03 • 精選景點 [9/9]" data-en="Chapter 03 • Destination [9/9]">Chapter 03 • 精選景點 [9/9]</p>
+                    <h2 class="text-xl font-bold font-editorial text-stone-900" data-zh="9. Civita di Bagnoregio (白露里治奧古城)" data-en="9. Civita di Bagnoregio">9. Civita di Bagnoregio (白露里治奧古城)</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-stone-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#d6c5a3]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTIsmstlr2Gm9lmD77Bwg8CawnFv2oxm9ApFgsY0cx8xg&s=10"
+                             onerror="this.src='https://placehold.co/600x360/8c3b2b/f5e6c8?text=Civita+di+Bagnoregio'"
+                             alt="Civita di Bagnoregio Sky City" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="被譽為現實版《天空之城》的<strong>白露里治奧古城（Civita di Bagnoregio）</strong>，孤立於易受風化侵蝕的火山凝灰岩山頂，四周圍繞著壯觀的惡地峽谷。因常住人口極少且隨時面臨地質消逝，又有「垂死之城（La città che muore）」的詩意別稱，唯有透過一條長達 300 公尺的高架步行橋才能進入。" data-en="Often linked to Studio Ghibli's 'Castle in the Sky,' Civita di Bagnoregio sits isolated atop a fragile volcanic tuff plateau above eroded canyons. Nicknamed 'The Dying City,' this timeless village is reachable only by crossing a dramatic 300-meter pedestrian bridge.">
+                        被譽為現實版《天空之城》的<strong>白露里治奧古城（Civita di Bagnoregio）</strong>，孤立於易受風化侵蝕的火山凝灰岩山頂，四周圍繞著壯觀的惡地峽谷。因常住人口極少且隨時面臨地質消逝，又有「垂死之城（La città che muore）」的詩意別稱，唯有透過一條長達 300 公尺的高架步行橋才能進入。
+                    </p>
+                    <div class="bg-[#f4ede0] p-2.5 rounded-lg border border-[#d6c5a3] text-[11px]">
+                        <strong class="text-[#8c3b2b]" data-zh="🌉 最佳拍攝角度：" data-en="🌉 Best Viewpoint Tip:">🌉 最佳拍攝角度：</strong>
+                        <span data-zh="進入長橋前先前往 <strong>Belvedere di Civita</strong> 觀景台，清晨雲霧繚繞或傍晚夕陽將古城染成金紅時，正是拍攝整座漂浮孤城的夢幻時刻。入城需購買小額過橋門票。" data-en="Pause at the Belvedere viewpoint before crossing the bridge—sunrise mist or golden-hour sunset creates unforgettable photos. A small pedestrian entry fee applies.">
+                            進入長橋前先前往 <strong>Belvedere di Civita</strong> 觀景台，清晨雲霧繚繞或傍晚夕陽將古城染成金紅時，正是拍攝整座漂浮孤城的夢幻時刻。入城需購買小額過橋門票。
+                        </span>
+                    </div>
+                    <a href="https://maps.app.goo.gl/WQH1JSYsdTerRuWv6" target="_blank" class="block text-center bg-[#8c3b2b] hover:bg-[#68281c] text-[#f5e6c8] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：白露里治奧古城導航" data-en="Open Google Maps: Civita di Bagnoregio">開啟 Google Maps：白露里治奧古城導航</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 13: Tuscan Cuisine & Travel Tips -->
+            <div class="page-slide flex-col space-y-3" data-page="13">
+                <div class="tuscan-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#8a6424]" data-zh="Chapter 04 • 托斯卡尼美饌" data-en="Chapter 04 • Tuscan Gastronomy">Chapter 04 • 托斯卡尼美饌</p>
+                    <h2 class="text-xl font-bold font-editorial text-stone-900" data-zh="托斯卡尼必吃美食與葡萄酒" data-en="Tuscan Culinary Highlights">托斯卡尼必吃美食與葡萄酒</h2>
+                </div>
+
+                <div class="space-y-2 text-xs text-stone-800 leading-relaxed overflow-y-auto max-h-[550px] pr-1">
+                    <div class="bg-white p-2.5 rounded-lg border border-[#e3d7be] shadow-sm space-y-0.5">
+                        <h3 class="font-editorial font-bold text-[#8c3b2b] text-sm" data-zh="🥩 佛羅倫斯丁骨牛排 (Bistecca alla Fiorentina)" data-en="🥩 Bistecca alla Fiorentina">🥩 佛羅倫斯丁骨牛排 (Bistecca alla Fiorentina)</h3>
+                        <p class="text-[11px]" data-zh="選用當地珍貴的契安尼娜（Chianina）白牛，厚切帶骨以木炭直火炙烤至外焦內嫩（傳統推薦三分熟），撒上海鹽與初榨橄欖油即可享用。" data-en="Thick-cut Chianina T-bone steak grilled over wood embers, traditionally served rare with flaky sea salt and extra-virgin olive oil.">
+                            選用當地珍貴的契安尼娜（Chianina）白牛，厚切帶骨以木炭直火炙烤至外焦內嫩（傳統推薦三分熟），撒上海鹽與初榨橄欖油即可享用。
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-2.5 rounded-lg border border-[#e3d7be] shadow-sm space-y-0.5">
+                        <h3 class="font-editorial font-bold text-[#8c3b2b] text-sm" data-zh="🍝 托斯卡尼手工粗麵 (Pici)" data-en="🍝 Pici Handmade Pasta">🍝 托斯卡尼手工粗麵 (Pici)</h3>
+                        <p class="text-[11px]" data-zh="源自錫耶納與奧爾恰山谷的經典手搓麵條，口感 Q 彈紮實，最經典口味為「蒜香番茄醬（all'Aglione）」與「野豬肉醬（al Ragù di Cinghiale）」。" data-en="Thick, hand-rolled Tuscan pasta famous in Siena and Val d'Orcia, classically tossed with wild boar ragù or garlicky tomato sauce.">
+                            源自錫耶納與奧爾恰山谷的經典手搓麵條，口感 Q 彈紮實，最經典口味為「蒜香番茄醬（all'Aglione）」與「野豬肉醬（al Ragù di Cinghiale）」。
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-2.5 rounded-lg border border-[#e3d7be] shadow-sm space-y-0.5">
+                        <h3 class="font-editorial font-bold text-[#8c3b2b] text-sm" data-zh="🍷 Brunello、Chianti 與聖酒杏仁餅" data-en="🍷 Brunello, Chianti & Cantucci">🍷 Brunello、Chianti 與聖酒杏仁餅</h3>
+                        <p class="text-[11px]" data-zh="造訪蒙塔奇諾不可錯過陳年紅酒 <strong>Brunello</strong>；餐後則以酥脆的杏仁餅（Cantucci）沾著香甜的托斯卡尼「聖酒（Vin Santo）」劃下完美句點。" data-en="Pair dinners with bold Brunello di Montalcino or Chianti Classico, then end with crunchy Cantucci almond biscuits dipped in sweet Vin Santo dessert wine.">
+                            造訪蒙塔奇諾不可錯過陳年紅酒 <strong>Brunello</strong>；餐後則以酥脆的杏仁餅（Cantucci）沾著香甜的托斯卡尼「聖酒（Vin Santo）」劃下完美句點。
+                        </p>
+                    </div>
+
+                    <div class="bg-[#f4ede0] p-2.5 rounded-lg border border-[#d6c5a3] space-y-1">
+                        <h3 class="font-editorial font-bold text-stone-900 text-sm" data-zh="🚗 自駕 ZTL 禁行區提醒" data-en="🚗 ZTL Driving Zone Alert">🚗 自駕 ZTL 禁行區提醒</h3>
+                        <p class="text-[11px]" data-zh="佛羅倫斯、錫耶納、比薩與盧卡的舊城區皆設有 <strong>ZTL（限行區）</strong> 攝影機，租車自駕請務必將車輛停放於城外公共停車場（Parcheggio），避免誤闖高額罰單。" data-en="Historic centers in Florence, Siena, Pisa, and Lucca enforce strict ZTL (limited traffic zones) with cameras. Always park outside the city walls.">
+                            佛羅倫斯、錫耶納、比薩與盧卡的舊城區皆設有 <strong>ZTL（限行區）</strong> 攝影機，租車自駕請務必將車輛停放於城外公共停車場（Parcheggio），避免誤闖高額罰單。
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 14: Personal Travel Notes Scratchpad -->
+            <div class="page-slide flex-col space-y-3" data-page="14">
+                <div class="tuscan-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#8a6424]" data-zh="Chapter 05 • 旅遊筆記本" data-en="Chapter 05 • Travel Notes">Chapter 05 • 旅遊筆記本</p>
+                    <h2 class="text-xl font-bold font-editorial text-stone-900" data-zh="義大利行程筆記與備忘錄" data-en="Personal Travel Notes">義大利行程筆記與備忘錄</h2>
+                </div>
+
+                <div class="space-y-3 text-xs text-stone-800">
+                    <div class="bg-white p-3.5 rounded-xl border border-[#a67c37] shadow-sm space-y-2">
+                        <label for="italy-notes" class="font-editorial font-bold text-[#8c3b2b] text-xs flex justify-between items-center">
+                            <span data-zh="✒️ 旅客私人筆記本 (自動本機保存)" data-en="✒️ Personal Travel Notes Scratchpad">✒️ 旅客私人筆記本 (自動本機保存)</span>
+                            <span id="note-saved-badge" class="text-[10px] font-mono text-emerald-700 hidden" data-zh="✓ 已儲存" data-en="✓ Saved">✓ 已儲存</span>
+                        </label>
+                        <textarea id="italy-notes" rows="9"
+                            class="w-full p-2.5 rounded-lg border border-[#d6c5a3] bg-[#fbf8f1] text-xs text-stone-800 focus:ring-2 focus:ring-[#a67c37] focus:outline-none resize-none leading-relaxed"
+                            placeholder="記錄比薩斜塔登塔時間、奧爾恰山谷住宿、SMN 百年藥妝店必買清單..."></textarea>
+                        <div class="flex space-x-2">
+                            <button onclick="saveNotes()" class="flex-1 bg-[#8c3b2b] hover:bg-[#68281c] text-[#f5e6c8] text-xs py-2 rounded-lg font-mono uppercase tracking-wider transition" data-zh="儲存筆記" data-en="Save Notes">
+                                儲存筆記
+                            </button>
+                            <button onclick="clearNotes()" class="bg-[#efe7d6] hover:bg-[#e3d7be] text-stone-700 text-xs px-4 py-2 rounded-lg font-mono transition" data-zh="清除" data-en="Clear">
+                                清除
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#f4ede0] p-3 rounded-lg border border-[#d6c5a3] text-[11px] text-stone-700">
+                        <strong class="text-[#8c3b2b] block font-editorial mb-1" data-zh="✅ 出發前快速檢查清單" data-en="✅ Quick Pre-Trip Checklist">✅ 出發前快速檢查清單</strong>
+                        <p data-zh="• 預訂比薩斜塔與佛羅倫斯百花大教堂登頂票<br>• 準備深色泳衣與溯溪鞋（磨坊溫泉瀑布用）<br>• 確認申根區國際駕照與自駕 ZTL 停車點<br>• 預約奧爾維耶托地下城英文導覽場次" data-en="• Book timed tickets for Leaning Tower & Florence Duomo<br>• Pack dark swimwear & water shoes for Cascate del Mulino<br>• Review ZTL parking zones outside historic centers<br>• Reserve Orvieto Underground tour slot">
+                            • 預訂比薩斜塔與佛羅倫斯百花大教堂登頂票<br>
+                            • 準備深色泳衣與溯溪鞋（磨坊溫泉瀑布用）<br>
+                            • 確認申根區國際駕照與自駕 ZTL 停車點<br>
+                            • 預約奧爾維耶托地下城英文導覽場次
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Bottom Navigation Bar -->
+        <div class="bg-[#f4ede0] border-t border-[#d6c5a3] px-4 py-2.5 flex justify-between items-center z-20">
+            <button onclick="prevPage()" id="prev-btn" class="bg-white hover:bg-[#fbf8f1] text-stone-800 px-3.5 py-2 rounded-lg text-xs font-mono font-bold shadow-sm border border-[#d6c5a3] disabled:opacity-40 transition-all" data-zh="◀ 上一頁" data-en="◀ Prev">
+                ◀ 上一頁
+            </button>
+            <div class="flex flex-col items-center">
+                <span class="text-xs font-mono font-bold text-[#8c3b2b]" id="page-indicator">1 / 14</span>
+                <div class="w-24 h-1.5 bg-[#dfd3bc] rounded-full overflow-hidden mt-1">
+                    <div id="progress-bar" class="h-full bg-[#8c3b2b] transition-all duration-300" style="width: 7.1%;"></div>
+                </div>
+            </div>
+            <button onclick="nextPage()" id="next-btn" class="bg-[#8c3b2b] hover:bg-[#68281c] text-[#f5e6c8] border border-[#c99b42]/60 px-3.5 py-2 rounded-lg text-xs font-mono font-bold shadow-sm transition-all" data-zh="下一頁 ▶" data-en="Next ▶">
+                下一頁 ▶
+            </button>
+        </div>
+
+        <!-- Floating Status Toast -->
+        <div id="toast-msg" class="hidden absolute bottom-16 left-1/2 transform -translate-x-1/2 bg-[#1f1713]/95 text-[#f5e6c8] border border-[#c99b42] text-[11px] font-mono px-3.5 py-1.5 rounded-full shadow-lg z-40 whitespace-nowrap"></div>
+
+    </div>
+
+    <!-- JavaScript for Interactive Pages, 12-Month Weather Selector, TOC, LocalStorage Notes & Bilingual Toggle -->
+    <script>
+        let currentPage = 1;
+        const totalPages = 14;
+        let currentLang = 'zh';
+        let selectedMonthIndex = 4; // Default to May (Lush green Val d'Orcia hills)
+
+        const tocData = [
+            { page: 1, zh: "封面 • 義大利托斯卡尼與古城之旅", en: "Cover • Tuscany & Central Italy" },
+            { page: 2, zh: "01. 托斯卡尼與義大利中部地理概況", en: "01. Region & Geography Overview" },
+            { page: 3, zh: "02. 托斯卡尼四季氣候與穿搭指南", en: "02. 12-Month Weather & Clothing" },
+            { page: 4, zh: "03. [1/9] Manciano 磨坊溫泉瀑布", en: "03. [1/9] Cascate del Mulino" },
+            { page: 5, zh: "04. [2/9] Montalcino 奧爾恰山谷", en: "04. [2/9] Montalcino & Val d'Orcia" },
+            { page: 6, zh: "05. [3/9] Siena 康波廣場與主教座堂", en: "05. [3/9] Siena Campo & Duomo" },
+            { page: 7, zh: "06. [4/9] San Gimignano 聖吉米尼亞諾", en: "06. [4/9] San Gimignano" },
+            { page: 8, zh: "07. [5/9] Pisa 比薩斜塔與主教座堂", en: "07. [5/9] Pisa Tower & Duomo" },
+            { page: 9, zh: "08. [6/9] Lucca 圓形競技場廣場", en: "08. [6/9] Lucca Anfiteatro" },
+            { page: 10, zh: "09. [7/9] Firenze 佛羅倫斯四大經典", en: "09. [7/9] Florence Icons" },
+            { page: 11, zh: "10. [8/9] Orvieto 奧爾維耶托", en: "10. [8/9] Orvieto" },
+            { page: 12, zh: "11. [9/9] Civita 白露里治奧古城", en: "11. [9/9] Civita di Bagnoregio" },
+            { page: 13, zh: "12. 托斯卡尼必吃美食與 ZTL 提醒", en: "12. Gastronomy & ZTL Driving" },
+            { page: 14, zh: "13. 旅客私人筆記本與出發清單", en: "13. Travel Notes & Checklist" }
+        ];
+
+        const monthlyWeatherData = [
+            {
+                mZh: "1月", mEn: "Jan", temp: "2°C ~ 10°C", precip: "🌦️ Cool / 偶雨",
+                icon: "♨️",
+                highlightZh: "淡季人潮最少，37.5°C 的磨坊溫泉瀑布最適合冬日暖身浸泡。",
+                highlightEn: "Quiet low season; steaming 37.5°C Cascate del Mulino feels magical in winter.",
+                clothZh: "保暖羽絨或羊毛大衣、圍巾、防水步行鞋與溫泉後保暖浴袍。",
+                clothEn: "Warm coat, scarf, waterproof walking shoes, and a warm robe for the hot springs."
+            },
+            {
+                mZh: "2月", mEn: "Feb", temp: "3°C ~ 12°C", precip: "🌦️ Mild / 微涼",
+                icon: "🏛️",
+                highlightZh: "佛羅倫斯博物館排隊時間短，適合深度欣賞文藝復興藝術。",
+                highlightEn: "Short queues at Florence museums make it ideal for art lovers.",
+                clothZh: "防風外套、針織毛衣、折疊傘與舒適球鞋。",
+                clothEn: "Windproof jacket, knitwear, compact umbrella, and comfortable sneakers."
+            },
+            {
+                mZh: "3月", mEn: "Mar", temp: "5°C ~ 15°C", precip: "🌤️ Spring / 春意萌發",
+                icon: "🌱",
+                highlightZh: "奧爾恰山谷開始轉為翠綠，氣溫回暖適合探索古城。",
+                highlightEn: "Val d'Orcia hills turn vibrant green; pleasant temperatures for hill towns.",
+                clothZh: "多層次洋蔥式穿搭、風衣外套與薄長袖。",
+                clothEn: "Layered outfits, trench coat, and light long sleeves."
+            },
+            {
+                mZh: "4月", mEn: "Apr", temp: "8°C ~ 19°C", precip: "🌤️ Pleasant / 宜人",
+                icon: "🌸",
+                highlightZh: "春日繁花與翡翠山丘最夢幻，拍照光線極佳。",
+                highlightEn: "Wildflowers and emerald rolling hills create breathtaking photography conditions.",
+                clothZh: "薄長袖、針織開襟衫、輕便夾克與太陽眼鏡。",
+                clothEn: "Long sleeves, cardigan, light jacket, and sunglasses."
+            },
+            {
+                mZh: "5月", mEn: "May", temp: "12°C ~ 24°C", precip: "☀️ Best / 最佳旅遊月",
+                icon: "🌻",
+                highlightZh: "全年最推薦月份！奧爾恰山谷綠波萬頃，早晚涼爽舒適。",
+                highlightEn: "Arguably the finest month: lush Val d'Orcia landscapes and comfortable sunshine.",
+                clothZh: "短袖搭薄外套、透氣長褲與好走的石板路步行鞋。",
+                clothEn: "Short sleeves with a light layer, breathable trousers, and walking shoes."
+            },
+            {
+                mZh: "6月", mEn: "Jun", temp: "16°C ~ 29°C", precip: "☀️ Sunny / 晴朗",
+                icon: "🌾",
+                highlightZh: "麥田漸轉金黃，日落時間晚至晚上 9 點，行程時間最充裕。",
+                highlightEn: "Wheat fields turn golden; long daylight hours until 9 PM for sunset viewpoints.",
+                clothZh: "夏裝、遮陽帽、防曬乳與水壺。",
+                clothEn: "Summer attire, sun hat, sunscreen, and a refillable water bottle."
+            },
+            {
+                mZh: "7月", mEn: "Jul", temp: "19°C ~ 33°C", precip: "☀️ Hot / 炎熱乾燥",
+                icon: "🐎",
+                highlightZh: "錫耶納夏季賽馬節（Palio）登場，正午酷熱建議避開戶外。",
+                highlightEn: "Historic Siena Palio horse race takes place; rest indoors during midday heat.",
+                clothZh: "極透氣亞麻夏裝、墨鏡、草帽與防曬用品。",
+                clothEn: "Lightweight linen clothing, sunglasses, sun hat, and high-SPF sunscreen."
+            },
+            {
+                mZh: "8月", mEn: "Aug", temp: "19°C ~ 33°C", precip: "☀️ Hot / 陽光熾烈",
+                icon: "🍦",
+                highlightZh: "盛夏星空與金黃草捲風景，記得隨時補充水分與品嚐冰淇淋。",
+                highlightEn: "Classic golden hay bales dot Val d'Orcia; stay hydrated and enjoy gelato breaks.",
+                clothZh: "輕薄透氣衣物、涼鞋或透氣球鞋與遮陽裝備。",
+                clothEn: "Airy summer clothes, breathable footwear, and sun protection."
+            },
+            {
+                mZh: "9月", mEn: "Sep", temp: "15°C ~ 27°C", precip: "🌤️ Crisp / 初秋採收",
+                icon: "🍇",
+                highlightZh: "托斯卡尼葡萄採收季（Vendemmia），蒙塔奇諾酒鄉氣氛最迷人。",
+                highlightEn: "Grape harvest season brings lively energy to Montalcino and Chianti vineyards.",
+                clothZh: "短袖或薄長袖、晚餐備一件薄針織外套。",
+                clothEn: "Short or light long sleeves, plus a light cardigan for cool evenings."
+            },
+            {
+                mZh: "10月", mEn: "Oct", temp: "11°C ~ 21°C", precip: "🍂 Mild / 秋色宜人",
+                icon: "🍷",
+                highlightZh: "秋高氣爽、遊客漸少，搭配松露與新酒祭典最為享受。",
+                highlightEn: "Golden autumn foliage, truffle festivals, and pleasant touring weather.",
+                clothZh: "長袖襯衫、休閒夾克、薄圍巾與防滑步行鞋。",
+                clothEn: "Long-sleeve shirts, casual jacket, light scarf, and sturdy shoes."
+            },
+            {
+                mZh: "11月", mEn: "Nov", temp: "7°C ~ 15°C", precip: "🌧️ Rainy / 秋雨多",
+                icon: "🌫️",
+                highlightZh: "晨霧中的白露里治奧古城與奧爾恰山谷如詩如畫。",
+                highlightEn: "Morning fog over Civita di Bagnoregio and Val d'Orcia looks ethereal.",
+                clothZh: "防水風衣外套、折疊傘、防水短靴與保暖毛衣。",
+                clothEn: "Waterproof coat, umbrella, water-resistant boots, and warm sweaters."
+            },
+            {
+                mZh: "12月", mEn: "Dec", temp: "3°C ~ 11°C", precip: "🌦️ Cool / 節慶氛圍",
+                icon: "🎄",
+                highlightZh: "佛羅倫斯百花大教堂前聖誕樹點燈，古城洋溢溫馨冬日氣氛。",
+                highlightEn: "Festive lights illuminate Florence's Duomo and charming medieval squares.",
+                clothZh: "厚保暖大衣、圍巾、毛帽與舒適冬季靴。",
+                clothEn: "Insulated winter coat, scarf, beanie, and warm walking boots."
+            }
+        ];
+
+        function renderToc() {
+            const tocList = document.getElementById('toc-list');
+            if (!tocList) return;
+            tocList.innerHTML = tocData.map(item => `
+                <button onclick="goToPage(${item.page}); toggleToc();"
+                        class="text-left px-3 py-1.5 rounded-lg transition flex justify-between items-center ${item.page === currentPage ? 'bg-[#8c3b2b] text-[#f5e6c8] font-bold border border-[#c99b42]' : 'bg-white hover:bg-[#f4ede0] text-stone-800 border border-[#e3d7be]'}">
+                    <span>${currentLang === 'zh' ? item.zh : item.en}</span>
+                    <span class="font-mono text-[10px] opacity-80">P.${item.page}</span>
+                </button>
+            `).join('');
+        }
+
+        function renderMonthSelector() {
+            const selector = document.getElementById('month-selector');
+            if (!selector) return;
+            selector.innerHTML = monthlyWeatherData.map((m, idx) => `
+                <button onclick="selectMonth(${idx})"
+                        class="py-1.5 px-1 rounded-lg font-mono text-[11px] transition border ${idx === selectedMonthIndex ? 'bg-[#8c3b2b] text-[#f5e6c8] border-[#c99b42] font-bold shadow-sm' : 'bg-white hover:bg-[#f4ede0] text-stone-700 border-[#d6c5a3]'}">
+                    ${currentLang === 'zh' ? m.mZh : m.mEn}
+                </button>
+            `).join('');
+            renderMonthDetail();
+        }
+
+        function renderMonthDetail() {
+            const card = document.getElementById('month-detail-card');
+            if (!card) return;
+            const m = monthlyWeatherData[selectedMonthIndex];
+            card.innerHTML = `
+                <div class="flex justify-between items-center border-b border-[#e3d7be] pb-2">
+                    <div class="flex items-center space-x-2">
+                        <span class="text-2xl">${m.icon}</span>
+                        <div>
+                            <h3 class="font-editorial font-bold text-base text-stone-900">${currentLang === 'zh' ? m.mZh + ' 氣候與亮點' : m.mEn + ' Climate & Highlights'}</h3>
+                            <span class="text-[10px] font-mono text-[#8a6424]">${m.precip}</span>
+                        </div>
+                    </div>
+                    <div class="bg-[#f4ede0] px-2.5 py-1 rounded-lg border border-[#d6c5a3] font-mono font-bold text-[#8c3b2b] text-xs">
+                        ${m.temp}
+                    </div>
+                </div>
+                <div class="space-y-1.5">
+                    <div>
+                        <strong class="text-stone-900 font-editorial block text-[11px]">${currentLang === 'zh' ? '✨ 季節亮點：' : '✨ Seasonal Highlights:'}</strong>
+                        <p class="text-stone-700 text-[11px]">${currentLang === 'zh' ? m.highlightZh : m.highlightEn}</p>
+                    </div>
+                    <div>
+                        <strong class="text-stone-900 font-editorial block text-[11px]">${currentLang === 'zh' ? '🧥 穿搭與行李建議：' : '🧥 Clothing & Packing Advice:'}</strong>
+                        <p class="text-stone-700 text-[11px]">${currentLang === 'zh' ? m.clothZh : m.clothEn}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectMonth(idx) {
+            selectedMonthIndex = idx;
+            renderMonthSelector();
+        }
+
+        function updateDisplay() {
+            const slides = document.querySelectorAll('.page-slide');
+            slides.forEach(slide => {
+                const pageNum = parseInt(slide.getAttribute('data-page'), 10);
+                if (pageNum === currentPage) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+
+            const pageLabel = `${currentPage} / ${totalPages}`;
+            const indicator = document.getElementById('page-indicator');
+            if (indicator) indicator.textContent = pageLabel;
+            const topIndicator = document.getElementById('top-page-indicator');
+            if (topIndicator) topIndicator.textContent = pageLabel;
+
+            const progressBar = document.getElementById('progress-bar');
+            if (progressBar) progressBar.style.width = `${(currentPage / totalPages) * 100}%`;
+
+            const prevBtn = document.getElementById('prev-btn');
+            if (prevBtn) {
+                prevBtn.disabled = (currentPage === 1);
+                prevBtn.textContent = (currentLang === 'zh') ? '◀ 上一頁' : '◀ Prev';
+            }
+
+            const nextBtn = document.getElementById('next-btn');
+            if (nextBtn) {
+                if (currentPage === totalPages) {
+                    nextBtn.textContent = (currentLang === 'zh') ? '回封面 ↺' : 'Cover ↺';
+                } else {
+                    nextBtn.textContent = (currentLang === 'zh') ? '下一頁 ▶' : 'Next ▶';
+                }
+            }
+
+            const bookArea = document.getElementById('book-content-area');
+            if (bookArea) {
+                bookArea.scrollTop = 0;
+            }
+
+            renderToc();
+        }
+
+        function nextPage() {
+            if (currentPage < totalPages) {
+                currentPage++;
+            } else {
+                currentPage = 1;
+            }
+            updateDisplay();
+        }
+
+        function prevPage() {
+            if (currentPage > 1) {
+                currentPage--;
+                updateDisplay();
+            }
+        }
+
+        function goToPage(page) {
+            if (page >= 1 && page <= totalPages) {
+                currentPage = page;
+                updateDisplay();
+            }
+        }
+
+        function toggleToc() {
+            const drawer = document.getElementById('toc-drawer');
+            if (!drawer) return;
+            if (drawer.classList.contains('hidden')) {
+                renderToc();
+                drawer.classList.remove('hidden');
+                drawer.classList.add('flex');
+            } else {
+                drawer.classList.add('hidden');
+                drawer.classList.remove('flex');
+            }
+        }
+
+        function toggleLanguage() {
+            currentLang = (currentLang === 'zh') ? 'en' : 'zh';
+            const htmlRoot = document.getElementById('html-root');
+            if (htmlRoot) htmlRoot.setAttribute('lang', currentLang === 'zh' ? 'zh-TW' : 'en');
+
+            const translatable = document.querySelectorAll('[data-zh][data-en]');
+            translatable.forEach(el => {
+                el.innerHTML = el.getAttribute(`data-${currentLang}`);
+            });
+
+            const notesEl = document.getElementById('italy-notes');
+            if (notesEl) {
+                notesEl.placeholder = (currentLang === 'zh')
+                    ? '記錄比薩斜塔登塔時間、奧爾恰山谷住宿、SMN 百年藥妝店必買清單...'
+                    : 'Jot down Pisa tower ticket times, Val d\'Orcia stays, or SMN shopping lists...';
+            }
+
+            renderMonthSelector();
+            updateDisplay();
+            showToast(currentLang === 'zh' ? '已切換為繁體中文介面' : 'Switched to English');
+        }
+
+        function toggleBookmark() {
+            const btn = document.getElementById('bookmark-btn');
+            if (!btn) return;
+            if (btn.textContent.trim() === '🔖') {
+                btn.textContent = '📍';
+                showToast(currentLang === 'zh' ? `已加入第 ${currentPage} 頁書籤` : `Bookmarked Page ${currentPage}`);
+            } else {
+                btn.textContent = '🔖';
+                showToast(currentLang === 'zh' ? '已移除書籤' : 'Bookmark removed');
+            }
+        }
+
+        function saveNotes() {
+            const notesEl = document.getElementById('italy-notes');
+            if (!notesEl) return;
+            try {
+                localStorage.setItem('italy_tuscany_notes', notesEl.value);
+                const badge = document.getElementById('note-saved-badge');
+                if (badge) {
+                    badge.classList.remove('hidden');
+                    setTimeout(() => badge.classList.add('hidden'), 2000);
+                }
+                showToast(currentLang === 'zh' ? '旅遊筆記已儲存！' : 'Travel notes saved!');
+            } catch (e) {
+                showToast(currentLang === 'zh' ? '無法存取本機儲存空間' : 'Storage unavailable');
+            }
+        }
+
+        function clearNotes() {
+            const notesEl = document.getElementById('italy-notes');
+            if (!notesEl) return;
+            notesEl.value = '';
+            try {
+                localStorage.removeItem('italy_tuscany_notes');
+            } catch (e) {}
+            showToast(currentLang === 'zh' ? '筆記已清除' : 'Notes cleared');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast-msg');
+            if (!toast) return;
+            toast.textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2200);
+        }
+
+        window.onload = function() {
+            try {
+                const savedNotes = localStorage.getItem('italy_tuscany_notes');
+                const notesEl = document.getElementById('italy-notes');
+                if (savedNotes && notesEl) {
+                    notesEl.value = savedNotes;
+                }
+            } catch (e) {}
+            renderMonthSelector();
+            updateDisplay();
+        };
+
+        // Keyboard Arrow Navigation Support
+        document.addEventListener('keydown', e => {
+            const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
+            if (activeTag === 'textarea' || activeTag === 'input') return;
+            if (e.key === 'ArrowRight') nextPage();
+            if (e.key === 'ArrowLeft') prevPage();
+        });
+
+        // Touch Swipe Navigation Support
+        let touchStartX = 0;
+        let touchEndX = 0;
+        const bookArea = document.getElementById('book-content-area');
+        if (bookArea) {
+            bookArea.addEventListener('touchstart', e => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+
+            bookArea.addEventListener('touchend', e => {
+                touchEndX = e.changedTouches[0].screenX;
+                const diff = touchEndX - touchStartX;
+                if (diff < -55) nextPage();
+                if (diff > 55) prevPage();
+            }, { passive: true });
+        }
+    </script>
+</body>
+</html>
