@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="zh-TW" id="html-root">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>北義大利湖區與亞得里亞海之旅電子書報 | Northern Italy Lakes & Coast</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Plus Jakarta Sans', 'Noto Serif TC', serif;
+            background-color: #0f1c24;
+            color: #1e293b;
+            touch-action: pan-y;
+        }
+
+        .font-editorial {
+            font-family: 'Playfair Display', 'Noto Serif TC', serif;
+        }
+
+        /* Northern Italy Lake Blue, Venetian Gold & Warm Cream Editorial Theme */
+        .lake-header {
+            border-bottom: 3px double #b88c3a;
+            border-top: 1px solid #b88c3a;
+        }
+
+        .drop-cap::first-letter {
+            font-size: 3.1rem;
+            float: left;
+            line-height: 0.82;
+            padding-right: 0.5rem;
+            padding-top: 0.2rem;
+            font-family: 'Playfair Display', 'Noto Serif TC', serif;
+            font-weight: 700;
+            color: #164e63;
+        }
+
+        .page-slide {
+            display: none;
+            animation: fadeIn 0.35s ease-in-out forwards;
+        }
+        .page-slide.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f8fafc;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b88c3a;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body class="flex justify-center items-center min-h-screen py-0 sm:py-3 px-0 sm:px-4">
+
+    <!-- Vertical E-Book Frame (Mobile-First 430px Max Width) -->
+    <div class="w-full max-w-[430px] h-[100dvh] sm:h-[92vh] sm:max-h-[880px] bg-[#faf8f5] shadow-2xl sm:rounded-2xl overflow-hidden border-0 sm:border sm:border-[#cbd5e1] flex flex-col justify-between relative select-none">
+
+        <!-- Persistent Top Navigation Bar -->
+        <div class="bg-[#164e63] text-[#faf8f5] px-3 py-2.5 text-xs flex justify-between items-center tracking-wider font-mono z-20 shadow-md border-b border-[#d4af37]/50">
+            <div class="flex items-center space-x-1.5">
+                <button onclick="toggleToc()" class="bg-[#0e3545] hover:bg-[#08222e] text-[#f5e6c8] px-2 py-1 rounded text-[11px] flex items-center space-x-1 border border-[#d4af37]/40 transition" title="Table of Contents / 目錄">
+                    <span>☰</span>
+                    <span data-zh="目錄" data-en="TOC">目錄</span>
+                </button>
+                <button onclick="toggleMapDrawer()" class="bg-[#0e3545] hover:bg-[#08222e] text-[#f0d082] px-2 py-1 rounded text-[11px] flex items-center space-x-1 border border-[#d4af37]/40 transition" title="Interactive Map / 地圖導覽">
+                    <span>🗺️</span>
+                    <span data-zh="地圖" data-en="Map">地圖</span>
+                </button>
+                <span class="bg-[#0e3545]/80 text-[#f0d082] px-1.5 py-0.5 rounded text-[10px] font-bold border border-[#d4af37]/30" id="top-page-indicator">1 / 10</span>
+            </div>
+            <div class="flex items-center space-x-2">
+                <!-- Persistent Bilingual Toggle Button -->
+                <button onclick="toggleLanguage()" id="lang-btn" class="bg-[#c99b42] hover:bg-[#b08431] text-[#0f1c24] px-2 py-1 rounded text-[10px] font-mono transition font-bold shadow-sm" title="Switch Language / 切換語言">
+                    EN / 繁中
+                </button>
+                <button onclick="toggleBookmark()" id="bookmark-btn" class="text-[#f5e6c8] hover:text-white transition-colors text-sm" title="加入書籤 / Bookmark">
+                    🔖
+                </button>
+            </div>
+        </div>
+
+        <!-- Slide-Out Table of Contents Drawer -->
+        <div id="toc-drawer" class="hidden absolute inset-x-0 top-[44px] bottom-[56px] bg-[#faf8f5]/98 backdrop-blur-md z-30 flex-col justify-between p-4 overflow-y-auto border-b border-[#cbd5e1]">
+            <div class="space-y-2.5">
+                <div class="flex justify-between items-center border-b-2 border-[#b88c3a] pb-2">
+                    <h3 class="font-editorial font-bold text-lg text-[#164e63]" data-zh="📖 北義電子書報目錄" data-en="📖 Northern Italy Contents">📖 北義電子書報目錄</h3>
+                    <button onclick="toggleToc()" class="text-slate-600 hover:text-slate-900 font-mono text-xs px-2.5 py-1 bg-[#efe9dd] rounded border border-[#d6c5a3]">✕</button>
+                </div>
+                <div class="grid grid-cols-1 gap-1.5 text-xs font-serif" id="toc-list">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </div>
+            <div class="pt-3 text-center text-[10px] font-mono text-slate-500">
+                Northern Italy Lakes & Coast • 10 Standalone Pages
+            </div>
+        </div>
+
+        <!-- Slide-Out Interactive Map Drawer -->
+        <div id="map-drawer" class="hidden absolute inset-x-0 top-[44px] bottom-[56px] bg-[#faf8f5]/98 backdrop-blur-md z-30 flex-col justify-between p-4 overflow-y-auto border-b border-[#cbd5e1]">
+            <div class="space-y-3">
+                <div class="flex justify-between items-center border-b-2 border-[#b88c3a] pb-2">
+                    <h3 class="font-editorial font-bold text-lg text-[#164e63]" data-zh="🗺️ 北義五大景點路線圖" data-en="🗺️ Northern Italy Route Map">🗺️ 北義五大景點路線圖</h3>
+                    <button onclick="toggleMapDrawer()" class="text-slate-600 hover:text-slate-900 font-mono text-xs px-2.5 py-1 bg-[#efe9dd] rounded border border-[#d6c5a3]">✕</button>
+                </div>
+                <p class="text-[11px] text-slate-600 font-serif" data-zh="點擊地圖上的 1～5 號地標圖示，立即跳轉至該景點介紹頁面：" data-en="Tap markers 1–5 on the map to jump directly to each destination:">
+                    點擊地圖上的 1～5 號地標圖示，立即跳轉至該景點介紹頁面：
+                </p>
+
+                <!-- Simplified SVG Map of Northern Italy (West to East) -->
+                <div class="bg-[#e0f2fe] rounded-xl border border-[#93c5fd] p-2 shadow-inner">
+                    <svg viewBox="0 0 360 210" class="w-full h-auto" role="img" aria-label="Northern Italy Map">
+                        <!-- Alpine Mountain Backdrop -->
+                        <path d="M0,45 L35,18 L70,40 L110,12 L150,35 L195,10 L240,32 L285,15 L330,38 L360,25 L360,0 L0,0 Z" fill="#cbd5e1" opacity="0.65"/>
+                        <text x="180" y="20" text-anchor="middle" font-size="9" fill="#475569" font-family="monospace">ALPS 阿爾卑斯山脈</text>
+
+                        <!-- Northern Italy Landmass Silhouette -->
+                        <path d="M0,45 Q90,30 180,35 T360,30 L360,135 Q335,145 315,165 Q295,185 275,210 L0,210 Z" fill="#f5f0e6" stroke="#b88c3a" stroke-width="1.5"/>
+
+                        <!-- Adriatic Sea Label -->
+                        <text x="328" y="185" text-anchor="middle" font-size="9" fill="#0369a1" font-weight="bold" font-family="sans-serif">亞得里亞海</text>
+                        <text x="328" y="196" text-anchor="middle" font-size="7" fill="#0284c7" font-family="monospace">Adriatic Sea</text>
+
+                        <!-- Connecting Route Line (West to East) -->
+                        <path d="M48,78 C75,68 95,72 115,82 S165,112 192,102 S245,122 272,118 S315,96 330,86"
+                              fill="none" stroke="#164e63" stroke-width="2.5" stroke-dasharray="5,4"/>
+
+                        <!-- Lake & Lagoon decorative blobs -->
+                        <ellipse cx="48" cy="78" rx="6" ry="16" fill="#7dd3fc" opacity="0.8"/>
+                        <ellipse cx="115" cy="82" rx="6" ry="14" fill="#7dd3fc" opacity="0.8"/>
+                        <ellipse cx="192" cy="96" rx="9" ry="18" fill="#7dd3fc" opacity="0.8"/>
+
+                        <!-- Marker 1: Lago Maggiore -->
+                        <g onclick="goToPage(4); toggleMapDrawer();" class="cursor-pointer">
+                            <circle cx="48" cy="78" r="11" fill="#164e63" stroke="#f5e6c8" stroke-width="2"/>
+                            <text x="48" y="82" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">1</text>
+                            <text x="48" y="106" text-anchor="middle" font-size="8" fill="#0f172a" font-weight="bold">馬焦雷湖</text>
+                        </g>
+
+                        <!-- Marker 2: Como -->
+                        <g onclick="goToPage(5); toggleMapDrawer();" class="cursor-pointer">
+                            <circle cx="115" cy="82" r="11" fill="#164e63" stroke="#f5e6c8" stroke-width="2"/>
+                            <text x="115" y="86" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">2</text>
+                            <text x="115" y="108" text-anchor="middle" font-size="8" fill="#0f172a" font-weight="bold">科莫 Como</text>
+                        </g>
+
+                        <!-- Marker 3: Sirmione (Lake Garda) -->
+                        <g onclick="goToPage(6); toggleMapDrawer();" class="cursor-pointer">
+                            <circle cx="192" cy="102" r="11" fill="#164e63" stroke="#f5e6c8" stroke-width="2"/>
+                            <text x="192" y="106" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">3</text>
+                            <text x="192" y="128" text-anchor="middle" font-size="8" fill="#0f172a" font-weight="bold">西爾米奧奈</text>
+                        </g>
+
+                        <!-- Marker 4: Venice -->
+                        <g onclick="goToPage(7); toggleMapDrawer();" class="cursor-pointer">
+                            <circle cx="272" cy="118" r="11" fill="#b45309" stroke="#f5e6c8" stroke-width="2"/>
+                            <text x="272" y="122" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">4</text>
+                            <text x="272" y="143" text-anchor="middle" font-size="8" fill="#0f172a" font-weight="bold">威尼斯 Venice</text>
+                        </g>
+
+                        <!-- Marker 5: Bibione Spiaggia -->
+                        <g onclick="goToPage(8); toggleMapDrawer();" class="cursor-pointer">
+                            <circle cx="330" cy="86" r="11" fill="#0284c7" stroke="#f5e6c8" stroke-width="2"/>
+                            <text x="330" y="90" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">5</text>
+                            <text x="322" y="68" text-anchor="middle" font-size="8" fill="#0f172a" font-weight="bold">比比翁海灘</text>
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- Quick Jump List -->
+                <div class="grid grid-cols-1 gap-1.5 text-xs">
+                    <button onclick="goToPage(4); toggleMapDrawer();" class="text-left px-3 py-1.5 rounded-lg bg-white hover:bg-[#e0f2fe] border border-[#cbd5e1] flex justify-between items-center">
+                        <span><strong>1.</strong> Lago Maggiore 馬焦雷湖</span><span class="font-mono text-[10px] text-slate-500">P.4</span>
+                    </button>
+                    <button onclick="goToPage(5); toggleMapDrawer();" class="text-left px-3 py-1.5 rounded-lg bg-white hover:bg-[#e0f2fe] border border-[#cbd5e1] flex justify-between items-center">
+                        <span><strong>2.</strong> 科莫 Como</span><span class="font-mono text-[10px] text-slate-500">P.5</span>
+                    </button>
+                    <button onclick="goToPage(6); toggleMapDrawer();" class="text-left px-3 py-1.5 rounded-lg bg-white hover:bg-[#e0f2fe] border border-[#cbd5e1] flex justify-between items-center">
+                        <span><strong>3.</strong> 西爾米奧奈 Sirmione</span><span class="font-mono text-[10px] text-slate-500">P.6</span>
+                    </button>
+                    <button onclick="goToPage(7); toggleMapDrawer();" class="text-left px-3 py-1.5 rounded-lg bg-white hover:bg-[#e0f2fe] border border-[#cbd5e1] flex justify-between items-center">
+                        <span><strong>4.</strong> 威尼斯 Venice</span><span class="font-mono text-[10px] text-slate-500">P.7</span>
+                    </button>
+                    <button onclick="goToPage(8); toggleMapDrawer();" class="text-left px-3 py-1.5 rounded-lg bg-white hover:bg-[#e0f2fe] border border-[#cbd5e1] flex justify-between items-center">
+                        <span><strong>5.</strong> 比比翁海灘 Bibione Spiaggia</span><span class="font-mono text-[10px] text-slate-500">P.8</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Scrollable Content Container (10 Standalone Pages) -->
+        <div class="flex-1 overflow-y-auto px-5 py-4 space-y-4 relative" id="book-content-area">
+
+            <!-- PAGE 1: Editorial Cover Page -->
+            <div class="page-slide active flex-col justify-between h-full space-y-3" data-page="1">
+                <div class="text-center space-y-1.5 pt-1">
+                    <span class="bg-[#164e63] text-[#f5e6c8] border border-[#c99b42] text-[10px] px-3 py-0.5 font-mono tracking-widest rounded-full uppercase" data-zh="北義大利湖光水色典藏版 2026" data-en="Northern Italy Lakes & Coast 2026">北義大利湖光水色典藏版 2026</span>
+                    <h1 class="text-3xl font-bold font-editorial tracking-tight text-slate-900 leading-tight">
+                        <span class="text-[#164e63] tracking-widest text-2xl block">NORTHERN ITALY</span>
+                        <span class="text-xl text-slate-900 block mt-0.5" data-zh="阿爾卑斯湖區、水都威尼斯與金沙海岸" data-en="Alpine Lakes, Venice & Adriatic Coast">阿爾卑斯湖區、水都威尼斯與金沙海岸</span>
+                    </h1>
+                    <p class="text-[11px] font-editorial italic text-[#8a6424]" data-zh="Alpine Lakes, Venice & Adriatic Coast" data-en="阿爾卑斯湖區、水都威尼斯與金沙海岸">Alpine Lakes, Venice & Adriatic Coast</p>
+                </div>
+
+                <div class="relative rounded-xl overflow-hidden shadow-lg border border-[#cbd5e1] group">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSS_mEJrT2Es5S342sobAxGxXBDGjf_5v3nVNHGqt63qA&s=10"
+                         onerror="this.src='https://placehold.co/600x400/164e63/f5e6c8?text=Northern+Italy+Lakes'"
+                         alt="Northern Italy Venice and Lakes" class="w-full h-44 object-cover transform group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#0f1c24]/90 via-[#0f1c24]/45 to-transparent p-3 text-white">
+                        <p class="text-[10px] font-mono text-[#f0d082] uppercase tracking-wider" data-zh="五大夢幻水岸 • WEST TO EAST ROUTE" data-en="5 ICONIC WATERFRONTS • WEST TO EAST">五大夢幻水岸 • WEST TO EAST ROUTE</p>
+                        <p class="text-xs font-serif font-medium" data-zh="馬焦雷湖、科莫、西爾米奧奈、威尼斯與比比翁海灘" data-en="Lago Maggiore, Como, Sirmione, Venice & Bibione">馬焦雷湖、科莫、西爾米奧奈、威尼斯與比比翁海灘</p>
+                    </div>
+                </div>
+
+                <div class="bg-[#efe9dd]/60 p-3.5 rounded-xl border border-[#d6c5a3] text-xs text-slate-800 leading-relaxed space-y-1.5">
+                    <p class="drop-cap" data-zh="歡迎翻閱《北義大利湖區與亞得里亞海之旅》。這條由西向東的黃金路線，帶您從阿爾卑斯山腳下的馬焦雷湖與科莫湖出發，經由加爾達湖畔的溫泉古城西爾米奧奈，走進浪漫水都威尼斯，最後在亞得里亞海的比比翁金沙海灘盡情放鬆。" data-en="Welcome to Northern Italy Lakes & Coast. Journey west-to-east from alpine Lago Maggiore and Lake Como, across Lake Garda's thermal peninsula Sirmione, to romantic Venice and the golden sands of Bibione Spiaggia.">
+                        歡迎翻閱《北義大利湖區與亞得里亞海之旅》。這條由西向東的黃金路線，帶您從阿爾卑斯山腳下的馬焦雷湖與科莫湖出發，經由加爾達湖畔的溫泉古城西爾米奧奈，走進浪漫水都威尼斯，最後在亞得里亞海的比比翁金沙海灘盡情放鬆。
+                    </p>
+                </div>
+
+                <div class="pt-0.5 text-center">
+                    <button onclick="goToPage(2)" class="w-full bg-[#164e63] hover:bg-[#0e3545] text-[#f5e6c8] border border-[#c99b42] text-xs py-3 rounded-lg font-mono uppercase tracking-widest shadow-md transition-all active:scale-95" data-zh="開始閱讀 / Start Reading ➔" data-en="Start Reading / 開始閱讀 ➔">
+                        開始閱讀 / Start Reading ➔
+                    </button>
+                </div>
+            </div>
+
+            <!-- PAGE 2: Route & Geography Overview -->
+            <div class="page-slide flex-col space-y-3" data-page="2">
+                <div class="lake-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#8a6424]" data-zh="Chapter 01 • 區域與路線概況" data-en="Chapter 01 • Region & Route">Chapter 01 • 區域與路線概況</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="北義大利湖區與亞得里亞海概況" data-en="Northern Italy Lakes & Coast Overview">北義大利湖區與亞得里亞海概況</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px] pr-1">
+                    <div class="grid grid-cols-2 gap-2 bg-[#efe9dd]/70 p-2.5 rounded-lg border border-[#d6c5a3] font-mono text-[11px]">
+                        <div>
+                            <span class="text-slate-500 block text-[9px]" data-zh="橫跨大區 / REGIONS" data-en="REGIONS">橫跨大區 / REGIONS</span>
+                            <strong class="text-[#164e63]" data-zh="皮埃蒙特 / 倫巴第 / 威尼托" data-en="Piedmont / Lombardy / Veneto">皮埃蒙特 / 倫巴第 / 威尼托</strong>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 block text-[9px]" data-zh="推薦交通 / TRANSPORT" data-en="TRANSPORT">推薦交通 / TRANSPORT</span>
+                            <strong class="text-slate-900" data-zh="自駕或火車 + 渡輪" data-en="Car or Train + Ferry">自駕或火車 + 渡輪</strong>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 block text-[9px]" data-zh="流通貨幣 / CURRENCY" data-en="CURRENCY">流通貨幣 / CURRENCY</span>
+                            <strong class="text-slate-900" data-zh="歐元 Euro (€)" data-en="Euro (€)">歐元 Euro (€)</strong>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 block text-[9px]" data-zh="官方語言 / LANGUAGE" data-en="LANGUAGE">官方語言 / LANGUAGE</span>
+                            <strong class="text-slate-900" data-zh="義大利語 (Italiano)" data-en="Italian (Italiano)">義大利語 (Italiano)</strong>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-3 rounded-lg border border-[#cbd5e1] space-y-1.5 shadow-sm">
+                        <h3 class="font-editorial font-bold text-[#164e63] text-sm" data-zh="🧭 從雪山倒影一路玩到金色沙灘" data-en="🧭 From Alpine Reflections to Golden Sands">🧭 從雪山倒影一路玩到金色沙灘</h3>
+                        <p data-zh="本路線串聯北義大利最迷人的水岸景致：西起瑞士邊境的<strong>馬焦雷湖（Lago Maggiore）</strong>與名流度假勝地<strong>科莫湖（Como）</strong>，向東來到義大利最大湖加爾達湖上的<strong>西爾米奧奈（Sirmione）</strong>，接著探訪世界遺產<strong>威尼斯（Venice）</strong>，最後抵達亞得里亞海北岸的<strong>比比翁海灘（Bibione Spiaggia）</strong>。" data-en="This route connects northern Italy's finest waterfronts: Lago Maggiore near Switzerland, glamorous Lake Como, Sirmione on Lake Garda, UNESCO-listed Venice, and sunny Bibione Spiaggia on the Adriatic coast.">
+                            本路線串聯北義大利最迷人的水岸景致：西起瑞士邊境的<strong>馬焦雷湖（Lago Maggiore）</strong>與名流度假勝地<strong>科莫湖（Como）</strong>，向東來到義大利最大湖加爾達湖上的<strong>西爾米奧奈（Sirmione）</strong>，接著探訪世界遺產<strong>威尼斯（Venice）</strong>，最後抵達亞得里亞海北岸的<strong>比比翁海灘（Bibione Spiaggia）</strong>。
+                        </p>
+                    </div>
+
+                    <button onclick="toggleMapDrawer()" class="w-full text-center bg-[#164e63] hover:bg-[#0e3545] text-[#f5e6c8] py-2.5 rounded-lg font-mono text-[11px] transition shadow-sm">
+                        🗺️ <span data-zh="點此開啟互動式五大景點路線圖" data-en="Open Interactive Route Map">點此開啟互動式五大景點路線圖</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- PAGE 3: Interactive 12-Month Weather & Clothing Guide -->
+            <div class="page-slide flex-col space-y-3" data-page="3">
+                <div class="lake-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#8a6424]" data-zh="Chapter 02 • 四季氣候與穿搭" data-en="Chapter 02 • Weather & Clothing">Chapter 02 • 四季氣候與穿搭</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="北義湖區四季氣候與穿搭指南" data-en="Interactive 12-Month Weather & Packing">北義湖區四季氣候與穿搭指南</h2>
+                </div>
+
+                <p class="text-[11px] text-slate-600 font-serif" data-zh="點擊下方月份（1月–12月），查看高低均溫、季節景觀與穿搭建議：" data-en="Tap any month (Jan–Dec) to view temperatures, seasonal sights & attire:">
+                    點擊下方月份（1月–12月），查看高低均溫、季節景觀與穿搭建議：
+                </p>
+
+                <!-- 12-Month Interactive Grid -->
+                <div class="grid grid-cols-4 gap-1.5" id="month-selector">
+                    <!-- Populated by JS -->
+                </div>
+
+                <!-- Dynamic Month Detail Card -->
+                <div id="month-detail-card" class="bg-white p-3.5 rounded-xl border-2 border-[#b88c3a]/50 shadow-sm space-y-2 text-xs text-slate-800">
+                    <!-- Populated by JS -->
+                </div>
+
+                <div class="bg-[#efe9dd]/70 p-2.5 rounded-lg border border-[#d6c5a3] text-[11px] text-slate-700 space-y-1">
+                    <strong class="text-[#164e63] block font-editorial" data-zh="🚤 渡輪與海灘裝備提醒" data-en="🚤 Ferry & Beach Packing Tip">🚤 渡輪與海灘裝備提醒</strong>
+                    <p data-zh="湖區渡輪甲板風大，即使夏季建議也備一件薄風衣；前往比比翁海灘與西爾米奧奈溫泉別忘了攜帶泳裝、太陽眼鏡與防曬用品。" data-en="Ferry decks on Alpine lakes can be breezy—bring a light windbreaker even in summer. Pack swimwear, sunglasses, and SPF for Bibione Spiaggia and Sirmione's thermal spa.">
+                        湖區渡輪甲板風大，即使夏季建議也備一件薄風衣；前往比比翁海灘與西爾米奧奈溫泉別忘了攜帶泳裝、太陽眼鏡與防曬用品。
+                    </p>
+                </div>
+            </div>
+
+            <!-- PAGE 4: Destination 1 - Lago Maggiore -->
+            <div class="page-slide flex-col space-y-3" data-page="4">
+                <div class="lake-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#8a6424]" data-zh="Chapter 03 • 精選景點 [1/5]" data-en="Chapter 03 • Destination [1/5]">Chapter 03 • 精選景點 [1/5]</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="1. Lago Maggiore (馬焦雷湖)" data-en="1. Lago Maggiore">1. Lago Maggiore (馬焦雷湖)</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#cbd5e1]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQKSvTGkeoMLaKa50SOYJeL37a-r6twomBz1heprXwoug&s=10"
+                             onerror="this.src='https://placehold.co/600x360/164e63/f5e6c8?text=Lago+Maggiore'"
+                             alt="Lago Maggiore and Borromean Islands" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="横跨義大利皮埃蒙特、倫巴第與瑞士南部的<strong>馬焦雷湖（Lago Maggiore）</strong>，是義大利第二大湖。湖面散落著宛如仙境的<strong>博羅梅奧群島（Borromean Islands）</strong>，其中以「美麗島（Isola Bella）」的巴洛克宮殿與十層階梯式孔雀花園最令人驚豔。" data-en="Spanning Piedmont, Lombardy, and southern Switzerland, Lago Maggiore is Italy's second-largest lake. Its jewel is the Borromean Islands—especially Isola Bella, famed for its Baroque palace and terraced gardens populated by white peacocks.">
+                        横跨義大利皮埃蒙特、倫巴第與瑞士南部的<strong>馬焦雷湖（Lago Maggiore）</strong>，是義大利第二大湖。湖面散落著宛如仙境的<strong>博羅梅奧群島（Borromean Islands）</strong>，其中以「美麗島（Isola Bella）」的巴洛克宮殿與十層階梯式孔雀花園最令人驚豔。
+                    </p>
+                    <div class="bg-[#efe9dd]/70 p-2.5 rounded-lg border border-[#d6c5a3] text-[11px]">
+                        <strong class="text-[#164e63]" data-zh="⛴️ 跳島推薦：" data-en="⛴️ Island-Hopping Tip:">⛴️ 跳島推薦：</strong>
+                        <span data-zh="從湖畔小鎮 <strong>Stresa</strong> 搭船，一日內即可輕鬆串聯美麗島（Isola Bella）與充滿漁村風情的「漁夫島（Isola dei Pescatori）」。" data-en="Take a boat from Stresa to visit Isola Bella's palace and enjoy fresh lake fish on charming Isola dei Pescatori.">
+                            從湖畔小鎮 <strong>Stresa</strong> 搭船，一日內即可輕鬆串聯美麗島（Isola Bella）與充滿漁村風情的「漁夫島（Isola dei Pescatori）」。
+                        </span>
+                    </div>
+                    <a href="https://maps.app.goo.gl/XULuZJgcCyup9qE1A" target="_blank" class="block text-center bg-[#164e63] hover:bg-[#0e3545] text-[#f5e6c8] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：馬焦雷湖導航" data-en="Open Google Maps: Lago Maggiore">開啟 Google Maps：馬焦雷湖導航</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 5: Destination 2 - Como -->
+            <div class="page-slide flex-col space-y-3" data-page="5">
+                <div class="lake-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#8a6424]" data-zh="Chapter 03 • 精選景點 [2/5]" data-en="Chapter 03 • Destination [2/5]">Chapter 03 • 精選景點 [2/5]</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="2. 科莫 | Como (科莫湖)" data-en="2. Como (Lake Como)">2. 科莫 | Como (科莫湖)</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#cbd5e1]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR0ALAcKV8XnGgDgLUuUDsxCDq4iRHgVI8pX-ejQfy-RQ&s=10"
+                             onerror="this.src='https://placehold.co/600x360/164e63/f5e6c8?text=Lake+Como'"
+                             alt="Lake Como Italy" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="阿爾卑斯山腳下如倒 Y 字形展開的<strong>科莫湖（Lake Como）</strong>，自古便是歐洲皇室與好萊塢名流的度假天堂。從湖畔古城<strong>科莫（Como）</strong>出發，可欣賞宏偉的科莫主教座堂，或搭乘百年纜車登上布魯納特（Brunate）俯瞰整片寶石藍湖水。" data-en="Shaped like an inverted Y beneath the Alps, Lake Como has captivated aristocrats and celebrities for centuries. Explore Como's Gothic Duomo and ride the historic funicular up to Brunate for panoramic lake views.">
+                        阿爾卑斯山腳下如倒 Y 字形展開的<strong>科莫湖（Lake Como）</strong>，自古便是歐洲皇室與好萊塢名流的度假天堂。從湖畔古城<strong>科莫（Como）</strong>出發，可欣賞宏偉的科莫主教座堂，或搭乘百年纜車登上布魯納特（Brunate）俯瞰整片寶石藍湖水。
+                    </p>
+                    <div class="bg-[#efe9dd]/70 p-2.5 rounded-lg border border-[#d6c5a3] text-[11px]">
+                        <strong class="text-[#164e63]" data-zh="✨ 必訪湖畔明珠：" data-en="✨ Must-See Lake Towns:">✨ 必訪湖畔明珠：</strong>
+                        <span data-zh="搭渡輪前往被譽為「科莫湖之珠」的<strong>貝拉焦（Bellagio）</strong>與《星際大戰》取景地<strong>巴爾比亞內洛別墅（Villa del Balbianello）</strong>。" data-en="Take a ferry to picturesque Bellagio and visit Villa del Balbianello, famous from Star Wars and James Bond films.">
+                            搭渡輪前往被譽為「科莫湖之珠」的<strong>貝拉焦（Bellagio）</strong>與《星際大戰》取景地<strong>巴爾比亞內洛別墅（Villa del Balbianello）</strong>。
+                        </span>
+                    </div>
+                    <a href="https://maps.app.goo.gl/eVL8EY4k8o7F93bt8" target="_blank" class="block text-center bg-[#164e63] hover:bg-[#0e3545] text-[#f5e6c8] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：科莫導航" data-en="Open Google Maps: Como">開啟 Google Maps：科莫導航</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 6: Destination 3 - Sirmione -->
+            <div class="page-slide flex-col space-y-3" data-page="6">
+                <div class="lake-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#8a6424]" data-zh="Chapter 03 • 精選景點 [3/5]" data-en="Chapter 03 • Destination [3/5]">Chapter 03 • 精選景點 [3/5]</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="3. 西爾米奧奈 | Sirmione" data-en="3. Sirmione (Lake Garda)">3. 西爾米奧奈 | Sirmione</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#cbd5e1]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQJjKIt8ofp0sFCBVWQVWY6mX3w2C2Rr_Qk52m3-_8urw&s=10"
+                             onerror="this.src='https://placehold.co/600x360/164e63/f5e6c8?text=Sirmione+Scaligero+Castle'"
+                             alt="Sirmione Scaligero Castle" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="深入義大利最大湖<strong>加爾達湖（Lake Garda）</strong>南岸的狹長半島<strong>西爾米奧奈（Sirmione）</strong>，是一座被碧綠湖水環抱的中世紀溫泉古城。入口處的<strong>斯卡利傑羅水上城堡（Castello Scaligero）</strong>宛如浮在水面上，極具童話色彩。" data-en="Stretching into Lake Garda on a slender peninsula, Sirmione is a medieval spa town surrounded by turquoise waters. Its dramatic Scaligero Castle rises directly from the lake like a storybook fortress.">
+                        深入義大利最大湖<strong>加爾達湖（Lake Garda）</strong>南岸的狹長半島<strong>西爾米奧奈（Sirmione）</strong>，是一座被碧綠湖水環抱的中世紀溫泉古城。入口處的<strong>斯卡利傑羅水上城堡（Castello Scaligero）</strong>宛如浮在水面上，極具童話色彩。
+                    </p>
+                    <div class="bg-[#efe9dd]/70 p-2.5 rounded-lg border border-[#d6c5a3] text-[11px]">
+                        <strong class="text-[#164e63]" data-zh="♨️ 溫泉與古羅馬遺跡：" data-en="♨️ Thermal Spa & Roman Ruins:">♨️ 溫泉與古羅馬遺跡：</strong>
+                        <span data-zh="半島盡頭藏有壯觀的古羅馬別墅遺址「卡圖盧斯石窟（Grotte di Catullo）」，城內亦以天然硫磺溫泉（Terme di Sirmione）與義式冰淇淋街聞名。" data-en="Walk to the tip for ancient Roman ruins at Grotte di Catullo, relax in Aquaria Thermal Spa, and stroll the gelateria-lined alleys.">
+                            半島盡頭藏有壯觀的古羅馬別墅遺址「卡圖盧斯石窟（Grotte di Catullo）」，城內亦以天然硫磺溫泉（Terme di Sirmione）與義式冰淇淋街聞名。
+                        </span>
+                    </div>
+                    <a href="https://share.google/grd7d0WcHhlEh6yMn" target="_blank" class="block text-center bg-[#164e63] hover:bg-[#0e3545] text-[#f5e6c8] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：西爾米奧奈導航" data-en="Open Google Maps: Sirmione">開啟 Google Maps：西爾米奧奈導航</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 7: Destination 4 - Venice -->
+            <div class="page-slide flex-col space-y-3" data-page="7">
+                <div class="lake-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#8a6424]" data-zh="Chapter 03 • 精選景點 [4/5]" data-en="Chapter 03 • Destination [4/5]">Chapter 03 • 精選景點 [4/5]</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="4. 威尼斯 | Venice" data-en="4. Venice (Venezia)">4. 威尼斯 | Venice</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#cbd5e1]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT87HnWEmW0iHCsDD437QnMCPncq8Gl5Pixs7Tw6Y8wgg&s=10"
+                             onerror="this.src='https://placehold.co/600x360/164e63/f5e6c8?text=Venice+Grand+Canal'"
+                             alt="Venice Grand Canal and Gondola" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="舉世聞名的水上之都<strong>威尼斯（Venice）</strong>由 118 座小島與超過 400 座橋樑交織而成。沒有汽車喧囂，唯有大運河上緩緩滑行的貢多拉（Gondola）與水上巴士（Vaporetto），連接起金碧輝煌的<strong>聖馬可廣場</strong>、總督宮與嘆息橋。" data-en="World-famous Venice floats across 118 islands linked by over 400 bridges. With canals instead of roads, vaporettos and gondolas glide along the Grand Canal past St. Mark's Square, the Doge's Palace, and the Bridge of Sighs.">
+                        舉世聞名的水上之都<strong>威尼斯（Venice）</strong>由 118 座小島與超過 400 座橋樑交織而成。沒有汽車喧囂，唯有大運河上緩緩滑行的貢多拉（Gondola）與水上巴士（Vaporetto），連接起金碧輝煌的<strong>聖馬可廣場</strong>、總督宮與嘆息橋。
+                    </p>
+                    <div class="bg-[#efe9dd]/70 p-2.5 rounded-lg border border-[#d6c5a3] text-[11px]">
+                        <strong class="text-[#164e63]" data-zh="🎨 彩色島與玻璃島：" data-en="🎨 Murano & Burano:">🎨 彩色島與玻璃島：</strong>
+                        <span data-zh="時間充裕建議搭船跳島，走訪百年手工玻璃工藝重鎮<strong>穆拉諾島（Murano）</strong>，以及屋牆漆滿繽紛馬卡龍色的<strong>布拉諾彩色島（Burano）</strong>。" data-en="Hop on a vaporetto to Murano for legendary glassblowing studios and Burano for its rainbow-painted fishermen's houses.">
+                            時間充裕建議搭船跳島，走訪百年手工玻璃工藝重鎮<strong>穆拉諾島（Murano）</strong>，以及屋牆漆滿繽紛馬卡龍色的<strong>布拉諾彩色島（Burano）</strong>。
+                        </span>
+                    </div>
+                    <a href="https://maps.app.goo.gl/URyozbGXjnxa7YxTA" target="_blank" class="block text-center bg-[#164e63] hover:bg-[#0e3545] text-[#f5e6c8] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：威尼斯導航" data-en="Open Google Maps: Venice">開啟 Google Maps：威尼斯導航</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 8: Destination 5 - Bibione Spiaggia -->
+            <div class="page-slide flex-col space-y-3" data-page="8">
+                <div class="lake-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#8a6424]" data-zh="Chapter 03 • 精選景點 [5/5]" data-en="Chapter 03 • Destination [5/5]">Chapter 03 • 精選景點 [5/5]</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="5. 比比翁海灘 | Bibione Spiaggia" data-en="5. Bibione Spiaggia">5. 比比翁海灘 | Bibione Spiaggia</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#cbd5e1]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLACtDkrcT4nuOacuIGuCjUFH49cFrLIDHJtZG9x_naQ&s=10"
+                             onerror="this.src='https://placehold.co/600x360/0284c7/ffffff?text=Bibione+Spiaggia'"
+                             alt="Bibione Spiaggia Golden Beach" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="位於威尼斯東北方亞得里亞海北岸的<strong>比比翁海灘（Bibione Spiaggia）</strong>，擁有綿延約 8 公里、寬闊細緻的金色沙灘，長年榮獲歐盟「藍旗海灘（Blue Flag）」認證。海水清澈平緩，非常適合親子戲水、日光浴與傍晚濱海散步。" data-en="Northeast of Venice along the Adriatic coast, Bibione Spiaggia stretches for 8 km of wide, golden sand. Consistently awarded the Blue Flag for clean waters, its gentle waves are ideal for sunbathing, swimming, and family holidays.">
+                        位於威尼斯東北方亞得里亞海北岸的<strong>比比翁海灘（Bibione Spiaggia）</strong>，擁有綿延約 8 公里、寬闊細緻的金色沙灘，長年榮獲歐盟「藍旗海灘（Blue Flag）」認證。海水清澈平緩，非常適合親子戲水、日光浴與傍晚濱海散步。
+                    </p>
+                    <div class="bg-[#efe9dd]/70 p-2.5 rounded-lg border border-[#d6c5a3] text-[11px]">
+                        <strong class="text-[#164e63]" data-zh="🚲 燈塔單車道與海濱溫泉：" data-en="🚲 Lighthouse Trail & Seaside Spa:">🚲 燈塔單車道與海濱溫泉：</strong>
+                        <span data-zh="租台單車沿著松林海岸道騎往優雅的<strong>比比翁燈塔（Faro di Bibione）</strong>，或前往面向大海的 <strong>Bibione Thermae</strong> 溫泉館享受海風與SPA。" data-en="Cycle along the pine-shaded coastal path to the scenic Bibione Lighthouse, or unwind right by the sea at Bibione Thermae.">
+                            租台單車沿著松林海岸道騎往優雅的<strong>比比翁燈塔（Faro di Bibione）</strong>，或前往面向大海的 <strong>Bibione Thermae</strong> 溫泉館享受海風與SPA。
+                        </span>
+                    </div>
+                    <a href="https://maps.app.goo.gl/Vc1zVdoRXVhgGgnN9" target="_blank" class="block text-center bg-[#164e63] hover:bg-[#0e3545] text-[#f5e6c8] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：比比翁海灘導航" data-en="Open Google Maps: Bibione Spiaggia">開啟 Google Maps：比比翁海灘導航</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 9: Cuisine & Travel Tips -->
+            <div class="page-slide flex-col space-y-3" data-page="9">
+                <div class="lake-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#8a6424]" data-zh="Chapter 04 • 北義美食饗宴" data-en="Chapter 04 • Regional Gastronomy">Chapter 04 • 北義美食饗宴</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="湖畔河鮮、威尼斯小食與美酒" data-en="Lakeside Fish, Cicchetti & Wine">湖畔河鮮、威尼斯小食與美酒</h2>
+                </div>
+
+                <div class="space-y-2 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px] pr-1">
+                    <div class="bg-white p-2.5 rounded-lg border border-[#cbd5e1] shadow-sm space-y-0.5">
+                        <h3 class="font-editorial font-bold text-[#164e63] text-sm" data-zh="🐟 湖畔鱸魚燉飯 (Risotto al Pesce Persico)" data-en="🐟 Lake Perch Risotto">🐟 湖畔鱸魚燉飯 (Risotto al Pesce Persico)</h3>
+                        <p class="text-[11px]" data-zh="科莫湖與馬焦雷湖最具代表性的湖鮮料理！香濃奶香奶油燉飯鋪上金黃香煎淡水鱸魚排，鮮甜不膩。" data-en="A signature dish of Lake Como and Lago Maggiore: creamy buttered risotto topped with crispy golden freshwater perch fillets.">
+                            科莫湖與馬焦雷湖最具代表性的湖鮮料理！香濃奶香奶油燉飯鋪上金黃香煎淡水鱸魚排，鮮甜不膩。
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-2.5 rounded-lg border border-[#cbd5e1] shadow-sm space-y-0.5">
+                        <h3 class="font-editorial font-bold text-[#164e63] text-sm" data-zh="🍢 威尼斯小酒館下酒菜 (Cicchetti)" data-en="🍢 Venetian Cicchetti">🍢 威尼斯小酒館下酒菜 (Cicchetti)</h3>
+                        <p class="text-[11px]" data-zh="走進當地人熱愛的 Bacaro 小酒館，點幾盤鱈魚泥麵包（Baccalà Mantecato）與酥炸海鮮，配上一杯冰涼橘紅色的 <strong>Aperol Spritz</strong>。" data-en="Pop into a traditional Venetian Bacaro for bite-sized Cicchetti like whipped codfish crostini paired with a refreshing Aperol Spritz.">
+                            走進當地人熱愛的 Bacaro 小酒館，點幾盤鱈魚泥麵包（Baccalà Mantecato）與酥炸海鮮，配上一杯冰涼橘紅色的 <strong>Aperol Spritz</strong>。
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-2.5 rounded-lg border border-[#cbd5e1] shadow-sm space-y-0.5">
+                        <h3 class="font-editorial font-bold text-[#164e63] text-sm" data-zh="🍾 威尼托汽泡酒 (Prosecco) 與海灘海鮮" data-en="🍾 Prosecco & Adriatic Seafood">🍾 威尼托汽泡酒 (Prosecco) 與海灘海鮮</h3>
+                        <p class="text-[11px]" data-zh="在比比翁海灘享受現炸綜合海鮮紙捲（Fritto Misto），搭配北義最經典的微氣泡白酒 Prosecco，夏日時光完美無缺。" data-en="Enjoy crispy Adriatic Fritto Misto (mixed fried seafood) on the beach alongside a chilled glass of Veneto Prosecco.">
+                            在比比翁海灘享受現炸綜合海鮮紙捲（Fritto Misto），搭配北義最經典的微氣泡白酒 Prosecco，夏日時光完美無缺。
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-2.5 rounded-lg border border-[#b88c3a] shadow-sm space-y-1.5">
+                        <h3 class="font-editorial font-bold text-[#164e63] text-sm" data-zh="☕ 推薦餐廳：Caffè San Gouda" data-en="☕ Recommended Café: Caffè San Gouda">☕ 推薦餐廳：Caffè San Gouda</h3>
+                        <p class="text-[11px]" data-zh="行程中的必訪口袋名單！適合停下腳步享用義式咖啡、輕食與悠閒的午後時光。" data-en="A must-visit spot on your itinerary! Perfect for pausing to enjoy espresso, light bites, and a relaxing afternoon break.">
+                            行程中的必訪口袋名單！適合停下腳步享用義式咖啡、輕食與悠閒的午後時光。
+                        </p>
+                        <a href="https://www.google.com/maps/search/?api=1&query=Caffe+San+Gouda+Italy" target="_blank" class="inline-block bg-[#164e63] hover:bg-[#0e3545] text-[#f5e6c8] px-2.5 py-1 rounded font-mono text-[10px] shadow-sm transition">
+                            🗺️ <span data-zh="在 Google Maps 搜尋 Caffè San Gouda" data-en="Search Caffè San Gouda on Maps">在 Google Maps 搜尋 Caffè San Gouda</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 10: Personal Travel Notes Scratchpad -->
+            <div class="page-slide flex-col space-y-3" data-page="10">
+                <div class="lake-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#8a6424]" data-zh="Chapter 05 • 旅遊筆記本" data-en="Chapter 05 • Travel Notes">Chapter 05 • 旅遊筆記本</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="北義大利行程筆記與備忘錄" data-en="Personal Travel Notes">北義大利行程筆記與備忘錄</h2>
+                </div>
+
+                <div class="space-y-3 text-xs text-slate-800">
+                    <div class="bg-white p-3.5 rounded-xl border border-[#b88c3a] shadow-sm space-y-2">
+                        <label for="north-italy-notes" class="font-editorial font-bold text-[#164e63] text-xs flex justify-between items-center">
+                            <span data-zh="✒️ 旅客私人筆記本 (自動本機保存)" data-en="✒️ Personal Travel Notes Scratchpad">✒️ 旅客私人筆記本 (自動本機保存)</span>
+                            <span id="note-saved-badge" class="text-[10px] font-mono text-emerald-700 hidden" data-zh="✓ 已儲存" data-en="✓ Saved">✓ 已儲存</span>
+                        </label>
+                        <textarea id="north-italy-notes" rows="9"
+                            class="w-full p-2.5 rounded-lg border border-[#cbd5e1] bg-[#faf8f5] text-xs text-slate-800 focus:ring-2 focus:ring-[#b88c3a] focus:outline-none resize-none leading-relaxed"
+                            placeholder="記錄渡輪時刻表、威尼斯飯店碼頭、比比翁遮陽傘預約..."></textarea>
+                        <div class="flex space-x-2">
+                            <button onclick="saveNotes()" class="flex-1 bg-[#164e63] hover:bg-[#0e3545] text-[#f5e6c8] text-xs py-2 rounded-lg font-mono uppercase tracking-wider transition" data-zh="儲存筆記" data-en="Save Notes">
+                                儲存筆記
+                            </button>
+                            <button onclick="clearNotes()" class="bg-[#efe9dd] hover:bg-[#e3d7be] text-slate-700 text-xs px-4 py-2 rounded-lg font-mono transition" data-zh="清除" data-en="Clear">
+                                清除
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#efe9dd]/70 p-3 rounded-lg border border-[#d6c5a3] text-[11px] text-slate-700">
+                        <strong class="text-[#164e63] block font-editorial mb-1" data-zh="✅ 出發前快速檢查清單" data-en="✅ Quick Pre-Trip Checklist">✅ 出發前快速檢查清單</strong>
+                        <p data-zh="• 確認威尼斯入城費（如有適用）與 Vaporetto 水上巴士票<br>• 預約馬焦雷湖美麗島宮殿與科莫湖別墅門票<br>• 準備泳衣、海灘毛巾與太陽眼鏡（比比翁海灘用）<br>• 自駕者預先查詢威尼斯外圍停車場（Tronchetto / Mestre）" data-en="• Check Venice day-tripper entry pass & Vaporetto pass<br>• Book Isola Bella & Lake Como villa tickets in advance<br>• Pack swimwear, beach towel & sunglasses for Bibione<br>• Reserve parking outside Venice (Tronchetto / Mestre) if driving">
+                            • 確認威尼斯入城費（如有適用）與 Vaporetto 水上巴士票<br>
+                            • 預約馬焦雷湖美麗島宮殿與科莫湖別墅門票<br>
+                            • 準備泳衣、海灘毛巾與太陽眼鏡（比比翁海灘用）<br>
+                            • 自駕者預先查詢威尼斯外圍停車場（Tronchetto / Mestre）
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Bottom Navigation Bar -->
+        <div class="bg-[#efe9dd] border-t border-[#d6c5a3] px-4 py-2.5 flex justify-between items-center z-20">
+            <button onclick="prevPage()" id="prev-btn" class="bg-white hover:bg-[#faf8f5] text-slate-800 px-3.5 py-2 rounded-lg text-xs font-mono font-bold shadow-sm border border-[#cbd5e1] disabled:opacity-40 transition-all" data-zh="◀ 上一頁" data-en="◀ Prev">
+                ◀ 上一頁
+            </button>
+            <div class="flex flex-col items-center">
+                <span class="text-xs font-mono font-bold text-[#164e63]" id="page-indicator">1 / 10</span>
+                <div class="w-24 h-1.5 bg-[#cbd5e1] rounded-full overflow-hidden mt-1">
+                    <div id="progress-bar" class="h-full bg-[#164e63] transition-all duration-300" style="width: 10%;"></div>
+                </div>
+            </div>
+            <button onclick="nextPage()" id="next-btn" class="bg-[#164e63] hover:bg-[#0e3545] text-[#f5e6c8] border border-[#c99b42]/60 px-3.5 py-2 rounded-lg text-xs font-mono font-bold shadow-sm transition-all" data-zh="下一頁 ▶" data-en="Next ▶">
+                下一頁 ▶
+            </button>
+        </div>
+
+        <!-- Floating Status Toast -->
+        <div id="toast-msg" class="hidden absolute bottom-16 left-1/2 transform -translate-x-1/2 bg-[#0f1c24]/95 text-[#f5e6c8] border border-[#c99b42] text-[11px] font-mono px-3.5 py-1.5 rounded-full shadow-lg z-40 whitespace-nowrap"></div>
+
+    </div>
+
+    <!-- JavaScript for Interactive Pages, Map Drawer, 12-Month Weather Selector, TOC, LocalStorage Notes & Bilingual Toggle -->
+    <script>
+        let currentPage = 1;
+        const totalPages = 10;
+        let currentLang = 'zh';
+        let selectedMonthIndex = 5; // Default to June (Great for lakes & Bibione beach)
+
+        const tocData = [
+            { page: 1, zh: "封面 • 北義湖區與亞得里亞海", en: "Cover • Northern Italy Lakes & Coast" },
+            { page: 2, zh: "01. 區域與西向東路線概況", en: "01. Region & Route Overview" },
+            { page: 3, zh: "02. 北義四季氣候與穿搭指南", en: "02. 12-Month Weather & Clothing" },
+            { page: 4, zh: "03. [1/5] Lago Maggiore 馬焦雷湖", en: "03. [1/5] Lago Maggiore" },
+            { page: 5, zh: "04. [2/5] 科莫 Como", en: "04. [2/5] Como" },
+            { page: 6, zh: "05. [3/5] 西爾米奧奈 Sirmione", en: "05. [3/5] Sirmione" },
+            { page: 7, zh: "06. [4/5] 威尼斯 Venice", en: "06. [4/5] Venice" },
+            { page: 8, zh: "07. [5/5] 比比翁海灘 Bibione Spiaggia", en: "07. [5/5] Bibione Spiaggia" },
+            { page: 9, zh: "08. 湖鮮、威尼斯小食與美酒", en: "08. Regional Gastronomy" },
+            { page: 10, zh: "09. 旅客私人筆記本與清單", en: "09. Travel Notes & Checklist" }
+        ];
+
+        const monthlyWeatherData = [
+            {
+                mZh: "1月", mEn: "Jan", temp: "0°C ~ 7°C", precip: "🌫️ Cold / 濕冷偶霧",
+                icon: "❄️",
+                highlightZh: "湖區靜謐，遠方阿爾卑斯山白雪皚皚，威尼斯遊客較少。",
+                highlightEn: "Quiet lakeside winter with snow-capped Alps and fewer crowds in Venice.",
+                clothZh: "厚羽絨大衣、圍巾、毛帽與防水保暖短靴。",
+                clothEn: "Heavy coat, scarf, beanie, and waterproof warm boots."
+            },
+            {
+                mZh: "2月", mEn: "Feb", temp: "1°C ~ 9°C", precip: "🌤️ Crisp / 冬末",
+                icon: "🎭",
+                highlightZh: "威尼斯面具嘉年華（Carnival）盛大登場，全城洋溢華麗節慶氣息！",
+                highlightEn: "Famous Venice Carnival fills the city with historic masks and celebrations!",
+                clothZh: "保暖大衣、多層次毛衣與防水鞋（需留意威尼斯偶發漲潮）。",
+                clothEn: "Warm coat, layered sweaters, and waterproof shoes."
+            },
+            {
+                mZh: "3月", mEn: "Mar", temp: "4°C ~ 14°C", precip: "🌦️ Spring / 初春",
+                icon: "🌱",
+                highlightZh: "馬焦雷湖與科莫湖別墅花園陸續復甦，渡輪班次開始增加。",
+                highlightEn: "Villa gardens around Lago Maggiore and Como begin to awaken.",
+                clothZh: "風衣外套、針織衫與舒適步行鞋。",
+                clothEn: "Trench coat, knitwear, and comfortable walking shoes."
+            },
+            {
+                mZh: "4月", mEn: "Apr", temp: "8°C ~ 18°C", precip: "🌤️ Pleasant / 春暖",
+                icon: "🌷",
+                highlightZh: "杜鵑花與山茶花盛開於博羅梅奧群島，氣候清爽宜人。",
+                highlightEn: "Azaleas and camellias bloom across the Borromean Islands.",
+                clothZh: "薄長袖、輕便夾克、太陽眼鏡與折疊傘。",
+                clothEn: "Long sleeves, light jacket, sunglasses, and compact umbrella."
+            },
+            {
+                mZh: "5月", mEn: "May", temp: "12°C ~ 23°C", precip: "☀️ Best / 湖區最佳",
+                icon: "⛵",
+                highlightZh: "遊湖與威尼斯散步的黃金月份，日照漸長且不會太酷熱。",
+                highlightEn: "Golden month for alpine lake ferries and strolling Venice without peak heat.",
+                clothZh: "短袖搭薄外套、透氣長褲與好走的球鞋。",
+                clothEn: "Short sleeves with a light jacket, breathable trousers, and sneakers."
+            },
+            {
+                mZh: "6月", mEn: "Jun", temp: "16°C ~ 27°C", precip: "☀️ Sunny / 晴朗",
+                icon: "🏖️",
+                highlightZh: "比比翁海灘正式進入戲水旺季，海水漸暖且陽光充足！",
+                highlightEn: "Bibione Spiaggia beach season shines with warm sun and clear Adriatic water!",
+                clothZh: "夏裝、泳衣、遮陽帽、防曬乳，湖畔晚間備一件薄衫。",
+                clothEn: "Summer attire, swimwear, sun hat, SPF, plus a light layer for lake evenings."
+            },
+            {
+                mZh: "7月", mEn: "Jul", temp: "19°C ~ 30°C", precip: "☀️ Warm / 盛夏",
+                icon: "☀️",
+                highlightZh: "最適合加爾達湖水上活動、比比翁日光浴與威尼斯夏日夜晚。",
+                highlightEn: "Peak summer for Lake Garda boating, Bibione sunbathing, and late evenings.",
+                clothZh: "輕薄透氣棉麻衣物、泳裝、墨鏡與水壺。",
+                clothEn: "Lightweight linen clothing, swimwear, sunglasses, and a water bottle."
+            },
+            {
+                mZh: "8月", mEn: "Aug", temp: "19°C ~ 30°C", precip: "☀️ Warm / 陽光熾烈",
+                icon: "🍦",
+                highlightZh: "歐洲暑假海灘最熱鬧的月份，西爾米奧奈湖畔日落極美。",
+                highlightEn: "Lively Adriatic beaches and unforgettable sunsets over Sirmione.",
+                clothZh: "夏裝、防曬裝備與涼鞋（記得隨時補充水分）。",
+                clothEn: "Summer clothes, sun protection, and sandals—stay hydrated."
+            },
+            {
+                mZh: "9月", mEn: "Sep", temp: "15°C ~ 25°C", precip: "🌤️ Crisp / 初秋",
+                icon: "🍇",
+                highlightZh: "人潮較暑假減少，海水依然溫暖，是湖海兼顧的絕佳月份。",
+                highlightEn: "Calmer crowds while sea and lakes stay pleasantly warm.",
+                clothZh: "短袖或薄長袖、早晚加件針織開襟衫。",
+                clothEn: "Short or light long sleeves, with a cardigan for cooler mornings."
+            },
+            {
+                mZh: "10月", mEn: "Oct", temp: "10°C ~ 19°C", precip: "🍂 Mild / 秋色",
+                icon: "🍁",
+                highlightZh: "科莫湖與馬焦雷湖兩岸山林染上金黃秋色，風景如畫。",
+                highlightEn: "Autumn foliage paints the hills framing Lake Como and Lago Maggiore.",
+                clothZh: "休閒夾克、長袖上衣、薄圍巾與防滑步行鞋。",
+                clothEn: "Casual jacket, long sleeves, light scarf, and sturdy shoes."
+            },
+            {
+                mZh: "11月", mEn: "Nov", temp: "5°C ~ 12°C", precip: "🌧️ Rainy / 秋雨",
+                icon: "🌫️",
+                highlightZh: "晨霧籠罩威尼斯運河充滿電影感，適合室內博物館與美食。",
+                highlightEn: "Misty Venetian canals look cinematic; ideal for cozy cafés and art.",
+                clothZh: "防水外套、折疊傘、保暖毛衣與防水鞋靴。",
+                clothEn: "Waterproof coat, umbrella, sweaters, and water-resistant boots."
+            },
+            {
+                mZh: "12月", mEn: "Dec", temp: "1°C ~ 8°C", precip: "🌦️ Cool / 節慶",
+                icon: "🎄",
+                highlightZh: "湖畔小鎮與威尼斯廣場點亮聖誕燈飾，洋溢溫馨冬日氛圍。",
+                highlightEn: "Festive lights illuminate lakeside promenades and Venice squares.",
+                clothZh: "保暖厚大衣、圍巾、手套與舒適冬季步行靴。",
+                clothEn: "Insulated winter coat, scarf, gloves, and warm walking boots."
+            }
+        ];
+
+        function renderToc() {
+            const tocList = document.getElementById('toc-list');
+            if (!tocList) return;
+            tocList.innerHTML = tocData.map(item => `
+                <button onclick="goToPage(${item.page}); toggleToc();"
+                        class="text-left px-3 py-1.5 rounded-lg transition flex justify-between items-center ${item.page === currentPage ? 'bg-[#164e63] text-[#f5e6c8] font-bold border border-[#c99b42]' : 'bg-white hover:bg-[#efe9dd] text-slate-800 border border-[#cbd5e1]'}">
+                    <span>${currentLang === 'zh' ? item.zh : item.en}</span>
+                    <span class="font-mono text-[10px] opacity-80">P.${item.page}</span>
+                </button>
+            `).join('');
+        }
+
+        function renderMonthSelector() {
+            const selector = document.getElementById('month-selector');
+            if (!selector) return;
+            selector.innerHTML = monthlyWeatherData.map((m, idx) => `
+                <button onclick="selectMonth(${idx})"
+                        class="py-1.5 px-1 rounded-lg font-mono text-[11px] transition border ${idx === selectedMonthIndex ? 'bg-[#164e63] text-[#f5e6c8] border-[#c99b42] font-bold shadow-sm' : 'bg-white hover:bg-[#efe9dd] text-slate-700 border-[#cbd5e1]'}">
+                    ${currentLang === 'zh' ? m.mZh : m.mEn}
+                </button>
+            `).join('');
+            renderMonthDetail();
+        }
+
+        function renderMonthDetail() {
+            const card = document.getElementById('month-detail-card');
+            if (!card) return;
+            const m = monthlyWeatherData[selectedMonthIndex];
+            card.innerHTML = `
+                <div class="flex justify-between items-center border-b border-[#cbd5e1] pb-2">
+                    <div class="flex items-center space-x-2">
+                        <span class="text-2xl">${m.icon}</span>
+                        <div>
+                            <h3 class="font-editorial font-bold text-base text-slate-900">${currentLang === 'zh' ? m.mZh + ' 氣候與亮點' : m.mEn + ' Climate & Highlights'}</h3>
+                            <span class="text-[10px] font-mono text-[#8a6424]">${m.precip}</span>
+                        </div>
+                    </div>
+                    <div class="bg-[#efe9dd] px-2.5 py-1 rounded-lg border border-[#d6c5a3] font-mono font-bold text-[#164e63] text-xs">
+                        ${m.temp}
+                    </div>
+                </div>
+                <div class="space-y-1.5">
+                    <div>
+                        <strong class="text-slate-900 font-editorial block text-[11px]">${currentLang === 'zh' ? '✨ 季節亮點：' : '✨ Seasonal Highlights:'}</strong>
+                        <p class="text-slate-700 text-[11px]">${currentLang === 'zh' ? m.highlightZh : m.highlightEn}</p>
+                    </div>
+                    <div>
+                        <strong class="text-slate-900 font-editorial block text-[11px]">${currentLang === 'zh' ? '🧥 穿搭與行李建議：' : '🧥 Clothing & Packing Advice:'}</strong>
+                        <p class="text-slate-700 text-[11px]">${currentLang === 'zh' ? m.clothZh : m.clothEn}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectMonth(idx) {
+            selectedMonthIndex = idx;
+            renderMonthSelector();
+        }
+
+        function updateDisplay() {
+            const slides = document.querySelectorAll('.page-slide');
+            slides.forEach(slide => {
+                const pageNum = parseInt(slide.getAttribute('data-page'), 10);
+                if (pageNum === currentPage) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+
+            const pageLabel = `${currentPage} / ${totalPages}`;
+            const indicator = document.getElementById('page-indicator');
+            if (indicator) indicator.textContent = pageLabel;
+            const topIndicator = document.getElementById('top-page-indicator');
+            if (topIndicator) topIndicator.textContent = pageLabel;
+
+            const progressBar = document.getElementById('progress-bar');
+            if (progressBar) progressBar.style.width = `${(currentPage / totalPages) * 100}%`;
+
+            const prevBtn = document.getElementById('prev-btn');
+            if (prevBtn) {
+                prevBtn.disabled = (currentPage === 1);
+                prevBtn.textContent = (currentLang === 'zh') ? '◀ 上一頁' : '◀ Prev';
+            }
+
+            const nextBtn = document.getElementById('next-btn');
+            if (nextBtn) {
+                if (currentPage === totalPages) {
+                    nextBtn.textContent = (currentLang === 'zh') ? '回封面 ↺' : 'Cover ↺';
+                } else {
+                    nextBtn.textContent = (currentLang === 'zh') ? '下一頁 ▶' : 'Next ▶';
+                }
+            }
+
+            const bookArea = document.getElementById('book-content-area');
+            if (bookArea) {
+                bookArea.scrollTop = 0;
+            }
+
+            renderToc();
+        }
+
+        function nextPage() {
+            if (currentPage < totalPages) {
+                currentPage++;
+            } else {
+                currentPage = 1;
+            }
+            updateDisplay();
+        }
+
+        function prevPage() {
+            if (currentPage > 1) {
+                currentPage--;
+                updateDisplay();
+            }
+        }
+
+        function goToPage(page) {
+            if (page >= 1 && page <= totalPages) {
+                currentPage = page;
+                updateDisplay();
+            }
+        }
+
+        function toggleToc() {
+            const drawer = document.getElementById('toc-drawer');
+            const mapDrawer = document.getElementById('map-drawer');
+            if (mapDrawer && !mapDrawer.classList.contains('hidden')) {
+                mapDrawer.classList.add('hidden');
+                mapDrawer.classList.remove('flex');
+            }
+            if (!drawer) return;
+            if (drawer.classList.contains('hidden')) {
+                renderToc();
+                drawer.classList.remove('hidden');
+                drawer.classList.add('flex');
+            } else {
+                drawer.classList.add('hidden');
+                drawer.classList.remove('flex');
+            }
+        }
+
+        function toggleMapDrawer() {
+            const mapDrawer = document.getElementById('map-drawer');
+            const tocDrawer = document.getElementById('toc-drawer');
+            if (tocDrawer && !tocDrawer.classList.contains('hidden')) {
+                tocDrawer.classList.add('hidden');
+                tocDrawer.classList.remove('flex');
+            }
+            if (!mapDrawer) return;
+            if (mapDrawer.classList.contains('hidden')) {
+                mapDrawer.classList.remove('hidden');
+                mapDrawer.classList.add('flex');
+            } else {
+                mapDrawer.classList.add('hidden');
+                mapDrawer.classList.remove('flex');
+            }
+        }
+
+        function toggleLanguage() {
+            currentLang = (currentLang === 'zh') ? 'en' : 'zh';
+            const htmlRoot = document.getElementById('html-root');
+            if (htmlRoot) htmlRoot.setAttribute('lang', currentLang === 'zh' ? 'zh-TW' : 'en');
+
+            const translatable = document.querySelectorAll('[data-zh][data-en]');
+            translatable.forEach(el => {
+                el.innerHTML = el.getAttribute(`data-${currentLang}`);
+            });
+
+            const notesEl = document.getElementById('north-italy-notes');
+            if (notesEl) {
+                notesEl.placeholder = (currentLang === 'zh')
+                    ? '記錄渡輪時刻表、威尼斯飯店碼頭、比比翁遮陽傘預約...'
+                    : 'Jot down ferry schedules, Venice stops, or Bibione beach plans...';
+            }
+
+            renderMonthSelector();
+            updateDisplay();
+            showToast(currentLang === 'zh' ? '已切換為繁體中文介面' : 'Switched to English');
+        }
+
+        function toggleBookmark() {
+            const btn = document.getElementById('bookmark-btn');
+            if (!btn) return;
+            if (btn.textContent.trim() === '🔖') {
+                btn.textContent = '📍';
+                showToast(currentLang === 'zh' ? `已加入第 ${currentPage} 頁書籤` : `Bookmarked Page ${currentPage}`);
+            } else {
+                btn.textContent = '🔖';
+                showToast(currentLang === 'zh' ? '已移除書籤' : 'Bookmark removed');
+            }
+        }
+
+        function saveNotes() {
+            const notesEl = document.getElementById('north-italy-notes');
+            if (!notesEl) return;
+            try {
+                localStorage.setItem('northern_italy_notes', notesEl.value);
+                const badge = document.getElementById('note-saved-badge');
+                if (badge) {
+                    badge.classList.remove('hidden');
+                    setTimeout(() => badge.classList.add('hidden'), 2000);
+                }
+                showToast(currentLang === 'zh' ? '旅遊筆記已儲存！' : 'Travel notes saved!');
+            } catch (e) {
+                showToast(currentLang === 'zh' ? '無法存取本機儲存空間' : 'Storage unavailable');
+            }
+        }
+
+        function clearNotes() {
+            const notesEl = document.getElementById('north-italy-notes');
+            if (!notesEl) return;
+            notesEl.value = '';
+            try {
+                localStorage.removeItem('northern_italy_notes');
+            } catch (e) {}
+            showToast(currentLang === 'zh' ? '筆記已清除' : 'Notes cleared');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast-msg');
+            if (!toast) return;
+            toast.textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2200);
+        }
+
+        window.onload = function() {
+            try {
+                const savedNotes = localStorage.getItem('northern_italy_notes');
+                const notesEl = document.getElementById('north-italy-notes');
+                if (savedNotes && notesEl) {
+                    notesEl.value = savedNotes;
+                }
+            } catch (e) {}
+            renderMonthSelector();
+            updateDisplay();
+        };
+
+        // Keyboard Arrow Navigation Support
+        document.addEventListener('keydown', e => {
+            const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
+            if (activeTag === 'textarea' || activeTag === 'input') return;
+            if (e.key === 'ArrowRight') nextPage();
+            if (e.key === 'ArrowLeft') prevPage();
+        });
+
+        // Touch Swipe Navigation Support
+        let touchStartX = 0;
+        let touchEndX = 0;
+        const bookArea = document.getElementById('book-content-area');
+        if (bookArea) {
+            bookArea.addEventListener('touchstart', e => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+
+            bookArea.addEventListener('touchend', e => {
+                touchEndX = e.changedTouches[0].screenX;
+                const diff = touchEndX - touchStartX;
+                if (diff < -55) nextPage();
+                if (diff > 55) prevPage();
+            }, { passive: true });
+        }
+    </script>
+</body>
+</html>
