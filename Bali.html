@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="zh-TW" id="html-root">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>印尼峇里島深度之旅電子書報 | Bali Island Discovery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Plus Jakarta Sans', 'Noto Serif TC', serif;
+            background-color: #0d1f1c;
+            color: #1c2e2a;
+            touch-action: pan-y;
+        }
+
+        .font-editorial {
+            font-family: 'Playfair Display', 'Noto Serif TC', serif;
+        }
+
+        /* Bali Tropical Emerald, Sunset Gold & Warm Cream Editorial Theme */
+        .bali-header {
+            border-bottom: 3px double #b5893d;
+            border-top: 1px solid #b5893d;
+        }
+
+        .drop-cap::first-letter {
+            font-size: 3.1rem;
+            float: left;
+            line-height: 0.82;
+            padding-right: 0.5rem;
+            padding-top: 0.2rem;
+            font-family: 'Playfair Display', 'Noto Serif TC', serif;
+            font-weight: 700;
+            color: #115e59;
+        }
+
+        .page-slide {
+            display: none;
+            animation: fadeIn 0.35s ease-in-out forwards;
+        }
+        .page-slide.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #faf8f5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b5893d;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body class="flex justify-center items-center min-h-screen py-0 sm:py-3 px-0 sm:px-4">
+
+    <!-- Vertical E-Book Frame (Mobile-First 430px Max Width) -->
+    <div class="w-full max-w-[430px] h-[100dvh] sm:h-[92vh] sm:max-h-[880px] bg-[#faf8f5] shadow-2xl sm:rounded-2xl overflow-hidden border-0 sm:border sm:border-[#cbd5d1] flex flex-col justify-between relative select-none">
+
+        <!-- Persistent Top Navigation Bar -->
+        <div class="bg-[#115e59] text-[#faf8f5] px-3 py-2.5 text-xs flex justify-between items-center tracking-wider font-mono z-20 shadow-md border-b border-[#d4af37]/50">
+            <div class="flex items-center space-x-1.5">
+                <button onclick="toggleToc()" class="bg-[#0d4a46] hover:bg-[#093633] text-[#f5e6c8] px-2 py-1 rounded text-[11px] flex items-center space-x-1 border border-[#d4af37]/40 transition" title="Table of Contents / 目錄">
+                    <span>☰</span>
+                    <span data-zh="目錄" data-en="TOC">目錄</span>
+                </button>
+                <button onclick="toggleMapDrawer()" class="bg-[#0d4a46] hover:bg-[#093633] text-[#f0d082] px-2 py-1 rounded text-[11px] flex items-center space-x-1 border border-[#d4af37]/40 transition" title="Interactive Map / 地圖導覽">
+                    <span>🗺️</span>
+                    <span data-zh="地圖" data-en="Map">地圖</span>
+                </button>
+                <span class="bg-[#0d4a46]/80 text-[#f0d082] px-1.5 py-0.5 rounded text-[10px] font-bold border border-[#d4af37]/30" id="top-page-indicator">1 / 11</span>
+            </div>
+            <div class="flex items-center space-x-2">
+                <!-- Persistent Bilingual Toggle Button -->
+                <button onclick="toggleLanguage()" id="lang-btn" class="bg-[#c99b42] hover:bg-[#b08431] text-[#0d1f1c] px-2 py-1 rounded text-[10px] font-mono transition font-bold shadow-sm" title="Switch Language / 切換語言">
+                    EN / 繁中
+                </button>
+                <button onclick="toggleBookmark()" id="bookmark-btn" class="text-[#f5e6c8] hover:text-white transition-colors text-sm" title="加入書籤 / Bookmark">
+                    🔖
+                </button>
+            </div>
+        </div>
+
+        <!-- Slide-Out Table of Contents Drawer -->
+        <div id="toc-drawer" class="hidden absolute inset-x-0 top-[44px] bottom-[56px] bg-[#faf8f5]/98 backdrop-blur-md z-30 flex-col justify-between p-4 overflow-y-auto border-b border-[#cbd5d1]">
+            <div class="space-y-2.5">
+                <div class="flex justify-between items-center border-b-2 border-[#b5893d] pb-2">
+                    <h3 class="font-editorial font-bold text-lg text-[#115e59]" data-zh="📖 峇里島電子書報目錄" data-en="📖 Bali Edition Contents">📖 峇里島電子書報目錄</h3>
+                    <button onclick="toggleToc()" class="text-slate-600 hover:text-slate-900 font-mono text-xs px-2.5 py-1 bg-[#efe9dd] rounded border border-[#d6c5a3]">✕</button>
+                </div>
+                <div class="grid grid-cols-1 gap-1.5 text-xs font-serif" id="toc-list">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </div>
+            <div class="pt-3 text-center text-[10px] font-mono text-slate-500">
+                Bali Island Discovery • 11 Standalone Pages
+            </div>
+        </div>
+
+        <!-- Slide-Out Interactive Map Drawer -->
+        <div id="map-drawer" class="hidden absolute inset-x-0 top-[44px] bottom-[56px] bg-[#faf8f5]/98 backdrop-blur-md z-30 flex-col justify-between p-4 overflow-y-auto border-b border-[#cbd5d1]">
+            <div class="space-y-3">
+                <div class="flex justify-between items-center border-b-2 border-[#b5893d] pb-2">
+                    <h3 class="font-editorial font-bold text-lg text-[#115e59]" data-zh="🗺️ 峇里島五大景點路線圖" data-en="🗺️ Bali Island Route Map">🗺️ 峇里島五大景點路線圖</h3>
+                    <button onclick="toggleMapDrawer()" class="text-slate-600 hover:text-slate-900 font-mono text-xs px-2.5 py-1 bg-[#efe9dd] rounded border border-[#d6c5a3]">✕</button>
+                </div>
+                <p class="text-[11px] text-slate-600 font-serif" data-zh="點擊地圖上的 1～5 號地標圖示，立即跳轉至該景點介紹頁面：" data-en="Tap markers 1–5 on the map to jump directly to each destination:">
+                    點擊地圖上的 1～5 號地標圖示，立即跳轉至該景點介紹頁面：
+                </p>
+
+                <!-- Simplified SVG Map of Bali & Nusa Penida -->
+                <div class="bg-[#cffafe] rounded-xl border border-[#67e8f9] p-2 shadow-inner">
+                    <svg viewBox="0 0 360 220" class="w-full h-auto" role="img" aria-label="Bali Island Map">
+                        <!-- Ocean Label -->
+                        <text x="55" y="195" text-anchor="middle" font-size="9" fill="#0e7490" font-weight="bold" font-family="sans-serif">印度洋</text>
+                        <text x="55" y="206" text-anchor="middle" font-size="7" fill="#0891b2" font-family="monospace">Indian Ocean</text>
+
+                        <!-- Bali Island Silhouette -->
+                        <path d="M25,75 Q60,55 115,48 Q175,35 235,52 Q280,68 310,95 Q285,120 250,128 Q210,140 190,155 Q175,185 155,192 Q138,185 135,160 Q115,142 75,122 Q35,105 25,75 Z" fill="#dcfce7" stroke="#115e59" stroke-width="1.8"/>
+
+                        <!-- Nusa Penida Island Silhouette -->
+                        <path d="M255,162 Q285,152 315,168 Q325,186 298,198 Q265,196 255,178 Z" fill="#bbf7d0" stroke="#115e59" stroke-width="1.6"/>
+
+                        <!-- Volcano Decoration (Mount Agung) -->
+                        <polygon points="242,74 252,58 262,74" fill="#86efac" stroke="#115e59" stroke-width="1"/>
+                        <text x="252" y="53" text-anchor="middle" font-size="7" fill="#14532d" font-weight="bold">阿貢火山</text>
+
+                        <!-- Connecting Route Line -->
+                        <path d="M185,95 L122,126 L142,146 L148,182 M142,146 Q210,148 286,176"
+                              fill="none" stroke="#115e59" stroke-width="2" stroke-dasharray="4,3"/>
+
+                        <!-- Marker 1: Ubud -->
+                        <g onclick="goToPage(4); toggleMapDrawer();" class="cursor-pointer">
+                            <circle cx="185" cy="95" r="11" fill="#115e59" stroke="#f5e6c8" stroke-width="2"/>
+                            <text x="185" y="99" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">1</text>
+                            <text x="185" y="79" text-anchor="middle" font-size="8" fill="#0f172a" font-weight="bold">烏布 Ubud</text>
+                        </g>
+
+                        <!-- Marker 2: Tanah Lot -->
+                        <g onclick="goToPage(5); toggleMapDrawer();" class="cursor-pointer">
+                            <circle cx="122" cy="126" r="11" fill="#b45309" stroke="#f5e6c8" stroke-width="2"/>
+                            <text x="122" y="130" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">2</text>
+                            <text x="90" y="128" text-anchor="middle" font-size="8" fill="#0f172a" font-weight="bold">海神廟</text>
+                        </g>
+
+                        <!-- Marker 4: Canggu & Seminyak -->
+                        <g onclick="goToPage(7); toggleMapDrawer();" class="cursor-pointer">
+                            <circle cx="142" cy="146" r="11" fill="#0f766e" stroke="#f5e6c8" stroke-width="2"/>
+                            <text x="142" y="150" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">4</text>
+                            <text x="98" y="150" text-anchor="middle" font-size="8" fill="#0f172a" font-weight="bold">倉古/水明漾</text>
+                        </g>
+
+                        <!-- Marker 3: Uluwatu -->
+                        <g onclick="goToPage(6); toggleMapDrawer();" class="cursor-pointer">
+                            <circle cx="148" cy="182" r="11" fill="#c2410c" stroke="#f5e6c8" stroke-width="2"/>
+                            <text x="148" y="186" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">3</text>
+                            <text x="148" y="205" text-anchor="middle" font-size="8" fill="#0f172a" font-weight="bold">烏魯瓦圖</text>
+                        </g>
+
+                        <!-- Marker 5: Nusa Penida -->
+                        <g onclick="goToPage(8); toggleMapDrawer();" class="cursor-pointer">
+                            <circle cx="286" cy="176" r="11" fill="#0284c7" stroke="#f5e6c8" stroke-width="2"/>
+                            <text x="286" y="180" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">5</text>
+                            <text x="286" y="208" text-anchor="middle" font-size="8" fill="#0f172a" font-weight="bold">佩尼達島</text>
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- Quick Jump List -->
+                <div class="grid grid-cols-1 gap-1.5 text-xs">
+                    <button onclick="goToPage(4); toggleMapDrawer();" class="text-left px-3 py-1.5 rounded-lg bg-white hover:bg-[#ccfbf1] border border-[#cbd5e1] flex justify-between items-center">
+                        <span><strong>1.</strong> 烏布 Ubud (梯田與聖猴森林)</span><span class="font-mono text-[10px] text-slate-500">P.4</span>
+                    </button>
+                    <button onclick="goToPage(5); toggleMapDrawer();" class="text-left px-3 py-1.5 rounded-lg bg-white hover:bg-[#ccfbf1] border border-[#cbd5e1] flex justify-between items-center">
+                        <span><strong>2.</strong> 海神廟 Tanah Lot</span><span class="font-mono text-[10px] text-slate-500">P.5</span>
+                    </button>
+                    <button onclick="goToPage(6); toggleMapDrawer();" class="text-left px-3 py-1.5 rounded-lg bg-white hover:bg-[#ccfbf1] border border-[#cbd5e1] flex justify-between items-center">
+                        <span><strong>3.</strong> 烏魯瓦圖斷崖廟 Uluwatu</span><span class="font-mono text-[10px] text-slate-500">P.6</span>
+                    </button>
+                    <button onclick="goToPage(7); toggleMapDrawer();" class="text-left px-3 py-1.5 rounded-lg bg-white hover:bg-[#ccfbf1] border border-[#cbd5e1] flex justify-between items-center">
+                        <span><strong>4.</strong> 倉古與水明漾 Canggu & Seminyak</span><span class="font-mono text-[10px] text-slate-500">P.7</span>
+                    </button>
+                    <button onclick="goToPage(8); toggleMapDrawer();" class="text-left px-3 py-1.5 rounded-lg bg-white hover:bg-[#ccfbf1] border border-[#cbd5e1] flex justify-between items-center">
+                        <span><strong>5.</strong> 佩尼達島 Nusa Penida</span><span class="font-mono text-[10px] text-slate-500">P.8</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Scrollable Content Container (10 Standalone Pages) -->
+        <div class="flex-1 overflow-y-auto px-5 py-4 space-y-4 relative" id="book-content-area">
+
+            <!-- PAGE 1: Editorial Cover Page -->
+            <div class="page-slide active flex-col justify-between h-full space-y-3" data-page="1">
+                <div class="text-center space-y-1.5 pt-1">
+                    <span class="bg-[#115e59] text-[#f5e6c8] border border-[#c99b42] text-[10px] px-3 py-0.5 font-mono tracking-widest rounded-full uppercase" data-zh="印尼眾神之島典藏版 2026" data-en="Island of the Gods Edition 2026">印尼眾神之島典藏版 2026</span>
+                    <h1 class="text-3xl font-bold font-editorial tracking-tight text-slate-900 leading-tight">
+                        <span class="text-[#115e59] tracking-widest text-2xl block">BALI • 峇里島</span>
+                        <span class="text-xl text-slate-900 block mt-0.5" data-zh="翠綠梯田、海上神廟與印度洋日落" data-en="Emerald Terraces, Sea Temples & Sunsets">翠綠梯田、海上神廟與印度洋日落</span>
+                    </h1>
+                    <p class="text-[11px] font-editorial italic text-[#8a6424]" data-zh="Emerald Terraces, Sea Temples & Sunsets" data-en="翠綠梯田、海上神廟與印度洋日落">Emerald Terraces, Sea Temples & Sunsets</p>
+                </div>
+
+                <div class="relative rounded-xl overflow-hidden shadow-lg border border-[#cbd5e1] group">
+                    <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=900&q=80"
+                         onerror="this.src='https://placehold.co/600x400/115e59/f5e6c8?text=Bali+Island+of+the+Gods'"
+                         alt="Bali Rice Terraces and Temple" class="w-full h-44 object-cover transform group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#0d1f1c]/90 via-[#0d1f1c]/45 to-transparent p-3 text-white">
+                        <p class="text-[10px] font-mono text-[#f0d082] uppercase tracking-wider" data-zh="五大夢幻熱帶秘境 • INDONESIA" data-en="5 ICONIC ESCAPES • INDONESIA">五大夢幻熱帶秘境 • INDONESIA</p>
+                        <p class="text-xs font-serif font-medium" data-zh="烏布、海神廟、烏魯瓦圖、水明漾與佩尼達島" data-en="Ubud, Tanah Lot, Uluwatu, Seminyak & Nusa Penida">烏布、海神廟、烏魯瓦圖、水明漾與佩尼達島</p>
+                    </div>
+                </div>
+
+                <div class="bg-[#efe9dd]/60 p-3.5 rounded-xl border border-[#d6c5a3] text-xs text-slate-800 leading-relaxed space-y-1.5">
+                    <p class="drop-cap" data-zh="歡迎翻閱《印尼峇里島深度之旅》。這座被譽為「眾神之島」的熱帶天堂，完美融合了烏布翠綠的德哥拉朗梯田、印度洋畔壯麗的海上神廟、世界級的衝浪海灘俱樂部，以及佩尼達島宛如暴龍背脊的精靈墜崖秘境。" data-en="Welcome to Bali Island Discovery. Known as the 'Island of the Gods,' Bali blends lush Ubud rice terraces, dramatic cliffside and ocean temples, stylish beach clubs in Canggu & Seminyak, and the breathtaking turquoise coves of Nusa Penida.">
+                        歡迎翻閱《印尼峇里島深度之旅》。這座被譽為「眾神之島」的熱帶天堂，完美融合了烏布翠綠的德哥拉朗梯田、印度洋畔壯麗的海上神廟、世界級的衝浪海灘俱樂部，以及佩尼達島宛如暴龍背脊的精靈墜崖秘境。
+                    </p>
+                </div>
+
+                <div class="pt-0.5 text-center">
+                    <button onclick="goToPage(2)" class="w-full bg-[#115e59] hover:bg-[#0d4a46] text-[#f5e6c8] border border-[#c99b42] text-xs py-3 rounded-lg font-mono uppercase tracking-widest shadow-md transition-all active:scale-95" data-zh="開始閱讀 / Start Reading ➔" data-en="Start Reading / 開始閱讀 ➔">
+                        開始閱讀 / Start Reading ➔
+                    </button>
+                </div>
+            </div>
+
+            <!-- PAGE 2: Bali Overview & Travel Basics -->
+            <div class="page-slide flex-col space-y-3" data-page="2">
+                <div class="bali-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#8a6424]" data-zh="Chapter 01 • 島嶼與文化概況" data-en="Chapter 01 • Island & Culture">Chapter 01 • 島嶼與文化概況</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="峇里島地理概況與實用資訊" data-en="Bali Overview & Essentials">峇里島地理概況與實用資訊</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px] pr-1">
+                    <div class="grid grid-cols-2 gap-2 bg-[#efe9dd]/70 p-2.5 rounded-lg border border-[#d6c5a3] font-mono text-[11px]">
+                        <div>
+                            <span class="text-slate-500 block text-[9px]" data-zh="國家與機場 / AIRPORT" data-en="COUNTRY & AIRPORT">國家與機場 / AIRPORT</span>
+                            <strong class="text-[#115e59]" data-zh="印尼 • 伍拉賴機場 (DPS)" data-en="Indonesia • Ngurah Rai (DPS)">印尼 • 伍拉賴機場 (DPS)</strong>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 block text-[9px]" data-zh="推薦交通 / TRANSPORT" data-en="TRANSPORT">推薦交通 / TRANSPORT</span>
+                            <strong class="text-slate-900" data-zh="包車司機 / Grab / Gojek" data-en="Private Driver / Grab / Gojek">包車司機 / Grab / Gojek</strong>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 block text-[9px]" data-zh="流通貨幣 / CURRENCY" data-en="CURRENCY">流通貨幣 / CURRENCY</span>
+                            <strong class="text-slate-900" data-zh="印尼盾 IDR (Rp)" data-en="Indonesian Rupiah (IDR)">印尼盾 IDR (Rp)</strong>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 block text-[9px]" data-zh="語言 / LANGUAGE" data-en="LANGUAGE">語言 / LANGUAGE</span>
+                            <strong class="text-slate-900" data-zh="印尼語 / 峇里語 / 英語通" data-en="Indonesian / Balinese / English">印尼語 / 峇里語 / 英語通</strong>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-3 rounded-lg border border-[#cbd5e1] space-y-1.5 shadow-sm">
+                        <h3 class="font-editorial font-bold text-[#115e59] text-sm" data-zh="🌺 印度教文化與千廟之島" data-en="🌺 Hindu Heritage & Thousands of Temples">🌺 印度教文化與千廟之島</h3>
+                        <p data-zh="不同於印尼多數島嶼，峇里島主要信奉獨特的「峇里印度教」。每天早晨家家戶戶門前都會擺放編織精美的花籃貢品（Canang Sari），香氣瀰漫街頭巷尾，展現人與自然、神明和諧共存的溫柔哲學。" data-en="Unlike most of Indonesia, Bali practices a unique form of Balinese Hinduism. Each morning, locals place woven palm-leaf offerings (Canang Sari) filled with flowers and incense at doorways and shrines.">
+                            不同於印尼多數島嶼，峇里島主要信奉獨特的「峇里印度教」。每天早晨家家戶戶門前都會擺放編織精美的花籃貢品（Canang Sari），香氣瀰漫街頭巷尾，展現人與自然、神明和諧共存的溫柔哲學。
+                        </p>
+                    </div>
+
+                    <button onclick="toggleMapDrawer()" class="w-full text-center bg-[#115e59] hover:bg-[#0d4a46] text-[#f5e6c8] py-2.5 rounded-lg font-mono text-[11px] transition shadow-sm">
+                        🗺️ <span data-zh="點此開啟互動式峇里島路線圖" data-en="Open Interactive Bali Route Map">點此開啟互動式峇里島路線圖</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- PAGE 3: Interactive 12-Month Weather & Clothing Guide -->
+            <div class="page-slide flex-col space-y-3" data-page="3">
+                <div class="bali-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#8a6424]" data-zh="Chapter 02 • 乾濕季與穿搭" data-en="Chapter 02 • Weather & Clothing">Chapter 02 • 乾濕季與穿搭</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="峇里島四季氣候與穿搭指南" data-en="Interactive 12-Month Weather & Packing">峇里島四季氣候與穿搭指南</h2>
+                </div>
+
+                <p class="text-[11px] text-slate-600 font-serif" data-zh="峇里島全年溫暖，分為「乾季（4–10月）」與「雨季（11–3月）」。點擊月份查看建議：" data-en="Bali is warm year-round with dry (Apr–Oct) and wet (Nov–Mar) seasons. Tap any month:">
+                    峇里島全年溫暖，分為「乾季（4–10月）」與「雨季（11–3月）」。點擊月份查看建議：
+                </p>
+
+                <!-- 12-Month Interactive Grid -->
+                <div class="grid grid-cols-4 gap-1.5" id="month-selector">
+                    <!-- Populated by JS -->
+                </div>
+
+                <!-- Dynamic Month Detail Card -->
+                <div id="month-detail-card" class="bg-white p-3.5 rounded-xl border-2 border-[#b5893d]/50 shadow-sm space-y-2 text-xs text-slate-800">
+                    <!-- Populated by JS -->
+                </div>
+
+                <div class="bg-[#efe9dd]/70 p-2.5 rounded-lg border border-[#d6c5a3] text-[11px] text-slate-700 space-y-1">
+                    <strong class="text-[#115e59] block font-editorial" data-zh="🧣 進入神廟著裝禮儀" data-en="🧣 Temple Dress Code Tip">🧣 進入神廟著裝禮儀</strong>
+                    <p data-zh="參觀烏魯瓦圖、海神廟等印度教神廟時，男女皆須遮蓋肩膀與膝蓋，並在腰間繫上沙龍布（Sarong，多數神廟入口會免費提供租借）。" data-en="When visiting Balinese temples, both men and women must wear a sarong and sash covering the knees (usually provided at temple entrances).">
+                        參觀烏魯瓦圖、海神廟等印度教神廟時，男女皆須遮蓋肩膀與膝蓋，並在腰間繫上沙龍布（Sarong，多數神廟入口會免費提供租借）。
+                    </p>
+                </div>
+            </div>
+
+            <!-- PAGE 4: Destination 1 - Ubud -->
+            <div class="page-slide flex-col space-y-3" data-page="4">
+                <div class="bali-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#8a6424]" data-zh="Chapter 03 • 精選景點 [1/5]" data-en="Chapter 03 • Destination [1/5]">Chapter 03 • 精選景點 [1/5]</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="1. 烏布 | Ubud (梯田與聖猴森林)" data-en="1. Ubud (Terraces & Forest)">1. 烏布 | Ubud (梯田與聖猴森林)</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#cbd5e1]">
+                        <img src="https://images.unsplash.com/photo-1555400038-63f5ba517a47?auto=format&fit=crop&w=900&q=80"
+                             onerror="this.src='https://placehold.co/600x360/115e59/f5e6c8?text=Ubud+Rice+Terraces'"
+                             alt="Ubud Tegallalang Rice Terraces" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="坐落於峇里島中部的<strong>烏布（Ubud）</strong>是島上的藝術、文化與療癒心臟。層層疊疊的<strong>德哥拉朗梯田（Tegalalang Rice Terrace）</strong>在晨光中閃耀著翡翠綠意，搭配高空叢林鞦韆（Bali Swing），彷彿置身夢幻仙境。" data-en="Nestled in Bali's lush central highlands, Ubud is the island's cultural and wellness heart. The layered Tegalalang Rice Terrace glows emerald green at sunrise, surrounded by artisan markets, yoga retreats, and rainforest resorts.">
+                        坐落於峇里島中部的<strong>烏布（Ubud）</strong>是島上的藝術、文化與療癒心臟。層層疊疊的<strong>德哥拉朗梯田（Tegalalang Rice Terrace）</strong>在晨光中閃耀著翡翠綠意，搭配高空叢林鞦韆（Bali Swing），彷彿置身夢幻仙境。
+                    </p>
+                    <div class="bg-[#efe9dd]/70 p-2.5 rounded-lg border border-[#d6c5a3] text-[11px]">
+                        <strong class="text-[#115e59]" data-zh="🐒 必訪推薦：" data-en="🐒 Must-Do in Ubud:">🐒 必訪推薦：</strong>
+                        <span data-zh="漫步<strong>烏布聖猴森林</strong>與古老石廟、在烏布皇宮旁市集挑選藤編包，並預約一場俯瞰山谷的平價巴里式精油 SPA！" data-en="Stroll through the Sacred Monkey Forest, browse handcrafted rattan bags at Ubud Art Market, and unwind with a valley-view Balinese massage.">
+                            漫步<strong>烏布聖猴森林</strong>與古老石廟、在烏布皇宮旁市集挑選藤編包，並預約一場俯瞰山谷的平價巴里式精油 SPA！
+                        </span>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Ubud+Bali+Indonesia" target="_blank" class="block text-center bg-[#115e59] hover:bg-[#0d4a46] text-[#f5e6c8] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：烏布導航" data-en="Open Google Maps: Ubud">開啟 Google Maps：烏布導航</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 5: Destination 2 - Tanah Lot -->
+            <div class="page-slide flex-col space-y-3" data-page="5">
+                <div class="bali-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#8a6424]" data-zh="Chapter 03 • 精選景點 [2/5]" data-en="Chapter 03 • Destination [2/5]">Chapter 03 • 精選景點 [2/5]</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="2. 海神廟 | Tanah Lot" data-en="2. Tanah Lot Sea Temple">2. 海神廟 | Tanah Lot</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#cbd5e1]">
+                        <img src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=900&q=80"
+                             onerror="this.src='https://placehold.co/600x360/115e59/f5e6c8?text=Tanah+Lot+Temple'"
+                             alt="Tanah Lot Temple Sunset" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="峇里島最負盛名的地標<strong>海神廟（Tanah Lot）</strong>建於印度洋畔的巨大火山岩礁上。每當漲潮時，海浪四面包圍孤島，整座神廟宛如漂浮在海中央；退潮時則可涉水步行至礁岩下方，領取祭司灑上的聖水祈福。" data-en="Perched dramatically atop a wave-carved sea rock, Tanah Lot is Bali's most iconic ocean temple. At high tide it appears completely surrounded by surging Indian Ocean waves, while low tide reveals a walkable sandy path to the base.">
+                        峇里島最負盛名的地標<strong>海神廟（Tanah Lot）</strong>建於印度洋畔的巨大火山岩礁上。每當漲潮時，海浪四面包圍孤島，整座神廟宛如漂浮在海中央；退潮時則可涉水步行至礁岩下方，領取祭司灑上的聖水祈福。
+                    </p>
+                    <div class="bg-[#efe9dd]/70 p-2.5 rounded-lg border border-[#d6c5a3] text-[11px]">
+                        <strong class="text-[#115e59]" data-zh="🌅 最佳觀賞時間：" data-en="🌅 Golden Hour Tip:">🌅 最佳觀賞時間：</strong>
+                        <span data-zh="建議於下午 <strong>16:30–18:30</strong> 抵達，在崖邊餐廳點一顆新鮮椰子汁，靜候金橘色夕陽將海神廟剪影染成絕美畫作。" data-en="Arrive between 4:30 PM and 6:30 PM to sip a fresh coconut on the cliff lawn as fiery sunset skies frame the temple silhouette.">
+                            建議於下午 <strong>16:30–18:30</strong> 抵達，在崖邊餐廳點一顆新鮮椰子汁，靜候金橘色夕陽將海神廟剪影染成絕美畫作。
+                        </span>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Tanah+Lot+Temple+Bali" target="_blank" class="block text-center bg-[#115e59] hover:bg-[#0d4a46] text-[#f5e6c8] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：海神廟導航" data-en="Open Google Maps: Tanah Lot">開啟 Google Maps：海神廟導航</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 6: Destination 3 - Uluwatu -->
+            <div class="page-slide flex-col space-y-3" data-page="6">
+                <div class="bali-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#8a6424]" data-zh="Chapter 03 • 精選景點 [3/5]" data-en="Chapter 03 • Destination [3/5]">Chapter 03 • 精選景點 [3/5]</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="3. 烏魯瓦圖斷崖廟 | Uluwatu" data-en="3. Uluwatu Cliff Temple">3. 烏魯瓦圖斷崖廟 | Uluwatu</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#cbd5e1]">
+                        <img src="https://images.unsplash.com/photo-1588668214407-6ea9a6d8c272?auto=format&fit=crop&w=900&q=80"
+                             onerror="this.src='https://placehold.co/600x360/115e59/f5e6c8?text=Uluwatu+Cliff+Temple'"
+                             alt="Uluwatu Temple Cliff" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="矗立於峇里島最南端高約 70 公尺垂直海蝕崖上的<strong>烏魯瓦圖斷崖廟（Pura Luhur Uluwatu）</strong>，是島上最壯觀的懸崖奇景。腳下是湛藍洶湧的印度洋與世界級衝浪點，沿著懸崖步道散步景色極為震撼。" data-en="Towering 70 meters above the crashing Indian Ocean on Bali's southern Bukit Peninsula, Uluwatu Temple commands jaw-dropping cliffside vistas and overlooks some of the world's finest surf breaks.">
+                        矗立於峇里島最南端高約 70 公尺垂直海蝕崖上的<strong>烏魯瓦圖斷崖廟（Pura Luhur Uluwatu）</strong>，是島上最壯觀的懸崖奇景。腳下是湛藍洶湧的印度洋與世界級衝浪點，沿著懸崖步道散步景色極為震撼。
+                    </p>
+                    <div class="bg-[#efe9dd]/70 p-2.5 rounded-lg border border-[#d6c5a3] text-[11px]">
+                        <strong class="text-[#115e59]" data-zh="🔥 必看火舞與防猴提醒：" data-en="🔥 Kecak Fire Dance & Monkey Tip:">🔥 必看火舞與防猴提醒：</strong>
+                        <span data-zh="黃昏時分的露天劇場會演出震撼的傳統<strong>「卡恰克火舞（Kecak Dance）」</strong>。此外，崖上猴子相當機靈，請務必收好眼鏡、帽子與手機！" data-en="Don't miss the mesmerizing sunset Kecak Fire Dance performed in the clifftop amphitheater. Keep sunglasses, hats, and phones tucked away from cheeky local monkeys.">
+                            黃昏時分的露天劇場會演出震撼的傳統<strong>「卡恰克火舞（Kecak Dance）」</strong>。此外，崖上猴子相當機靈，請務必收好眼鏡、帽子與手機！
+                        </span>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Uluwatu+Temple+Bali" target="_blank" class="block text-center bg-[#115e59] hover:bg-[#0d4a46] text-[#f5e6c8] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：烏魯瓦圖導航" data-en="Open Google Maps: Uluwatu">開啟 Google Maps：烏魯瓦圖導航</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 7: Destination 4 - Canggu & Seminyak -->
+            <div class="page-slide flex-col space-y-3" data-page="7">
+                <div class="bali-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#8a6424]" data-zh="Chapter 03 • 精選景點 [4/5]" data-en="Chapter 03 • Destination [4/5]">Chapter 03 • 精選景點 [4/5]</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="4. 倉古與水明漾 | Canggu & Seminyak" data-en="4. Canggu & Seminyak">4. 倉古與水明漾 | Canggu & Seminyak</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#cbd5e1]">
+                        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80"
+                             onerror="this.src='https://placehold.co/600x360/0f766e/f5e6c8?text=Canggu+and+Seminyak+Beach'"
+                             alt="Bali Beach Sunset" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="想體驗峇里島最時髦的度假氛圍，絕不能錯過西岸的<strong>倉古（Canggu）</strong>與<strong>水明漾（Seminyak）</strong>。這裡匯聚設計感十足的選物店、高顏值早午餐咖啡館、無邊際泳池海灘俱樂部（如 Potato Head、Finns）與熱鬧的沙灘日落酒吧。" data-en="For Bali's trendiest coastal vibe, head to Canggu and Seminyak on the west coast. Expect chic boutiques, aesthetic brunch cafés, surf breaks, and iconic oceanfront beach clubs like Potato Head and Finns.">
+                        想體驗峇里島最時髦的度假氛圍，絕不能錯過西岸的<strong>倉古（Canggu）</strong>與<strong>水明漾（Seminyak）</strong>。這裡匯聚設計感十足的選物店、高顏值早午餐咖啡館、無邊際泳池海灘俱樂部（如 Potato Head、Finns）與熱鬧的沙灘日落酒吧。
+                    </p>
+                    <div class="bg-[#efe9dd]/70 p-2.5 rounded-lg border border-[#d6c5a3] text-[11px]">
+                        <strong class="text-[#115e59]" data-zh="🍹 沙灘俱樂部秘訣：" data-en="🍹 Beach Club Tip:">🍹 沙灘俱樂部秘訣：</strong>
+                        <span data-zh="傍晚坐在水明漾沙灘的彩色懶骨頭（La Plancha）上，伴隨現場音樂與海浪聲小酌莫希托（Mojito），是峇里島最經典的慢活享受。" data-en="Claim a colorful beanbag at La Plancha on Seminyak Beach for sunset cocktails with live DJ beats and rolling waves.">
+                            傍晚坐在水明漾沙灘的彩色懶骨頭（La Plancha）上，伴隨現場音樂與海浪聲小酌莫希托（Mojito），是峇里島最經典的慢活享受。
+                        </span>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Seminyak+Beach+Bali" target="_blank" class="block text-center bg-[#115e59] hover:bg-[#0d4a46] text-[#f5e6c8] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：倉古與水明漾導航" data-en="Open Google Maps: Seminyak & Canggu">開啟 Google Maps：倉古與水明漾導航</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 8: Destination 5 - Nusa Penida -->
+            <div class="page-slide flex-col space-y-3" data-page="8">
+                <div class="bali-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#8a6424]" data-zh="Chapter 03 • 精選景點 [5/5]" data-en="Chapter 03 • Destination [5/5]">Chapter 03 • 精選景點 [5/5]</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="5. 佩尼達島 | Nusa Penida" data-en="5. Nusa Penida Island">5. 佩尼達島 | Nusa Penida</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#cbd5e1]">
+                        <img src="https://images.unsplash.com/photo-1577717903315-1691ae25ab3f?auto=format&fit=crop&w=900&q=80"
+                             onerror="this.src='https://placehold.co/600x360/0284c7/ffffff?text=Nusa+Penida+Kelingking+Beach'"
+                             alt="Nusa Penida Kelingking Beach" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="從峇里島沙努爾（Sanur）碼頭搭乘快艇約 40 分鐘即可抵達外島秘境<strong>佩尼達島（Nusa Penida）</strong>。最著名的<strong>精靈墜崖（Kelingking Beach）</strong>宛如一隻伏臥在碧綠大海中的暴龍背脊，壯闊景致令人屏息。" data-en="Just a 40-minute speedboat ride from Sanur, rugged Nusa Penida is Bali's dramatic island escape. Its crown jewel, Kelingking Beach, features a towering limestone cliff shaped like a T-Rex overlooking electric-blue waters.">
+                        從峇里島沙努爾（Sanur）碼頭搭乘快艇約 40 分鐘即可抵達外島秘境<strong>佩尼達島（Nusa Penida）</strong>。最著名的<strong>精靈墜崖（Kelingking Beach）</strong>宛如一隻伏臥在碧綠大海中的暴龍背脊，壯闊景致令人屏息。
+                    </p>
+                    <div class="bg-[#efe9dd]/70 p-2.5 rounded-lg border border-[#d6c5a3] text-[11px]">
+                        <strong class="text-[#115e59]" data-zh="🤿 浮潛與跳島亮點：" data-en="🤿 Snorkeling & Coves:">🤿 浮潛與跳島亮點：</strong>
+                        <span data-zh="西線順遊「天使浴池（Angel's Billabong）」與「破碎海灘（Broken Beach）」；參加出海浮潛行程更有機會與優雅的<strong>鬼蝠魟（Manta Ray）</strong>共游！" data-en="Pair Kelingking with Angel's Billabong and Broken Beach on a west-island tour, or join a boat excursion to snorkel alongside majestic Manta Rays.">
+                            西線順遊「天使浴池（Angel's Billabong）」與「破碎海灘（Broken Beach）」；參加出海浮潛行程更有機會與優雅的<strong>鬼蝠魟（Manta Ray）</strong>共游！
+                        </span>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Kelingking+Beach+Nusa+Penida+Bali" target="_blank" class="block text-center bg-[#115e59] hover:bg-[#0d4a46] text-[#f5e6c8] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：佩尼達島導航" data-en="Open Google Maps: Nusa Penida">開啟 Google Maps：佩尼達島導航</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 9: Balinese Cuisine & Café Culture -->
+            <div class="page-slide flex-col space-y-3" data-page="9">
+                <div class="bali-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#8a6424]" data-zh="Chapter 04 • 峇里島味蕾饗宴" data-en="Chapter 04 • Balinese Gastronomy">Chapter 04 • 峇里島味蕾饗宴</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="經典在地美食與海景海鮮" data-en="Local Classics & Beachfront Seafood">經典在地美食與海景海鮮</h2>
+                </div>
+
+                <div class="space-y-2 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px] pr-1">
+                    <div class="bg-white p-2.5 rounded-lg border border-[#cbd5e1] shadow-sm space-y-0.5">
+                        <h3 class="font-editorial font-bold text-[#115e59] text-sm" data-zh="🐷 峇里島烤乳豬飯 (Babi Guling)" data-en="🐷 Balinese Suckling Pig (Babi Guling)">🐷 峇里島烤乳豬飯 (Babi Guling)</h3>
+                        <p class="text-[11px]" data-zh="峇里島最具代表性的傳統料理！以薑黃、香茅等香料塞滿豬身慢火烤至外皮酥脆，搭配微辣參巴醬（Sambal）與綜合蔬菜超下飯。" data-en="Bali's signature feast: whole pig stuffed with turmeric, lemongrass, and local spices, slow-roasted until crackling crisp and served with rice and sambal.">
+                            峇里島最具代表性的傳統料理！以薑黃、香茅等香料塞滿豬身慢火烤至外皮酥脆，搭配微辣參巴醬（Sambal）與綜合蔬菜超下飯。
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-2.5 rounded-lg border border-[#cbd5e1] shadow-sm space-y-0.5">
+                        <h3 class="font-editorial font-bold text-[#115e59] text-sm" data-zh="🦆 烏布髒鴨餐 (Bebek Bengil)" data-en="🦆 Crispy Duck (Bebek Bengil)">🦆 烏布髒鴨餐 (Bebek Bengil)</h3>
+                        <p class="text-[11px]" data-zh="先以香料燉煮再油炸至金黃酥脆的半隻鴨，連骨頭都能嚼得香脆，坐在烏布稻田邊享用最對味。" data-en="Marinated Balinese duck fried until wonderfully crispy—best enjoyed at a breezy pavilion overlooking Ubud's rice paddies.">
+                            先以香料燉煮再油炸至金黃酥脆的半隻鴨，連骨頭都能嚼得香脆，坐在烏布稻田邊享用最對味。
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-2.5 rounded-lg border border-[#cbd5e1] shadow-sm space-y-0.5">
+                        <h3 class="font-editorial font-bold text-[#115e59] text-sm" data-zh="🦞 金巴蘭沙灘夕陽燒烤 (Jimbaran Seafood)" data-en="🦞 Jimbaran Sunset Seafood BBQ">🦞 金巴蘭沙灘夕陽燒烤 (Jimbaran Seafood)</h3>
+                        <p class="text-[11px]" data-zh="雙腳踩在細軟沙灘上，邊欣賞印度洋晚霞邊大啖椰殼炭烤龍蝦、大蝦與烤魚，浪漫指數破表。" data-en="Dine barefoot on the sand with coconut-husk grilled lobster, prawns, and red snapper right as the sun dips into the Indian Ocean.">
+                            雙腳踩在細軟沙灘上，邊欣賞印度洋晚霞邊大啖椰殼炭烤龍蝦、大蝦與烤魚，浪漫指數破表。
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-2.5 rounded-lg border border-[#b5893d] shadow-sm space-y-1">
+                        <h3 class="font-editorial font-bold text-[#115e59] text-sm" data-zh="☕ 貓屎咖啡 (Kopi Luwak) 與果昔碗" data-en="☕ Kopi Luwak & Smoothie Bowls">☕ 貓屎咖啡 (Kopi Luwak) 與果昔碗</h3>
+                        <p class="text-[11px]" data-zh="峇里島咖啡文化極為盛行，無論是烏布叢林咖啡園試飲，或在倉古早晨點一碗色彩繽紛的火龍果燕麥果昔碗都超級療癒。" data-en="From Ubud's jungle coffee tastings to colorful tropical smoothie bowls in Canggu, Bali's café scene is unmatched.">
+                            峇里島咖啡文化極為盛行，無論是烏布叢林咖啡園試飲，或在倉古早晨點一碗色彩繽紛的火龍果燕麥果昔碗都超級療癒。
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 10: Best Beaches & Local Markets -->
+            <div class="page-slide flex-col space-y-3" data-page="10">
+                <div class="bali-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#8a6424]" data-zh="Chapter 05 • 海灘與市集精選" data-en="Chapter 05 • Beaches & Markets">Chapter 05 • 海灘與市集精選</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="峇里島必訪海灘與特色市集推薦" data-en="Top Beaches & Artisan Markets">峇里島必訪海灘與特色市集推薦</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px] pr-1">
+                    <!-- Beaches Section -->
+                    <div class="space-y-1.5">
+                        <h3 class="font-editorial font-bold text-[#115e59] text-sm border-b border-[#d6c5a3] pb-0.5" data-zh="🏖️ 精選夢幻海灘" data-en="🏖️ Iconic Beaches">🏖️ 精選夢幻海灘</h3>
+
+                        <div class="bg-white p-2.5 rounded-lg border border-[#cbd5e1] shadow-sm space-y-1">
+                            <div class="flex justify-between items-center">
+                                <strong class="text-[#115e59]" data-zh="梅拉斯蒂海灘 (Melasti Beach)" data-en="Melasti Beach">梅拉斯蒂海灘 (Melasti Beach)</strong>
+                                <a href="https://www.google.com/maps/search/?api=1&query=Melasti+Beach+Bali" target="_blank" class="text-[10px] font-mono text-[#8a6424] underline">Maps</a>
+                            </div>
+                            <p class="text-[11px] text-slate-600" data-zh="南岸最美石灰岩峽谷海灘，海水呈現漸層蒂芬妮藍，沙質細白且有多間質感海灘俱樂部。" data-en="Stunning turquoise cove framed by dramatic limestone cliffs in southern Bali with chic beach clubs.">
+                                南岸最美石灰岩峽谷海灘，海水呈現漸層蒂芬妮藍，沙質細白且有多間質感海灘俱樂部。
+                            </p>
+                        </div>
+
+                        <div class="bg-white p-2.5 rounded-lg border border-[#cbd5e1] shadow-sm space-y-1">
+                            <div class="flex justify-between items-center">
+                                <strong class="text-[#115e59]" data-zh="金巴蘭海灘 (Jimbaran Beach)" data-en="Jimbaran Beach">金巴蘭海灘 (Jimbaran Beach)</strong>
+                                <a href="https://www.google.com/maps/search/?api=1&query=Jimbaran+Beach+Bali" target="_blank" class="text-[10px] font-mono text-[#8a6424] underline">Maps</a>
+                            </div>
+                            <p class="text-[11px] text-slate-600" data-zh="海浪平緩適合散步，最著名的體驗是傍晚坐在沙灘上欣賞世界級夕陽與享用現烤海鮮。" data-en="Calm crescent bay famous for barefoot sunset seafood barbecues right on the sand.">
+                                海浪平緩適合散步，最著名的體驗是傍晚坐在沙灘上欣賞世界級夕陽與享用現烤海鮮。
+                            </p>
+                        </div>
+
+                        <div class="bg-white p-2.5 rounded-lg border border-[#cbd5e1] shadow-sm space-y-1">
+                            <div class="flex justify-between items-center">
+                                <strong class="text-[#115e59]" data-zh="倉古回音海灘 (Echo Beach)" data-en="Echo Beach (Canggu)">倉古回音海灘 (Echo Beach)</strong>
+                                <a href="https://www.google.com/maps/search/?api=1&query=Echo+Beach+Canggu+Bali" target="_blank" class="text-[10px] font-mono text-[#8a6424] underline">Maps</a>
+                            </div>
+                            <p class="text-[11px] text-slate-600" data-zh="衝浪好手與數位遊牧聚集的火山黑沙海灘，氣氛活力十足，傍晚適合看浪小酌。" data-en="Lively black-sand surf beach in Canggu lined with casual sunset bars and cafés.">
+                                衝浪好手與數位遊牧聚集的火山黑沙海灘，氣氛活力十足，傍晚適合看浪小酌。
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Markets Section -->
+                    <div class="space-y-1.5 pt-1">
+                        <h3 class="font-editorial font-bold text-[#115e59] text-sm border-b border-[#d6c5a3] pb-0.5" data-zh="🛍️ 必逛特色市集" data-en="🛍️ Must-Visit Markets">🛍️ 必逛特色市集</h3>
+
+                        <div class="bg-white p-2.5 rounded-lg border border-[#b5893d] shadow-sm space-y-1">
+                            <div class="flex justify-between items-center">
+                                <strong class="text-[#115e59]" data-zh="烏布藝術市集 (Ubud Art Market)" data-en="Ubud Art Market">烏布藝術市集 (Ubud Art Market)</strong>
+                                <a href="https://www.google.com/maps/search/?api=1&query=Ubud+Art+Market+Bali" target="_blank" class="text-[10px] font-mono text-[#8a6424] underline">Maps</a>
+                            </div>
+                            <p class="text-[11px] text-slate-600" data-zh="位於烏布皇宮對面，必買手工藤編包、捕夢網、峇里蠟染服飾與木雕，記得友善議價（約從開價 5 折開始）。" data-en="Across from Ubud Palace—iconic for woven rattan bags, dreamcatchers, and silk scarves. Friendly bargaining is welcome.">
+                                位於烏布皇宮對面，必買手工藤編包、捕夢網、峇里蠟染服飾與木雕，記得友善議價（約從開價 5 折開始）。
+                            </p>
+                        </div>
+
+                        <div class="bg-white p-2.5 rounded-lg border border-[#b5893d] shadow-sm space-y-1">
+                            <div class="flex justify-between items-center">
+                                <strong class="text-[#115e59]" data-zh="La Brisa 週日市集 (Sunday Market)" data-en="La Brisa Sunday Market">La Brisa 週日市集 (Sunday Market)</strong>
+                                <a href="https://www.google.com/maps/search/?api=1&query=La+Brisa+Bali" target="_blank" class="text-[10px] font-mono text-[#8a6424] underline">Maps</a>
+                            </div>
+                            <p class="text-[11px] text-slate-600" data-zh="倉古超人氣文青海邊市集（每週日 10:00–16:00），匯聚天然有機護膚、手作飾品與獨立設計選物。" data-en="Canggu's chic beachfront market (Sundays 10 AM–4 PM) featuring organic skincare, handmade jewelry, and artisan treats.">
+                                倉古超人氣文青海邊市集（每週日 10:00–16:00），匯聚天然有機護膚、手作飾品與獨立設計選物。
+                            </p>
+                        </div>
+
+                        <div class="bg-white p-2.5 rounded-lg border border-[#b5893d] shadow-sm space-y-1">
+                            <div class="flex justify-between items-center">
+                                <strong class="text-[#115e59]" data-zh="蘇卡瓦堤市集 (Sukawati Art Market)" data-en="Sukawati Art Market">蘇卡瓦堤市集 (Sukawati Art Market)</strong>
+                                <a href="https://www.google.com/maps/search/?api=1&query=Sukawati+Art+Market+Bali" target="_blank" class="text-[10px] font-mono text-[#8a6424] underline">Maps</a>
+                            </div>
+                            <p class="text-[11px] text-slate-600" data-zh="在地人最愛的老字號批發市集，全新整修後環境乾淨明亮，價格通常比烏布市集更實惠。" data-en="A historic local market in Gianyar—renovated, bright, and generally offering lower prices than Ubud.">
+                                在地人最愛的老字號批發市集，全新整修後環境乾淨明亮，價格通常比烏布市集更實惠。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 11: Personal Travel Notes Scratchpad -->
+            <div class="page-slide flex-col space-y-3" data-page="11">
+                <div class="bali-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#8a6424]" data-zh="Chapter 06 • 旅遊筆記本" data-en="Chapter 06 • Travel Notes">Chapter 06 • 旅遊筆記本</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="峇里島行程筆記與出發清單" data-en="Personal Travel Notes">峇里島行程筆記與出發清單</h2>
+                </div>
+
+                <div class="space-y-3 text-xs text-slate-800">
+                    <div class="bg-white p-3.5 rounded-xl border border-[#b5893d] shadow-sm space-y-2">
+                        <label for="bali-notes" class="font-editorial font-bold text-[#115e59] text-xs flex justify-between items-center">
+                            <span data-zh="✒️ 旅客私人筆記本 (自動本機保存)" data-en="✒️ Personal Travel Notes Scratchpad">✒️ 旅客私人筆記本 (自動本機保存)</span>
+                            <span id="note-saved-badge" class="text-[10px] font-mono text-emerald-700 hidden" data-zh="✓ 已儲存" data-en="✓ Saved">✓ 已儲存</span>
+                        </label>
+                        <textarea id="bali-notes" rows="9"
+                            class="w-full p-2.5 rounded-lg border border-[#cbd5e1] bg-[#faf8f5] text-xs text-slate-800 focus:ring-2 focus:ring-[#b5893d] focus:outline-none resize-none leading-relaxed"
+                            placeholder="記錄包車司機聯絡方式、烏布 Villa 入住時間、SPA 預約與伴手禮清單..."></textarea>
+                        <div class="flex space-x-2">
+                            <button onclick="saveNotes()" class="flex-1 bg-[#115e59] hover:bg-[#0d4a46] text-[#f5e6c8] text-xs py-2 rounded-lg font-mono uppercase tracking-wider transition" data-zh="儲存筆記" data-en="Save Notes">
+                                儲存筆記
+                            </button>
+                            <button onclick="clearNotes()" class="bg-[#efe9dd] hover:bg-[#e3d7be] text-slate-700 text-xs px-4 py-2 rounded-lg font-mono transition" data-zh="清除" data-en="Clear">
+                                清除
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#efe9dd]/70 p-3 rounded-lg border border-[#d6c5a3] text-[11px] text-slate-700">
+                        <strong class="text-[#115e59] block font-editorial mb-1" data-zh="✅ 出發前快速檢查清單" data-en="✅ Quick Pre-Trip Checklist">✅ 出發前快速檢查清單</strong>
+                        <p data-zh="• 線上填寫印尼電子海關申報（e-CD）與觀光稅<br>• 準備防蚊液、高係數防曬乳與腸胃藥<br>• 下載 Grab / Gojek App 並綁定信用卡<br>• 準備少量印尼盾現金（小費、神廟門票與市集用）" data-en="• Complete Indonesia e-CD customs form & Bali tourist levy<br>• Pack mosquito repellent, high-SPF sunscreen & basic meds<br>• Download Grab / Gojek apps for easy rides & food delivery<br>• Carry some IDR cash for tips, temple entries & art markets">
+                            • 線上填寫印尼電子海關申報（e-CD）與觀光稅<br>
+                            • 準備防蚊液、高係數防曬乳與腸胃藥<br>
+                            • 下載 Grab / Gojek App 並綁定信用卡<br>
+                            • 準備少量印尼盾現金（小費、神廟門票與市集用）
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Bottom Navigation Bar -->
+        <div class="bg-[#efe9dd] border-t border-[#d6c5a3] px-4 py-2.5 flex justify-between items-center z-20">
+            <button onclick="prevPage()" id="prev-btn" class="bg-white hover:bg-[#faf8f5] text-slate-800 px-3.5 py-2 rounded-lg text-xs font-mono font-bold shadow-sm border border-[#cbd5e1] disabled:opacity-40 transition-all" data-zh="◀ 上一頁" data-en="◀ Prev">
+                ◀ 上一頁
+            </button>
+            <div class="flex flex-col items-center">
+                <span class="text-xs font-mono font-bold text-[#115e59]" id="page-indicator">1 / 11</span>
+                <div class="w-24 h-1.5 bg-[#cbd5e1] rounded-full overflow-hidden mt-1">
+                    <div id="progress-bar" class="h-full bg-[#115e59] transition-all duration-300" style="width: 9.1%;"></div>
+                </div>
+            </div>
+            <button onclick="nextPage()" id="next-btn" class="bg-[#115e59] hover:bg-[#0d4a46] text-[#f5e6c8] border border-[#c99b42]/60 px-3.5 py-2 rounded-lg text-xs font-mono font-bold shadow-sm transition-all" data-zh="下一頁 ▶" data-en="Next ▶">
+                下一頁 ▶
+            </button>
+        </div>
+
+        <!-- Floating Status Toast -->
+        <div id="toast-msg" class="hidden absolute bottom-16 left-1/2 transform -translate-x-1/2 bg-[#0d1f1c]/95 text-[#f5e6c8] border border-[#c99b42] text-[11px] font-mono px-3.5 py-1.5 rounded-full shadow-lg z-40 whitespace-nowrap"></div>
+
+    </div>
+
+    <!-- JavaScript for Interactive Pages, Map Drawer, 12-Month Weather Selector, TOC, LocalStorage Notes & Bilingual Toggle -->
+    <script>
+        let currentPage = 1;
+        const totalPages = 11;
+        let currentLang = 'zh';
+        let selectedMonthIndex = 6; // Default to July (Peak dry season)
+
+        const tocData = [
+            { page: 1, zh: "封面 • 印尼峇里島眾神之島", en: "Cover • Bali Island Discovery" },
+            { page: 2, zh: "01. 島嶼地理概況與實用資訊", en: "01. Island & Culture Overview" },
+            { page: 3, zh: "02. 峇里島四季乾濕季與穿搭", en: "02. 12-Month Weather & Packing" },
+            { page: 4, zh: "03. [1/5] 烏布 Ubud (梯田與聖猴森林)", en: "03. [1/5] Ubud Terraces & Forest" },
+            { page: 5, zh: "04. [2/5] 海神廟 Tanah Lot", en: "04. [2/5] Tanah Lot Sea Temple" },
+            { page: 6, zh: "05. [3/5] 烏魯瓦圖斷崖廟 Uluwatu", en: "05. [3/5] Uluwatu Cliff Temple" },
+            { page: 7, zh: "06. [4/5] 倉古與水明漾 Canggu & Seminyak", en: "06. [4/5] Canggu & Seminyak" },
+            { page: 8, zh: "07. [5/5] 佩尼達島 Nusa Penida", en: "07. [5/5] Nusa Penida Island" },
+            { page: 9, zh: "08. 經典在地美食與海景海鮮", en: "08. Balinese Gastronomy" },
+            { page: 10, zh: "09. 必訪海灘與特色市集推薦", en: "09. Top Beaches & Markets" },
+            { page: 11, zh: "10. 旅客私人筆記本與出發清單", en: "10. Travel Notes & Checklist" }
+        ];
+
+        const monthlyWeatherData = [
+            {
+                mZh: "1月", mEn: "Jan", temp: "24°C ~ 30°C", precip: "🌧️ Wet / 雨季高峰",
+                icon: "☔",
+                highlightZh: "短暫熱帶陣雨較多，但住宿價格划算且叢林特別翠綠。",
+                highlightEn: "Frequent tropical showers, lush green jungles, and great villa deals.",
+                clothZh: "透氣夏裝、輕便雨衣或折疊傘、快乾涼鞋。",
+                clothEn: "Airy summer clothes, compact umbrella/rain jacket, quick-dry sandals."
+            },
+            {
+                mZh: "2月", mEn: "Feb", temp: "24°C ~ 30°C", precip: "🌧️ Wet / 午後雷陣雨",
+                icon: "🌦️",
+                highlightZh: "雨季尾聲，適合安排烏布 SPA、瑜伽與特色咖啡館行程。",
+                highlightEn: "Late wet season; ideal for Ubud spas, yoga retreats, and cafés.",
+                clothZh: "輕薄透氣衣物、雨具與防蚊液。",
+                clothEn: "Lightweight attire, rain gear, and mosquito repellent."
+            },
+            {
+                mZh: "3月", mEn: "Mar", temp: "24°C ~ 31°C", precip: "🌦️ Transition / 過渡期",
+                icon: "🕯️",
+                highlightZh: "峇里島「安寧日（Nyepi）」靜默新年通常於本月登場，極具文化特色。",
+                highlightEn: "Nyepi (Balinese Day of Silence) typically falls in March—an unforgettable cultural event.",
+                clothZh: "夏裝、薄外套（室內冷氣）、遮陽帽與雨傘。",
+                clothEn: "Summer wear, light layer for A/C, sun hat, and umbrella."
+            },
+            {
+                mZh: "4月", mEn: "Apr", temp: "24°C ~ 31°C", precip: "🌤️ Dry / 乾季開始",
+                icon: "🌴",
+                highlightZh: "降雨大幅減少、陽光重現，遊客尚未到達暑假高峰。",
+                highlightEn: "Dry season begins with sunny skies and thinner crowds.",
+                clothZh: "短袖、洋裝、泳裝、墨鏡與高係數防曬。",
+                clothEn: "Short sleeves, dresses, swimwear, sunglasses, and high SPF."
+            },
+            {
+                mZh: "5月", mEn: "May", temp: "24°C ~ 31°C", precip: "☀️ Best / 絕佳月份",
+                icon: "🏄",
+                highlightZh: "氣候乾爽宜人、海浪極佳，是跳島與浮潛的黃金時期。",
+                highlightEn: "Crisp sunny days and clear waters—prime time for Nusa Penida trips.",
+                clothZh: "棉麻夏裝、沙灘拖鞋、太陽眼鏡與防曬乳。",
+                clothEn: "Linen summer outfits, beach sandals, sunglasses, and sunscreen."
+            },
+            {
+                mZh: "6月", mEn: "Jun", temp: "23°C ~ 30°C", precip: "☀️ Dry / 晴朗乾爽",
+                icon: "🌅",
+                highlightZh: "全年最舒適的月份之一，海神廟與烏魯瓦圖日落天天絕美！",
+                highlightEn: "One of the finest months with picture-perfect sunsets almost every evening.",
+                clothZh: "透氣夏裝、遮陽帽，烏布夜晚偶爾涼爽可備薄開襟衫。",
+                clothEn: "Breathable outfits, sun hat, plus a light cardigan for cool Ubud nights."
+            },
+            {
+                mZh: "7月", mEn: "Jul", temp: "23°C ~ 29°C", precip: "☀️ Peak Dry / 乾季高峰",
+                icon: "🌺",
+                highlightZh: "歐洲與澳洲假期高峰，氣候最乾爽、幾乎天天萬里無雲。",
+                highlightEn: "Peak dry season with virtually no rain and vibrant beach club energy.",
+                clothZh: "夏裝、泳衣、墨鏡、草帽與充足防曬。",
+                clothEn: "Summer attire, swimwear, shades, sun hat, and plenty of sunscreen."
+            },
+            {
+                mZh: "8月", mEn: "Aug", temp: "23°C ~ 29°C", precip: "☀️ Dry / 陽光普照",
+                icon: "🌊",
+                highlightZh: "最涼爽乾爽的月份，佩尼達島海水能見度極高，非常適合看鬼蝠魟。",
+                highlightEn: "Coolest, driest breezes and crystal-clear visibility for Manta Ray snorkeling.",
+                clothZh: "輕便夏裝、浮潛防磨衣與防曬裝備。",
+                clothEn: "Light summer clothes, rash guard for snorkeling, and sun protection."
+            },
+            {
+                mZh: "9月", mEn: "Sep", temp: "23°C ~ 30°C", precip: "☀️ Best / 乾季尾聲",
+                icon: "✨",
+                highlightZh: "避開暑期人潮又享有晴朗好天氣，資深玩家最愛月份。",
+                highlightEn: "Sunny weather with calmer crowds—a favorite among repeat Bali travelers.",
+                clothZh: "短袖、長洋裝、墨鏡與舒適步行鞋（烏布梯田用）。",
+                clothEn: "Short sleeves, maxi dresses, shades, and walking shoes for rice terraces."
+            },
+            {
+                mZh: "10月", mEn: "Oct", temp: "24°C ~ 31°C", precip: "🌤️ Transition / 微雨",
+                icon: "🥥",
+                highlightZh: "白日依舊晴朗溫暖，傍晚偶有清爽短雨。",
+                highlightEn: "Mostly warm and sunny days with occasional refreshing evening showers.",
+                clothZh: "透氣夏裝、隨身折疊傘與防曬乳。",
+                clothEn: "Breathable outfits, compact umbrella, and sunscreen."
+            },
+            {
+                mZh: "11月", mEn: "Nov", temp: "24°C ~ 31°C", precip: "🌦️ Wet / 雨季開始",
+                icon: "🌿",
+                highlightZh: "淡季旅遊性價比超高，梯田水氣豐沛更加翠綠動人。",
+                highlightEn: "Great hotel value and intensely green rice terraces.",
+                clothZh: "快乾夏裝、防滑涼鞋與輕便雨具。",
+                clothEn: "Quick-dry summer clothes, grippy sandals, and light rain gear."
+            },
+            {
+                mZh: "12月", mEn: "Dec", temp: "24°C ~ 30°C", precip: "🌧️ Wet / 聖誕跨年",
+                icon: "🎉",
+                highlightZh: "聖誕與跨年海灘派對氣氛極佳，建議提早預訂 Villa 與餐廳。",
+                highlightEn: "Festive Christmas and New Year's vibes across Seminyak & Canggu.",
+                clothZh: "度假洋裝、泳裝、折疊傘與防蚊液。",
+                clothEn: "Resort wear, swimwear, umbrella, and mosquito repellent."
+            }
+        ];
+
+        function renderToc() {
+            const tocList = document.getElementById('toc-list');
+            if (!tocList) return;
+            tocList.innerHTML = tocData.map(item => `
+                <button onclick="goToPage(${item.page}); toggleToc();"
+                        class="text-left px-3 py-1.5 rounded-lg transition flex justify-between items-center ${item.page === currentPage ? 'bg-[#115e59] text-[#f5e6c8] font-bold border border-[#c99b42]' : 'bg-white hover:bg-[#efe9dd] text-slate-800 border border-[#cbd5e1]'}">
+                    <span>${currentLang === 'zh' ? item.zh : item.en}</span>
+                    <span class="font-mono text-[10px] opacity-80">P.${item.page}</span>
+                </button>
+            `).join('');
+        }
+
+        function renderMonthSelector() {
+            const selector = document.getElementById('month-selector');
+            if (!selector) return;
+            selector.innerHTML = monthlyWeatherData.map((m, idx) => `
+                <button onclick="selectMonth(${idx})"
+                        class="py-1.5 px-1 rounded-lg font-mono text-[11px] transition border ${idx === selectedMonthIndex ? 'bg-[#115e59] text-[#f5e6c8] border-[#c99b42] font-bold shadow-sm' : 'bg-white hover:bg-[#efe9dd] text-slate-700 border-[#cbd5e1]'}">
+                    ${currentLang === 'zh' ? m.mZh : m.mEn}
+                </button>
+            `).join('');
+            renderMonthDetail();
+        }
+
+        function renderMonthDetail() {
+            const card = document.getElementById('month-detail-card');
+            if (!card) return;
+            const m = monthlyWeatherData[selectedMonthIndex];
+            card.innerHTML = `
+                <div class="flex justify-between items-center border-b border-[#cbd5e1] pb-2">
+                    <div class="flex items-center space-x-2">
+                        <span class="text-2xl">${m.icon}</span>
+                        <div>
+                            <h3 class="font-editorial font-bold text-base text-slate-900">${currentLang === 'zh' ? m.mZh + ' 氣候與亮點' : m.mEn + ' Climate & Highlights'}</h3>
+                            <span class="text-[10px] font-mono text-[#8a6424]">${m.precip}</span>
+                        </div>
+                    </div>
+                    <div class="bg-[#efe9dd] px-2.5 py-1 rounded-lg border border-[#d6c5a3] font-mono font-bold text-[#115e59] text-xs">
+                        ${m.temp}
+                    </div>
+                </div>
+                <div class="space-y-1.5">
+                    <div>
+                        <strong class="text-slate-900 font-editorial block text-[11px]">${currentLang === 'zh' ? '✨ 季節亮點：' : '✨ Seasonal Highlights:'}</strong>
+                        <p class="text-slate-700 text-[11px]">${currentLang === 'zh' ? m.highlightZh : m.highlightEn}</p>
+                    </div>
+                    <div>
+                        <strong class="text-slate-900 font-editorial block text-[11px]">${currentLang === 'zh' ? '🧥 穿搭與行李建議：' : '🧥 Clothing & Packing Advice:'}</strong>
+                        <p class="text-slate-700 text-[11px]">${currentLang === 'zh' ? m.clothZh : m.clothEn}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectMonth(idx) {
+            selectedMonthIndex = idx;
+            renderMonthSelector();
+        }
+
+        function updateDisplay() {
+            const slides = document.querySelectorAll('.page-slide');
+            slides.forEach(slide => {
+                const pageNum = parseInt(slide.getAttribute('data-page'), 10);
+                if (pageNum === currentPage) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+
+            const pageLabel = `${currentPage} / ${totalPages}`;
+            const indicator = document.getElementById('page-indicator');
+            if (indicator) indicator.textContent = pageLabel;
+            const topIndicator = document.getElementById('top-page-indicator');
+            if (topIndicator) topIndicator.textContent = pageLabel;
+
+            const progressBar = document.getElementById('progress-bar');
+            if (progressBar) progressBar.style.width = `${(currentPage / totalPages) * 100}%`;
+
+            const prevBtn = document.getElementById('prev-btn');
+            if (prevBtn) {
+                prevBtn.disabled = (currentPage === 1);
+                prevBtn.textContent = (currentLang === 'zh') ? '◀ 上一頁' : '◀ Prev';
+            }
+
+            const nextBtn = document.getElementById('next-btn');
+            if (nextBtn) {
+                if (currentPage === totalPages) {
+                    nextBtn.textContent = (currentLang === 'zh') ? '回封面 ↺' : 'Cover ↺';
+                } else {
+                    nextBtn.textContent = (currentLang === 'zh') ? '下一頁 ▶' : 'Next ▶';
+                }
+            }
+
+            const bookArea = document.getElementById('book-content-area');
+            if (bookArea) {
+                bookArea.scrollTop = 0;
+            }
+
+            renderToc();
+        }
+
+        function nextPage() {
+            if (currentPage < totalPages) {
+                currentPage++;
+            } else {
+                currentPage = 1;
+            }
+            updateDisplay();
+        }
+
+        function prevPage() {
+            if (currentPage > 1) {
+                currentPage--;
+                updateDisplay();
+            }
+        }
+
+        function goToPage(page) {
+            if (page >= 1 && page <= totalPages) {
+                currentPage = page;
+                updateDisplay();
+            }
+        }
+
+        function toggleToc() {
+            const drawer = document.getElementById('toc-drawer');
+            const mapDrawer = document.getElementById('map-drawer');
+            if (mapDrawer && !mapDrawer.classList.contains('hidden')) {
+                mapDrawer.classList.add('hidden');
+                mapDrawer.classList.remove('flex');
+            }
+            if (!drawer) return;
+            if (drawer.classList.contains('hidden')) {
+                renderToc();
+                drawer.classList.remove('hidden');
+                drawer.classList.add('flex');
+            } else {
+                drawer.classList.add('hidden');
+                drawer.classList.remove('flex');
+            }
+        }
+
+        function toggleMapDrawer() {
+            const mapDrawer = document.getElementById('map-drawer');
+            const tocDrawer = document.getElementById('toc-drawer');
+            if (tocDrawer && !tocDrawer.classList.contains('hidden')) {
+                tocDrawer.classList.add('hidden');
+                tocDrawer.classList.remove('flex');
+            }
+            if (!mapDrawer) return;
+            if (mapDrawer.classList.contains('hidden')) {
+                mapDrawer.classList.remove('hidden');
+                mapDrawer.classList.add('flex');
+            } else {
+                mapDrawer.classList.add('hidden');
+                mapDrawer.classList.remove('flex');
+            }
+        }
+
+        function toggleLanguage() {
+            currentLang = (currentLang === 'zh') ? 'en' : 'zh';
+            const htmlRoot = document.getElementById('html-root');
+            if (htmlRoot) htmlRoot.setAttribute('lang', currentLang === 'zh' ? 'zh-TW' : 'en');
+
+            const translatable = document.querySelectorAll('[data-zh][data-en]');
+            translatable.forEach(el => {
+                el.innerHTML = el.getAttribute(`data-${currentLang}`);
+            });
+
+            const notesEl = document.getElementById('bali-notes');
+            if (notesEl) {
+                notesEl.placeholder = (currentLang === 'zh')
+                    ? '記錄包車司機聯絡方式、烏布 Villa 入住時間、SPA 預約與伴手禮清單...'
+                    : 'Jot down driver contacts, Ubud villa check-in, spa bookings, or souvenirs...';
+            }
+
+            renderMonthSelector();
+            updateDisplay();
+            showToast(currentLang === 'zh' ? '已切換為繁體中文介面' : 'Switched to English');
+        }
+
+        function toggleBookmark() {
+            const btn = document.getElementById('bookmark-btn');
+            if (!btn) return;
+            if (btn.textContent.trim() === '🔖') {
+                btn.textContent = '📍';
+                showToast(currentLang === 'zh' ? `已加入第 ${currentPage} 頁書籤` : `Bookmarked Page ${currentPage}`);
+            } else {
+                btn.textContent = '🔖';
+                showToast(currentLang === 'zh' ? '已移除書籤' : 'Bookmark removed');
+            }
+        }
+
+        function saveNotes() {
+            const notesEl = document.getElementById('bali-notes');
+            if (!notesEl) return;
+            try {
+                localStorage.setItem('bali_journey_notes', notesEl.value);
+                const badge = document.getElementById('note-saved-badge');
+                if (badge) {
+                    badge.classList.remove('hidden');
+                    setTimeout(() => badge.classList.add('hidden'), 2000);
+                }
+                showToast(currentLang === 'zh' ? '旅遊筆記已儲存！' : 'Travel notes saved!');
+            } catch (e) {
+                showToast(currentLang === 'zh' ? '無法存取本機儲存空間' : 'Storage unavailable');
+            }
+        }
+
+        function clearNotes() {
+            const notesEl = document.getElementById('bali-notes');
+            if (!notesEl) return;
+            notesEl.value = '';
+            try {
+                localStorage.removeItem('bali_journey_notes');
+            } catch (e) {}
+            showToast(currentLang === 'zh' ? '筆記已清除' : 'Notes cleared');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast-msg');
+            if (!toast) return;
+            toast.textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2200);
+        }
+
+        window.onload = function() {
+            try {
+                const savedNotes = localStorage.getItem('bali_journey_notes');
+                const notesEl = document.getElementById('bali-notes');
+                if (savedNotes && notesEl) {
+                    notesEl.value = savedNotes;
+                }
+            } catch (e) {}
+            renderMonthSelector();
+            updateDisplay();
+        };
+
+        // Keyboard Arrow Navigation Support
+        document.addEventListener('keydown', e => {
+            const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
+            if (activeTag === 'textarea' || activeTag === 'input') return;
+            if (e.key === 'ArrowRight') nextPage();
+            if (e.key === 'ArrowLeft') prevPage();
+        });
+
+        // Touch Swipe Navigation Support
+        let touchStartX = 0;
+        let touchEndX = 0;
+        const bookArea = document.getElementById('book-content-area');
+        if (bookArea) {
+            bookArea.addEventListener('touchstart', e => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+
+            bookArea.addEventListener('touchend', e => {
+                touchEndX = e.changedTouches[0].screenX;
+                const diff = touchEndX - touchStartX;
+                if (diff < -55) nextPage();
+                if (diff > 55) prevPage();
+            }, { passive: true });
+        }
+    </script>
+</body>
+</html>
