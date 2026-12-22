@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="zh-TW" id="html-root">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>馬來西亞多元文化深度之旅電子書報 | Malaysia Truly Asia Discovery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Plus Jakarta Sans', 'Noto Serif TC', serif;
+            background-color: #0b192c;
+            color: #0f172a;
+            touch-action: pan-y;
+        }
+
+        .font-editorial {
+            font-family: 'Playfair Display', 'Noto Serif TC', serif;
+        }
+
+        /* Malaysia Royal Navy, Crescent Gold & Warm Cream Editorial Theme */
+        .my-header {
+            border-bottom: 3px double #d97706;
+            border-top: 1px solid #d97706;
+        }
+
+        .drop-cap::first-letter {
+            font-size: 3.1rem;
+            float: left;
+            line-height: 0.82;
+            padding-right: 0.5rem;
+            padding-top: 0.2rem;
+            font-family: 'Playfair Display', 'Noto Serif TC', serif;
+            font-weight: 700;
+            color: #1e3a8a;
+        }
+
+        .page-slide {
+            display: none;
+            animation: fadeIn 0.35s ease-in-out forwards;
+        }
+        .page-slide.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f8fafc;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e40af;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body class="flex justify-center items-center min-h-screen py-0 sm:py-3 px-0 sm:px-4">
+
+    <!-- Vertical E-Book Frame (Mobile-First 430px Max Width) -->
+    <div class="w-full max-w-[430px] h-[100dvh] sm:h-[92vh] sm:max-h-[880px] bg-[#fdfbf7] shadow-2xl sm:rounded-2xl overflow-hidden border-0 sm:border sm:border-[#bfdbfe] flex flex-col justify-between relative select-none">
+
+        <!-- Persistent Top Navigation Bar -->
+        <div class="bg-[#1e3a8a] text-[#f8fafc] px-3 py-2.5 text-xs flex justify-between items-center tracking-wider font-mono z-20 shadow-md border-b border-[#fbbf24]/60">
+            <div class="flex items-center space-x-1.5">
+                <button onclick="toggleToc()" class="bg-[#172554] hover:bg-[#0f172a] text-[#fef3c7] px-2 py-1 rounded text-[11px] flex items-center space-x-1 border border-[#fbbf24]/40 transition" title="Table of Contents / 目錄">
+                    <span>☰</span>
+                    <span data-zh="目錄" data-en="TOC">目錄</span>
+                </button>
+                <button onclick="toggleMapDrawer()" class="bg-[#172554] hover:bg-[#0f172a] text-[#fde68a] px-2 py-1 rounded text-[11px] flex items-center space-x-1 border border-[#fbbf24]/40 transition" title="Interactive Map / 地圖導覽">
+                    <span>🗺️</span>
+                    <span data-zh="地圖" data-en="Map">地圖</span>
+                </button>
+                <span class="bg-[#172554]/80 text-[#fde68a] px-1.5 py-0.5 rounded text-[10px] font-bold border border-[#fbbf24]/30" id="top-page-indicator">1 / 11</span>
+            </div>
+            <div class="flex items-center space-x-2">
+                <!-- Persistent Bilingual Toggle Button -->
+                <button onclick="toggleLanguage()" id="lang-btn" class="bg-[#f59e0b] hover:bg-[#d97706] text-[#0b192c] px-2 py-1 rounded text-[10px] font-mono transition font-bold shadow-sm" title="Switch Language / 切換語言">
+                    EN / 繁中
+                </button>
+                <button onclick="toggleBookmark()" id="bookmark-btn" class="text-[#fef3c7] hover:text-white transition-colors text-sm" title="加入書籤 / Bookmark">
+                    🔖
+                </button>
+            </div>
+        </div>
+
+        <!-- Slide-Out Table of Contents Drawer -->
+        <div id="toc-drawer" class="hidden absolute inset-x-0 top-[44px] bottom-[56px] bg-[#fdfbf7]/98 backdrop-blur-md z-30 flex-col justify-between p-4 overflow-y-auto border-b border-[#bfdbfe]">
+            <div class="space-y-2.5">
+                <div class="flex justify-between items-center border-b-2 border-[#d97706] pb-2">
+                    <h3 class="font-editorial font-bold text-lg text-[#1e3a8a]" data-zh="📖 馬來西亞電子書報目錄" data-en="📖 Malaysia Edition Contents">📖 馬來西亞電子書報目錄</h3>
+                    <button onclick="toggleToc()" class="text-slate-600 hover:text-slate-900 font-mono text-xs px-2.5 py-1 bg-[#dbeafe] rounded border border-[#93c5fd]">✕</button>
+                </div>
+                <div class="grid grid-cols-1 gap-1.5 text-xs font-serif" id="toc-list">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </div>
+            <div class="pt-3 text-center text-[10px] font-mono text-slate-500">
+                Malaysia Truly Asia Discovery • 11 Standalone Pages
+            </div>
+        </div>
+
+        <!-- Slide-Out Interactive Map Drawer -->
+        <div id="map-drawer" class="hidden absolute inset-x-0 top-[44px] bottom-[56px] bg-[#fdfbf7]/98 backdrop-blur-md z-30 flex-col justify-between p-4 overflow-y-auto border-b border-[#bfdbfe]">
+            <div class="space-y-3">
+                <div class="flex justify-between items-center border-b-2 border-[#d97706] pb-2">
+                    <h3 class="font-editorial font-bold text-lg text-[#1e3a8a]" data-zh="🗺️ 馬來西亞五大景點路線圖" data-en="🗺️ Malaysia Route Map">🗺️ 馬來西亞五大景點路線圖</h3>
+                    <button onclick="toggleMapDrawer()" class="text-slate-600 hover:text-slate-900 font-mono text-xs px-2.5 py-1 bg-[#dbeafe] rounded border border-[#93c5fd]">✕</button>
+                </div>
+                <p class="text-[11px] text-slate-600 font-serif" data-zh="點擊地圖上的 1～5 號地標圖示，立即跳轉至該景點介紹頁面：" data-en="Tap markers 1–5 on the map to jump directly to each destination:">
+                    點擊地圖上的 1～5 號地標圖示，立即跳轉至該景點介紹頁面：
+                </p>
+
+                <!-- Simplified SVG Map of Peninsular Malaysia -->
+                <div class="bg-[#e0f2fe] rounded-xl border border-[#7dd3fc] p-2 shadow-inner">
+                    <svg viewBox="0 0 360 220" class="w-full h-auto" role="img" aria-label="Peninsular Malaysia Map">
+                        <!-- Sea Labels -->
+                        <text x="85" y="155" text-anchor="middle" font-size="8" fill="#0369a1" font-family="monospace">Strait of Malacca 麻六甲海峽</text>
+                        <text x="295" y="110" text-anchor="middle" font-size="8" fill="#0369a1" font-family="monospace">South China Sea 南海</text>
+
+                        <!-- Peninsular Malaysia Silhouette -->
+                        <path d="M125,25 Q155,18 182,36 Q210,58 228,92 Q242,130 250,162 Q238,185 215,190 Q192,182 174,162 Q152,138 140,105 Q128,72 125,25 Z"
+                              fill="#dcfce7" stroke="#1e3a8a" stroke-width="1.8"/>
+
+                        <!-- Connecting Route Line -->
+                        <path d="M112,34 L126,64 L166,120 L168,136 L186,164"
+                              fill="none" stroke="#1e3a8a" stroke-width="1.8" stroke-dasharray="4,3"/>
+
+                        <!-- Marker 5: Langkawi -->
+                        <g onclick="goToPage(8); toggleMapDrawer();" class="cursor-pointer">
+                            <circle cx="112" cy="34" r="10.5" fill="#7c3aed" stroke="#fef3c7" stroke-width="2"/>
+                            <text x="112" y="38" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="bold">5</text>
+                            <text x="64" y="37" text-anchor="middle" font-size="8" fill="#0f172a" font-weight="bold">蘭卡威 Langkawi</text>
+                        </g>
+
+                        <!-- Marker 3: Penang George Town -->
+                        <g onclick="goToPage(6); toggleMapDrawer();" class="cursor-pointer">
+                            <circle cx="126" cy="64" r="10.5" fill="#e11d48" stroke="#fef3c7" stroke-width="2"/>
+                            <text x="126" y="68" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="bold">3</text>
+                            <text x="72" y="68" text-anchor="middle" font-size="8" fill="#0f172a" font-weight="bold">檳城喬治市 Penang</text>
+                        </g>
+
+                        <!-- Marker 2: Batu Caves -->
+                        <g onclick="goToPage(5); toggleMapDrawer();" class="cursor-pointer">
+                            <circle cx="166" cy="120" r="10.5" fill="#0284c7" stroke="#fef3c7" stroke-width="2"/>
+                            <text x="166" y="124" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="bold">2</text>
+                            <text x="218" y="120" text-anchor="middle" font-size="8" fill="#0f172a" font-weight="bold">黑風洞 Batu Caves</text>
+                        </g>
+
+                        <!-- Marker 1: Petronas Twin Towers (KL) -->
+                        <g onclick="goToPage(4); toggleMapDrawer();" class="cursor-pointer">
+                            <circle cx="168" cy="136" r="10.5" fill="#1e3a8a" stroke="#fef3c7" stroke-width="2"/>
+                            <text x="168" y="140" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="bold">1</text>
+                            <text x="220" y="142" text-anchor="middle" font-size="8" fill="#0f172a" font-weight="bold">吉隆坡雙子塔 KLCC</text>
+                        </g>
+
+                        <!-- Marker 4: Malacca (Melaka) -->
+                        <g onclick="goToPage(7); toggleMapDrawer();" class="cursor-pointer">
+                            <circle cx="186" cy="164" r="10.5" fill="#d97706" stroke="#fef3c7" stroke-width="2"/>
+                            <text x="186" y="168" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="bold">4</text>
+                            <text x="132" y="176" text-anchor="middle" font-size="8" fill="#0f172a" font-weight="bold">馬六甲古城 Melaka</text>
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- Quick Jump List -->
+                <div class="grid grid-cols-1 gap-1.5 text-xs">
+                    <button onclick="goToPage(4); toggleMapDrawer();" class="text-left px-3 py-1.5 rounded-lg bg-white hover:bg-[#dbeafe] border border-[#cbd5e1] flex justify-between items-center">
+                        <span><strong>1.</strong> 吉隆坡雙子塔 Petronas Towers</span><span class="font-mono text-[10px] text-slate-500">P.4</span>
+                    </button>
+                    <button onclick="goToPage(5); toggleMapDrawer();" class="text-left px-3 py-1.5 rounded-lg bg-white hover:bg-[#dbeafe] border border-[#cbd5e1] flex justify-between items-center">
+                        <span><strong>2.</strong> 黑風洞與彩虹階梯 Batu Caves</span><span class="font-mono text-[10px] text-slate-500">P.5</span>
+                    </button>
+                    <button onclick="goToPage(6); toggleMapDrawer();" class="text-left px-3 py-1.5 rounded-lg bg-white hover:bg-[#dbeafe] border border-[#cbd5e1] flex justify-between items-center">
+                        <span><strong>3.</strong> 檳城喬治市壁畫老街 Penang</span><span class="font-mono text-[10px] text-slate-500">P.6</span>
+                    </button>
+                    <button onclick="goToPage(7); toggleMapDrawer();" class="text-left px-3 py-1.5 rounded-lg bg-white hover:bg-[#dbeafe] border border-[#cbd5e1] flex justify-between items-center">
+                        <span><strong>4.</strong> 馬六甲古城與雞場街 Melaka</span><span class="font-mono text-[10px] text-slate-500">P.7</span>
+                    </button>
+                    <button onclick="goToPage(8); toggleMapDrawer();" class="text-left px-3 py-1.5 rounded-lg bg-white hover:bg-[#dbeafe] border border-[#cbd5e1] flex justify-between items-center">
+                        <span><strong>5.</strong> 蘭卡威天空之橋 Langkawi</span><span class="font-mono text-[10px] text-slate-500">P.8</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Scrollable Content Container (11 Standalone Pages) -->
+        <div class="flex-1 overflow-y-auto px-5 py-4 space-y-4 relative" id="book-content-area">
+
+            <!-- PAGE 1: Editorial Cover Page -->
+            <div class="page-slide active flex-col justify-between h-full space-y-3" data-page="1">
+                <div class="text-center space-y-1.5 pt-1">
+                    <span class="bg-[#1e3a8a] text-[#fef3c7] border border-[#d97706] text-[10px] px-3 py-0.5 font-mono tracking-widest rounded-full uppercase" data-zh="馬來西亞亞洲魅力典藏版 2026" data-en="Malaysia Truly Asia Edition 2026">馬來西亞亞洲魅力典藏版 2026</span>
+                    <h1 class="text-3xl font-bold font-editorial tracking-tight text-slate-900 leading-tight">
+                        <span class="text-[#1e3a8a] tracking-widest text-2xl block">MALAYSIA • 馬來西亞</span>
+                        <span class="text-xl text-slate-900 block mt-0.5" data-zh="雙子塔、南洋古城與多元美食" data-en="Twin Towers, Heritage Towns & Street Food">雙子塔、南洋古城與多元美食</span>
+                    </h1>
+                    <p class="text-[11px] font-editorial italic text-[#b45309]" data-zh="Twin Towers, Heritage Towns &amp; Street Food" data-en="雙子塔、南洋古城與多元美食">Twin Towers, Heritage Towns &amp; Street Food</p>
+                </div>
+
+                <div class="relative rounded-xl overflow-hidden shadow-lg border border-[#bfdbfe] group">
+                    <img src="https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=900&q=80"
+                         onerror="this.src='https://placehold.co/600x400/1e3a8a/fef3c7?text=Kuala+Lumpur+Petronas+Towers'"
+                         alt="Malaysia Kuala Lumpur Petronas Twin Towers" class="w-full h-44 object-cover transform group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#0b192c]/90 via-[#0b192c]/45 to-transparent p-3 text-white">
+                        <p class="text-[10px] font-mono text-[#fde68a] uppercase tracking-wider" data-zh="亞洲魅力所在 • TRULY ASIA" data-en="MALAYSIA • TRULY ASIA">亞洲魅力所在 • TRULY ASIA</p>
+                        <p class="text-xs font-serif font-medium" data-zh="吉隆坡雙子塔、黑風洞、檳城、馬六甲與蘭卡威" data-en="Petronas Towers, Batu Caves, Penang, Melaka & Langkawi">吉隆坡雙子塔、黑風洞、檳城、馬六甲與蘭卡威</p>
+                    </div>
+                </div>
+
+                <div class="bg-[#dbeafe]/60 p-3.5 rounded-xl border border-[#bfdbfe] text-xs text-slate-800 leading-relaxed space-y-1.5">
+                    <p class="drop-cap" data-zh="歡迎翻閱《馬來西亞多元文化深度之旅》。這座融合馬來、華人與印度三大族群文化的南洋國度，從閃耀天際線的吉隆坡雙子塔、充滿壁畫與老宅香氣的檳城喬治市，到蔚藍海島蘭卡威與道地肉骨茶、椰漿飯，帶您一次體驗最繽紛的大馬魅力。" data-en="Welcome to Malaysia Truly Asia Discovery. Where Malay, Chinese, and Indian cultures blend harmoniously—explore KL's glittering Twin Towers, UNESCO-listed Penang & Melaka, lush Langkawi beaches, and legendary street food.">
+                        歡迎翻閱《馬來西亞多元文化深度之旅》。這座融合馬來、華人與印度三大族群文化的南洋國度，從閃耀天際線的吉隆坡雙子塔、充滿壁畫與老宅香氣的檳城喬治市，到蔚藍海島蘭卡威與道地肉骨茶、椰漿飯，帶您一次體驗最繽紛的大馬魅力。
+                    </p>
+                </div>
+
+                <div class="pt-0.5 text-center">
+                    <button onclick="goToPage(2)" class="w-full bg-[#1e3a8a] hover:bg-[#172554] text-[#fef3c7] border border-[#d97706] text-xs py-3 rounded-lg font-mono uppercase tracking-widest shadow-md transition-all active:scale-95" data-zh="開始閱讀 / Start Reading ➔" data-en="Start Reading / 開始閱讀 ➔">
+                        開始閱讀 / Start Reading ➔
+                    </button>
+                </div>
+            </div>
+
+            <!-- PAGE 2: Malaysia Overview & Travel Basics -->
+            <div class="page-slide flex-col space-y-3" data-page="2">
+                <div class="my-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 01 • 國家與交通概況" data-en="Chapter 01 • Country & Transport">Chapter 01 • 國家與交通概況</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="馬來西亞地理概況與實用資訊" data-en="Malaysia Overview & Essentials">馬來西亞地理概況與實用資訊</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px] pr-1">
+                    <div class="grid grid-cols-2 gap-2 bg-[#dbeafe]/60 p-2.5 rounded-lg border border-[#bfdbfe] font-mono text-[11px]">
+                        <div>
+                            <span class="text-slate-500 block text-[9px]" data-zh="主要機場 / AIRPORT" data-en="AIRPORT">主要機場 / AIRPORT</span>
+                            <strong class="text-[#1e3a8a]" data-zh="吉隆坡國際機場 (KUL)" data-en="KLIA (KUL)">吉隆坡國際機場 (KUL)</strong>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 block text-[9px]" data-zh="市區交通 / TRANSPORT" data-en="TRANSPORT">市區交通 / TRANSPORT</span>
+                            <strong class="text-slate-900" data-zh="Grab 叫車 / LRT 捷運" data-en="Grab App / LRT & MRT">Grab 叫車 / LRT 捷運</strong>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 block text-[9px]" data-zh="流通貨幣 / CURRENCY" data-en="CURRENCY">流通貨幣 / CURRENCY</span>
+                            <strong class="text-slate-900" data-zh="馬來西亞令吉 (MYR / RM)" data-en="Malaysian Ringgit (RM)">馬來西亞令吉 (MYR / RM)</strong>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 block text-[9px]" data-zh="語言 / LANGUAGE" data-en="LANGUAGE">語言 / LANGUAGE</span>
+                            <strong class="text-slate-900" data-zh="馬來語 / 英語 / 華語 / 粵語" data-en="Malay / English / Chinese">馬來語 / 英語 / 華語 / 粵語</strong>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-3 rounded-lg border border-[#bfdbfe] space-y-1.5 shadow-sm">
+                        <h3 class="font-editorial font-bold text-[#1e3a8a] text-sm" data-zh="🚗 超平價 Grab 叫車與高鐵移動" data-en="🚗 Affordable Grab & Easy Transit">🚗 超平價 Grab 叫車與高鐵移動</h3>
+                        <p data-zh="在馬來西亞旅遊強烈推薦下載 <strong>Grab App</strong>！不僅車資非常親民，也能綁定信用卡免付現找零；而從吉隆坡前往檳城或蘭卡威，搭乘國內線航班只需約 1 小時，省時又方便。" data-en="Download the Grab App before you arrive—rides are super affordable and cashless with a linked card. Domestic flights from KL to Penang or Langkawi take just ~1 hour.">
+                            在馬來西亞旅遊強烈推薦下載 <strong>Grab App</strong>！不僅車資非常親民，也能綁定信用卡免付現找零；而從吉隆坡前往檳城或蘭卡威，搭乘國內線航班只需約 1 小時，省時又方便。
+                        </p>
+                    </div>
+
+                    <button onclick="toggleMapDrawer()" class="w-full text-center bg-[#1e3a8a] hover:bg-[#172554] text-[#fef3c7] py-2.5 rounded-lg font-mono text-[11px] transition shadow-sm">
+                        🗺️ <span data-zh="點此開啟互動式馬來西亞路線圖" data-en="Open Interactive Malaysia Route Map">點此開啟互動式馬來西亞路線圖</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- PAGE 3: Interactive 12-Month Weather & Clothing Guide -->
+            <div class="page-slide flex-col space-y-3" data-page="3">
+                <div class="my-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 02 • 全年氣候與穿搭" data-en="Chapter 02 • Weather & Clothing">Chapter 02 • 全年氣候與穿搭</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="馬來西亞四季氣候與穿搭指南" data-en="Interactive 12-Month Weather & Packing">馬來西亞四季氣候與穿搭指南</h2>
+                </div>
+
+                <p class="text-[11px] text-slate-600 font-serif" data-zh="馬來西亞屬熱帶雨林氣候，全年如夏（24°C–33°C），不同月份適合造訪東、西岸！點擊月份查看亮點：" data-en="Malaysia has a warm tropical climate year-round (24°C–33°C). Tap any month for festival highlights & tips:">
+                    馬來西亞屬熱帶雨林氣候，全年如夏（24°C–33°C），不同月份適合造訪東、西岸！點擊月份查看亮點：
+                </p>
+
+                <!-- 12-Month Interactive Grid -->
+                <div class="grid grid-cols-4 gap-1.5" id="month-selector">
+                    <!-- Populated by JS -->
+                </div>
+
+                <!-- Dynamic Month Detail Card -->
+                <div id="month-detail-card" class="bg-white p-3.5 rounded-xl border-2 border-[#d97706]/50 shadow-sm space-y-2 text-xs text-slate-800">
+                    <!-- Populated by JS -->
+                </div>
+
+                <div class="bg-[#dbeafe]/60 p-2.5 rounded-lg border border-[#bfdbfe] text-[11px] text-slate-700 space-y-1">
+                    <strong class="text-[#1e3a8a] block font-editorial" data-zh="🧥 穿搭與宗教禮儀小提醒" data-en="🧥 Packing & Cultural Etiquette">🧥 穿搭與宗教禮儀小提醒</strong>
+                    <p data-zh="戶外炎熱但商場冷氣偏強，建議攜帶<strong>薄外套與折疊傘</strong>。參觀清真寺與黑風洞等宗教場所時，建議穿著<strong>遮蓋肩膀與膝蓋</strong>的端莊衣物。" data-en="Pack a light jacket for icy A/C inside malls and a compact umbrella. Wear modest clothing covering shoulders and knees when visiting mosques and temples.">
+                        戶外炎熱但商場冷氣偏強，建議攜帶<strong>薄外套與折疊傘</strong>。參觀清真寺與黑風洞等宗教場所時，建議穿著<strong>遮蓋肩膀與膝蓋</strong>的端莊衣物。
+                    </p>
+                </div>
+            </div>
+
+            <!-- PAGE 4: Destination 1 - Petronas Twin Towers -->
+            <div class="page-slide flex-col space-y-3" data-page="4">
+                <div class="my-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 03 • 精選景點 [1/5]" data-en="Chapter 03 • Destination [1/5]">Chapter 03 • 精選景點 [1/5]</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="1. 吉隆坡雙子塔 | Petronas Towers" data-en="1. Petronas Twin Towers (KLCC)">1. 吉隆坡雙子塔 | Petronas Towers</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#bfdbfe]">
+                        <img src="https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=900&q=80"
+                             onerror="this.src='https://placehold.co/600x360/1e3a8a/fef3c7?text=Petronas+Twin+Towers'"
+                             alt="Petronas Twin Towers Kuala Lumpur" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="高 452 公尺的<strong>雙峰塔（Petronas Twin Towers）</strong>是馬來西亞最耀眼的地標，結合伊斯蘭幾何美學與現代鋼鐵結構。旅人可預約登上 41 樓的<strong>空中天橋（Skybridge）</strong>與 86 樓觀景台，俯瞰吉隆坡繁華天際線。" data-en="Soaring 452 meters above Kuala Lumpur, the Petronas Twin Towers fuse Islamic geometric design with modern engineering. Visit the 41st-floor Skybridge and 86th-floor Observation Deck for sweeping city views.">
+                        高 452 公尺的<strong>雙峰塔（Petronas Twin Towers）</strong>是馬來西亞最耀眼的地標，結合伊斯蘭幾何美學與現代鋼鐵結構。旅人可預約登上 41 樓的<strong>空中天橋（Skybridge）</strong>與 86 樓觀景台，俯瞰吉隆坡繁華天際線。
+                    </p>
+                    <div class="bg-[#dbeafe]/60 p-2.5 rounded-lg border border-[#bfdbfe] text-[11px]">
+                        <strong class="text-[#1e3a8a]" data-zh="✨ 必看免費水舞秀：Lake Symphony" data-en="✨ Free Nightly Show: Lake Symphony">✨ 必看免費水舞秀：Lake Symphony</strong>
+                        <span data-zh="每晚 <strong>20:00、21:00 與 22:00</strong> 在雙子塔正門外的 KLCC 公園水池有音樂噴泉燈光秀，搭配銀白色塔身夜景超級夢幻！" data-en="Catch the colorful musical fountain show outside Suria KLCC nightly at 8:00 PM, 9:00 PM, and 10:00 PM.">
+                            每晚 <strong>20:00、21:00 與 22:00</strong> 在雙子塔正門外的 KLCC 公園水池有音樂噴泉燈光秀，搭配銀白色塔身夜景超級夢幻！
+                        </span>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Petronas+Twin+Towers+Kuala+Lumpur" target="_blank" class="block text-center bg-[#1e3a8a] hover:bg-[#172554] text-[#fef3c7] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：雙子塔導航" data-en="Open Google Maps: Petronas Towers">開啟 Google Maps：雙子塔導航</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 5: Destination 2 - Batu Caves -->
+            <div class="page-slide flex-col space-y-3" data-page="5">
+                <div class="my-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 03 • 精選景點 [2/5]" data-en="Chapter 03 • Destination [2/5]">Chapter 03 • 精選景點 [2/5]</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="2. 黑風洞與彩虹階梯 | Batu Caves" data-en="2. Batu Caves &amp; Rainbow Steps">2. 黑風洞與彩虹階梯 | Batu Caves</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#bfdbfe]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQEOtOTJLsYIpipgupHpLVAA64nsj9EoJlFrTGiyEMmpg&s=10"
+                             onerror="this.src='https://placehold.co/600x360/0284c7/fef3c7?text=Batu+Caves+Malaysia'"
+                             alt="Batu Caves Golden Statue and Rainbow Stairs" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="位於吉隆坡近郊的<strong>黑風洞（Batu Caves）</strong>是東南亞最重要的印度教聖地之一。山腳下矗立著高達 42.7 公尺的金色<strong>室建陀神像（Lord Murugan）</strong>，後方則通往著名的 <strong>272 階繽紛彩虹階梯</strong>與壯麗的天然石灰岩鐘乳石神廟。" data-en="Just north of KL, Batu Caves is one of the most iconic Hindu shrines outside India—guarded by a towering 42.7m golden statue of Lord Murugan and 272 vibrant rainbow-painted steps leading into a soaring limestone cavern.">
+                        位於吉隆坡近郊的<strong>黑風洞（Batu Caves）</strong>是東南亞最重要的印度教聖地之一。山腳下矗立著高達 42.7 公尺的金色<strong>室建陀神像（Lord Murugan）</strong>，後方則通往著名的 <strong>272 階繽紛彩虹階梯</strong>與壯麗的天然石灰岩鐘乳石神廟。
+                    </p>
+                    <div class="bg-[#dbeafe]/60 p-2.5 rounded-lg border border-[#bfdbfe] text-[11px]">
+                        <strong class="text-[#1e3a8a]" data-zh="🐒 造訪貼士：" data-en="🐒 Visitor Tip:">🐒 造訪貼士：</strong>
+                        <span data-zh="建議<strong>早上 8:00 前</strong>抵達避開人潮與烈日；階梯旁有許多野生長尾獼猴，請收好食物、飲料與太陽眼鏡，並穿著過膝長褲或長裙。" data-en="Arrive before 8 AM to beat the heat and crowds. Keep food, drinks, and loose items tucked away from the cheeky resident monkeys.">
+                            建議<strong>早上 8:00 前</strong>抵達避開人潮與烈日；階梯旁有許多野生長尾獼猴，請收好食物、飲料與太陽眼鏡，並穿著過膝長褲或長裙。
+                        </span>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Batu+Caves+Malaysia" target="_blank" class="block text-center bg-[#1e3a8a] hover:bg-[#172554] text-[#fef3c7] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：黑風洞導航" data-en="Open Google Maps: Batu Caves">開啟 Google Maps：黑風洞導航</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 6: Destination 3 - Penang George Town -->
+            <div class="page-slide flex-col space-y-3" data-page="6">
+                <div class="my-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 03 • 精選景點 [3/5]" data-en="Chapter 03 • Destination [3/5]">Chapter 03 • 精選景點 [3/5]</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="3. 檳城喬治市壁畫老街 | Penang" data-en="3. George Town, Penang">3. 檳城喬治市壁畫老街 | Penang</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#bfdbfe]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTvN8Kj7vReCga77CvMARO37IaC9lwXhGhSILhT6zcCzw&s=10"
+                             onerror="this.src='https://placehold.co/600x360/e11d48/fef3c7?text=Penang+George+Town'"
+                             alt="Penang George Town Heritage Architecture" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="被列為世界文化遺產的<strong>檳城喬治市（George Town）</strong>，保留了大量娘惹老宅、騎樓街屋與百年宗祠。漫步在打銅仔街尋找著名的<strong>《姊弟共騎》街頭壁畫</strong>，再到水上村落<strong>姓周橋（Chew Jetty）</strong>欣賞夕陽與海景。" data-en="UNESCO-listed George Town charms visitors with historic Peranakan shophouses, vibrant street murals like 'Kids on Bicycle', cozy heritage cafés, and the historic waterfront wooden stilt village of Chew Jetty.">
+                        被列為世界文化遺產的<strong>檳城喬治市（George Town）</strong>，保留了大量娘惹老宅、騎樓街屋與百年宗祠。漫步在打銅仔街尋找著名的<strong>《姊弟共騎》街頭壁畫</strong>，再到水上村落<strong>姓周橋（Chew Jetty）</strong>欣賞夕陽與海景。
+                    </p>
+                    <div class="bg-[#dbeafe]/60 p-2.5 rounded-lg border border-[#bfdbfe] text-[11px]">
+                        <strong class="text-[#1e3a8a]" data-zh="🍽️ 亞洲美食之都：" data-en="🍽️ Malaysia's Food Capital:">🍽️ 亞洲美食之都：</strong>
+                        <span data-zh="檳城被公認為全馬最好吃的城市！必吃鍋氣十足的<strong>炒粿條（Char Kway Teow）</strong>、酸辣開胃的<strong>亞參叻沙</strong>與清涼消暑的煎蕊（Cendol）。" data-en="Don't miss smoky Char Kway Teow, tangy Penang Assam Laksa, and refreshing shaved-ice Cendol at local hawker stalls.">
+                            檳城被公認為全馬最好吃的城市！必吃鍋氣十足的<strong>炒粿條（Char Kway Teow）</strong>、酸辣開胃的<strong>亞參叻沙</strong>與清涼消暑的煎蕊（Cendol）。
+                        </span>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=George+Town+Penang+Malaysia" target="_blank" class="block text-center bg-[#1e3a8a] hover:bg-[#172554] text-[#fef3c7] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：檳城喬治市" data-en="Open Google Maps: George Town">開啟 Google Maps：檳城喬治市</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 7: Destination 4 - Malacca (Melaka) -->
+            <div class="page-slide flex-col space-y-3" data-page="7">
+                <div class="my-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 03 • 精選景點 [4/5]" data-en="Chapter 03 • Destination [4/5]">Chapter 03 • 精選景點 [4/5]</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="4. 馬六甲古城與雞場街 | Melaka" data-en="4. Historic Melaka &amp; Jonker Street">4. 馬六甲古城與雞場街 | Melaka</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#bfdbfe]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcREROkWdxVHeHQvNB_6aK3Yw0yqB2xXx-zBzieTnxtYdw&s=10"
+                             onerror="this.src='https://placehold.co/600x360/d97706/fef3c7?text=Melaka+Red+Square'"
+                             alt="Melaka Heritage River and Red Square" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="距離吉隆坡約 2 小時車程的<strong>馬六甲（Melaka）</strong>，是見證百年海上絲路歷史的世界遺產古城。必拍地標包含磚紅色的<strong>荷蘭紅屋廣場（Stadthuys）</strong>、聖保羅山遺跡，以及週五至週日晚上熱鬧非凡的<strong>雞場街夜市（Jonker Street）</strong>。" data-en="Just two hours from KL, historic Melaka showcases centuries of Portuguese, Dutch, and Peranakan heritage. Explore the terracotta-red Dutch Square, stroll the scenic Melaka River, and browse Jonker Street's bustling weekend night market.">
+                        距離吉隆坡約 2 小時車程的<strong>馬六甲（Melaka）</strong>，是見證百年海上絲路歷史的世界遺產古城。必拍地標包含磚紅色的<strong>荷蘭紅屋廣場（Stadthuys）</strong>、聖保羅山遺跡，以及週五至週日晚上熱鬧非凡的<strong>雞場街夜市（Jonker Street）</strong>。
+                    </p>
+                    <div class="bg-[#dbeafe]/60 p-2.5 rounded-lg border border-[#bfdbfe] text-[11px]">
+                        <strong class="text-[#1e3a8a]" data-zh="🚤 夜晚必體驗：" data-en="🚤 Evening Highlight:">🚤 夜晚必體驗：</strong>
+                        <span data-zh="傍晚搭乘<strong>馬六甲河遊船（Melaka River Cruise）</strong>，看著兩岸壁畫老屋與燈籠倒映水面，感受最浪漫的南洋風情。" data-en="Take a twilight Melaka River Cruise to glide past illuminated mural-lined heritage buildings and cozy riverside cafés.">
+                            傍晚搭乘<strong>馬六甲河遊船（Melaka River Cruise）</strong>，看著兩岸壁畫老屋與燈籠倒映水面，感受最浪漫的南洋風情。
+                        </span>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Jonker+Street+Melaka+Malaysia" target="_blank" class="block text-center bg-[#1e3a8a] hover:bg-[#172554] text-[#fef3c7] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：馬六甲雞場街" data-en="Open Google Maps: Jonker Street">開啟 Google Maps：馬六甲雞場街</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 8: Destination 5 - Langkawi -->
+            <div class="page-slide flex-col space-y-3" data-page="8">
+                <div class="my-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 03 • 精選景點 [5/5]" data-en="Chapter 03 • Destination [5/5]">Chapter 03 • 精選景點 [5/5]</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="5. 蘭卡威天空之橋 | Langkawi" data-en="5. Langkawi &amp; SkyBridge">5. 蘭卡威天空之橋 | Langkawi</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#bfdbfe]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ3oehO48Fu-hyyCI7VtaK1cnvW4g5Fj7rAcYujfgvdAQ&s=10"
+                             onerror="this.src='https://placehold.co/600x360/7c3aed/fef3c7?text=Langkawi+Malaysia'"
+                             alt="Langkawi Island Beach and Sky" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="被譽為「安達曼海之珠」的<strong>蘭卡威（Langkawi）</strong>由 99 座熱帶島嶼組成，是馬來西亞最著名的免稅度假天堂！搭乘全球最陡纜車登上高空，漫步在弧形懸空<strong>天空之橋（SkyBridge）</strong>，將熱帶雨林與碧海藍天盡收眼底。" data-en="Known as the Jewel of Kedah, this duty-free archipelago of 99 islands offers pristine beaches, lush mangrove safaris, and the iconic curved Langkawi SkyBridge suspended high above the rainforest.">
+                        被譽為「安達曼海之珠」的<strong>蘭卡威（Langkawi）</strong>由 99 座熱帶島嶼組成，是馬來西亞最著名的免稅度假天堂！搭乘全球最陡纜車登上高空，漫步在弧形懸空<strong>天空之橋（SkyBridge）</strong>，將熱帶雨林與碧海藍天盡收眼底。
+                    </p>
+                    <div class="bg-[#dbeafe]/60 p-2.5 rounded-lg border border-[#bfdbfe] text-[11px]">
+                        <strong class="text-[#1e3a8a]" data-zh="🌅 夕陽與跳島：" data-en="🌅 Sunset & Island Hopping:">🌅 夕陽與跳島：</strong>
+                        <span data-zh="傍晚到熱鬧的<strong>珍南海灘（Pantai Cenang）</strong>看海上落日、喝椰子汁，還能參加孕婦島跳島與紅樹林生態船。" data-en="Unwind at Pantai Cenang for golden sunsets, or book a half-day island-hopping tour through turquoise waters.">
+                            傍晚到熱鬧的<strong>珍南海灘（Pantai Cenang）</strong>看海上落日、喝椰子汁，還能參加孕婦島跳島與紅樹林生態船。
+                        </span>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Langkawi+Sky+Bridge+Malaysia" target="_blank" class="block text-center bg-[#1e3a8a] hover:bg-[#172554] text-[#fef3c7] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：蘭卡威天空之橋" data-en="Open Google Maps: Langkawi SkyBridge">開啟 Google Maps：蘭卡威天空之橋</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 9: Malaysian Food & Dining -->
+            <div class="page-slide flex-col space-y-3" data-page="9">
+                <div class="my-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 04 • 大馬必吃美食" data-en="Chapter 04 • Malaysian Gastronomy">Chapter 04 • 大馬必吃美食</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="經典馬來、華人與印度風味" data-en="Iconic Malaysian Classics">經典馬來、華人與印度風味</h2>
+                </div>
+
+                <div class="space-y-2 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px] pr-1">
+                    <div class="bg-white p-2.5 rounded-lg border border-[#bfdbfe] shadow-sm space-y-0.5">
+                        <h3 class="font-editorial font-bold text-[#1e3a8a] text-sm" data-zh="🍚 椰漿飯 (Nasi Lemak)" data-en="🍚 Nasi Lemak (National Dish)">🍚 椰漿飯 (Nasi Lemak)</h3>
+                        <p class="text-[11px]" data-zh="馬來西亞的國民美食！散發濃郁椰奶與斑蘭葉香氣的米飯，搭配香辣參巴醬（Sambal）、酥炸江魚仔、花生、半熟蛋與炸雞，早餐吃最對味。" data-en="Fragrant rice cooked in coconut milk and pandan leaf, served with spicy sambal, crispy anchovies, peanuts, boiled egg, and fried chicken.">
+                            馬來西亞的國民美食！散發濃郁椰奶與斑蘭葉香氣的米飯，搭配香辣參巴醬（Sambal）、酥炸江魚仔、花生、半熟蛋與炸雞，早餐吃最對味。
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-2.5 rounded-lg border border-[#bfdbfe] shadow-sm space-y-0.5">
+                        <h3 class="font-editorial font-bold text-[#1e3a8a] text-sm" data-zh="🍲 巴生藥膳肉骨茶 (Bak Kut Teh)" data-en="🍲 Herbal Bak Kut Teh">🍲 巴生藥膳肉骨茶 (Bak Kut Teh)</h3>
+                        <p class="text-[11px]" data-zh="與新加坡胡椒湯頭不同，大馬肉骨茶以<strong>當歸、枸杞、八角等十多種中藥材</strong>慢燉而成，湯頭濃厚甘醇，還能選擇乾炒肉骨茶！" data-en="Unlike Singapore's peppery broth, Malaysian Bak Kut Teh features a rich, aromatic herbal soup simmered with pork ribs, garlic, and Chinese herbs.">
+                            與新加坡胡椒湯頭不同，大馬肉骨茶以<strong>當歸、枸杞、八角等十多種中藥材</strong>慢燉而成，湯頭濃厚甘醇，還能選擇乾炒肉骨茶！
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-2.5 rounded-lg border border-[#bfdbfe] shadow-sm space-y-0.5">
+                        <h3 class="font-editorial font-bold text-[#1e3a8a] text-sm" data-zh="🥞 印度煎餅 &amp; 拉茶 (Roti Canai &amp; Teh Tarik)" data-en="🥞 Roti Canai &amp; Teh Tarik">🥞 印度煎餅 &amp; 拉茶 (Roti Canai &amp; Teh Tarik)</h3>
+                        <p class="text-[11px]" data-zh="現甩現煎的外酥內軟印度煎餅，沾上咖哩醬汁超刷嘴，再來一杯香甜絲滑、泡沫綿密的國民飲料<strong>拉茶（Teh Tarik）</strong>！" data-en="Flaky pan-fried flatbread paired with savory dhal or curry—enjoyed alongside frothy, sweet pulled milk tea (Teh Tarik).">
+                            現甩現煎的外酥內軟印度煎餅，沾上咖哩醬汁超刷嘴，再來一杯香甜絲滑、泡沫綿密的國民飲料<strong>拉茶（Teh Tarik）</strong>！
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-2.5 rounded-lg border border-[#d97706] shadow-sm space-y-1">
+                        <h3 class="font-editorial font-bold text-[#1e3a8a] text-sm" data-zh="🍢 沙嗲 (Satay) &amp; 貓山王榴槤" data-en="🍢 Satay &amp; Musang King Durian">🍢 沙嗲 (Satay) &amp; 貓山王榴槤</h3>
+                        <p class="text-[11px]" data-zh="炭火直烤的雞肉／牛肉串沾滿濃郁花生醬；而喜愛榴槤的旅人，絕對要在產季朝聖香氣霸道、口感如奶油般的<strong>貓山王（Musang King）</strong>。" data-en="Charcoal-grilled skewered meats dipped in rich peanut sauce—and for the adventurous, creamy Musang King durian in season.">
+                            炭火直烤的雞肉／牛肉串沾滿濃郁花生醬；而喜愛榴槤的旅人，絕對要在產季朝聖香氣霸道、口感如奶油般的<strong>貓山王（Musang King）</strong>。
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 10: Shopping, Night Markets & Souvenirs -->
+            <div class="page-slide flex-col space-y-3" data-page="10">
+                <div class="my-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 05 • 逛街購物與夜生活" data-en="Chapter 05 • Shopping &amp; Nightlife">Chapter 05 • 逛街購物與夜生活</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="武吉免登、亞羅街與必買伴手禮" data-en="Shopping Hubs &amp; Souvenirs">武吉免登、亞羅街與必買伴手禮</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px] pr-1">
+                    <!-- Shopping & Nightlife Section -->
+                    <div class="space-y-1.5">
+                        <h3 class="font-editorial font-bold text-[#1e3a8a] text-sm border-b border-[#bfdbfe] pb-0.5" data-zh="🛍️ 購物商圈與夜市" data-en="🛍️ Shopping &amp; Night Markets">🛍️ 購物商圈與夜市</h3>
+
+                        <div class="bg-white p-2.5 rounded-lg border border-[#bfdbfe] shadow-sm space-y-1">
+                            <div class="flex justify-between items-center">
+                                <strong class="text-[#1e3a8a]" data-zh="武吉免登 / 柏威年廣場 (Pavilion KL)" data-en="Bukit Bintang &amp; Pavilion KL">武吉免登 / 柏威年廣場 (Pavilion KL)</strong>
+                                <a href="https://www.google.com/maps/search/?api=1&query=Pavilion+Kuala+Lumpur" target="_blank" class="text-[10px] font-mono text-[#b45309] underline">Maps</a>
+                            </div>
+                            <p class="text-[11px] text-slate-600" data-zh="吉隆坡最熱鬧的黃金三角商圈，集結 <strong>Pavilion KL</strong> 與最新的 <strong>The Exchange TRX</strong> 奢華商場，冷氣涼爽非常好逛。" data-en="Kuala Lumpur's bustling shopping heart, featuring Pavilion KL and the sleek new Exchange TRX mall.">
+                                吉隆坡最熱鬧的黃金三角商圈，集結 <strong>Pavilion KL</strong> 與最新的 <strong>The Exchange TRX</strong> 奢華商場，冷氣涼爽非常好逛。
+                            </p>
+                        </div>
+
+                        <div class="bg-white p-2.5 rounded-lg border border-[#bfdbfe] shadow-sm space-y-1">
+                            <div class="flex justify-between items-center">
+                                <strong class="text-[#1e3a8a]" data-zh="亞羅街夜市 (Jalan Alor)" data-en="Jalan Alor Night Market">亞羅街夜市 (Jalan Alor)</strong>
+                                <a href="https://www.google.com/maps/search/?api=1&query=Jalan+Alor+Kuala+Lumpur" target="_blank" class="text-[10px] font-mono text-[#b45309] underline">Maps</a>
+                            </div>
+                            <p class="text-[11px] text-slate-600" data-zh="吉隆坡最具代表性的露天美食街，推薦黃亞華小吃的烤雞翅、沙嗲串、炒粿條與現剖椰子水。" data-en="KL's legendary open-air food street famous for smoky grilled chicken wings, satay, and stir-fried noodles.">
+                                吉隆坡最具代表性的露天美食街，推薦黃亞華小吃的烤雞翅、沙嗲串、炒粿條與現剖椰子水。
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Souvenirs Section -->
+                    <div class="space-y-1.5 pt-1">
+                        <h3 class="font-editorial font-bold text-[#1e3a8a] text-sm border-b border-[#bfdbfe] pb-0.5" data-zh="🎁 人氣必買伴手禮清單" data-en="🎁 Must-Buy Souvenirs">🎁 人氣必買伴手禮清單</h3>
+
+                        <div class="bg-white p-2.5 rounded-lg border border-[#d97706] shadow-sm space-y-1">
+                            <div class="flex justify-between items-center">
+                                <strong class="text-[#1e3a8a]" data-zh="Beryl's 巧克力 &amp; 舊街場白咖啡" data-en="Beryl's Chocolate &amp; White Coffee">Beryl's 巧克力 &amp; 舊街場白咖啡</strong>
+                                <a href="https://www.google.com/maps/search/?api=1&query=Beryls+Chocolate+Kuala+Lumpur" target="_blank" class="text-[10px] font-mono text-[#b45309] underline">Maps</a>
+                            </div>
+                            <p class="text-[11px] text-slate-600" data-zh="大馬國民品牌 <strong>Beryl's 提拉米蘇杏仁巧克力</strong>、<strong>怡保舊街場白咖啡</strong>與 <strong>A1 藥膳肉骨茶湯包</strong>都是送禮首選！" data-en="Stock up on local favorites like Beryl's Tiramisu Chocolate, Ipoh OldTown White Coffee, and A1 Bak Kut Teh spice packs.">
+                                大馬國民品牌 <strong>Beryl's 提拉米蘇杏仁巧克力</strong>、<strong>怡保舊街場白咖啡</strong>與 <strong>A1 藥膳肉骨茶湯包</strong>都是送禮首選！
+                            </p>
+                        </div>
+
+                        <div class="bg-white p-2.5 rounded-lg border border-[#d97706] shadow-sm space-y-1">
+                            <div class="flex justify-between items-center">
+                                <strong class="text-[#1e3a8a]" data-zh="BOH 金馬崙高原紅茶 &amp; 檳城淡汶餅" data-en="BOH Tea &amp; Penang Tambun Biscuits">BOH 金馬崙高原紅茶 &amp; 檳城淡汶餅</strong>
+                                <a href="https://www.google.com/maps/search/?api=1&query=BOH+Tea+Malaysia" target="_blank" class="text-[10px] font-mono text-[#b45309] underline">Maps</a>
+                            </div>
+                            <p class="text-[11px] text-slate-600" data-zh="來自金馬崙高原的茶香禮盒 <strong>BOH 紅茶</strong>，以及外皮酥香、內餡鹹甜的檳城古早味淡汶餅（豆沙餅）。" data-en="Bring home aromatic BOH highland tea tins and flaky sweet-savory Penang Tambun biscuits.">
+                                來自金馬崙高原的茶香禮盒 <strong>BOH 紅茶</strong>，以及外皮酥香、內餡鹹甜的檳城古早味淡汶餅（豆沙餅）。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 11: Personal Travel Notes Scratchpad -->
+            <div class="page-slide flex-col space-y-3" data-page="11">
+                <div class="my-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 06 • 旅遊筆記本" data-en="Chapter 06 • Travel Notes">Chapter 06 • 旅遊筆記本</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="馬來西亞行程筆記與出發清單" data-en="Personal Travel Notes">馬來西亞行程筆記與出發清單</h2>
+                </div>
+
+                <div class="space-y-3 text-xs text-slate-800">
+                    <div class="bg-white p-3.5 rounded-xl border border-[#d97706] shadow-sm space-y-2">
+                        <label for="my-notes" class="font-editorial font-bold text-[#1e3a8a] text-xs flex justify-between items-center">
+                            <span data-zh="✒️ 旅客私人筆記本 (自動本機保存)" data-en="✒️ Personal Travel Notes Scratchpad">✒️ 旅客私人筆記本 (自動本機保存)</span>
+                            <span id="note-saved-badge" class="text-[10px] font-mono text-emerald-700 hidden" data-zh="✓ 已儲存" data-en="✓ Saved">✓ 已儲存</span>
+                        </label>
+                        <textarea id="my-notes" rows="9"
+                            class="w-full p-2.5 rounded-lg border border-[#bfdbfe] bg-[#fdfbf7] text-xs text-slate-800 focus:ring-2 focus:ring-[#1e40af] focus:outline-none resize-none leading-relaxed"
+                            placeholder="記錄雙子塔門票時間、想吃的檳城小吃、Beryl's 巧克力要買幾盒..."></textarea>
+                        <div class="flex space-x-2">
+                            <button onclick="saveNotes()" class="flex-1 bg-[#1e3a8a] hover:bg-[#172554] text-[#fef3c7] text-xs py-2 rounded-lg font-mono uppercase tracking-wider transition" data-zh="儲存筆記" data-en="Save Notes">
+                                儲存筆記
+                            </button>
+                            <button onclick="clearNotes()" class="bg-[#dbeafe] hover:bg-[#bfdbfe] text-slate-700 text-xs px-4 py-2 rounded-lg font-mono transition" data-zh="清除" data-en="Clear">
+                                清除
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#dbeafe]/60 p-3 rounded-lg border border-[#bfdbfe] text-[11px] text-slate-700">
+                        <strong class="text-[#1e3a8a] block font-editorial mb-1" data-zh="✅ 出發前快速檢查清單" data-en="✅ Quick Pre-Trip Checklist">✅ 出發前快速檢查清單</strong>
+                        <p data-zh="• 出發前 3 天內線上填寫馬來西亞電子入境卡 (MDAC)<br>• 預先下載好 Grab App 並綁定信用卡（市區叫車必備）<br>• 攜帶折疊傘、薄外套（防強冷氣）與英國三孔轉接頭<br>• 造訪清真寺或黑風洞時準備遮膝/遮肩衣物" data-en="• Submit Malaysia Digital Arrival Card (MDAC) within 3 days before arrival<br>• Download Grab App and link your card for easy rides<br>• Pack a compact umbrella, light jacket &amp; Type G plug adapter<br>• Bring modest attire for mosques and temples">
+                            • 出發前 3 天內線上填寫馬來西亞電子入境卡 (MDAC)<br>
+                            • 預先下載好 Grab App 並綁定信用卡（市區叫車必備）<br>
+                            • 攜帶折疊傘、薄外套（防強冷氣）與英國三孔轉接頭<br>
+                            • 造訪清真寺或黑風洞時準備遮膝/遮肩衣物
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Bottom Navigation Bar -->
+        <div class="bg-[#dbeafe] border-t border-[#bfdbfe] px-4 py-2.5 flex justify-between items-center z-20">
+            <button onclick="prevPage()" id="prev-btn" class="bg-white hover:bg-[#fdfbf7] text-slate-800 px-3.5 py-2 rounded-lg text-xs font-mono font-bold shadow-sm border border-[#93c5fd] disabled:opacity-40 transition-all" data-zh="◀ 上一頁" data-en="◀ Prev">
+                ◀ 上一頁
+            </button>
+            <div class="flex flex-col items-center">
+                <span class="text-xs font-mono font-bold text-[#1e3a8a]" id="page-indicator">1 / 11</span>
+                <div class="w-24 h-1.5 bg-[#bfdbfe] rounded-full overflow-hidden mt-1">
+                    <div id="progress-bar" class="h-full bg-[#1e3a8a] transition-all duration-300" style="width: 9.1%;"></div>
+                </div>
+            </div>
+            <button onclick="nextPage()" id="next-btn" class="bg-[#1e3a8a] hover:bg-[#172554] text-[#fef3c7] border border-[#d97706]/60 px-3.5 py-2 rounded-lg text-xs font-mono font-bold shadow-sm transition-all" data-zh="下一頁 ▶" data-en="Next ▶">
+                下一頁 ▶
+            </button>
+        </div>
+
+        <!-- Floating Status Toast -->
+        <div id="toast-msg" class="hidden absolute bottom-16 left-1/2 transform -translate-x-1/2 bg-[#0b192c]/95 text-[#fef3c7] border border-[#d97706] text-[11px] font-mono px-3.5 py-1.5 rounded-full shadow-lg z-40 whitespace-nowrap"></div>
+
+    </div>
+
+    <!-- JavaScript for Interactive Pages, Map Drawer, 12-Month Weather Selector, TOC, LocalStorage Notes & Bilingual Toggle -->
+    <script>
+        let currentPage = 1;
+        const totalPages = 11;
+        let currentLang = 'zh';
+        let selectedMonthIndex = 11; // Default to December (Festive year-end)
+
+        const tocData = [
+            { page: 1, zh: "封面 • 馬來西亞多元文化之旅", en: "Cover • Malaysia Discovery" },
+            { page: 2, zh: "01. 國家地理與 Grab 交通", en: "01. Country & Grab Guide" },
+            { page: 3, zh: "02. 馬來西亞全年氣候與穿搭", en: "02. 12-Month Weather & Packing" },
+            { page: 4, zh: "03. [1/5] 吉隆坡雙子塔 KLCC", en: "03. [1/5] Petronas Twin Towers" },
+            { page: 5, zh: "04. [2/5] 黑風洞與彩虹階梯", en: "04. [2/5] Batu Caves" },
+            { page: 6, zh: "05. [3/5] 檳城喬治市壁畫老街", en: "05. [3/5] George Town, Penang" },
+            { page: 7, zh: "06. [4/5] 馬六甲古城與雞場街", en: "06. [4/5] Historic Melaka" },
+            { page: 8, zh: "07. [5/5] 蘭卡威天空之橋", en: "07. [5/5] Langkawi SkyBridge" },
+            { page: 9, zh: "08. 經典馬來、華人與印度美食", en: "08. Malaysian Food & Dining" },
+            { page: 10, zh: "09. 武吉免登、亞羅街與伴手禮", en: "09. Shopping & Souvenirs" },
+            { page: 11, zh: "10. 旅客私人筆記本與清單", en: "10. Travel Notes & Checklist" }
+        ];
+
+        const monthlyWeatherData = [
+            {
+                mZh: "1月", mEn: "Jan", temp: "24°C ~ 32°C", precip: "☀️ Best West Coast / 西岸乾季",
+                icon: "🧧",
+                highlightZh: "檳城、蘭卡威與吉隆坡迎來乾爽晴朗好天氣，並充滿農曆新年喜氣與大寶森節盛況。",
+                highlightEn: "Dry, sunny weather on the west coast (Penang & Langkawi) with festive CNY and Thaipusam vibes.",
+                clothZh: "透氣夏裝、太陽眼鏡、防曬乳與薄外套（商場冷氣用）。",
+                clothEn: "Breathable summer wear, sunglasses, sunscreen, and a light layer for A/C."
+            },
+            {
+                mZh: "2月", mEn: "Feb", temp: "24°C ~ 33°C", precip: "☀️ Peak Dry / 乾爽晴朗",
+                icon: "🌞",
+                highlightZh: "蘭卡威跳島與海灘度假的黃金季節，陽光充足且海水清澈。",
+                highlightEn: "Prime beach weather in Langkawi with calm turquoise seas and blue skies.",
+                clothZh: "輕薄夏裝、泳裝、遮陽帽與防曬乳。",
+                clothEn: "Light summer clothes, swimwear, sun hat, and SPF."
+            },
+            {
+                mZh: "3月", mEn: "Mar", temp: "25°C ~ 33°C", precip: "🌤️ Warm / 溫暖晴朗",
+                icon: "🌺",
+                highlightZh: "東海岸（如停泊島、熱浪島）結束雨季重新開放，適合安排海島行程。",
+                highlightEn: "East coast islands reopen after the monsoon with crystal-clear water.",
+                clothZh: "透氣短袖、墨鏡、水壺與舒適步行鞋。",
+                clothEn: "Short sleeves, shades, water bottle, and comfortable walking shoes."
+            },
+            {
+                mZh: "4月", mEn: "Apr", temp: "25°C ~ 33°C", precip: "🌦️ Humid / 午後陣雨",
+                icon: "🌦️",
+                highlightZh: "進入季風轉換期，午後偶有短暫雷陣雨，但雨後空氣涼爽。",
+                highlightEn: "Warm days with brief afternoon showers that quickly clear up.",
+                clothZh: "快乾夏裝、折疊傘與防滑涼鞋或球鞋。",
+                clothEn: "Quick-dry outfits, compact umbrella, and grippy sneakers."
+            },
+            {
+                mZh: "5月", mEn: "May", temp: "25°C ~ 33°C", precip: "☀️ East Coast / 東岸旺季",
+                icon: "🕶️",
+                highlightZh: "熱浪島、刁曼島與沙巴海況極佳，適合浮潛與潛水。",
+                highlightEn: "Ideal conditions for snorkeling and diving in Redang, Tioman & Sabah.",
+                clothZh: "極透氣棉麻衣物、遮陽裝備與薄外套。",
+                clothEn: "Airy cotton/linen wear, sun protection, and a light layer for A/C."
+            },
+            {
+                mZh: "6月", mEn: "Jun", temp: "25°C ~ 33°C", precip: "🌤️ Durian Season / 榴槤產季",
+                icon: "👑",
+                highlightZh: "貓山王與各品種榴槤盛產季節！檳城與吉隆坡滿街飄散果香。",
+                highlightEn: "Peak durian season! Enjoy fresh Musang King in Penang and KL.",
+                clothZh: "夏裝、好走的逛街鞋與薄外套。",
+                clothEn: "Summer attire, comfortable walking shoes, and a light cardigan."
+            },
+            {
+                mZh: "7月", mEn: "Jul", temp: "24°C ~ 32°C", precip: "🌤️ Pleasant / 晴朗舒適",
+                icon: "🍜",
+                highlightZh: "喬治市入遺慶典月份，街頭充滿藝術表演與老街市集。",
+                highlightEn: "George Town Festival brings vibrant arts and heritage events to Penang.",
+                clothZh: "透氣夏裝、太陽眼鏡與隨身折疊傘。",
+                clothEn: "Breathable outfits, sunglasses, and a small umbrella."
+            },
+            {
+                mZh: "8月", mEn: "Aug", temp: "24°C ~ 32°C", precip: "☀️ Festive / 國慶月份",
+                icon: "🎆",
+                highlightZh: "8 月 31 日為馬來西亞國慶日（Merdeka Day），獨立廣場周邊非常熱鬧。",
+                highlightEn: "Merdeka Day (Aug 31) fills Kuala Lumpur with parades and national pride.",
+                clothZh: "輕便夏裝、防曬乳與舒適步行鞋。",
+                clothEn: "Light summer clothes, SPF, and comfortable sneakers."
+            },
+            {
+                mZh: "9月", mEn: "Sep", temp: "24°C ~ 32°C", precip: "🌦️ Transition / 偶陣雨",
+                icon: "🏮",
+                highlightZh: "各地華人社區歡慶中秋節，茨廠街與老街掛滿傳統燈籠。",
+                highlightEn: "Mid-Autumn Festival illuminates Chinatown streets with glowing lanterns.",
+                clothZh: "夏裝、太陽眼鏡、隨身水壺與雨具。",
+                clothEn: "Summer clothes, shades, water bottle, and compact rain gear."
+            },
+            {
+                mZh: "10月", mEn: "Oct", temp: "24°C ~ 32°C", precip: "🌧️ Showers / 午後雷陣雨",
+                icon: "🪔",
+                highlightZh: "印度教屠妖節（Deepavali）登場，小印度燈火通明極具特色。",
+                highlightEn: "Deepavali lights up Little India with colorful rangoli and markets.",
+                clothZh: "透氣短袖、折疊傘與薄開襟衫。",
+                clothEn: "Short sleeves, umbrella, and a light cardigan."
+            },
+            {
+                mZh: "11月", mEn: "Nov", temp: "24°C ~ 31°C", precip: "🌧️ Wet / 東北季風",
+                icon: "☔",
+                highlightZh: "降雨增加，建議多安排吉隆坡大型商場、博物館與咖啡廳行程。",
+                highlightEn: "Afternoon rain is common—great time for KL malls, cafés, and museums.",
+                clothZh: "快乾夏裝、折疊傘、防水便鞋。",
+                clothEn: "Quick-dry wear, umbrella, and water-friendly shoes."
+            },
+            {
+                mZh: "12月", mEn: "Dec", temp: "24°C ~ 31°C", precip: "🌧️ Festive / 聖誕燈飾",
+                icon: "🎄",
+                highlightZh: "柏威年廣場與雙子塔化身為夢幻聖誕樂園，年末氣氛超級熱鬧！",
+                highlightEn: "Pavilion KL and KLCC sparkle with lavish Christmas decorations!",
+                clothZh: "夏裝、薄外套（商場強冷氣）與隨身雨具。",
+                clothEn: "Summer outfits, light jacket for strong A/C, and compact umbrella."
+            }
+        ];
+
+        function renderToc() {
+            const tocList = document.getElementById('toc-list');
+            if (!tocList) return;
+            tocList.innerHTML = tocData.map(item => `
+                <button onclick="goToPage(${item.page}); toggleToc();"
+                        class="text-left px-3 py-1.5 rounded-lg transition flex justify-between items-center ${item.page === currentPage ? 'bg-[#1e3a8a] text-[#fef3c7] font-bold border border-[#d97706]' : 'bg-white hover:bg-[#dbeafe] text-slate-800 border border-[#bfdbfe]'}">
+                    <span>${currentLang === 'zh' ? item.zh : item.en}</span>
+                    <span class="font-mono text-[10px] opacity-80">P.${item.page}</span>
+                </button>
+            `).join('');
+        }
+
+        function renderMonthSelector() {
+            const selector = document.getElementById('month-selector');
+            if (!selector) return;
+            selector.innerHTML = monthlyWeatherData.map((m, idx) => `
+                <button onclick="selectMonth(${idx})"
+                        class="py-1.5 px-1 rounded-lg font-mono text-[11px] transition border ${idx === selectedMonthIndex ? 'bg-[#1e3a8a] text-[#fef3c7] border-[#d97706] font-bold shadow-sm' : 'bg-white hover:bg-[#dbeafe] text-slate-700 border-[#bfdbfe]'}">
+                    ${currentLang === 'zh' ? m.mZh : m.mEn}
+                </button>
+            `).join('');
+            renderMonthDetail();
+        }
+
+        function renderMonthDetail() {
+            const card = document.getElementById('month-detail-card');
+            if (!card) return;
+            const m = monthlyWeatherData[selectedMonthIndex];
+            card.innerHTML = `
+                <div class="flex justify-between items-center border-b border-[#bfdbfe] pb-2">
+                    <div class="flex items-center space-x-2">
+                        <span class="text-2xl">${m.icon}</span>
+                        <div>
+                            <h3 class="font-editorial font-bold text-base text-slate-900">${currentLang === 'zh' ? m.mZh + ' 氣候與亮點' : m.mEn + ' Climate & Highlights'}</h3>
+                            <span class="text-[10px] font-mono text-[#b45309]">${m.precip}</span>
+                        </div>
+                    </div>
+                    <div class="bg-[#dbeafe] px-2.5 py-1 rounded-lg border border-[#93c5fd] font-mono font-bold text-[#1e3a8a] text-xs">
+                        ${m.temp}
+                    </div>
+                </div>
+                <div class="space-y-1.5">
+                    <div>
+                        <strong class="text-slate-900 font-editorial block text-[11px]">${currentLang === 'zh' ? '✨ 季節亮點：' : '✨ Seasonal Highlights:'}</strong>
+                        <p class="text-slate-700 text-[11px]">${currentLang === 'zh' ? m.highlightZh : m.highlightEn}</p>
+                    </div>
+                    <div>
+                        <strong class="text-slate-900 font-editorial block text-[11px]">${currentLang === 'zh' ? '🧥 穿搭與行李建議：' : '🧥 Clothing & Packing Advice:'}</strong>
+                        <p class="text-slate-700 text-[11px]">${currentLang === 'zh' ? m.clothZh : m.clothEn}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectMonth(idx) {
+            selectedMonthIndex = idx;
+            renderMonthSelector();
+        }
+
+        function updateDisplay() {
+            const slides = document.querySelectorAll('.page-slide');
+            slides.forEach(slide => {
+                const pageNum = parseInt(slide.getAttribute('data-page'), 10);
+                if (pageNum === currentPage) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+
+            const pageLabel = `${currentPage} / ${totalPages}`;
+            const indicator = document.getElementById('page-indicator');
+            if (indicator) indicator.textContent = pageLabel;
+            const topIndicator = document.getElementById('top-page-indicator');
+            if (topIndicator) topIndicator.textContent = pageLabel;
+
+            const progressBar = document.getElementById('progress-bar');
+            if (progressBar) progressBar.style.width = `${(currentPage / totalPages) * 100}%`;
+
+            const prevBtn = document.getElementById('prev-btn');
+            if (prevBtn) {
+                prevBtn.disabled = (currentPage === 1);
+                prevBtn.textContent = (currentLang === 'zh') ? '◀ 上一頁' : '◀ Prev';
+            }
+
+            const nextBtn = document.getElementById('next-btn');
+            if (nextBtn) {
+                if (currentPage === totalPages) {
+                    nextBtn.textContent = (currentLang === 'zh') ? '回封面 ↺' : 'Cover ↺';
+                } else {
+                    nextBtn.textContent = (currentLang === 'zh') ? '下一頁 ▶' : 'Next ▶';
+                }
+            }
+
+            const bookArea = document.getElementById('book-content-area');
+            if (bookArea) {
+                bookArea.scrollTop = 0;
+            }
+
+            renderToc();
+        }
+
+        function nextPage() {
+            if (currentPage < totalPages) {
+                currentPage++;
+            } else {
+                currentPage = 1;
+            }
+            updateDisplay();
+        }
+
+        function prevPage() {
+            if (currentPage > 1) {
+                currentPage--;
+                updateDisplay();
+            }
+        }
+
+        function goToPage(page) {
+            if (page >= 1 && page <= totalPages) {
+                currentPage = page;
+                updateDisplay();
+            }
+        }
+
+        function toggleToc() {
+            const drawer = document.getElementById('toc-drawer');
+            const mapDrawer = document.getElementById('map-drawer');
+            if (mapDrawer && !mapDrawer.classList.contains('hidden')) {
+                mapDrawer.classList.add('hidden');
+                mapDrawer.classList.remove('flex');
+            }
+            if (!drawer) return;
+            if (drawer.classList.contains('hidden')) {
+                renderToc();
+                drawer.classList.remove('hidden');
+                drawer.classList.add('flex');
+            } else {
+                drawer.classList.add('hidden');
+                drawer.classList.remove('flex');
+            }
+        }
+
+        function toggleMapDrawer() {
+            const mapDrawer = document.getElementById('map-drawer');
+            const tocDrawer = document.getElementById('toc-drawer');
+            if (tocDrawer && !tocDrawer.classList.contains('hidden')) {
+                tocDrawer.classList.add('hidden');
+                tocDrawer.classList.remove('flex');
+            }
+            if (!mapDrawer) return;
+            if (mapDrawer.classList.contains('hidden')) {
+                mapDrawer.classList.remove('hidden');
+                mapDrawer.classList.add('flex');
+            } else {
+                mapDrawer.classList.add('hidden');
+                mapDrawer.classList.remove('flex');
+            }
+        }
+
+        function toggleLanguage() {
+            currentLang = (currentLang === 'zh') ? 'en' : 'zh';
+            const htmlRoot = document.getElementById('html-root');
+            if (htmlRoot) htmlRoot.setAttribute('lang', currentLang === 'zh' ? 'zh-TW' : 'en');
+
+            const translatable = document.querySelectorAll('[data-zh][data-en]');
+            translatable.forEach(el => {
+                el.innerHTML = el.getAttribute(`data-${currentLang}`);
+            });
+
+            const notesEl = document.getElementById('my-notes');
+            if (notesEl) {
+                notesEl.placeholder = (currentLang === 'zh')
+                    ? '記錄雙子塔門票時間、想吃的檳城小吃、Beryl\'s 巧克力要買幾盒...'
+                    : 'Jot down Petronas Towers tickets, Penang eats, or chocolate shopping list...';
+            }
+
+            renderMonthSelector();
+            updateDisplay();
+            showToast(currentLang === 'zh' ? '已切換為繁體中文介面' : 'Switched to English');
+        }
+
+        function toggleBookmark() {
+            const btn = document.getElementById('bookmark-btn');
+            if (!btn) return;
+            if (btn.textContent.trim() === '🔖') {
+                btn.textContent = '📍';
+                showToast(currentLang === 'zh' ? `已加入第 ${currentPage} 頁書籤` : `Bookmarked Page ${currentPage}`);
+            } else {
+                btn.textContent = '🔖';
+                showToast(currentLang === 'zh' ? '已移除書籤' : 'Bookmark removed');
+            }
+        }
+
+        function saveNotes() {
+            const notesEl = document.getElementById('my-notes');
+            if (!notesEl) return;
+            try {
+                localStorage.setItem('malaysia_journey_notes', notesEl.value);
+                const badge = document.getElementById('note-saved-badge');
+                if (badge) {
+                    badge.classList.remove('hidden');
+                    setTimeout(() => badge.classList.add('hidden'), 2000);
+                }
+                showToast(currentLang === 'zh' ? '旅遊筆記已儲存！' : 'Travel notes saved!');
+            } catch (e) {
+                showToast(currentLang === 'zh' ? '無法存取本機儲存空間' : 'Storage unavailable');
+            }
+        }
+
+        function clearNotes() {
+            const notesEl = document.getElementById('my-notes');
+            if (!notesEl) return;
+            notesEl.value = '';
+            try {
+                localStorage.removeItem('malaysia_journey_notes');
+            } catch (e) {}
+            showToast(currentLang === 'zh' ? '筆記已清除' : 'Notes cleared');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast-msg');
+            if (!toast) return;
+            toast.textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2200);
+        }
+
+        window.onload = function() {
+            try {
+                const savedNotes = localStorage.getItem('malaysia_journey_notes');
+                const notesEl = document.getElementById('my-notes');
+                if (savedNotes && notesEl) {
+                    notesEl.value = savedNotes;
+                }
+            } catch (e) {}
+            renderMonthSelector();
+            updateDisplay();
+        };
+
+        // Keyboard Arrow Navigation Support
+        document.addEventListener('keydown', e => {
+            const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
+            if (activeTag === 'textarea' || activeTag === 'input') return;
+            if (e.key === 'ArrowRight') nextPage();
+            if (e.key === 'ArrowLeft') prevPage();
+        });
+
+        // Touch Swipe Navigation Support
+        let touchStartX = 0;
+        let touchEndX = 0;
+        const bookArea = document.getElementById('book-content-area');
+        if (bookArea) {
+            bookArea.addEventListener('touchstart', e => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+
+            bookArea.addEventListener('touchend', e => {
+                touchEndX = e.changedTouches[0].screenX;
+                const diff = touchEndX - touchStartX;
+                if (diff < -55) nextPage();
+                if (diff > 55) prevPage();
+            }, { passive: true });
+        }
+    </script>
+</body>
+</html>
