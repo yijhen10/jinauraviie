@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="zh-TW" id="html-root">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>阿布達比奢華與文化深度之旅電子書報 | Abu Dhabi Luxury & Culture Discovery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Plus Jakarta Sans', 'Noto Serif TC', serif;
+            background-color: #0b1628;
+            color: #0f172a;
+            touch-action: pan-y;
+        }
+
+        .font-editorial {
+            font-family: 'Playfair Display', 'Noto Serif TC', serif;
+        }
+
+        /* Abu Dhabi Royal Sapphire, Desert Gold & Marble White Editorial Theme */
+        .ad-header {
+            border-bottom: 3px double #c89d54;
+            border-top: 1px solid #c89d54;
+        }
+
+        .drop-cap::first-letter {
+            font-size: 3.1rem;
+            float: left;
+            line-height: 0.82;
+            padding-right: 0.5rem;
+            padding-top: 0.2rem;
+            font-family: 'Playfair Display', 'Noto Serif TC', serif;
+            font-weight: 700;
+            color: #1e3a5f;
+        }
+
+        .page-slide {
+            display: none;
+            animation: fadeIn 0.35s ease-in-out forwards;
+        }
+        .page-slide.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f8fafc;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c89d54;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body class="flex justify-center items-center min-h-screen py-0 sm:py-3 px-0 sm:px-4">
+
+    <!-- Vertical E-Book Frame (Mobile-First 430px Max Width) -->
+    <div class="w-full max-w-[430px] h-[100dvh] sm:h-[92vh] sm:max-h-[880px] bg-[#fdfbf7] shadow-2xl sm:rounded-2xl overflow-hidden border-0 sm:border sm:border-[#e6d5b8] flex flex-col justify-between relative select-none">
+
+        <!-- Persistent Top Navigation Bar -->
+        <div class="bg-[#1e3a5f] text-[#f8fafc] px-3 py-2.5 text-xs flex justify-between items-center tracking-wider font-mono z-20 shadow-md border-b border-[#c89d54]/60">
+            <div class="flex items-center space-x-1.5">
+                <button onclick="toggleToc()" class="bg-[#142843] hover:bg-[#0b1628] text-[#fef3c7] px-2 py-1 rounded text-[11px] flex items-center space-x-1 border border-[#c89d54]/50 transition" title="Table of Contents / 目錄">
+                    <span>☰</span>
+                    <span data-zh="目錄" data-en="TOC">目錄</span>
+                </button>
+                <button onclick="toggleMapDrawer()" class="bg-[#142843] hover:bg-[#0b1628] text-[#fde68a] px-2 py-1 rounded text-[11px] flex items-center space-x-1 border border-[#c89d54]/50 transition" title="Interactive Map / 地圖導覽">
+                    <span>🗺️</span>
+                    <span data-zh="地圖" data-en="Map">地圖</span>
+                </button>
+                <span class="bg-[#142843]/80 text-[#fde68a] px-1.5 py-0.5 rounded text-[10px] font-bold border border-[#c89d54]/40" id="top-page-indicator">1 / 11</span>
+            </div>
+            <div class="flex items-center space-x-2">
+                <!-- Persistent Bilingual Toggle Button -->
+                <button onclick="toggleLanguage()" id="lang-btn" class="bg-[#c89d54] hover:bg-[#b0863f] text-[#0b1628] px-2 py-1 rounded text-[10px] font-mono transition font-bold shadow-sm" title="Switch Language / 切換語言">
+                    EN / 繁中
+                </button>
+                <button onclick="toggleBookmark()" id="bookmark-btn" class="text-[#fef3c7] hover:text-white transition-colors text-sm" title="加入書籤 / Bookmark">
+                    🔖
+                </button>
+            </div>
+        </div>
+
+        <!-- Slide-Out Table of Contents Drawer -->
+        <div id="toc-drawer" class="hidden absolute inset-x-0 top-[44px] bottom-[56px] bg-[#fdfbf7]/98 backdrop-blur-md z-30 flex-col justify-between p-4 overflow-y-auto border-b border-[#e6d5b8]">
+            <div class="space-y-2.5">
+                <div class="flex justify-between items-center border-b-2 border-[#c89d54] pb-2">
+                    <h3 class="font-editorial font-bold text-lg text-[#1e3a5f]" data-zh="📖 阿布達比電子書報目錄" data-en="📖 Abu Dhabi Edition Contents">📖 阿布達比電子書報目錄</h3>
+                    <button onclick="toggleToc()" class="text-slate-600 hover:text-slate-900 font-mono text-xs px-2.5 py-1 bg-[#f5efe4] rounded border border-[#e6d5b8]">✕</button>
+                </div>
+                <div class="grid grid-cols-1 gap-1.5 text-xs font-serif" id="toc-list">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </div>
+            <div class="pt-3 text-center text-[10px] font-mono text-slate-500">
+                Abu Dhabi Luxury & Culture • 11 Standalone Pages
+            </div>
+        </div>
+
+        <!-- Slide-Out Interactive Map Drawer -->
+        <div id="map-drawer" class="hidden absolute inset-x-0 top-[44px] bottom-[56px] bg-[#fdfbf7]/98 backdrop-blur-md z-30 flex-col justify-between p-4 overflow-y-auto border-b border-[#e6d5b8]">
+            <div class="space-y-3">
+                <div class="flex justify-between items-center border-b-2 border-[#c89d54] pb-2">
+                    <h3 class="font-editorial font-bold text-lg text-[#1e3a5f]" data-zh="🗺️ 阿布達比五大景點路線圖" data-en="🗺️ Abu Dhabi City Route Map">🗺️ 阿布達比五大景點路線圖</h3>
+                    <button onclick="toggleMapDrawer()" class="text-slate-600 hover:text-slate-900 font-mono text-xs px-2.5 py-1 bg-[#f5efe4] rounded border border-[#e6d5b8]">✕</button>
+                </div>
+                <p class="text-[11px] text-slate-600 font-serif" data-zh="點擊地圖上的 1～5 號地標圖示，立即跳轉至該景點介紹頁面：" data-en="Tap markers 1–5 on the map to jump directly to each destination:">
+                    點擊地圖上的 1～5 號地標圖示，立即跳轉至該景點介紹頁面：
+                </p>
+
+                <!-- Simplified SVG Map of Abu Dhabi -->
+                <div class="bg-[#e0f2fe] rounded-xl border border-[#7dd3fc] p-2 shadow-inner">
+                    <svg viewBox="0 0 360 220" class="w-full h-auto" role="img" aria-label="Abu Dhabi Map">
+                        <!-- Sea Labels -->
+                        <text x="115" y="30" text-anchor="middle" font-size="8.5" fill="#0369a1" font-family="monospace">Arabian Gulf 波斯灣</text>
+
+                        <!-- Mainland Desert Silhouette -->
+                        <path d="M0,120 Q80,105 160,125 Q240,115 360,95 L360,220 L0,220 Z"
+                              fill="#f5efe4" stroke="#c89d54" stroke-width="1.5"/>
+
+                        <!-- Abu Dhabi Main Island Silhouette -->
+                        <path d="M60,105 Q95,70 155,78 Q195,88 182,128 Q145,148 92,135 Q58,125 60,105 Z"
+                              fill="#fef3c7" stroke="#1e3a5f" stroke-width="1.6"/>
+
+                        <!-- Saadiyat Island Silhouette -->
+                        <path d="M175,65 Q215,52 242,68 Q228,92 188,88 Z"
+                              fill="#fde68a" stroke="#1e3a5f" stroke-width="1.4"/>
+
+                        <!-- Yas Island Silhouette -->
+                        <path d="M258,72 Q298,62 325,85 Q310,118 268,112 Z"
+                              fill="#fde68a" stroke="#1e3a5f" stroke-width="1.4"/>
+
+                        <!-- Connecting Route Line -->
+                        <path d="M78,108 L208,72 L292,88 L205,158 L260,192"
+                              fill="none" stroke="#1e3a5f" stroke-width="1.8" stroke-dasharray="4,3"/>
+
+                        <!-- Marker 3: Qasr Al Watan & Emirates Palace -->
+                        <g onclick="goToPage(6); toggleMapDrawer();" class="cursor-pointer">
+                            <circle cx="78" cy="108" r="10.5" fill="#b45309" stroke="#fef3c7" stroke-width="2"/>
+                            <text x="78" y="112" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="bold">3</text>
+                            <text x="76" y="88" text-anchor="middle" font-size="8" fill="#0f172a" font-weight="bold">總統府 &amp; 皇宮酒店</text>
+                        </g>
+
+                        <!-- Marker 2: Louvre Abu Dhabi (Saadiyat Island) -->
+                        <g onclick="goToPage(5); toggleMapDrawer();" class="cursor-pointer">
+                            <circle cx="208" cy="72" r="10.5" fill="#0284c7" stroke="#fef3c7" stroke-width="2"/>
+                            <text x="208" y="76" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="bold">2</text>
+                            <text x="208" y="52" text-anchor="middle" font-size="8" fill="#0f172a" font-weight="bold">海上羅浮宮</text>
+                        </g>
+
+                        <!-- Marker 4: Yas Island (Ferrari World) -->
+                        <g onclick="goToPage(7); toggleMapDrawer();" class="cursor-pointer">
+                            <circle cx="292" cy="88" r="10.5" fill="#e11d48" stroke="#fef3c7" stroke-width="2"/>
+                            <text x="292" y="92" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="bold">4</text>
+                            <text x="302" y="62" text-anchor="middle" font-size="8" fill="#0f172a" font-weight="bold">亞斯島法拉利</text>
+                        </g>
+
+                        <!-- Marker 1: Sheikh Zayed Grand Mosque -->
+                        <g onclick="goToPage(4); toggleMapDrawer();" class="cursor-pointer">
+                            <circle cx="205" cy="158" r="10.5" fill="#1e3a5f" stroke="#fef3c7" stroke-width="2"/>
+                            <text x="205" y="162" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="bold">1</text>
+                            <text x="142" y="162" text-anchor="middle" font-size="8" fill="#0f172a" font-weight="bold">謝赫扎耶德大清真寺</text>
+                        </g>
+
+                        <!-- Marker 5: Desert Safari & Liwa -->
+                        <g onclick="goToPage(8); toggleMapDrawer();" class="cursor-pointer">
+                            <circle cx="260" cy="192" r="10.5" fill="#d97706" stroke="#fef3c7" stroke-width="2"/>
+                            <text x="260" y="196" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="bold">5</text>
+                            <text x="195" y="196" text-anchor="middle" font-size="8" fill="#0f172a" font-weight="bold">利瓦沙漠與衝沙營地</text>
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- Quick Jump List -->
+                <div class="grid grid-cols-1 gap-1.5 text-xs">
+                    <button onclick="goToPage(4); toggleMapDrawer();" class="text-left px-3 py-1.5 rounded-lg bg-white hover:bg-[#f5efe4] border border-[#cbd5e1] flex justify-between items-center">
+                        <span><strong>1.</strong> 謝赫扎耶德大清真寺 Grand Mosque</span><span class="font-mono text-[10px] text-slate-500">P.4</span>
+                    </button>
+                    <button onclick="goToPage(5); toggleMapDrawer();" class="text-left px-3 py-1.5 rounded-lg bg-white hover:bg-[#f5efe4] border border-[#cbd5e1] flex justify-between items-center">
+                        <span><strong>2.</strong> 阿布達比羅浮宮 Louvre Abu Dhabi</span><span class="font-mono text-[10px] text-slate-500">P.5</span>
+                    </button>
+                    <button onclick="goToPage(6); toggleMapDrawer();" class="text-left px-3 py-1.5 rounded-lg bg-white hover:bg-[#f5efe4] border border-[#cbd5e1] flex justify-between items-center">
+                        <span><strong>3.</strong> 國家總統府 Qasr Al Watan</span><span class="font-mono text-[10px] text-slate-500">P.6</span>
+                    </button>
+                    <button onclick="goToPage(7); toggleMapDrawer();" class="text-left px-3 py-1.5 rounded-lg bg-white hover:bg-[#f5efe4] border border-[#cbd5e1] flex justify-between items-center">
+                        <span><strong>4.</strong> 亞斯島與法拉利樂園 Yas Island</span><span class="font-mono text-[10px] text-slate-500">P.7</span>
+                    </button>
+                    <button onclick="goToPage(8); toggleMapDrawer();" class="text-left px-3 py-1.5 rounded-lg bg-white hover:bg-[#f5efe4] border border-[#cbd5e1] flex justify-between items-center">
+                        <span><strong>5.</strong> 沙漠衝沙與星空營地 Desert Safari</span><span class="font-mono text-[10px] text-slate-500">P.8</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Scrollable Content Container (11 Standalone Pages) -->
+        <div class="flex-1 overflow-y-auto px-5 py-4 space-y-4 relative" id="book-content-area">
+
+            <!-- PAGE 1: Editorial Cover Page -->
+            <div class="page-slide active flex-col justify-between h-full space-y-3" data-page="1">
+                <div class="text-center space-y-1.5 pt-1">
+                    <span class="bg-[#1e3a5f] text-[#fef3c7] border border-[#c89d54] text-[10px] px-3 py-0.5 font-mono tracking-widest rounded-full uppercase" data-zh="阿布達比奢華與文化典藏版 2026" data-en="Abu Dhabi Luxury Edition 2026">阿布達比奢華與文化典藏版 2026</span>
+                    <h1 class="text-3xl font-bold font-editorial tracking-tight text-slate-900 leading-tight">
+                        <span class="text-[#1e3a5f] tracking-widest text-2xl block">ABU DHABI • 阿布達比</span>
+                        <span class="text-xl text-slate-900 block mt-0.5" data-zh="純白清真寺、海上羅浮宮與沙漠奇蹟" data-en="Grand Mosque, Louvre & Arabian Dunes">純白清真寺、海上羅浮宮與沙漠奇蹟</span>
+                    </h1>
+                    <p class="text-[11px] font-editorial italic text-[#b45309]" data-zh="Grand Mosque, Louvre &amp; Arabian Dunes" data-en="純白清真寺、海上羅浮宮與沙漠奇蹟">Grand Mosque, Louvre &amp; Arabian Dunes</p>
+                </div>
+
+                <div class="relative rounded-xl overflow-hidden shadow-lg border border-[#e6d5b8] group">
+                    <img src="https://images.unsplash.com/photo-1512632578888-169bbbc64f33?auto=format&fit=crop&w=900&q=80"
+                         onerror="this.src='https://placehold.co/600x400/1e3a5f/fef3c7?text=Sheikh+Zayed+Grand+Mosque'"
+                         alt="Sheikh Zayed Grand Mosque Abu Dhabi" class="w-full h-44 object-cover transform group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#0b1628]/90 via-[#0b1628]/45 to-transparent p-3 text-white">
+                        <p class="text-[10px] font-mono text-[#fde68a] uppercase tracking-wider" data-zh="阿拉伯聯合大公國首都 • UAE" data-en="CAPITAL OF THE UAE • ARABIAN GULF">阿拉伯聯合大公國首都 • UAE</p>
+                        <p class="text-xs font-serif font-medium" data-zh="大清真寺、海上羅浮宮、總統府、法拉利樂園與沙漠" data-en="Grand Mosque, Louvre, Qasr Al Watan & Desert Safari">大清真寺、海上羅浮宮、總統府、法拉利樂園與沙漠</p>
+                    </div>
+                </div>
+
+                <div class="bg-[#f5efe4]/80 p-3.5 rounded-xl border border-[#e6d5b8] text-xs text-slate-800 leading-relaxed space-y-1.5">
+                    <p class="drop-cap" data-zh="歡迎翻閱《阿布達比奢華與文化深度之旅》。這座融合極致藝術、伊斯蘭建築奇蹟與黃金沙漠的波斯灣明珠，從純白大理石的謝赫扎耶德大清真寺、光影如雨的海上羅浮宮，到極速狂飆的法拉利樂園，帶您一窺最震撼的中東傳奇。" data-en="Welcome to Abu Dhabi Discovery. The UAE's capital blends awe-inspiring Islamic architecture, world-class art beneath the Louvre's 'rain of light,' record-breaking Yas Island thrills, and timeless golden dunes.">
+                        歡迎翻閱《阿布達比奢華與文化深度之旅》。這座融合極致藝術、伊斯蘭建築奇蹟與黃金沙漠的波斯灣明珠，從純白大理石的謝赫扎耶德大清真寺、光影如雨的海上羅浮宮，到極速狂飆的法拉利樂園，帶您一窺最震撼的中東傳奇。
+                    </p>
+                </div>
+
+                <div class="pt-0.5 text-center">
+                    <button onclick="goToPage(2)" class="w-full bg-[#1e3a5f] hover:bg-[#142843] text-[#fef3c7] border border-[#c89d54] text-xs py-3 rounded-lg font-mono uppercase tracking-widest shadow-md transition-all active:scale-95" data-zh="開始閱讀 / Start Reading ➔" data-en="Start Reading / 開始閱讀 ➔">
+                        開始閱讀 / Start Reading ➔
+                    </button>
+                </div>
+            </div>
+
+            <!-- PAGE 2: Abu Dhabi Overview & Travel Basics -->
+            <div class="page-slide flex-col space-y-3" data-page="2">
+                <div class="ad-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 01 • 城市與交通概況" data-en="Chapter 01 • City & Transport">Chapter 01 • 城市與交通概況</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="阿布達比地理概況與實用資訊" data-en="Abu Dhabi Overview & Essentials">阿布達比地理概況與實用資訊</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px] pr-1">
+                    <div class="grid grid-cols-2 gap-2 bg-[#f5efe4]/80 p-2.5 rounded-lg border border-[#e6d5b8] font-mono text-[11px]">
+                        <div>
+                            <span class="text-slate-500 block text-[9px]" data-zh="主要機場 / AIRPORT" data-en="AIRPORT">主要機場 / AIRPORT</span>
+                            <strong class="text-[#1e3a5f]" data-zh="扎耶德國際機場 (AUH)" data-en="Zayed Int'l Airport (AUH)">扎耶德國際機場 (AUH)</strong>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 block text-[9px]" data-zh="市區交通 / TRANSPORT" data-en="TRANSPORT">市區交通 / TRANSPORT</span>
+                            <strong class="text-slate-900" data-zh="計程車 / Uber / 免費接駁巴士" data-en="Taxi / Uber / Free Shuttle">計程車 / Uber / 免費接駁巴士</strong>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 block text-[9px]" data-zh="流通貨幣 / CURRENCY" data-en="CURRENCY">流通貨幣 / CURRENCY</span>
+                            <strong class="text-slate-900" data-zh="阿聯酋迪拉姆 AED (د.إ)" data-en="UAE Dirham (AED)">阿聯酋迪拉姆 AED (د.إ)</strong>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 block text-[9px]" data-zh="語言 / LANGUAGE" data-en="LANGUAGE">語言 / LANGUAGE</span>
+                            <strong class="text-slate-900" data-zh="阿拉伯語 / 英語極通" data-en="Arabic / English widely spoken">阿拉伯語 / 英語極通</strong>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-3 rounded-lg border border-[#e6d5b8] space-y-1.5 shadow-sm">
+                        <h3 class="font-editorial font-bold text-[#1e3a5f] text-sm" data-zh="🚌 免費觀光接駁巴士 (Experience Abu Dhabi)" data-en="🚌 Free Tourist Shuttle Buses">🚌 免費觀光接駁巴士 (Experience Abu Dhabi)</h3>
+                        <p data-zh="阿布達比市區各大景點（如大清真寺、羅浮宮、亞斯島與總統府）間設有超佛心的<strong>免費冷氣接駁巴士（Experience Abu Dhabi Shuttle）</strong>，只要出示景點門票或飯店資訊即可輕鬆搭乘！" data-en="Enjoy free air-conditioned Experience Abu Dhabi Shuttle Buses linking major icons—Grand Mosque, Louvre, Qasr Al Watan, and Yas Island—saving you taxi fares across the city.">
+                            阿布達比市區各大景點（如大清真寺、羅浮宮、亞斯島與總統府）間設有超佛心的<strong>免費冷氣接駁巴士（Experience Abu Dhabi Shuttle）</strong>，只要出示景點門票或飯店資訊即可輕鬆搭乘！
+                        </p>
+                    </div>
+
+                    <button onclick="toggleMapDrawer()" class="w-full text-center bg-[#1e3a5f] hover:bg-[#142843] text-[#fef3c7] py-2.5 rounded-lg font-mono text-[11px] transition shadow-sm">
+                        🗺️ <span data-zh="點此開啟互動式阿布達比路線圖" data-en="Open Interactive Abu Dhabi Route Map">點此開啟互動式阿布達比路線圖</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- PAGE 3: Interactive 12-Month Weather & Clothing Guide -->
+            <div class="page-slide flex-col space-y-3" data-page="3">
+                <div class="ad-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 02 • 全年氣候與穿搭" data-en="Chapter 02 • Weather & Clothing">Chapter 02 • 全年氣候與穿搭</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="阿布達比四季氣候與穿搭指南" data-en="Interactive 12-Month Weather & Packing">阿布達比四季氣候與穿搭指南</h2>
+                </div>
+
+                <p class="text-[11px] text-slate-600 font-serif" data-zh="11月至隔年3月為最舒適的黃金旅遊季（20°C–28°C）。點擊月份查看活動與穿搭建議：" data-en="Nov–Mar offers ideal mild weather (20°C–28°C). Tap any month for events & tips:">
+                    11月至隔年3月為最舒適的黃金旅遊季（20°C–28°C）。點擊月份查看活動與穿搭建議：
+                </p>
+
+                <!-- 12-Month Interactive Grid -->
+                <div class="grid grid-cols-4 gap-1.5" id="month-selector">
+                    <!-- Populated by JS -->
+                </div>
+
+                <!-- Dynamic Month Detail Card -->
+                <div id="month-detail-card" class="bg-white p-3.5 rounded-xl border-2 border-[#c89d54]/60 shadow-sm space-y-2 text-xs text-slate-800">
+                    <!-- Populated by JS -->
+                </div>
+
+                <div class="bg-[#f5efe4]/80 p-2.5 rounded-lg border border-[#e6d5b8] text-[11px] text-slate-700 space-y-1">
+                    <strong class="text-[#1e3a5f] block font-editorial" data-zh="🧕 參觀清真寺服裝規定" data-en="🧕 Grand Mosque Dress Code">🧕 參觀清真寺服裝規定</strong>
+                    <p data-zh="進入謝赫扎耶德大清真寺時，男女皆須穿著<strong>長袖、長褲/長裙</strong>（不可緊身或透明）；<strong>女性須自備頭巾遮住頭髮</strong>，不可穿著無袖或短褲。" data-en="Both men and women must cover shoulders, arms, and legs in loose, opaque clothing. Women must also wear a headscarf to cover their hair inside the mosque.">
+                        進入謝赫扎耶德大清真寺時，男女皆須穿著<strong>長袖、長褲/長裙</strong>（不可緊身或透明）；<strong>女性須自備頭巾遮住頭髮</strong>，不可穿著無袖或短褲。
+                    </p>
+                </div>
+            </div>
+
+            <!-- PAGE 4: Destination 1 - Sheikh Zayed Grand Mosque -->
+            <div class="page-slide flex-col space-y-3" data-page="4">
+                <div class="ad-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 03 • 精選景點 [1/5]" data-en="Chapter 03 • Destination [1/5]">Chapter 03 • 精選景點 [1/5]</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="1. 謝赫扎耶德大清真寺" data-en="1. Sheikh Zayed Grand Mosque">1. 謝赫扎耶德大清真寺</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#e6d5b8]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTzusEJZAgriFCMmqXvitoR7RCZZ6ZKjKl6yzRm_gaziA&s=10"
+                             onerror="this.src='https://placehold.co/600x360/1e3a5f/fef3c7?text=Sheikh+Zayed+Grand+Mosque'"
+                             alt="Sheikh Zayed Grand Mosque" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="世界最美清真寺之一！<strong>謝赫扎耶德大清真寺（Sheikh Zayed Grand Mosque）</strong>耗資數十億美元打造，擁有 82 座純白希臘大理石圓頂、逾千根寶石鑲嵌柱廊，以及室內重達 12 噸的施華洛世奇水晶巨型吊燈與世界最大手工編織波斯地毯。" data-en="One of the world's largest and most breathtaking mosques, adorned with 82 pure white marble domes, over 1,000 floral-inlaid columns, Swarovski crystal chandeliers, and the world's largest hand-knotted carpet.">
+                        世界最美清真寺之一！<strong>謝赫扎耶德大清真寺（Sheikh Zayed Grand Mosque）</strong>耗資數十億美元打造，擁有 82 座純白希臘大理石圓頂、逾千根寶石鑲嵌柱廊，以及室內重達 12 噸的施華洛世奇水晶巨型吊燈與世界最大手工編織波斯地毯。
+                    </p>
+                    <div class="bg-[#f5efe4]/80 p-2.5 rounded-lg border border-[#e6d5b8] text-[11px]">
+                        <strong class="text-[#1e3a5f]" data-zh="✨ 絕美黃金拍攝時刻：" data-en="✨ Best Time to Visit:">✨ 絕美黃金拍攝時刻：</strong>
+                        <span data-zh="建議於下午 <strong>16:30</strong> 前入園（需免費線上預約時段），一次收藏白天聖潔純白、日落金粉餘暉，以及夜晚藍紫月光燈影！" data-en="Book a free timed pass around 4:30 PM to see the mosque glow in daylight, sunset hues, and evening illumination reflecting in the pools.">
+                            建議於下午 <strong>16:30</strong> 前入園（需免費線上預約時段），一次收藏白天聖潔純白、日落金粉餘暉，以及夜晚藍紫月光燈影！
+                        </span>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Sheikh+Zayed+Grand+Mosque+Abu+Dhabi" target="_blank" class="block text-center bg-[#1e3a5f] hover:bg-[#142843] text-[#fef3c7] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：大清真寺導航" data-en="Open Google Maps: Grand Mosque">開啟 Google Maps：大清真寺導航</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 5: Destination 2 - Louvre Abu Dhabi -->
+            <div class="page-slide flex-col space-y-3" data-page="5">
+                <div class="ad-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 03 • 精選景點 [2/5]" data-en="Chapter 03 • Destination [2/5]">Chapter 03 • 精選景點 [2/5]</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="2. 阿布達比羅浮宮 | Louvre" data-en="2. Louvre Abu Dhabi">2. 阿布達比羅浮宮 | Louvre</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#e6d5b8]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRWF-eemrth_cSZmsYESolWPo-NMvbMUqPmjsXq-N0Xgg&s=10"
+                             onerror="this.src='https://placehold.co/600x360/0284c7/fef3c7?text=Louvre+Abu+Dhabi'"
+                             alt="Louvre Abu Dhabi Architecture" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="坐落於薩迪亞特島海上的<strong>阿布達比羅浮宮（Louvre Abu Dhabi）</strong>，由普立茲克獎建築大師尚·努維爾（Jean Nouvel）設計。直徑 180 公尺的銀色鏤空穹頂由 7,850 顆星形幾何構成，陽光穿透灑下夢幻的<strong>「光雨（Rain of Light）」</strong>。" data-en="Designed by Pritzker Prize winner Jean Nouvel on Saadiyat Island, Louvre Abu Dhabi floats above turquoise waters beneath an iconic 180m dome of 7,850 geometric stars, filtering sunlight into a mesmerizing 'Rain of Light.'">
+                        坐落於薩迪亞特島海上的<strong>阿布達比羅浮宮（Louvre Abu Dhabi）</strong>，由普立茲克獎建築大師尚·努維爾（Jean Nouvel）設計。直徑 180 公尺的銀色鏤空穹頂由 7,850 顆星形幾何構成，陽光穿透灑下夢幻的<strong>「光雨（Rain of Light）」</strong>。
+                    </p>
+                    <div class="bg-[#f5efe4]/80 p-2.5 rounded-lg border border-[#e6d5b8] text-[11px]">
+                        <strong class="text-[#1e3a5f]" data-zh="🎨 鎮館體驗：" data-en="🎨 Unique Experience:">🎨 鎮館體驗：</strong>
+                        <span data-zh="除了欣賞達文西、梵谷與莫內等世界名作外，也能體驗<strong>海上獨木舟（Kayaking）</strong>從波斯灣水面仰望這座漂浮藝術殿堂！" data-en="Beyond masterpieces by Van Gogh, Monet, and ancient civilizations, you can even book a guided kayak tour around the museum's shimmering water channels.">
+                            除了欣賞達文西、梵谷與莫內等世界名作外，也能體驗<strong>海上獨木舟（Kayaking）</strong>從波斯灣水面仰望這座漂浮藝術殿堂！
+                        </span>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Louvre+Abu+Dhabi" target="_blank" class="block text-center bg-[#1e3a5f] hover:bg-[#142843] text-[#fef3c7] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：海上羅浮宮導航" data-en="Open Google Maps: Louvre Abu Dhabi">開啟 Google Maps：海上羅浮宮導航</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 6: Destination 3 - Qasr Al Watan & Emirates Palace -->
+            <div class="page-slide flex-col space-y-3" data-page="6">
+                <div class="ad-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 03 • 精選景點 [3/5]" data-en="Chapter 03 • Destination [3/5]">Chapter 03 • 精選景點 [3/5]</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="3. 國家總統府與皇宮酒店" data-en="3. Qasr Al Watan &amp; Emirates Palace">3. 國家總統府與皇宮酒店</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#e6d5b8]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSkuuTSaUdCdJUdOOM8tVOlezs8qCoP41_hNGv9Ks3x7g&s=10"
+                             onerror="this.src='https://placehold.co/600x360/b45309/fef3c7?text=Qasr+Al+Watan+Palace'"
+                             alt="Qasr Al Watan Abu Dhabi" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="宛如《一千零一夜》真實場景的<strong>阿布達比國家總統府（Qasr Al Watan）</strong>，大廳挑高壯闊，滿牆金碧輝煌的伊斯蘭幾何雕花與重達數十萬顆水晶的吊燈令人屏息；緊鄰的<strong>酋長皇宮文華東方酒店</strong>更是全球頂級奢華地標。" data-en="Step into Arabian royalty at Qasr Al Watan, the working presidential palace featuring soaring golden arches, a massive crystal chandelier, and the stunning House of Knowledge library. Right next door stands the legendary Emirates Palace.">
+                        宛如《一千零一夜》真實場景的<strong>阿布達比國家總統府（Qasr Al Watan）</strong>，大廳挑高壯闊，滿牆金碧輝煌的伊斯蘭幾何雕花與重達數十萬顆水晶的吊燈令人屏息；緊鄰的<strong>酋長皇宮文華東方酒店</strong>更是全球頂級奢華地標。
+                    </p>
+                    <div class="bg-[#f5efe4]/80 p-2.5 rounded-lg border border-[#e6d5b8] text-[11px]">
+                        <strong class="text-[#1e3a5f]" data-zh="☕ 必喝金箔咖啡 &amp; 燈光秀：" data-en="☕ 24K Gold Cappuccino &amp; Light Show:">☕ 必喝金箔咖啡 &amp; 燈光秀：</strong>
+                        <span data-zh="到皇宮酒店喝一杯撒上 <strong>24K 食用金箔的卡布奇諾</strong>，晚間再回到總統府欣賞免費的 <strong>Palace in Motion</strong> 建築光雕投影秀！" data-en="Treat yourself to a 24K gold-leaf cappuccino at Emirates Palace, then stay for the dazzling Palace in Motion light show at Qasr Al Watan.">
+                            到皇宮酒店喝一杯撒上 <strong>24K 食用金箔的卡布奇諾</strong>，晚間再回到總統府欣賞免費的 <strong>Palace in Motion</strong> 建築光雕投影秀！
+                        </span>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Qasr+Al+Watan+Abu+Dhabi" target="_blank" class="block text-center bg-[#1e3a5f] hover:bg-[#142843] text-[#fef3c7] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：阿布達比總統府" data-en="Open Google Maps: Qasr Al Watan">開啟 Google Maps：阿布達比總統府</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 7: Destination 4 - Yas Island & Ferrari World -->
+            <div class="page-slide flex-col space-y-3" data-page="7">
+                <div class="ad-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 03 • 精選景點 [4/5]" data-en="Chapter 03 • Destination [4/5]">Chapter 03 • 精選景點 [4/5]</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="4. 亞斯島與法拉利樂園 | Yas Island" data-en="4. Yas Island &amp; Ferrari World">4. 亞斯島與法拉利樂園 | Yas Island</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#e6d5b8]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSpPfTWLWVAcC6vPMdBysCnalqbWzDEm7yc9YItFO8O7w&s=10"
+                             onerror="this.src='https://placehold.co/600x360/e11d48/fef3c7?text=Yas+Island+Ferrari+World'"
+                             alt="Yas Island Abu Dhabi" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="熱愛刺激與主題樂園的旅人必衝<strong>亞斯島（Yas Island）</strong>！這裡擁有全球最大室內主題樂園<strong>法拉利世界（Ferrari World）</strong>，搭乘世界最快雲霄飛車 <strong>Formula Rossa</strong>（4.9 秒加速至時速 240 公里），腎上腺素瞬間飆升！" data-en="Abu Dhabi's entertainment capital, Yas Island, is home to Ferrari World—featuring Formula Rossa, the world's fastest roller coaster hitting 240 km/h in 4.9 seconds—alongside Warner Bros. World and Yas Waterworld.">
+                        熱愛刺激與主題樂園的旅人必衝<strong>亞斯島（Yas Island）</strong>！這裡擁有全球最大室內主題樂園<strong>法拉利世界（Ferrari World）</strong>，搭乘世界最快雲霄飛車 <strong>Formula Rossa</strong>（4.9 秒加速至時速 240 公里），腎上腺素瞬間飆升！
+                    </p>
+                    <div class="bg-[#f5efe4]/80 p-2.5 rounded-lg border border-[#e6d5b8] text-[11px]">
+                        <strong class="text-[#1e3a5f]" data-zh="🎢 亞斯島三大必玩樂園：" data-en="🎢 Top Yas Island Attractions:">🎢 亞斯島三大必玩樂園：</strong>
+                        <span data-zh="全室內吹冷氣超舒服！除了法拉利世界，還有<strong>阿布達比華納兄弟世界</strong>、<strong>亞斯海洋世界（SeaWorld）</strong>以及 F1 賽道與亞斯購物中心。" data-en="Enjoy fully air-conditioned indoor fun at Ferrari World, Warner Bros. World, and SeaWorld Abu Dhabi, plus Yas Marina F1 Circuit.">
+                            全室內吹冷氣超舒服！除了法拉利世界，還有<strong>阿布達比華納兄弟世界</strong>、<strong>亞斯海洋世界（SeaWorld）</strong>以及 F1 賽道與亞斯購物中心。
+                        </span>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Ferrari+World+Abu+Dhabi" target="_blank" class="block text-center bg-[#1e3a5f] hover:bg-[#142843] text-[#fef3c7] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：法拉利樂園導航" data-en="Open Google Maps: Ferrari World">開啟 Google Maps：法拉利樂園導航</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 8: Destination 5 - Desert Safari & Liwa Oasis -->
+            <div class="page-slide flex-col space-y-3" data-page="8">
+                <div class="ad-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 03 • 精選景點 [5/5]" data-en="Chapter 03 • Destination [5/5]">Chapter 03 • 精選景點 [5/5]</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="5. 沙漠衝沙與星空營地 | Desert Safari" data-en="5. Desert Safari &amp; Liwa Dunes">5. 沙漠衝沙與星空營地 | Desert Safari</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#e6d5b8]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBhVD4CoIHV1hCgytLr3SKbc2zIxKZ_757IySkuHbxUw&s=10"
+                             onerror="this.src='https://placehold.co/600x360/d97706/fef3c7?text=Arabian+Desert+Safari'"
+                             alt="Arabian Desert Dunes Sunset" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="來到中東絕不能錯過無邊無際的金色沙海！參加<strong>阿布達比半日沙漠衝沙（Desert Safari）</strong>，搭乘四輪傳動越野車在陡峭沙丘上俯衝奔馳，接著體驗滑沙、騎駱駝，並在落日時分拍攝壯闊的大漠剪影。" data-en="Venture into the golden Arabian dunes on a 4x4 desert safari featuring thrilling dune bashing, sandboarding, camel rides, and unforgettable sunsets over rolling ochre ridges.">
+                        來到中東絕不能錯過無邊無際的金色沙海！參加<strong>阿布達比半日沙漠衝沙（Desert Safari）</strong>，搭乘四輪傳動越野車在陡峭沙丘上俯衝奔馳，接著體驗滑沙、騎駱駝，並在落日時分拍攝壯闊的大漠剪影。
+                    </p>
+                    <div class="bg-[#f5efe4]/80 p-2.5 rounded-lg border border-[#e6d5b8] text-[11px]">
+                        <strong class="text-[#1e3a5f]" data-zh="🌌 營地晚宴與星空體驗：" data-en="🌌 Camp Dinner &amp; Stargazing:">🌌 營地晚宴與星空體驗：</strong>
+                        <span data-zh="入夜後在傳統貝都因帳篷享用 <strong>BBQ 烤肉自助餐</strong>、體驗彩繪指甲花（Henna）、水煙與肚皮舞，最後仰望無光害的璀璨沙漠銀河。" data-en="End the evening at a Bedouin-style camp with a BBQ feast, henna painting, live cultural shows, and magical desert stargazing.">
+                            入夜後在傳統貝都因帳篷享用 <strong>BBQ 烤肉自助餐</strong>、體驗彩繪指甲花（Henna）、水煙與肚皮舞，最後仰望無光害的璀璨沙漠銀河。
+                        </span>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Liwa+Desert+Abu+Dhabi" target="_blank" class="block text-center bg-[#1e3a5f] hover:bg-[#142843] text-[#fef3c7] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：利瓦沙漠導航" data-en="Open Google Maps: Liwa Desert">開啟 Google Maps：利瓦沙漠導航</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 9: Emirati Food & Dining Highlights -->
+            <div class="page-slide flex-col space-y-3" data-page="9">
+                <div class="ad-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 04 • 中東皇家美饌" data-en="Chapter 04 • Emirati Gastronomy">Chapter 04 • 中東皇家美饌</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="必吃阿拉伯料理與奢華甜點" data-en="Iconic Emirati Dishes &amp; Treats">必吃阿拉伯料理與奢華甜點</h2>
+                </div>
+
+                <div class="space-y-2 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px] pr-1">
+                    <div class="bg-white p-2.5 rounded-lg border border-[#e6d5b8] shadow-sm space-y-0.5">
+                        <h3 class="font-editorial font-bold text-[#1e3a5f] text-sm" data-zh="☕ 阿拉伯咖啡與頂級椰棗 (Gahwa &amp; Dates)" data-en="☕ Arabic Coffee &amp; Gourmet Dates">☕ 阿拉伯咖啡與頂級椰棗 (Gahwa &amp; Dates)</h3>
+                        <p class="text-[11px]" data-zh="加入豆蔻與番紅花沖煮的微金黃色<strong>阿拉伯咖啡</strong>，搭配被譽為「沙漠黃金」的阿聯酋椰棗，推薦 <strong>Bateel</strong> 精品椰棗。" data-en="Lightly roasted cardamom-spiced Arabic coffee paired with luxurious Bateel dates—an essential symbol of Emirati hospitality.">
+                            加入豆蔻與番紅花沖煮的微金黃色<strong>阿拉伯咖啡</strong>，搭配被譽為「沙漠黃金」的阿聯酋椰棗，推薦 <strong>Bateel</strong> 精品椰棗。
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-2.5 rounded-lg border border-[#e6d5b8] shadow-sm space-y-0.5">
+                        <h3 class="font-editorial font-bold text-[#1e3a5f] text-sm" data-zh="🍢 沙威瑪與炭烤綜合串燒 (Mixed Grill)" data-en="🍢 Shawarma &amp; Arabic Mixed Grill">🍢 沙威瑪與炭烤綜合串燒 (Mixed Grill)</h3>
+                        <p class="text-[11px]" data-zh="香料醃製鮮嫩多汁的雞肉、羊肉串燒與現削沙威瑪，沾上綿密<strong>鷹嘴豆泥（Hummus）</strong>與蒜味美乃滋超滿足。" data-en="Char-grilled lamb kebabs, spiced chicken shish taouk, and street-style shawarma dipped into creamy hummus and garlic sauce.">
+                            香料醃製鮮嫩多汁的雞肉、羊肉串燒與現削沙威瑪，沾上綿密<strong>鷹嘴豆泥（Hummus）</strong>與蒜味美乃滋超滿足。
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-2.5 rounded-lg border border-[#e6d5b8] shadow-sm space-y-0.5">
+                        <h3 class="font-editorial font-bold text-[#1e3a5f] text-sm" data-zh="🍛 阿聯酋香料飯 (Machboos)" data-en="🍛 Traditional Emirati Machboos">🍛 阿聯酋香料飯 (Machboos)</h3>
+                        <p class="text-[11px]" data-zh="中東版靈魂燉飯！長粒米吸附番紅花、乾檸檬（Loomi）與肉桂香氣，搭配入口即化的燉羊肉或烤雞。" data-en="Fragrant basmati rice slow-cooked with saffron, dried lime (loomi), and warm spices alongside tender braised lamb or chicken.">
+                            中東版靈魂燉飯！長粒米吸附番紅花、乾檸檬（Loomi）與肉桂香氣，搭配入口即化的燉羊肉或烤雞。
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-2.5 rounded-lg border border-[#c89d54] shadow-sm space-y-1">
+                        <h3 class="font-editorial font-bold text-[#1e3a5f] text-sm" data-zh="🍯 庫納法起司甜點 (Kunafa) &amp; Luqaimat" data-en="🍯 Kunafa &amp; Crispy Luqaimat">🍯 庫納法起司甜點 (Kunafa) &amp; Luqaimat</h3>
+                        <p class="text-[11px]" data-zh="金黃酥脆細麵皮包裹會牽絲的溫熱起司，淋上玫瑰糖漿與開心果碎；另有淋上椰棗糖漿的傳統炸甜甜球 <strong>Luqaimat</strong>。" data-en="Shredded golden pastry filled with warm melted cheese and pistachio, or crispy fried Luqaimat dumplings drizzled in date syrup.">
+                            金黃酥脆細麵皮包裹會牽絲的溫熱起司，淋上玫瑰糖漿與開心果碎；另有淋上椰棗糖漿的傳統炸甜甜球 <strong>Luqaimat</strong>。
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 10: Shopping, Souks & Must-Buy Souvenirs -->
+            <div class="page-slide flex-col space-y-3" data-page="10">
+                <div class="ad-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 05 • 逛街購物與伴手禮" data-en="Chapter 05 • Shopping &amp; Souvenirs">Chapter 05 • 逛街購物與伴手禮</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="頂級購物中心、市集與伴手禮" data-en="Malls, Traditional Souks &amp; Gifts">頂級購物中心、市集與伴手禮</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px] pr-1">
+                    <!-- Shopping Section -->
+                    <div class="space-y-1.5">
+                        <h3 class="font-editorial font-bold text-[#1e3a5f] text-sm border-b border-[#e6d5b8] pb-0.5" data-zh="🛍️ 必逛商場與濱海步道" data-en="🛍️ Malls &amp; Waterfront">🛍️ 必逛商場與濱海步道</h3>
+
+                        <div class="bg-white p-2.5 rounded-lg border border-[#e6d5b8] shadow-sm space-y-1">
+                            <div class="flex justify-between items-center">
+                                <strong class="text-[#1e3a5f]" data-zh="Yas Mall &amp; The Galleria" data-en="Yas Mall &amp; The Galleria">Yas Mall &amp; The Galleria</strong>
+                                <a href="https://www.google.com/maps/search/?api=1&query=Yas+Mall+Abu+Dhabi" target="_blank" class="text-[10px] font-mono text-[#b45309] underline">Maps</a>
+                            </div>
+                            <p class="text-[11px] text-slate-600" data-zh="亞斯島的 <strong>Yas Mall</strong> 直通法拉利樂園，超過 370 間品牌超好逛；<strong>The Galleria</strong> 則聚集全球頂級精品與海景餐廳。" data-en="Yas Mall connects directly to Ferrari World with 370+ stores, while The Galleria on Al Maryah Island offers luxury boutiques and waterfront dining.">
+                                亞斯島的 <strong>Yas Mall</strong> 直通法拉利樂園，超過 370 間品牌超好逛；<strong>The Galleria</strong> 則聚集全球頂級精品與海景餐廳。
+                            </p>
+                        </div>
+
+                        <div class="bg-white p-2.5 rounded-lg border border-[#e6d5b8] shadow-sm space-y-1">
+                            <div class="flex justify-between items-center">
+                                <strong class="text-[#1e3a5f]" data-zh="阿布達比濱海大道 (Corniche)" data-en="Abu Dhabi Corniche">阿布達比濱海大道 (Corniche)</strong>
+                                <a href="https://www.google.com/maps/search/?api=1&query=Abu+Dhabi+Corniche" target="_blank" class="text-[10px] font-mono text-[#b45309] underline">Maps</a>
+                            </div>
+                            <p class="text-[11px] text-slate-600" data-zh="長達 8 公里的絕美海岸步道與藍旗沙灘，傍晚迎著微風散步或騎腳踏車，遠眺波斯灣天際線。" data-en="An 8 km scenic waterfront promenade lined with pristine Blue Flag beaches, bike paths, and sunset skyline views.">
+                                長達 8 公里的絕美海岸步道與藍旗沙灘，傍晚迎著微風散步或騎腳踏車，遠眺波斯灣天際線。
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Souvenirs Section -->
+                    <div class="space-y-1.5 pt-1">
+                        <h3 class="font-editorial font-bold text-[#1e3a5f] text-sm border-b border-[#e6d5b8] pb-0.5" data-zh="🎁 人氣必買中東伴手禮" data-en="🎁 Must-Buy Souvenirs">🎁 人氣必買中東伴手禮</h3>
+
+                        <div class="bg-white p-2.5 rounded-lg border border-[#c89d54] shadow-sm space-y-1">
+                            <div class="flex justify-between items-center">
+                                <strong class="text-[#1e3a5f]" data-zh="Bateel 頂級椰棗 &amp; Patchi 巧克力" data-en="Bateel Dates &amp; Patchi Chocolate">Bateel 頂級椰棗 &amp; Patchi 巧克力</strong>
+                                <a href="https://www.google.com/maps/search/?api=1&query=Bateel+Abu+Dhabi" target="_blank" class="text-[10px] font-mono text-[#b45309] underline">Maps</a>
+                            </div>
+                            <p class="text-[11px] text-slate-600" data-zh="被譽為椰棗界愛馬仕的 <strong>Bateel</strong> 禮盒，以及中東皇室御用的 <strong>Patchi</strong> 巧克力，送禮超級體面！" data-en="Bring home gourmet Bateel dates stuffed with nuts or candied peel, and luxury Patchi chocolates.">
+                                被譽為椰棗界愛馬仕的 <strong>Bateel</strong> 禮盒，以及中東皇室御用的 <strong>Patchi</strong> 巧克力，送禮超級體面！
+                            </p>
+                        </div>
+
+                        <div class="bg-white p-2.5 rounded-lg border border-[#c89d54] shadow-sm space-y-1">
+                            <div class="flex justify-between items-center">
+                                <strong class="text-[#1e3a5f]" data-zh="烏木沉香香水 (Oud) &amp; 番紅花" data-en="Arabic Oud Perfume &amp; Saffron">烏木沉香香水 (Oud) &amp; 番紅花</strong>
+                                <a href="https://www.google.com/maps/search/?api=1&query=Souk+Qaryat+Al+Beri+Abu+Dhabi" target="_blank" class="text-[10px] font-mono text-[#b45309] underline">Maps</a>
+                            </div>
+                            <p class="text-[11px] text-slate-600" data-zh="極具東方韻味的<strong>阿拉伯無酒精精油香水（Oud）</strong>、高品質番紅花與彩色沙漠沙瓶（Sand Art）。" data-en="Discover rich, alcohol-free Oud perfume oils, fragrant saffron, and handcrafted camel leather or sand art keepsakes.">
+                                極具東方韻味的<strong>阿拉伯無酒精精油香水（Oud）</strong>、高品質番紅花與彩色沙漠沙瓶（Sand Art）。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 11: Personal Travel Notes Scratchpad -->
+            <div class="page-slide flex-col space-y-3" data-page="11">
+                <div class="ad-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 06 • 旅遊筆記本" data-en="Chapter 06 • Travel Notes">Chapter 06 • 旅遊筆記本</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="阿布達比行程筆記與出發清單" data-en="Personal Travel Notes">阿布達比行程筆記與出發清單</h2>
+                </div>
+
+                <div class="space-y-3 text-xs text-slate-800">
+                    <div class="bg-white p-3.5 rounded-xl border border-[#c89d54] shadow-sm space-y-2">
+                        <label for="ad-notes" class="font-editorial font-bold text-[#1e3a5f] text-xs flex justify-between items-center">
+                            <span data-zh="✒️ 旅客私人筆記本 (自動本機保存)" data-en="✒️ Personal Travel Notes Scratchpad">✒️ 旅客私人筆記本 (自動本機保存)</span>
+                            <span id="note-saved-badge" class="text-[10px] font-mono text-emerald-700 hidden" data-zh="✓ 已儲存" data-en="✓ Saved">✓ 已儲存</span>
+                        </label>
+                        <textarea id="ad-notes" rows="9"
+                            class="w-full p-2.5 rounded-lg border border-[#e6d5b8] bg-[#fdfbf7] text-xs text-slate-800 focus:ring-2 focus:ring-[#c89d54] focus:outline-none resize-none leading-relaxed"
+                            placeholder="記錄大清真寺預約時間、羅浮宮門票、衝沙司機集合點與伴手禮清單..."></textarea>
+                        <div class="flex space-x-2">
+                            <button onclick="saveNotes()" class="flex-1 bg-[#1e3a5f] hover:bg-[#142843] text-[#fef3c7] text-xs py-2 rounded-lg font-mono uppercase tracking-wider transition" data-zh="儲存筆記" data-en="Save Notes">
+                                儲存筆記
+                            </button>
+                            <button onclick="clearNotes()" class="bg-[#f5efe4] hover:bg-[#e6d5b8] text-slate-700 text-xs px-4 py-2 rounded-lg font-mono transition" data-zh="清除" data-en="Clear">
+                                清除
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#f5efe4]/80 p-3 rounded-lg border border-[#e6d5b8] text-[11px] text-slate-700">
+                        <strong class="text-[#1e3a5f] block font-editorial mb-1" data-zh="✅ 出發前快速檢查清單" data-en="✅ Quick Pre-Trip Checklist">✅ 出發前快速檢查清單</strong>
+                        <p data-zh="• 線上預約謝赫扎耶德大清真寺免費入場 QR Code<br>• 準備寬鬆長袖長褲與頭巾（女性參觀清真寺必備）<br>• 攜帶墨鏡、高係數防曬乳與英國三孔轉接頭 (Type G)<br>• 預訂羅浮宮、總統府與沙漠衝沙行程" data-en="• Reserve your free QR pass for Sheikh Zayed Grand Mosque<br>• Pack loose long sleeves/trousers &amp; a headscarf (for women)<br>• Bring sunglasses, high-SPF sunscreen &amp; Type G plug adapter<br>• Pre-book Louvre, Qasr Al Watan &amp; Desert Safari tickets">
+                            • 線上預約謝赫扎耶德大清真寺免費入場 QR Code<br>
+                            • 準備寬鬆長袖長褲與頭巾（女性參觀清真寺必備）<br>
+                            • 攜帶墨鏡、高係數防曬乳與英國三孔轉接頭 (Type G)<br>
+                            • 預訂羅浮宮、總統府與沙漠衝沙行程
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Bottom Navigation Bar -->
+        <div class="bg-[#f5efe4] border-t border-[#e6d5b8] px-4 py-2.5 flex justify-between items-center z-20">
+            <button onclick="prevPage()" id="prev-btn" class="bg-white hover:bg-[#fdfbf7] text-slate-800 px-3.5 py-2 rounded-lg text-xs font-mono font-bold shadow-sm border border-[#d6c29f] disabled:opacity-40 transition-all" data-zh="◀ 上一頁" data-en="◀ Prev">
+                ◀ 上一頁
+            </button>
+            <div class="flex flex-col items-center">
+                <span class="text-xs font-mono font-bold text-[#1e3a5f]" id="page-indicator">1 / 11</span>
+                <div class="w-24 h-1.5 bg-[#e6d5b8] rounded-full overflow-hidden mt-1">
+                    <div id="progress-bar" class="h-full bg-[#1e3a5f] transition-all duration-300" style="width: 9.1%;"></div>
+                </div>
+            </div>
+            <button onclick="nextPage()" id="next-btn" class="bg-[#1e3a5f] hover:bg-[#142843] text-[#fef3c7] border border-[#c89d54]/60 px-3.5 py-2 rounded-lg text-xs font-mono font-bold shadow-sm transition-all" data-zh="下一頁 ▶" data-en="Next ▶">
+                下一頁 ▶
+            </button>
+        </div>
+
+        <!-- Floating Status Toast -->
+        <div id="toast-msg" class="hidden absolute bottom-16 left-1/2 transform -translate-x-1/2 bg-[#0b1628]/95 text-[#fef3c7] border border-[#c89d54] text-[11px] font-mono px-3.5 py-1.5 rounded-full shadow-lg z-40 whitespace-nowrap"></div>
+
+    </div>
+
+    <!-- JavaScript for Interactive Pages, Map Drawer, 12-Month Weather Selector, TOC, LocalStorage Notes & Bilingual Toggle -->
+    <script>
+        let currentPage = 1;
+        const totalPages = 11;
+        let currentLang = 'zh';
+        let selectedMonthIndex = 11; // Default to December (Prime winter travel season)
+
+        const tocData = [
+            { page: 1, zh: "封面 • 阿布達比奢華與文化之旅", en: "Cover • Abu Dhabi Discovery" },
+            { page: 2, zh: "01. 城市地理與免費接駁巴士", en: "01. City & Free Shuttle Guide" },
+            { page: 3, zh: "02. 阿布達比全年氣候與穿搭", en: "02. 12-Month Weather & Packing" },
+            { page: 4, zh: "03. [1/5] 謝赫扎耶德大清真寺", en: "03. [1/5] Grand Mosque" },
+            { page: 5, zh: "04. [2/5] 阿布達比海上羅浮宮", en: "04. [2/5] Louvre Abu Dhabi" },
+            { page: 6, zh: "05. [3/5] 國家總統府與皇宮酒店", en: "05. [3/5] Qasr Al Watan & Emirates Palace" },
+            { page: 7, zh: "06. [4/5] 亞斯島與法拉利樂園", en: "06. [4/5] Yas Island & Ferrari World" },
+            { page: 8, zh: "07. [5/5] 沙漠衝沙與星空營地", en: "07. [5/5] Desert Safari & Liwa" },
+            { page: 9, zh: "08. 必吃阿拉伯料理與奢華甜點", en: "08. Emirati Food & Dining" },
+            { page: 10, zh: "09. 頂級購物中心與必買伴手禮", en: "09. Shopping & Souvenirs" },
+            { page: 11, zh: "10. 旅客私人筆記本與清單", en: "10. Travel Notes & Checklist" }
+        ];
+
+        const monthlyWeatherData = [
+            {
+                mZh: "1月", mEn: "Jan", temp: "14°C ~ 24°C", precip: "☀️ Best / 涼爽黃金季",
+                icon: "🌤️",
+                highlightZh: "全年最涼爽舒適的月份，非常適合大清真寺、沙漠衝沙與濱海散步。",
+                highlightEn: "Coolest, most pleasant month—ideal for outdoor sightseeing and desert safaris.",
+                clothZh: "白天薄長袖或T恤，早晚與沙漠夜晚溫差大需備外套。",
+                clothEn: "Light long sleeves by day; bring a jacket for cool desert evenings."
+            },
+            {
+                mZh: "2月", mEn: "Feb", temp: "15°C ~ 25°C", precip: "☀️ Best / 晴朗宜人",
+                icon: "🕌",
+                highlightZh: "陽光溫柔不曬，清真寺與羅浮宮戶外拍照光線絕美。",
+                highlightEn: "Gentle sunshine and crisp skies make sightseeing and photography effortless.",
+                clothZh: "輕便長袖長褲、太陽眼鏡與薄針織外套。",
+                clothEn: "Light layers, sunglasses, and a light cardigan or jacket."
+            },
+            {
+                mZh: "3月", mEn: "Mar", temp: "17°C ~ 29°C", precip: "🌤️ Warm / 溫暖舒服",
+                icon: "🐪",
+                highlightZh: "春季溫暖且海邊非常舒服，旅遊旺季尾聲。",
+                highlightEn: "Warm spring days ideal for both Corniche beaches and city landmarks.",
+                clothZh: "透氣春裝、墨鏡、遮陽帽與防曬乳。",
+                clothEn: "Breathable spring wear, sunglasses, sun hat, and sunscreen."
+            },
+            {
+                mZh: "4月", mEn: "Apr", temp: "21°C ~ 33°C", precip: "☀️ Sunny / 漸熱晴朗",
+                icon: "🕶️",
+                highlightZh: "白天開始升溫，建議白天安排羅浮宮與法拉利樂園等室內景點。",
+                highlightEn: "Temperatures climb—schedule indoor museums and Yas parks for midday.",
+                clothZh: "輕薄透氣衣物、墨鏡與充足防曬。",
+                clothEn: "Lightweight breathable clothing, shades, and high SPF."
+            },
+            {
+                mZh: "5月", mEn: "May", temp: "24°C ~ 38°C", precip: "🔥 Hot / 進入酷夏",
+                icon: "🏖️",
+                highlightZh: "氣溫偏高，但飯店與商場冷氣極強且房價開始變得划算。",
+                highlightEn: "Hot afternoons paired with great luxury resort rates.",
+                clothZh: "極透氣棉麻夏裝、防曬裝備與室內用薄外套。",
+                clothEn: "Airy cotton/linen outfits and a light layer for strong indoor A/C."
+            },
+            {
+                mZh: "6月", mEn: "Jun", temp: "27°C ~ 40°C", precip: "🔥 Very Hot / 盛夏高溫",
+                icon: "🏎️",
+                highlightZh: "推薦主攻全室內冷氣超強的亞斯島三大樂園與高級度假村。",
+                highlightEn: "Ideal for air-conditioned Yas Island theme parks and resort pools.",
+                clothZh: "透氣夏裝、墨鏡、隨身水壺與防曬用品。",
+                clothEn: "Light summer clothes, sunglasses, water bottle, and sunscreen."
+            },
+            {
+                mZh: "7月", mEn: "Jul", temp: "29°C ~ 42°C", precip: "🔥 Peak Heat / 極熱",
+                icon: "🏛️",
+                highlightZh: "戶外極炎熱，但五星飯店價格是全年最低、CP值超高！",
+                highlightEn: "Peak summer heat, but luxury 5-star hotels offer unbeatable deals.",
+                clothZh: "寬鬆透氣衣物、遮陽帽與室內薄外套。",
+                clothEn: "Loose breathable wear, sun hat, and light cardigan for malls."
+            },
+            {
+                mZh: "8月", mEn: "Aug", temp: "30°C ~ 42°C", precip: "🔥 Peak Heat / 酷暑",
+                icon: "🛍️",
+                highlightZh: "建議盡量搭計程車或免費冷氣接駁車，享受頂級商場與美食。",
+                highlightEn: "Stick to A/C transport, world-class malls, spas, and indoor attractions.",
+                clothZh: "輕薄透氣衣物、太陽眼鏡與充足補水。",
+                clothEn: "Light clothing, sunglasses, and stay well hydrated."
+            },
+            {
+                mZh: "9月", mEn: "Sep", temp: "27°C ~ 40°C", precip: "🔥 Hot / 暑氣漸緩",
+                icon: "🎨",
+                highlightZh: "月底早晚開始稍微涼快，適合傍晚後前往清真寺與濱海步道。",
+                highlightEn: "Evenings slowly cool late in the month—great for sunset visits.",
+                clothZh: "透氣夏裝、墨鏡與防曬用品。",
+                clothEn: "Airy summer wear, shades, and sunscreen."
+            },
+            {
+                mZh: "10月", mEn: "Oct", temp: "23°C ~ 35°C", precip: "🌤️ Transition / 舒適轉秋",
+                icon: "🌅",
+                highlightZh: "黃金旅遊季揭開序幕！沙漠衝沙與戶外夕陽行程全面恢復人氣。",
+                highlightEn: "Outdoor desert safaris and beach walks return as heat eases.",
+                clothZh: "輕薄夏裝、太陽眼鏡與參觀清真寺用薄長袖。",
+                clothEn: "Light summer clothes, shades, and modest layers for the mosque."
+            },
+            {
+                mZh: "11月", mEn: "Nov", temp: "19°C ~ 30°C", precip: "☀️ Best / 旅遊旺季",
+                icon: "🏎️",
+                highlightZh: "F1 阿布達比大獎賽通常於本月或 12 月初登場，全城嗨翻天！",
+                highlightEn: "Ideal sunny weather leading up to the thrilling Abu Dhabi F1 Grand Prix.",
+                clothZh: "短袖搭薄外套，晚上吹海風非常舒服。",
+                clothEn: "Short sleeves with a light evening layer for breezy waterfront nights."
+            },
+            {
+                mZh: "12月", mEn: "Dec", temp: "15°C ~ 26°C", precip: "☀️ Peak / 完美假期",
+                icon: "✨",
+                highlightZh: "全年氣候最完美、聖誕與跨年煙火盛大絢爛的頂級度假月！",
+                highlightEn: "Peak weather for every landmark, desert camping, and New Year fireworks!",
+                clothZh: "長袖薄衫或夏裝搭夾克，沙漠夜晚建議多帶一件保暖外套。",
+                clothEn: "Light layers by day and a warm jacket for crisp desert nights."
+            }
+        ];
+
+        function renderToc() {
+            const tocList = document.getElementById('toc-list');
+            if (!tocList) return;
+            tocList.innerHTML = tocData.map(item => `
+                <button onclick="goToPage(${item.page}); toggleToc();"
+                        class="text-left px-3 py-1.5 rounded-lg transition flex justify-between items-center ${item.page === currentPage ? 'bg-[#1e3a5f] text-[#fef3c7] font-bold border border-[#c89d54]' : 'bg-white hover:bg-[#f5efe4] text-slate-800 border border-[#e6d5b8]'}">
+                    <span>${currentLang === 'zh' ? item.zh : item.en}</span>
+                    <span class="font-mono text-[10px] opacity-80">P.${item.page}</span>
+                </button>
+            `).join('');
+        }
+
+        function renderMonthSelector() {
+            const selector = document.getElementById('month-selector');
+            if (!selector) return;
+            selector.innerHTML = monthlyWeatherData.map((m, idx) => `
+                <button onclick="selectMonth(${idx})"
+                        class="py-1.5 px-1 rounded-lg font-mono text-[11px] transition border ${idx === selectedMonthIndex ? 'bg-[#1e3a5f] text-[#fef3c7] border-[#c89d54] font-bold shadow-sm' : 'bg-white hover:bg-[#f5efe4] text-slate-700 border-[#e6d5b8]'}">
+                    ${currentLang === 'zh' ? m.mZh : m.mEn}
+                </button>
+            `).join('');
+            renderMonthDetail();
+        }
+
+        function renderMonthDetail() {
+            const card = document.getElementById('month-detail-card');
+            if (!card) return;
+            const m = monthlyWeatherData[selectedMonthIndex];
+            card.innerHTML = `
+                <div class="flex justify-between items-center border-b border-[#e6d5b8] pb-2">
+                    <div class="flex items-center space-x-2">
+                        <span class="text-2xl">${m.icon}</span>
+                        <div>
+                            <h3 class="font-editorial font-bold text-base text-slate-900">${currentLang === 'zh' ? m.mZh + ' 氣候與亮點' : m.mEn + ' Climate & Highlights'}</h3>
+                            <span class="text-[10px] font-mono text-[#b45309]">${m.precip}</span>
+                        </div>
+                    </div>
+                    <div class="bg-[#f5efe4] px-2.5 py-1 rounded-lg border border-[#d6c29f] font-mono font-bold text-[#1e3a5f] text-xs">
+                        ${m.temp}
+                    </div>
+                </div>
+                <div class="space-y-1.5">
+                    <div>
+                        <strong class="text-slate-900 font-editorial block text-[11px]">${currentLang === 'zh' ? '✨ 季節亮點：' : '✨ Seasonal Highlights:'}</strong>
+                        <p class="text-slate-700 text-[11px]">${currentLang === 'zh' ? m.highlightZh : m.highlightEn}</p>
+                    </div>
+                    <div>
+                        <strong class="text-slate-900 font-editorial block text-[11px]">${currentLang === 'zh' ? '🧥 穿搭與行李建議：' : '🧥 Clothing & Packing Advice:'}</strong>
+                        <p class="text-slate-700 text-[11px]">${currentLang === 'zh' ? m.clothZh : m.clothEn}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectMonth(idx) {
+            selectedMonthIndex = idx;
+            renderMonthSelector();
+        }
+
+        function updateDisplay() {
+            const slides = document.querySelectorAll('.page-slide');
+            slides.forEach(slide => {
+                const pageNum = parseInt(slide.getAttribute('data-page'), 10);
+                if (pageNum === currentPage) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+
+            const pageLabel = `${currentPage} / ${totalPages}`;
+            const indicator = document.getElementById('page-indicator');
+            if (indicator) indicator.textContent = pageLabel;
+            const topIndicator = document.getElementById('top-page-indicator');
+            if (topIndicator) topIndicator.textContent = pageLabel;
+
+            const progressBar = document.getElementById('progress-bar');
+            if (progressBar) progressBar.style.width = `${(currentPage / totalPages) * 100}%`;
+
+            const prevBtn = document.getElementById('prev-btn');
+            if (prevBtn) {
+                prevBtn.disabled = (currentPage === 1);
+                prevBtn.textContent = (currentLang === 'zh') ? '◀ 上一頁' : '◀ Prev';
+            }
+
+            const nextBtn = document.getElementById('next-btn');
+            if (nextBtn) {
+                if (currentPage === totalPages) {
+                    nextBtn.textContent = (currentLang === 'zh') ? '回封面 ↺' : 'Cover ↺';
+                } else {
+                    nextBtn.textContent = (currentLang === 'zh') ? '下一頁 ▶' : 'Next ▶';
+                }
+            }
+
+            const bookArea = document.getElementById('book-content-area');
+            if (bookArea) {
+                bookArea.scrollTop = 0;
+            }
+
+            renderToc();
+        }
+
+        function nextPage() {
+            if (currentPage < totalPages) {
+                currentPage++;
+            } else {
+                currentPage = 1;
+            }
+            updateDisplay();
+        }
+
+        function prevPage() {
+            if (currentPage > 1) {
+                currentPage--;
+                updateDisplay();
+            }
+        }
+
+        function goToPage(page) {
+            if (page >= 1 && page <= totalPages) {
+                currentPage = page;
+                updateDisplay();
+            }
+        }
+
+        function toggleToc() {
+            const drawer = document.getElementById('toc-drawer');
+            const mapDrawer = document.getElementById('map-drawer');
+            if (mapDrawer && !mapDrawer.classList.contains('hidden')) {
+                mapDrawer.classList.add('hidden');
+                mapDrawer.classList.remove('flex');
+            }
+            if (!drawer) return;
+            if (drawer.classList.contains('hidden')) {
+                renderToc();
+                drawer.classList.remove('hidden');
+                drawer.classList.add('flex');
+            } else {
+                drawer.classList.add('hidden');
+                drawer.classList.remove('flex');
+            }
+        }
+
+        function toggleMapDrawer() {
+            const mapDrawer = document.getElementById('map-drawer');
+            const tocDrawer = document.getElementById('toc-drawer');
+            if (tocDrawer && !tocDrawer.classList.contains('hidden')) {
+                tocDrawer.classList.add('hidden');
+                tocDrawer.classList.remove('flex');
+            }
+            if (!mapDrawer) return;
+            if (mapDrawer.classList.contains('hidden')) {
+                mapDrawer.classList.remove('hidden');
+                mapDrawer.classList.add('flex');
+            } else {
+                mapDrawer.classList.add('hidden');
+                mapDrawer.classList.remove('flex');
+            }
+        }
+
+        function toggleLanguage() {
+            currentLang = (currentLang === 'zh') ? 'en' : 'zh';
+            const htmlRoot = document.getElementById('html-root');
+            if (htmlRoot) htmlRoot.setAttribute('lang', currentLang === 'zh' ? 'zh-TW' : 'en');
+
+            const translatable = document.querySelectorAll('[data-zh][data-en]');
+            translatable.forEach(el => {
+                el.innerHTML = el.getAttribute(`data-${currentLang}`);
+            });
+
+            const notesEl = document.getElementById('ad-notes');
+            if (notesEl) {
+                notesEl.placeholder = (currentLang === 'zh')
+                    ? '記錄大清真寺預約時間、羅浮宮門票、衝沙司機集合點與伴手禮清單...'
+                    : 'Jot down Grand Mosque pass times, Louvre tickets, or Bateel gift list...';
+            }
+
+            renderMonthSelector();
+            updateDisplay();
+            showToast(currentLang === 'zh' ? '已切換為繁體中文介面' : 'Switched to English');
+        }
+
+        function toggleBookmark() {
+            const btn = document.getElementById('bookmark-btn');
+            if (!btn) return;
+            if (btn.textContent.trim() === '🔖') {
+                btn.textContent = '📍';
+                showToast(currentLang === 'zh' ? `已加入第 ${currentPage} 頁書籤` : `Bookmarked Page ${currentPage}`);
+            } else {
+                btn.textContent = '🔖';
+                showToast(currentLang === 'zh' ? '已移除書籤' : 'Bookmark removed');
+            }
+        }
+
+        function saveNotes() {
+            const notesEl = document.getElementById('ad-notes');
+            if (!notesEl) return;
+            try {
+                localStorage.setItem('abu_dhabi_journey_notes', notesEl.value);
+                const badge = document.getElementById('note-saved-badge');
+                if (badge) {
+                    badge.classList.remove('hidden');
+                    setTimeout(() => badge.classList.add('hidden'), 2000);
+                }
+                showToast(currentLang === 'zh' ? '旅遊筆記已儲存！' : 'Travel notes saved!');
+            } catch (e) {
+                showToast(currentLang === 'zh' ? '無法存取本機儲存空間' : 'Storage unavailable');
+            }
+        }
+
+        function clearNotes() {
+            const notesEl = document.getElementById('ad-notes');
+            if (!notesEl) return;
+            notesEl.value = '';
+            try {
+                localStorage.removeItem('abu_dhabi_journey_notes');
+            } catch (e) {}
+            showToast(currentLang === 'zh' ? '筆記已清除' : 'Notes cleared');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast-msg');
+            if (!toast) return;
+            toast.textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2200);
+        }
+
+        window.onload = function() {
+            try {
+                const savedNotes = localStorage.getItem('abu_dhabi_journey_notes');
+                const notesEl = document.getElementById('ad-notes');
+                if (savedNotes && notesEl) {
+                    notesEl.value = savedNotes;
+                }
+            } catch (e) {}
+            renderMonthSelector();
+            updateDisplay();
+        };
+
+        // Keyboard Arrow Navigation Support
+        document.addEventListener('keydown', e => {
+            const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
+            if (activeTag === 'textarea' || activeTag === 'input') return;
+            if (e.key === 'ArrowRight') nextPage();
+            if (e.key === 'ArrowLeft') prevPage();
+        });
+
+        // Touch Swipe Navigation Support
+        let touchStartX = 0;
+        let touchEndX = 0;
+        const bookArea = document.getElementById('book-content-area');
+        if (bookArea) {
+            bookArea.addEventListener('touchstart', e => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+
+            bookArea.addEventListener('touchend', e => {
+                touchEndX = e.changedTouches[0].screenX;
+                const diff = touchEndX - touchStartX;
+                if (diff < -55) nextPage();
+                if (diff > 55) prevPage();
+            }, { passive: true });
+        }
+    </script>
+</body>
+</html>
