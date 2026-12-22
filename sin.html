@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="zh-TW" id="html-root">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新加坡花園城市深度之旅電子書報 | Singapore Garden City Discovery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Plus Jakarta Sans', 'Noto Serif TC', serif;
+            background-color: #06281e;
+            color: #0f172a;
+            touch-action: pan-y;
+        }
+
+        .font-editorial {
+            font-family: 'Playfair Display', 'Noto Serif TC', serif;
+        }
+
+        /* Singapore Garden City Emerald, Jewel Gold & Warm Cream Editorial Theme */
+        .sg-header {
+            border-bottom: 3px double #d97706;
+            border-top: 1px solid #d97706;
+        }
+
+        .drop-cap::first-letter {
+            font-size: 3.1rem;
+            float: left;
+            line-height: 0.82;
+            padding-right: 0.5rem;
+            padding-top: 0.2rem;
+            font-family: 'Playfair Display', 'Noto Serif TC', serif;
+            font-weight: 700;
+            color: #047857;
+        }
+
+        .page-slide {
+            display: none;
+            animation: fadeIn 0.35s ease-in-out forwards;
+        }
+        .page-slide.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f8fafc;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #059669;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body class="flex justify-center items-center min-h-screen py-0 sm:py-3 px-0 sm:px-4">
+
+    <!-- Vertical E-Book Frame (Mobile-First 430px Max Width) -->
+    <div class="w-full max-w-[430px] h-[100dvh] sm:h-[92vh] sm:max-h-[880px] bg-[#fdfbf7] shadow-2xl sm:rounded-2xl overflow-hidden border-0 sm:border sm:border-[#a7f3d0] flex flex-col justify-between relative select-none">
+
+        <!-- Persistent Top Navigation Bar -->
+        <div class="bg-[#065f46] text-[#f8fafc] px-3 py-2.5 text-xs flex justify-between items-center tracking-wider font-mono z-20 shadow-md border-b border-[#fbbf24]/50">
+            <div class="flex items-center space-x-1.5">
+                <button onclick="toggleToc()" class="bg-[#064e3b] hover:bg-[#022c22] text-[#fef3c7] px-2 py-1 rounded text-[11px] flex items-center space-x-1 border border-[#fbbf24]/40 transition" title="Table of Contents / 目錄">
+                    <span>☰</span>
+                    <span data-zh="目錄" data-en="TOC">目錄</span>
+                </button>
+                <button onclick="toggleMapDrawer()" class="bg-[#064e3b] hover:bg-[#022c22] text-[#fde68a] px-2 py-1 rounded text-[11px] flex items-center space-x-1 border border-[#fbbf24]/40 transition" title="Interactive Map / 地圖導覽">
+                    <span>🗺️</span>
+                    <span data-zh="地圖" data-en="Map">地圖</span>
+                </button>
+                <span class="bg-[#064e3b]/80 text-[#fde68a] px-1.5 py-0.5 rounded text-[10px] font-bold border border-[#fbbf24]/30" id="top-page-indicator">1 / 11</span>
+            </div>
+            <div class="flex items-center space-x-2">
+                <!-- Persistent Bilingual Toggle Button -->
+                <button onclick="toggleLanguage()" id="lang-btn" class="bg-[#f59e0b] hover:bg-[#d97706] text-[#06281e] px-2 py-1 rounded text-[10px] font-mono transition font-bold shadow-sm" title="Switch Language / 切換語言">
+                    EN / 繁中
+                </button>
+                <button onclick="toggleBookmark()" id="bookmark-btn" class="text-[#fef3c7] hover:text-white transition-colors text-sm" title="加入書籤 / Bookmark">
+                    🔖
+                </button>
+            </div>
+        </div>
+
+        <!-- Slide-Out Table of Contents Drawer -->
+        <div id="toc-drawer" class="hidden absolute inset-x-0 top-[44px] bottom-[56px] bg-[#fdfbf7]/98 backdrop-blur-md z-30 flex-col justify-between p-4 overflow-y-auto border-b border-[#a7f3d0]">
+            <div class="space-y-2.5">
+                <div class="flex justify-between items-center border-b-2 border-[#d97706] pb-2">
+                    <h3 class="font-editorial font-bold text-lg text-[#065f46]" data-zh="📖 新加坡電子書報目錄" data-en="📖 Singapore Edition Contents">📖 新加坡電子書報目錄</h3>
+                    <button onclick="toggleToc()" class="text-slate-600 hover:text-slate-900 font-mono text-xs px-2.5 py-1 bg-[#d1fae5] rounded border border-[#6ee7b7]">✕</button>
+                </div>
+                <div class="grid grid-cols-1 gap-1.5 text-xs font-serif" id="toc-list">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </div>
+            <div class="pt-3 text-center text-[10px] font-mono text-slate-500">
+                Singapore Garden City Discovery • 11 Standalone Pages
+            </div>
+        </div>
+
+        <!-- Slide-Out Interactive Map Drawer -->
+        <div id="map-drawer" class="hidden absolute inset-x-0 top-[44px] bottom-[56px] bg-[#fdfbf7]/98 backdrop-blur-md z-30 flex-col justify-between p-4 overflow-y-auto border-b border-[#a7f3d0]">
+            <div class="space-y-3">
+                <div class="flex justify-between items-center border-b-2 border-[#d97706] pb-2">
+                    <h3 class="font-editorial font-bold text-lg text-[#065f46]" data-zh="🗺️ 新加坡五大景點路線圖" data-en="🗺️ Singapore City Route Map">🗺️ 新加坡五大景點路線圖</h3>
+                    <button onclick="toggleMapDrawer()" class="text-slate-600 hover:text-slate-900 font-mono text-xs px-2.5 py-1 bg-[#d1fae5] rounded border border-[#6ee7b7]">✕</button>
+                </div>
+                <p class="text-[11px] text-slate-600 font-serif" data-zh="點擊地圖上的 1～5 號地標圖示，立即跳轉至該景點介紹頁面：" data-en="Tap markers 1–5 on the map to jump directly to each destination:">
+                    點擊地圖上的 1～5 號地標圖示，立即跳轉至該景點介紹頁面：
+                </p>
+
+                <!-- Simplified SVG Map of Singapore -->
+                <div class="bg-[#e0f2fe] rounded-xl border border-[#7dd3fc] p-2 shadow-inner">
+                    <svg viewBox="0 0 360 220" class="w-full h-auto" role="img" aria-label="Singapore Map">
+                        <!-- Sea Labels -->
+                        <text x="180" y="206" text-anchor="middle" font-size="8" fill="#0369a1" font-family="monospace">Singapore Strait 新加坡海峽</text>
+
+                        <!-- Singapore Island Silhouette -->
+                        <path d="M25,115 Q45,75 110,60 Q180,42 250,62 Q315,78 338,105 Q328,132 285,148 Q230,162 175,168 Q115,172 65,152 Q30,138 25,115 Z"
+                              fill="#dcfce7" stroke="#065f46" stroke-width="1.8"/>
+
+                        <!-- Sentosa Island Silhouette -->
+                        <path d="M128,176 Q148,170 168,178 Q160,192 136,188 Z"
+                              fill="#bbf7d0" stroke="#065f46" stroke-width="1.4"/>
+
+                        <!-- Marina Bay Cutout -->
+                        <path d="M180,148 Q198,142 208,158 Q190,166 180,148 Z" fill="#7dd3fc" opacity="0.8"/>
+
+                        <!-- Connecting Route Line -->
+                        <path d="M148,180 L175,134 L192,146 L210,152 L310,108"
+                              fill="none" stroke="#065f46" stroke-width="1.8" stroke-dasharray="4,3"/>
+
+                        <!-- Marker 3: Sentosa Island -->
+                        <g onclick="goToPage(6); toggleMapDrawer();" class="cursor-pointer">
+                            <circle cx="148" cy="180" r="10.5" fill="#e11d48" stroke="#fef3c7" stroke-width="2"/>
+                            <text x="148" y="184" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="bold">3</text>
+                            <text x="96" y="183" text-anchor="middle" font-size="8" fill="#0f172a" font-weight="bold">聖淘沙 Sentosa</text>
+                        </g>
+
+                        <!-- Marker 4: Cultural Districts (Chinatown / Little India / Haji Lane) -->
+                        <g onclick="goToPage(7); toggleMapDrawer();" class="cursor-pointer">
+                            <circle cx="172" cy="128" r="10.5" fill="#d97706" stroke="#fef3c7" stroke-width="2"/>
+                            <text x="172" y="132" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="bold">4</text>
+                            <text x="128" y="114" text-anchor="middle" font-size="8" fill="#0f172a" font-weight="bold">牛車水/小印度/哈芝巷</text>
+                        </g>
+
+                        <!-- Marker 2: Merlion Park & Marina Bay -->
+                        <g onclick="goToPage(5); toggleMapDrawer();" class="cursor-pointer">
+                            <circle cx="192" cy="144" r="10.5" fill="#0284c7" stroke="#fef3c7" stroke-width="2"/>
+                            <text x="192" y="148" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="bold">2</text>
+                            <text x="235" y="132" text-anchor="middle" font-size="8" fill="#0f172a" font-weight="bold">魚尾獅 &amp; 金沙</text>
+                        </g>
+
+                        <!-- Marker 1: Gardens by the Bay -->
+                        <g onclick="goToPage(4); toggleMapDrawer();" class="cursor-pointer">
+                            <circle cx="212" cy="156" r="10.5" fill="#059669" stroke="#fef3c7" stroke-width="2"/>
+                            <text x="212" y="160" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="bold">1</text>
+                            <text x="248" y="172" text-anchor="middle" font-size="8" fill="#0f172a" font-weight="bold">濱海灣花園</text>
+                        </g>
+
+                        <!-- Marker 5: Jewel Changi Airport -->
+                        <g onclick="goToPage(8); toggleMapDrawer();" class="cursor-pointer">
+                            <circle cx="310" cy="108" r="10.5" fill="#7c3aed" stroke="#fef3c7" stroke-width="2"/>
+                            <text x="310" y="112" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="bold">5</text>
+                            <text x="296" y="88" text-anchor="middle" font-size="8" fill="#0f172a" font-weight="bold">星耀樟宜 Jewel</text>
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- Quick Jump List -->
+                <div class="grid grid-cols-1 gap-1.5 text-xs">
+                    <button onclick="goToPage(4); toggleMapDrawer();" class="text-left px-3 py-1.5 rounded-lg bg-white hover:bg-[#d1fae5] border border-[#cbd5e1] flex justify-between items-center">
+                        <span><strong>1.</strong> 濱海灣花園 Gardens by the Bay</span><span class="font-mono text-[10px] text-slate-500">P.4</span>
+                    </button>
+                    <button onclick="goToPage(5); toggleMapDrawer();" class="text-left px-3 py-1.5 rounded-lg bg-white hover:bg-[#d1fae5] border border-[#cbd5e1] flex justify-between items-center">
+                        <span><strong>2.</strong> 魚尾獅公園與金沙 Merlion Park</span><span class="font-mono text-[10px] text-slate-500">P.5</span>
+                    </button>
+                    <button onclick="goToPage(6); toggleMapDrawer();" class="text-left px-3 py-1.5 rounded-lg bg-white hover:bg-[#d1fae5] border border-[#cbd5e1] flex justify-between items-center">
+                        <span><strong>3.</strong> 聖淘沙島與環球影城 Sentosa</span><span class="font-mono text-[10px] text-slate-500">P.6</span>
+                    </button>
+                    <button onclick="goToPage(7); toggleMapDrawer();" class="text-left px-3 py-1.5 rounded-lg bg-white hover:bg-[#d1fae5] border border-[#cbd5e1] flex justify-between items-center">
+                        <span><strong>4.</strong> 牛車水、小印度與哈芝巷</span><span class="font-mono text-[10px] text-slate-500">P.7</span>
+                    </button>
+                    <button onclick="goToPage(8); toggleMapDrawer();" class="text-left px-3 py-1.5 rounded-lg bg-white hover:bg-[#d1fae5] border border-[#cbd5e1] flex justify-between items-center">
+                        <span><strong>5.</strong> 星耀樟宜 Jewel Changi</span><span class="font-mono text-[10px] text-slate-500">P.8</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Scrollable Content Container (11 Standalone Pages) -->
+        <div class="flex-1 overflow-y-auto px-5 py-4 space-y-4 relative" id="book-content-area">
+
+            <!-- PAGE 1: Editorial Cover Page -->
+            <div class="page-slide active flex-col justify-between h-full space-y-3" data-page="1">
+                <div class="text-center space-y-1.5 pt-1">
+                    <span class="bg-[#065f46] text-[#fef3c7] border border-[#d97706] text-[10px] px-3 py-0.5 font-mono tracking-widest rounded-full uppercase" data-zh="新加坡花園城市典藏版 2026" data-en="Singapore Garden City Edition 2026">新加坡花園城市典藏版 2026</span>
+                    <h1 class="text-3xl font-bold font-editorial tracking-tight text-slate-900 leading-tight">
+                        <span class="text-[#065f46] tracking-widest text-2xl block">SINGAPORE • 新加坡</span>
+                        <span class="text-xl text-slate-900 block mt-0.5" data-zh="未來花園、多元文化與獅城美食" data-en="Futuristic Gardens, Culture & Hawker Eats">未來花園、多元文化與獅城美食</span>
+                    </h1>
+                    <p class="text-[11px] font-editorial italic text-[#b45309]" data-zh="Futuristic Gardens, Culture &amp; Hawker Eats" data-en="未來花園、多元文化與獅城美食">Futuristic Gardens, Culture &amp; Hawker Eats</p>
+                </div>
+
+                <div class="relative rounded-xl overflow-hidden shadow-lg border border-[#a7f3d0] group">
+                    <img src="https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=900&q=80"
+                         onerror="this.src='https://placehold.co/600x400/065f46/fef3c7?text=Singapore+Marina+Bay'"
+                         alt="Singapore Marina Bay Sands and Gardens" class="w-full h-44 object-cover transform group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#06281e]/90 via-[#06281e]/45 to-transparent p-3 text-white">
+                        <p class="text-[10px] font-mono text-[#fde68a] uppercase tracking-wider" data-zh="花園中的城市 • LION CITY" data-en="CITY IN A GARDEN • LION CITY">花園中的城市 • LION CITY</p>
+                        <p class="text-xs font-serif font-medium" data-zh="濱海灣花園、魚尾獅、聖淘沙、牛車水與星耀樟宜" data-en="Gardens by the Bay, Merlion, Sentosa & Jewel Changi">濱海灣花園、魚尾獅、聖淘沙、牛車水與星耀樟宜</p>
+                    </div>
+                </div>
+
+                <div class="bg-[#d1fae5]/60 p-3.5 rounded-xl border border-[#a7f3d0] text-xs text-slate-800 leading-relaxed space-y-1.5">
+                    <p class="drop-cap" data-zh="歡迎翻閱《新加坡花園城市深度之旅》。這座融合未來科技與百年南洋文化的魅力獅城，從濱海灣的擎天樹燈光秀、星耀樟宜的室內雨漩渦瀑布，到街角飄香的海南雞飯與叻沙，帶您一次體驗最精采的新加坡。" data-en="Welcome to Singapore Garden City Discovery. Where futuristic architecture meets rich Peranakan, Malay, Indian, and Chinese heritage—explore Supertree light shows, Jewel Changi's indoor waterfall, Sentosa beaches, and legendary hawker centers.">
+                        歡迎翻閱《新加坡花園城市深度之旅》。這座融合未來科技與百年南洋文化的魅力獅城，從濱海灣的擎天樹燈光秀、星耀樟宜的室內雨漩渦瀑布，到街角飄香的海南雞飯與叻沙，帶您一次體驗最精采的新加坡。
+                    </p>
+                </div>
+
+                <div class="pt-0.5 text-center">
+                    <button onclick="goToPage(2)" class="w-full bg-[#065f46] hover:bg-[#064e3b] text-[#fef3c7] border border-[#d97706] text-xs py-3 rounded-lg font-mono uppercase tracking-widest shadow-md transition-all active:scale-95" data-zh="開始閱讀 / Start Reading ➔" data-en="Start Reading / 開始閱讀 ➔">
+                        開始閱讀 / Start Reading ➔
+                    </button>
+                </div>
+            </div>
+
+            <!-- PAGE 2: Singapore Overview & Travel Basics -->
+            <div class="page-slide flex-col space-y-3" data-page="2">
+                <div class="sg-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 01 • 城市與交通概況" data-en="Chapter 01 • City & Transport">Chapter 01 • 城市與交通概況</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="新加坡地理概況與實用資訊" data-en="Singapore Overview & Essentials">新加坡地理概況與實用資訊</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px] pr-1">
+                    <div class="grid grid-cols-2 gap-2 bg-[#d1fae5]/60 p-2.5 rounded-lg border border-[#a7f3d0] font-mono text-[11px]">
+                        <div>
+                            <span class="text-slate-500 block text-[9px]" data-zh="主要機場 / AIRPORT" data-en="AIRPORT">主要機場 / AIRPORT</span>
+                            <strong class="text-[#065f46]" data-zh="樟宜國際機場 (SIN)" data-en="Changi Airport (SIN)">樟宜國際機場 (SIN)</strong>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 block text-[9px]" data-zh="市區交通 / TRANSPORT" data-en="TRANSPORT">市區交通 / TRANSPORT</span>
+                            <strong class="text-slate-900" data-zh="地鐵 MRT (可刷信用卡)" data-en="MRT (Contactless Card)">地鐵 MRT (可刷信用卡)</strong>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 block text-[9px]" data-zh="流通貨幣 / CURRENCY" data-en="CURRENCY">流通貨幣 / CURRENCY</span>
+                            <strong class="text-slate-900" data-zh="新加坡幣 SGD (S$)" data-en="Singapore Dollar (SGD)">新加坡幣 SGD (S$)</strong>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 block text-[9px]" data-zh="語言 / LANGUAGE" data-en="LANGUAGE">語言 / LANGUAGE</span>
+                            <strong class="text-slate-900" data-zh="英語 / 華語 / 馬來語 / 淡米爾語" data-en="English / Mandarin / Malay / Tamil">英語 / 華語 / 馬來語 / 淡米爾語</strong>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-3 rounded-lg border border-[#a7f3d0] space-y-1.5 shadow-sm">
+                        <h3 class="font-editorial font-bold text-[#065f46] text-sm" data-zh="🚇 超便利免買票搭地鐵密技" data-en="🚇 Seamless MRT & Bus Payments">🚇 超便利免買票搭地鐵密技</h3>
+                        <p data-zh="新加坡地鐵（MRT）與公車全面支援 <strong>SimplyGo</strong>，旅客無需排隊購買 EZ-Link 卡，只要直接用 <strong>Visa / Mastercard 感應式信用卡或 Apple Pay / Google Pay</strong> 即可輕鬆進出站！" data-en="No need to buy an EZ-Link card! Singapore's MRT and buses support SimplyGo—simply tap your contactless Visa/Mastercard, Apple Pay, or Google Pay at the gates.">
+                            新加坡地鐵（MRT）與公車全面支援 <strong>SimplyGo</strong>，旅客無需排隊購買 EZ-Link 卡，只要直接用 <strong>Visa / Mastercard 感應式信用卡或 Apple Pay / Google Pay</strong> 即可輕鬆進出站！
+                        </p>
+                    </div>
+
+                    <button onclick="toggleMapDrawer()" class="w-full text-center bg-[#065f46] hover:bg-[#064e3b] text-[#fef3c7] py-2.5 rounded-lg font-mono text-[11px] transition shadow-sm">
+                        🗺️ <span data-zh="點此開啟互動式新加坡路線圖" data-en="Open Interactive Singapore Route Map">點此開啟互動式新加坡路線圖</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- PAGE 3: Interactive 12-Month Weather & Clothing Guide -->
+            <div class="page-slide flex-col space-y-3" data-page="3">
+                <div class="sg-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 02 • 全年氣候與穿搭" data-en="Chapter 02 • Weather & Clothing">Chapter 02 • 全年氣候與穿搭</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="新加坡四季氣候與穿搭指南" data-en="Interactive 12-Month Weather & Packing">新加坡四季氣候與穿搭指南</h2>
+                </div>
+
+                <p class="text-[11px] text-slate-600 font-serif" data-zh="新加坡位處赤道附近，全年高溫多雨（25°C–32°C），隨時都適合出發！點擊月份查看活動與穿搭：" data-en="Located near the equator, Singapore is warm year-round (25°C–32°C). Tap any month for events & tips:">
+                    新加坡位處赤道附近，全年高溫多雨（25°C–32°C），隨時都適合出發！點擊月份查看活動與穿搭：
+                </p>
+
+                <!-- 12-Month Interactive Grid -->
+                <div class="grid grid-cols-4 gap-1.5" id="month-selector">
+                    <!-- Populated by JS -->
+                </div>
+
+                <!-- Dynamic Month Detail Card -->
+                <div id="month-detail-card" class="bg-white p-3.5 rounded-xl border-2 border-[#d97706]/50 shadow-sm space-y-2 text-xs text-slate-800">
+                    <!-- Populated by JS -->
+                </div>
+
+                <div class="bg-[#d1fae5]/60 p-2.5 rounded-lg border border-[#a7f3d0] text-[11px] text-slate-700 space-y-1">
+                    <strong class="text-[#065f46] block font-editorial" data-zh="🧥 室內冷氣與法規小提醒" data-en="🧥 A/C Layers & Local Rules">🧥 室內冷氣與法規小提醒</strong>
+                    <p data-zh="戶外炎熱但商場與地鐵冷氣極強，建議隨身帶一件<strong>薄外套</strong>；此外新加坡<strong>嚴禁攜帶口香糖入境</strong>，且地鐵內禁止飲食與喝水。" data-en="Bring a light jacket for icy A/C inside malls and MRT trains. Note that chewing gum is banned and eating/drinking on the MRT carries fines.">
+                        戶外炎熱但商場與地鐵冷氣極強，建議隨身帶一件<strong>薄外套</strong>；此外新加坡<strong>嚴禁攜帶口香糖入境</strong>，且地鐵內禁止飲食與喝水。
+                    </p>
+                </div>
+            </div>
+
+            <!-- PAGE 4: Destination 1 - Gardens by the Bay -->
+            <div class="page-slide flex-col space-y-3" data-page="4">
+                <div class="sg-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 03 • 精選景點 [1/5]" data-en="Chapter 03 • Destination [1/5]">Chapter 03 • 精選景點 [1/5]</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="1. 濱海灣花園 | Gardens by the Bay" data-en="1. Gardens by the Bay">1. 濱海灣花園 | Gardens by the Bay</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#a7f3d0]">
+                        <img src="https://images.unsplash.com/photo-1508964942454-1a56651d54ac?auto=format&fit=crop&w=900&q=80"
+                             onerror="this.src='https://placehold.co/600x360/065f46/fef3c7?text=Gardens+by+the+Bay'"
+                             alt="Gardens by the Bay Supertrees" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="來到新加坡絕不能錯過的未來生態奇蹟！<strong>濱海灣花園（Gardens by the Bay）</strong>擁有兩座壯觀的冷氣玻璃溫室——<strong>花穹（Flower Dome）</strong>與擁有 35 公尺室內瀑布的<strong>雲霧林（Cloud Forest）</strong>，以及高聳入雲的垂直花園「擎天樹叢（Supertree Grove）」。" data-en="Singapore's futuristic botanical icon features two massive cooled conservatories—Flower Dome and Cloud Forest (home to a 35m indoor waterfall)—plus the soaring vertical gardens of Supertree Grove.">
+                        來到新加坡絕不能錯過的未來生態奇蹟！<strong>濱海灣花園（Gardens by the Bay）</strong>擁有兩座壯觀的冷氣玻璃溫室——<strong>花穹（Flower Dome）</strong>與擁有 35 公尺室內瀑布的<strong>雲霧林（Cloud Forest）</strong>，以及高聳入雲的垂直花園「擎天樹叢（Supertree Grove）」。
+                    </p>
+                    <div class="bg-[#d1fae5]/60 p-2.5 rounded-lg border border-[#a7f3d0] text-[11px]">
+                        <strong class="text-[#065f46]" data-zh="✨ 必看免費燈光秀：Garden Rhapsody" data-en="✨ Free Nightly Show: Garden Rhapsody">✨ 必看免費燈光秀：Garden Rhapsody</strong>
+                        <span data-zh="每晚 <strong>19:45 與 20:45</strong> 擎天樹會隨音樂變換夢幻燈光，建議直接躺在樹下草皮仰望星空與阿凡達般的奇幻光影！" data-en="Every evening at 7:45 PM & 8:45 PM, the Supertrees come alive in a dazzling free music-and-light show.">
+                            每晚 <strong>19:45 與 20:45</strong> 擎天樹會隨音樂變換夢幻燈光，建議直接躺在樹下草皮仰望星空與阿凡達般的奇幻光影！
+                        </span>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Gardens+by+the+Bay+Singapore" target="_blank" class="block text-center bg-[#065f46] hover:bg-[#064e3b] text-[#fef3c7] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：濱海灣花園導航" data-en="Open Google Maps: Gardens by the Bay">開啟 Google Maps：濱海灣花園導航</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 5: Destination 2 - Merlion Park & Marina Bay -->
+            <div class="page-slide flex-col space-y-3" data-page="5">
+                <div class="sg-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 03 • 精選景點 [2/5]" data-en="Chapter 03 • Destination [2/5]">Chapter 03 • 精選景點 [2/5]</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="2. 魚尾獅公園與金沙 | Merlion Park" data-en="2. Merlion Park &amp; Marina Bay">2. 魚尾獅公園與金沙 | Merlion Park</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#a7f3d0]">
+                        <img src="https://images.unsplash.com/photo-1565967511849-76a60a516170?auto=format&fit=crop&w=900&q=80"
+                             onerror="this.src='https://placehold.co/600x360/0284c7/fef3c7?text=Merlion+Park+Singapore'"
+                             alt="Singapore Merlion and Skyline" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="<strong>魚尾獅公園（Merlion Park）</strong>是新加坡最經典的地標打卡點，高 8.6 公尺的魚尾獅正對著造型如大船般的<strong>濱海灣金沙酒店（Marina Bay Sands）</strong>。沿著濱海灣環湖步道散步，能一次串聯榴槤頭濱海藝術中心、螺旋橋與藝術科學博物館。" data-en="Home to Singapore's iconic 8.6m Merlion statue, Merlion Park gazes directly across the water at Marina Bay Sands. Stroll the scenic waterfront promenade linking the Helix Bridge, Esplanade, and ArtScience Museum.">
+                        <strong>魚尾獅公園（Merlion Park）</strong>是新加坡最經典的地標打卡點，高 8.6 公尺的魚尾獅正對著造型如大船般的<strong>濱海灣金沙酒店（Marina Bay Sands）</strong>。沿著濱海灣環湖步道散步，能一次串聯榴槤頭濱海藝術中心、螺旋橋與藝術科學博物館。
+                    </p>
+                    <div class="bg-[#d1fae5]/60 p-2.5 rounded-lg border border-[#a7f3d0] text-[11px]">
+                        <strong class="text-[#065f46]" data-zh="🌊 金沙水舞秀：Spectra" data-en="🌊 Marina Bay Water Show: Spectra">🌊 金沙水舞秀：Spectra</strong>
+                        <span data-zh="每晚 <strong>20:00、21:00</strong>（週五六加開 22:00）金沙廣場前有免費雷射水舞秀，搭配城市天際線夜景極度震撼。" data-en="Catch the free 15-minute Spectra light and water show outside Marina Bay Sands nightly at 8:00 PM and 9:00 PM (10:00 PM Fri–Sat).">
+                            每晚 <strong>20:00、21:00</strong>（週五六加開 22:00）金沙廣場前有免費雷射水舞秀，搭配城市天際線夜景極度震撼。
+                        </span>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Merlion+Park+Singapore" target="_blank" class="block text-center bg-[#065f46] hover:bg-[#064e3b] text-[#fef3c7] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：魚尾獅公園導航" data-en="Open Google Maps: Merlion Park">開啟 Google Maps：魚尾獅公園導航</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 6: Destination 3 - Sentosa Island -->
+            <div class="page-slide flex-col space-y-3" data-page="6">
+                <div class="sg-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 03 • 精選景點 [3/5]" data-en="Chapter 03 • Destination [3/5]">Chapter 03 • 精選景點 [3/5]</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="3. 聖淘沙島與環球影城 | Sentosa" data-en="3. Sentosa Island &amp; USS">3. 聖淘沙島與環球影城 | Sentosa</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#a7f3d0]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRRtQ05FpUam4qUFrAI6rpWGNZVuT5MONl--26jrJfhrg&s=10"
+                             onerror="this.src='https://placehold.co/600x360/e11d48/fef3c7?text=Sentosa+Island+Singapore'"
+                             alt="Sentosa Island Beach Resort" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="距離市區僅 20 分鐘的度假小島<strong>聖淘沙（Sentosa）</strong>，是歡樂與陽光的天堂！島上匯聚<strong>新加坡環球影城（USS）</strong>、全球最大的海洋館之一 <strong>S.E.A. 海洋館</strong>、刺激的<strong>斜坡滑車（Skyline Luge）</strong>，以及細白悠閒的西樂索與巴拉望海灘。" data-en="Just 20 minutes from downtown, Sentosa Island is Singapore's ultimate playground—featuring Universal Studios Singapore, S.E.A. Aquarium, the thrilling Skyline Luge, and sunny Palawan & Siloso beaches.">
+                        距離市區僅 20 分鐘的度假小島<strong>聖淘沙（Sentosa）</strong>，是歡樂與陽光的天堂！島上匯聚<strong>新加坡環球影城（USS）</strong>、全球最大的海洋館之一 <strong>S.E.A. 海洋館</strong>、刺激的<strong>斜坡滑車（Skyline Luge）</strong>，以及細白悠閒的西樂索與巴拉望海灘。
+                    </p>
+                    <div class="bg-[#d1fae5]/60 p-2.5 rounded-lg border border-[#a7f3d0] text-[11px]">
+                        <strong class="text-[#065f46]" data-zh="🚡 登島交通小貼士：" data-en="🚡 Getting to Sentosa:">🚡 登島交通小貼士：</strong>
+                        <span data-zh="搭地鐵至 HarbourFront（怡豐城 VivoCity），可轉乘<strong>聖淘沙捷運（Sentosa Express）</strong>、高空纜車，或直接走免費的跨海木棧道散步登島。" data-en="From HarbourFront MRT (VivoCity), ride the Sentosa Express monorail, take the scenic cable car, or walk across the free Sentosa Boardwalk.">
+                            搭地鐵至 HarbourFront（怡豐城 VivoCity），可轉乘<strong>聖淘沙捷運（Sentosa Express）</strong>、高空纜車，或直接走免費的跨海木棧道散步登島。
+                        </span>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Sentosa+Island+Singapore" target="_blank" class="block text-center bg-[#065f46] hover:bg-[#064e3b] text-[#fef3c7] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：聖淘沙島導航" data-en="Open Google Maps: Sentosa Island">開啟 Google Maps：聖淘沙島導航</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 7: Destination 4 - Cultural Districts -->
+            <div class="page-slide flex-col space-y-3" data-page="7">
+                <div class="sg-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 03 • 精選景點 [4/5]" data-en="Chapter 03 • Destination [4/5]">Chapter 03 • 精選景點 [4/5]</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="4. 牛車水、小印度與哈芝巷" data-en="4. Cultural Heritage Districts">4. 牛車水、小印度與哈芝巷</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#a7f3d0]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQofqA3qAmBNgoL5Ofp8GveCaXELfdNBdxJrloVqeBaag&s=10"
+                             onerror="this.src='https://placehold.co/600x360/d97706/fef3c7?text=Chinatown+and+Haji+Lane'"
+                             alt="Singapore Colorful Shophouses" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="新加坡最迷人的地方在於多元族群的和諧共生：<strong>牛車水（Chinatown）</strong>有莊嚴的佛牙寺龍華院與南洋老店屋；<strong>小印度（Little India）</strong>充滿繽紛花環、香料氣息與彩色建築；<strong>甘榜格南（Kampong Glam）</strong>則有金頂蘇丹回教堂與充滿彩繪壁畫的文青小街<strong>哈芝巷（Haji Lane）</strong>。" data-en="Discover Singapore's rich multicultural soul: Chinatown's Buddha Tooth Relic Temple and shophouses, Little India's vibrant spice shops and colors, and Kampong Glam featuring the golden Sultan Mosque and indie boutiques along Haji Lane.">
+                        新加坡最迷人的地方在於多元族群的和諧共生：<strong>牛車水（Chinatown）</strong>有莊嚴的佛牙寺龍華院與南洋老店屋；<strong>小印度（Little India）</strong>充滿繽紛花環、香料氣息與彩色建築；<strong>甘榜格南（Kampong Glam）</strong>則有金頂蘇丹回教堂與充滿彩繪壁畫的文青小街<strong>哈芝巷（Haji Lane）</strong>。
+                    </p>
+                    <div class="bg-[#d1fae5]/60 p-2.5 rounded-lg border border-[#a7f3d0] text-[11px]">
+                        <strong class="text-[#065f46]" data-zh="📸 攝影必拍亮點：" data-en="📸 Photo Highlight:">📸 攝影必拍亮點：</strong>
+                        <span data-zh="別錯過小印度的「陳東齡故居（Tan Teng Niah）」彩虹中式洋房，以及哈芝巷夕陽時分的特色咖啡與酒吧街景。" data-en="Snap a photo at the rainbow-painted House of Tan Teng Niah in Little India, then grab an iced coffee along mural-lined Haji Lane.">
+                            別錯過小印度的「陳東齡故居（Tan Teng Niah）」彩虹中式洋房，以及哈芝巷夕陽時分的特色咖啡與酒吧街景。
+                        </span>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Haji+Lane+Singapore" target="_blank" class="block text-center bg-[#065f46] hover:bg-[#064e3b] text-[#fef3c7] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：哈芝巷與文化區" data-en="Open Google Maps: Haji Lane">開啟 Google Maps：哈芝巷與文化區</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 8: Destination 5 - Jewel Changi Airport -->
+            <div class="page-slide flex-col space-y-3" data-page="8">
+                <div class="sg-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 03 • 精選景點 [5/5]" data-en="Chapter 03 • Destination [5/5]">Chapter 03 • 精選景點 [5/5]</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="5. 星耀樟宜 | Jewel Changi" data-en="5. Jewel Changi Airport">5. 星耀樟宜 | Jewel Changi</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#a7f3d0]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRZRMM0Ar4uQg-2Ug_EWCJdUWafU7zTMOYY2QunfRf-Vg&s=10"
+                             onerror="this.src='https://placehold.co/600x360/7c3aed/fef3c7?text=Jewel+Changi+Airport'"
+                             alt="Jewel Changi Rain Vortex" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="連續多年榮獲世界最佳機場的樟宜機場，更打造出令全球旅人驚嘆的<strong>星耀樟宜（Jewel Changi Airport）</strong>！環狀玻璃穹頂正中央傾瀉而下的<strong>雨漩渦（Rain Vortex）</strong>高 40 公尺，是世界最高的室內瀑布，周圍環繞著超過 2,000 棵熱帶樹木。" data-en="Connected directly to Changi Airport's terminals, Jewel Changi is a destination in itself—centered around the 40-meter HSBC Rain Vortex, the world's tallest indoor waterfall, framed by a lush indoor rainforest.">
+                        連續多年榮獲世界最佳機場的樟宜機場，更打造出令全球旅人驚嘆的<strong>星耀樟宜（Jewel Changi Airport）</strong>！環狀玻璃穹頂正中央傾瀉而下的<strong>雨漩渦（Rain Vortex）</strong>高 40 公尺，是世界最高的室內瀑布，周圍環繞著超過 2,000 棵熱帶樹木。
+                    </p>
+                    <div class="bg-[#d1fae5]/60 p-2.5 rounded-lg border border-[#a7f3d0] text-[11px]">
+                        <strong class="text-[#065f46]" data-zh="🛍️ 完美收尾攻略：" data-en="🛍️ Arrival & Departure Tip:">🛍️ 完美收尾攻略：</strong>
+                        <span data-zh="建議最後一天預留 <strong>3–4 小時</strong> 提前到機場！不僅能拍瀑布、逛星空花園（Canopy Park），還能在 T1/T3 買齊 <strong>斑蘭蛋糕（Bengawan Solo）</strong>與 TWG 茶葉。" data-en="Set aside 3–4 hours before your flight to explore Canopy Park, dine overlooking the falls, and pick up Bengawan Solo Pandan Cake.">
+                            建議最後一天預留 <strong>3–4 小時</strong> 提前到機場！不僅能拍瀑布、逛星空花園（Canopy Park），還能在 T1/T3 買齊 <strong>斑蘭蛋糕（Bengawan Solo）</strong>與 TWG 茶葉。
+                        </span>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Jewel+Changi+Airport+Singapore" target="_blank" class="block text-center bg-[#065f46] hover:bg-[#064e3b] text-[#fef3c7] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：星耀樟宜導航" data-en="Open Google Maps: Jewel Changi">開啟 Google Maps：星耀樟宜導航</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 9: Singapore Hawker Food & Dining -->
+            <div class="page-slide flex-col space-y-3" data-page="9">
+                <div class="sg-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 04 • 獅城必吃美食" data-en="Chapter 04 • Hawker Gastronomy">Chapter 04 • 獅城必吃美食</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="經典小販中心與米其林必吃" data-en="Iconic Hawker Eats &amp; Classics">經典小販中心與米其林必吃</h2>
+                </div>
+
+                <div class="space-y-2 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px] pr-1">
+                    <div class="bg-white p-2.5 rounded-lg border border-[#a7f3d0] shadow-sm space-y-0.5">
+                        <h3 class="font-editorial font-bold text-[#065f46] text-sm" data-zh="🍗 海南雞飯 (Hainanese Chicken Rice)" data-en="🍗 Hainanese Chicken Rice">🍗 海南雞飯 (Hainanese Chicken Rice)</h3>
+                        <p class="text-[11px]" data-zh="滑嫩白斬雞搭配充滿雞油香氣的茉莉香米，沾上黑醬油、蒜蓉薑泥與特製辣醬，推薦<strong>麥士威熟食中心（Maxwell）的天天海南雞飯</strong>。" data-en="Poached tender chicken served with fragrant chicken-fat rice and chili-ginger sauces—try Tian Tian at Maxwell Food Centre.">
+                            滑嫩白斬雞搭配充滿雞油香氣的茉莉香米，沾上黑醬油、蒜蓉薑泥與特製辣醬，推薦<strong>麥士威熟食中心（Maxwell）的天天海南雞飯</strong>。
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-2.5 rounded-lg border border-[#a7f3d0] shadow-sm space-y-0.5">
+                        <h3 class="font-editorial font-bold text-[#065f46] text-sm" data-zh="🍞 咖椰吐司早餐 (Kaya Toast)" data-en="🍞 Kaya Toast &amp; Soft-Boiled Eggs">🍞 咖椰吐司早餐 (Kaya Toast)</h3>
+                        <p class="text-[11px]" data-zh="炭烤酥脆吐司夾入香甜班蘭咖椰醬與冰涼厚切牛油，搭配半熟蛋與南洋黑咖啡（Kopi），推薦老字號<strong>亞坤（Ya Kun）</strong>。" data-en="Crisp toast filled with coconut-pandan jam and cold butter, dipped into soft-boiled eggs alongside strong Kopi.">
+                            炭烤酥脆吐司夾入香甜班蘭咖椰醬與冰涼厚切牛油，搭配半熟蛋與南洋黑咖啡（Kopi），推薦老字號<strong>亞坤（Ya Kun）</strong>。
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-2.5 rounded-lg border border-[#a7f3d0] shadow-sm space-y-0.5">
+                        <h3 class="font-editorial font-bold text-[#065f46] text-sm" data-zh="🦀 辣椒螃蟹 &amp; 松發肉骨茶" data-en="🦀 Chili Crab &amp; Bak Kut Teh">🦀 辣椒螃蟹 &amp; 松發肉骨茶</h3>
+                        <p class="text-[11px]" data-zh="香甜微辣的<strong>珍寶海鮮（JUMBO）辣椒螃蟹</strong>配炸饅頭超過癮！而胡椒香氣撲鼻的<strong>松發肉骨茶</strong>還能免費無限續湯。" data-en="Dip fried mantou buns into savory-spicy JUMBO Chili Crab sauce, or warm up with peppery pork-rib soup at Song Fa Bak Kut Teh.">
+                            香甜微辣的<strong>珍寶海鮮（JUMBO）辣椒螃蟹</strong>配炸饅頭超過癮！而胡椒香氣撲鼻的<strong>松發肉骨茶</strong>還能免費無限續湯。
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-2.5 rounded-lg border border-[#d97706] shadow-sm space-y-1">
+                        <h3 class="font-editorial font-bold text-[#065f46] text-sm" data-zh="🍜 叻沙 (Laksa) &amp; 老巴剎沙嗲街" data-en="🍜 Laksa &amp; Lau Pa Sat Satay Street">🍜 叻沙 (Laksa) &amp; 老巴剎沙嗲街</h3>
+                        <p class="text-[11px]" data-zh="濃郁椰奶蝦湯頭的<strong>加東叻沙</strong>，以及每晚 19:00 封街炭烤的<strong>老巴剎（Lau Pa Sat）露天沙嗲街</strong>，是在地夜生活的靈魂。" data-en="Enjoy rich coconut-shrimp Katong Laksa, and head to Lau Pa Sat after 7 PM when Boon Tat Street turns into a lively outdoor satay grill.">
+                            濃郁椰奶蝦湯頭的<strong>加東叻沙</strong>，以及每晚 19:00 封街炭烤的<strong>老巴剎（Lau Pa Sat）露天沙嗲街</strong>，是在地夜生活的靈魂。
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 10: Shopping, Rooftops & Night Markets -->
+            <div class="page-slide flex-col space-y-3" data-page="10">
+                <div class="sg-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 05 • 逛街購物與夜生活" data-en="Chapter 05 • Shopping &amp; Nightlife">Chapter 05 • 逛街購物與夜生活</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="烏節路、克拉碼頭與必買伴手禮" data-en="Shopping Hubs &amp; Local Markets">烏節路、克拉碼頭與必買伴手禮</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px] pr-1">
+                    <!-- Shopping & Nightlife Section -->
+                    <div class="space-y-1.5">
+                        <h3 class="font-editorial font-bold text-[#065f46] text-sm border-b border-[#a7f3d0] pb-0.5" data-zh="🛍️ 購物商圈與河畔夜景" data-en="🛍️ Shopping &amp; Waterfront">🛍️ 購物商圈與河畔夜景</h3>
+
+                        <div class="bg-white p-2.5 rounded-lg border border-[#a7f3d0] shadow-sm space-y-1">
+                            <div class="flex justify-between items-center">
+                                <strong class="text-[#065f46]" data-zh="烏節路 (Orchard Road)" data-en="Orchard Road">烏節路 (Orchard Road)</strong>
+                                <a href="https://www.google.com/maps/search/?api=1&query=ION+Orchard+Singapore" target="_blank" class="text-[10px] font-mono text-[#b45309] underline">Maps</a>
+                            </div>
+                            <p class="text-[11px] text-slate-600" data-zh="新加坡最頂級的購物大道，推薦設計感十足的 <strong>ION Orchard</strong>，別忘了順路買一份在地平價精品 <strong>Charles &amp; Keith（小CK）</strong>。" data-en="Singapore's premier shopping boulevard anchored by ION Orchard—great for global brands and local favorite Charles & Keith.">
+                                新加坡最頂級的購物大道，推薦設計感十足的 <strong>ION Orchard</strong>，別忘了順路買一份在地平價精品 <strong>Charles &amp; Keith（小CK）</strong>。
+                            </p>
+                        </div>
+
+                        <div class="bg-white p-2.5 rounded-lg border border-[#a7f3d0] shadow-sm space-y-1">
+                            <div class="flex justify-between items-center">
+                                <strong class="text-[#065f46]" data-zh="克拉碼頭 (Clarke Quay)" data-en="Clarke Quay">克拉碼頭 (Clarke Quay)</strong>
+                                <a href="https://www.google.com/maps/search/?api=1&query=Clarke+Quay+Singapore" target="_blank" class="text-[10px] font-mono text-[#b45309] underline">Maps</a>
+                            </div>
+                            <p class="text-[11px] text-slate-600" data-zh="彩色倉庫改建的河畔酒吧區，夜晚燈光倒映新加坡河，推薦搭乘「新加坡河遊船」一路欣賞至金沙夜景。" data-en="Vibrant riverside dining and nightlife quarter—hop on a Singapore River Cruise for glowing skyline views.">
+                                彩色倉庫改建的河畔酒吧區，夜晚燈光倒映新加坡河，推薦搭乘「新加坡河遊船」一路欣賞至金沙夜景。
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Souvenirs Section -->
+                    <div class="space-y-1.5 pt-1">
+                        <h3 class="font-editorial font-bold text-[#065f46] text-sm border-b border-[#a7f3d0] pb-0.5" data-zh="🎁 人氣必買伴手禮清單" data-en="🎁 Must-Buy Souvenirs">🎁 人氣必買伴手禮清單</h3>
+
+                        <div class="bg-white p-2.5 rounded-lg border border-[#d97706] shadow-sm space-y-1">
+                            <div class="flex justify-between items-center">
+                                <strong class="text-[#065f46]" data-zh="Bengawan Solo 斑蘭綠蛋糕" data-en="Bengawan Solo Pandan Cake">Bengawan Solo 斑蘭綠蛋糕</strong>
+                                <a href="https://www.google.com/maps/search/?api=1&query=Bengawan+Solo+Changi+Airport" target="_blank" class="text-[10px] font-mono text-[#b45309] underline">Maps</a>
+                            </div>
+                            <p class="text-[11px] text-slate-600" data-zh="林俊傑最愛推薦！蓬鬆濕潤的翠綠戚風蛋糕散發天然班蘭葉與椰奶清香，機場航廈即可買到。" data-en="Fluffy, fragrant green chiffon cake infused with fresh pandan leaves—available right at Changi Airport.">
+                                林俊傑最愛推薦！蓬鬆濕潤的翠綠戚風蛋糕散發天然班蘭葉與椰奶清香，機場航廈即可買到。
+                            </p>
+                        </div>
+
+                        <div class="bg-white p-2.5 rounded-lg border border-[#d97706] shadow-sm space-y-1">
+                            <div class="flex justify-between items-center">
+                                <strong class="text-[#065f46]" data-zh="Bacha Coffee &amp; TWG Tea &amp; 鹹蛋黃魚皮" data-en="Bacha Coffee, TWG &amp; Irvins">Bacha Coffee &amp; TWG Tea &amp; 鹹蛋黃魚皮</strong>
+                                <a href="https://www.google.com/maps/search/?api=1&query=Bacha+Coffee+Changi+Airport" target="_blank" class="text-[10px] font-mono text-[#b45309] underline">Maps</a>
+                            </div>
+                            <p class="text-[11px] text-slate-600" data-zh="超華麗摩洛哥宮廷風 <strong>Bacha 濾掛咖啡</strong>、質感茶葉禮盒 <strong>TWG</strong>，以及超刷嘴的 <strong>Irvins 鹹蛋黃魚皮</strong>。" data-en="Pick up luxurious Bacha drip coffee bags, fine TWG tea tins, and addictive Irvins Salted Egg Fish Skin.">
+                                超華麗摩洛哥宮廷風 <strong>Bacha 濾掛咖啡</strong>、質感茶葉禮盒 <strong>TWG</strong>，以及超刷嘴的 <strong>Irvins 鹹蛋黃魚皮</strong>。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 11: Personal Travel Notes Scratchpad -->
+            <div class="page-slide flex-col space-y-3" data-page="11">
+                <div class="sg-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 06 • 旅遊筆記本" data-en="Chapter 06 • Travel Notes">Chapter 06 • 旅遊筆記本</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="新加坡行程筆記與出發清單" data-en="Personal Travel Notes">新加坡行程筆記與出發清單</h2>
+                </div>
+
+                <div class="space-y-3 text-xs text-slate-800">
+                    <div class="bg-white p-3.5 rounded-xl border border-[#d97706] shadow-sm space-y-2">
+                        <label for="sg-notes" class="font-editorial font-bold text-[#065f46] text-xs flex justify-between items-center">
+                            <span data-zh="✒️ 旅客私人筆記本 (自動本機保存)" data-en="✒️ Personal Travel Notes Scratchpad">✒️ 旅客私人筆記本 (自動本機保存)</span>
+                            <span id="note-saved-badge" class="text-[10px] font-mono text-emerald-700 hidden" data-zh="✓ 已儲存" data-en="✓ Saved">✓ 已儲存</span>
+                        </label>
+                        <textarea id="sg-notes" rows="9"
+                            class="w-full p-2.5 rounded-lg border border-[#a7f3d0] bg-[#fdfbf7] text-xs text-slate-800 focus:ring-2 focus:ring-[#059669] focus:outline-none resize-none leading-relaxed"
+                            placeholder="記錄環球影城門票、濱海灣花園溫室時間、斑蘭蛋糕要買幾盒..."></textarea>
+                        <div class="flex space-x-2">
+                            <button onclick="saveNotes()" class="flex-1 bg-[#065f46] hover:bg-[#064e3b] text-[#fef3c7] text-xs py-2 rounded-lg font-mono uppercase tracking-wider transition" data-zh="儲存筆記" data-en="Save Notes">
+                                儲存筆記
+                            </button>
+                            <button onclick="clearNotes()" class="bg-[#d1fae5] hover:bg-[#a7f3d0] text-slate-700 text-xs px-4 py-2 rounded-lg font-mono transition" data-zh="清除" data-en="Clear">
+                                清除
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#d1fae5]/60 p-3 rounded-lg border border-[#a7f3d0] text-[11px] text-slate-700">
+                        <strong class="text-[#065f46] block font-editorial mb-1" data-zh="✅ 出發前快速檢查清單" data-en="✅ Quick Pre-Trip Checklist">✅ 出發前快速檢查清單</strong>
+                        <p data-zh="• 出發前 3 天內線上填寫新加坡電子入境卡 (SG Arrival Card)<br>• 準備好感應式信用卡或 Apple Pay（直接搭 MRT/公車）<br>• 攜帶折疊傘、薄外套（防強冷氣）與英國三孔轉接頭<br>• 確認不要攜帶口香糖入境新加坡" data-en="• Submit SG Arrival Card online within 3 days before arrival<br>• Bring a contactless card or Apple Pay for MRT &amp; buses<br>• Pack a compact umbrella, light jacket &amp; Type G plug adapter<br>• Remember: do not bring chewing gum into Singapore">
+                            • 出發前 3 天內線上填寫新加坡電子入境卡 (SG Arrival Card)<br>
+                            • 準備好感應式信用卡或 Apple Pay（直接搭 MRT/公車）<br>
+                            • 攜帶折疊傘、薄外套（防強冷氣）與英國三孔轉接頭<br>
+                            • 確認不要攜帶口香糖入境新加坡
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Bottom Navigation Bar -->
+        <div class="bg-[#d1fae5] border-t border-[#a7f3d0] px-4 py-2.5 flex justify-between items-center z-20">
+            <button onclick="prevPage()" id="prev-btn" class="bg-white hover:bg-[#fdfbf7] text-slate-800 px-3.5 py-2 rounded-lg text-xs font-mono font-bold shadow-sm border border-[#6ee7b7] disabled:opacity-40 transition-all" data-zh="◀ 上一頁" data-en="◀ Prev">
+                ◀ 上一頁
+            </button>
+            <div class="flex flex-col items-center">
+                <span class="text-xs font-mono font-bold text-[#065f46]" id="page-indicator">1 / 11</span>
+                <div class="w-24 h-1.5 bg-[#a7f3d0] rounded-full overflow-hidden mt-1">
+                    <div id="progress-bar" class="h-full bg-[#065f46] transition-all duration-300" style="width: 9.1%;"></div>
+                </div>
+            </div>
+            <button onclick="nextPage()" id="next-btn" class="bg-[#065f46] hover:bg-[#064e3b] text-[#fef3c7] border border-[#d97706]/60 px-3.5 py-2 rounded-lg text-xs font-mono font-bold shadow-sm transition-all" data-zh="下一頁 ▶" data-en="Next ▶">
+                下一頁 ▶
+            </button>
+        </div>
+
+        <!-- Floating Status Toast -->
+        <div id="toast-msg" class="hidden absolute bottom-16 left-1/2 transform -translate-x-1/2 bg-[#06281e]/95 text-[#fef3c7] border border-[#d97706] text-[11px] font-mono px-3.5 py-1.5 rounded-full shadow-lg z-40 whitespace-nowrap"></div>
+
+    </div>
+
+    <!-- JavaScript for Interactive Pages, Map Drawer, 12-Month Weather Selector, TOC, LocalStorage Notes & Bilingual Toggle -->
+    <script>
+        let currentPage = 1;
+        const totalPages = 11;
+        let currentLang = 'zh';
+        let selectedMonthIndex = 11; // Default to December (Festive lights at Orchard Road)
+
+        const tocData = [
+            { page: 1, zh: "封面 • 新加坡花園城市之旅", en: "Cover • Singapore Discovery" },
+            { page: 2, zh: "01. 城市地理與地鐵 SimplyGo", en: "01. City & MRT Guide" },
+            { page: 3, zh: "02. 新加坡全年氣候與穿搭", en: "02. 12-Month Weather & Packing" },
+            { page: 4, zh: "03. [1/5] 濱海灣花園 Gardens", en: "03. [1/5] Gardens by the Bay" },
+            { page: 5, zh: "04. [2/5] 魚尾獅公園與金沙", en: "04. [2/5] Merlion Park & MBS" },
+            { page: 6, zh: "05. [3/5] 聖淘沙島與環球影城", en: "05. [3/5] Sentosa Island & USS" },
+            { page: 7, zh: "06. [4/5] 牛車水、小印度與哈芝巷", en: "06. [4/5] Cultural Districts" },
+            { page: 8, zh: "07. [5/5] 星耀樟宜 Jewel Changi", en: "07. [5/5] Jewel Changi Airport" },
+            { page: 9, zh: "08. 經典小販中心與必吃美食", en: "08. Hawker Food & Dining" },
+            { page: 10, zh: "09. 烏節路、克拉碼頭與伴手禮", en: "09. Shopping & Souvenirs" },
+            { page: 11, zh: "10. 旅客私人筆記本與清單", en: "10. Travel Notes & Checklist" }
+        ];
+
+        const monthlyWeatherData = [
+            {
+                mZh: "1月", mEn: "Jan", temp: "24°C ~ 30°C", precip: "🌧️ Monsoon / 東北季風雨季",
+                icon: "🧧",
+                highlightZh: "牛車水農曆新年燈飾與年貨大街超熱鬧，偶有短暫雷陣雨。",
+                highlightEn: "Vibrant Chinese New Year decorations in Chinatown; pack an umbrella.",
+                clothZh: "透氣夏裝、折疊傘、薄外套（商場冷氣用）。",
+                clothEn: "Breathable summer wear, umbrella, and light jacket for A/C."
+            },
+            {
+                mZh: "2月", mEn: "Feb", temp: "25°C ~ 31°C", precip: "☀️ Best / 乾爽晴朗",
+                icon: "🌞",
+                highlightZh: "全年降雨量最少的月份之一，非常適合濱海灣與聖淘沙戶外行程。",
+                highlightEn: "One of the driest months—ideal for Sentosa beaches and city walks.",
+                clothZh: "輕薄夏裝、太陽眼鏡、遮陽帽與防曬乳。",
+                clothEn: "Light summer clothes, sunglasses, sun hat, and sunscreen."
+            },
+            {
+                mZh: "3月", mEn: "Mar", temp: "25°C ~ 32°C", precip: "🌤️ Warm / 溫暖晴朗",
+                icon: "🌺",
+                highlightZh: "花穹經常舉辦春季櫻花展，氣候穩定適合旅遊。",
+                highlightEn: "Sakura floral display often blossoms inside Flower Dome.",
+                clothZh: "透氣短袖、墨鏡、水壺與舒適步行鞋。",
+                clothEn: "Short sleeves, shades, water bottle, and comfortable walking shoes."
+            },
+            {
+                mZh: "4月", mEn: "Apr", temp: "25°C ~ 32°C", precip: "🌦️ Humid / 溫暖偶雨",
+                icon: "🌦️",
+                highlightZh: "進入季風轉換期，午後偶有雷陣雨但雨後很快放晴。",
+                highlightEn: "Warm inter-monsoon weather with brief refreshing afternoon showers.",
+                clothZh: "快乾夏裝、折疊傘與防滑涼鞋或球鞋。",
+                clothEn: "Quick-dry outfits, compact umbrella, and grippy sneakers."
+            },
+            {
+                mZh: "5月", mEn: "May", temp: "26°C ~ 32°C", precip: "☀️ Hot / 炎熱夏季",
+                icon: "🕶️",
+                highlightZh: "氣溫較高，適合白天逛雲霧林與商場，傍晚再看夜景燈光秀。",
+                highlightEn: "Warm days—explore cooled domes by day and light shows by night.",
+                clothZh: "極透氣棉麻衣物、遮陽裝備與薄外套。",
+                clothEn: "Airy cotton/linen wear, sun protection, and a light layer for A/C."
+            },
+            {
+                mZh: "6月", mEn: "Jun", temp: "26°C ~ 32°C", precip: "🌤️ Sale / 熱賣會季節",
+                icon: "🛍️",
+                highlightZh: "烏節路熱鬧登場，適合大逛商場與品嚐室內美食。",
+                highlightEn: "Great shopping season along Orchard Road with vibrant mall events.",
+                clothZh: "夏裝、好走的逛街鞋與薄外套。",
+                clothEn: "Summer attire, comfortable walking shoes, and a light cardigan."
+            },
+            {
+                mZh: "7月", mEn: "Jul", temp: "25°C ~ 31°C", precip: "🌤️ Pleasant / 晴朗乾爽",
+                icon: "🍜",
+                highlightZh: "新加坡美食節（Food Festival）舉辦月份，吃貨絕對不能錯過！",
+                highlightEn: "Singapore Food Festival celebrates heritage hawker culture.",
+                clothZh: "透氣夏裝、太陽眼鏡與隨身折疊傘。",
+                clothEn: "Breathable outfits, sunglasses, and a small umbrella."
+            },
+            {
+                mZh: "8月", mEn: "Aug", temp: "25°C ~ 31°C", precip: "☀️ Festive / 國慶慶典",
+                icon: "🎆",
+                highlightZh: "8 月 9 日新加坡國慶日，濱海灣週末常有壯觀煙火預演！",
+                highlightEn: "National Day (Aug 9) brings spectacular fireworks over Marina Bay.",
+                clothZh: "輕便夏裝、防曬乳與舒適步行鞋。",
+                clothEn: "Light summer clothes, SPF, and comfortable sneakers."
+            },
+            {
+                mZh: "9月", mEn: "Sep", temp: "25°C ~ 31°C", precip: "🌤️ Exciting / F1 夜間賽",
+                icon: "🏎️",
+                highlightZh: "F1 新加坡大獎賽夜間賽登場，全城氣氛嗨到最高點！",
+                highlightEn: "Thrilling Formula 1 Night Race lights up the Marina Bay circuit.",
+                clothZh: "夏裝、太陽眼鏡、隨身水壺與雨具。",
+                clothEn: "Summer clothes, shades, water bottle, and compact rain gear."
+            },
+            {
+                mZh: "10月", mEn: "Oct", temp: "25°C ~ 31°C", precip: "🌦️ Transition / 偶陣雨",
+                icon: "🪔",
+                highlightZh: "小印度歡慶屠妖節（Deepavali），街道燈海璀璨極富異國情調。",
+                highlightEn: "Little India sparkles with colorful lights for Deepavali.",
+                clothZh: "透氣短袖、折疊傘與薄開襟衫。",
+                clothEn: "Short sleeves, umbrella, and a light cardigan."
+            },
+            {
+                mZh: "11月", mEn: "Nov", temp: "24°C ~ 31°C", precip: "🌧️ Wet / 雨季報到",
+                icon: "☔",
+                highlightZh: "降雨增加，但星耀樟宜與眾多室內博物館依然非常好玩。",
+                highlightEn: "Wetter afternoons—perfect for Jewel Changi and indoor museums.",
+                clothZh: "快乾夏裝、折疊傘、防水便鞋。",
+                clothEn: "Quick-dry wear, umbrella, and water-friendly shoes."
+            },
+            {
+                mZh: "12月", mEn: "Dec", temp: "24°C ~ 30°C", precip: "🌧️ Festive / 聖誕燈海",
+                icon: "🎄",
+                highlightZh: "烏節路與濱海灣花園化身為夢幻聖誕仙境，節慶氛圍滿點！",
+                highlightEn: "Orchard Road and Gardens by the Bay glow with magical Christmas lights!",
+                clothZh: "夏裝、薄外套（商場強冷氣）與隨身雨具。",
+                clothEn: "Summer outfits, light jacket for strong A/C, and compact umbrella."
+            }
+        ];
+
+        function renderToc() {
+            const tocList = document.getElementById('toc-list');
+            if (!tocList) return;
+            tocList.innerHTML = tocData.map(item => `
+                <button onclick="goToPage(${item.page}); toggleToc();"
+                        class="text-left px-3 py-1.5 rounded-lg transition flex justify-between items-center ${item.page === currentPage ? 'bg-[#065f46] text-[#fef3c7] font-bold border border-[#d97706]' : 'bg-white hover:bg-[#d1fae5] text-slate-800 border border-[#a7f3d0]'}">
+                    <span>${currentLang === 'zh' ? item.zh : item.en}</span>
+                    <span class="font-mono text-[10px] opacity-80">P.${item.page}</span>
+                </button>
+            `).join('');
+        }
+
+        function renderMonthSelector() {
+            const selector = document.getElementById('month-selector');
+            if (!selector) return;
+            selector.innerHTML = monthlyWeatherData.map((m, idx) => `
+                <button onclick="selectMonth(${idx})"
+                        class="py-1.5 px-1 rounded-lg font-mono text-[11px] transition border ${idx === selectedMonthIndex ? 'bg-[#065f46] text-[#fef3c7] border-[#d97706] font-bold shadow-sm' : 'bg-white hover:bg-[#d1fae5] text-slate-700 border-[#a7f3d0]'}">
+                    ${currentLang === 'zh' ? m.mZh : m.mEn}
+                </button>
+            `).join('');
+            renderMonthDetail();
+        }
+
+        function renderMonthDetail() {
+            const card = document.getElementById('month-detail-card');
+            if (!card) return;
+            const m = monthlyWeatherData[selectedMonthIndex];
+            card.innerHTML = `
+                <div class="flex justify-between items-center border-b border-[#a7f3d0] pb-2">
+                    <div class="flex items-center space-x-2">
+                        <span class="text-2xl">${m.icon}</span>
+                        <div>
+                            <h3 class="font-editorial font-bold text-base text-slate-900">${currentLang === 'zh' ? m.mZh + ' 氣候與亮點' : m.mEn + ' Climate & Highlights'}</h3>
+                            <span class="text-[10px] font-mono text-[#b45309]">${m.precip}</span>
+                        </div>
+                    </div>
+                    <div class="bg-[#d1fae5] px-2.5 py-1 rounded-lg border border-[#6ee7b7] font-mono font-bold text-[#065f46] text-xs">
+                        ${m.temp}
+                    </div>
+                </div>
+                <div class="space-y-1.5">
+                    <div>
+                        <strong class="text-slate-900 font-editorial block text-[11px]">${currentLang === 'zh' ? '✨ 季節亮點：' : '✨ Seasonal Highlights:'}</strong>
+                        <p class="text-slate-700 text-[11px]">${currentLang === 'zh' ? m.highlightZh : m.highlightEn}</p>
+                    </div>
+                    <div>
+                        <strong class="text-slate-900 font-editorial block text-[11px]">${currentLang === 'zh' ? '🧥 穿搭與行李建議：' : '🧥 Clothing & Packing Advice:'}</strong>
+                        <p class="text-slate-700 text-[11px]">${currentLang === 'zh' ? m.clothZh : m.clothEn}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectMonth(idx) {
+            selectedMonthIndex = idx;
+            renderMonthSelector();
+        }
+
+        function updateDisplay() {
+            const slides = document.querySelectorAll('.page-slide');
+            slides.forEach(slide => {
+                const pageNum = parseInt(slide.getAttribute('data-page'), 10);
+                if (pageNum === currentPage) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+
+            const pageLabel = `${currentPage} / ${totalPages}`;
+            const indicator = document.getElementById('page-indicator');
+            if (indicator) indicator.textContent = pageLabel;
+            const topIndicator = document.getElementById('top-page-indicator');
+            if (topIndicator) topIndicator.textContent = pageLabel;
+
+            const progressBar = document.getElementById('progress-bar');
+            if (progressBar) progressBar.style.width = `${(currentPage / totalPages) * 100}%`;
+
+            const prevBtn = document.getElementById('prev-btn');
+            if (prevBtn) {
+                prevBtn.disabled = (currentPage === 1);
+                prevBtn.textContent = (currentLang === 'zh') ? '◀ 上一頁' : '◀ Prev';
+            }
+
+            const nextBtn = document.getElementById('next-btn');
+            if (nextBtn) {
+                if (currentPage === totalPages) {
+                    nextBtn.textContent = (currentLang === 'zh') ? '回封面 ↺' : 'Cover ↺';
+                } else {
+                    nextBtn.textContent = (currentLang === 'zh') ? '下一頁 ▶' : 'Next ▶';
+                }
+            }
+
+            const bookArea = document.getElementById('book-content-area');
+            if (bookArea) {
+                bookArea.scrollTop = 0;
+            }
+
+            renderToc();
+        }
+
+        function nextPage() {
+            if (currentPage < totalPages) {
+                currentPage++;
+            } else {
+                currentPage = 1;
+            }
+            updateDisplay();
+        }
+
+        function prevPage() {
+            if (currentPage > 1) {
+                currentPage--;
+                updateDisplay();
+            }
+        }
+
+        function goToPage(page) {
+            if (page >= 1 && page <= totalPages) {
+                currentPage = page;
+                updateDisplay();
+            }
+        }
+
+        function toggleToc() {
+            const drawer = document.getElementById('toc-drawer');
+            const mapDrawer = document.getElementById('map-drawer');
+            if (mapDrawer && !mapDrawer.classList.contains('hidden')) {
+                mapDrawer.classList.add('hidden');
+                mapDrawer.classList.remove('flex');
+            }
+            if (!drawer) return;
+            if (drawer.classList.contains('hidden')) {
+                renderToc();
+                drawer.classList.remove('hidden');
+                drawer.classList.add('flex');
+            } else {
+                drawer.classList.add('hidden');
+                drawer.classList.remove('flex');
+            }
+        }
+
+        function toggleMapDrawer() {
+            const mapDrawer = document.getElementById('map-drawer');
+            const tocDrawer = document.getElementById('toc-drawer');
+            if (tocDrawer && !tocDrawer.classList.contains('hidden')) {
+                tocDrawer.classList.add('hidden');
+                tocDrawer.classList.remove('flex');
+            }
+            if (!mapDrawer) return;
+            if (mapDrawer.classList.contains('hidden')) {
+                mapDrawer.classList.remove('hidden');
+                mapDrawer.classList.add('flex');
+            } else {
+                mapDrawer.classList.add('hidden');
+                mapDrawer.classList.remove('flex');
+            }
+        }
+
+        function toggleLanguage() {
+            currentLang = (currentLang === 'zh') ? 'en' : 'zh';
+            const htmlRoot = document.getElementById('html-root');
+            if (htmlRoot) htmlRoot.setAttribute('lang', currentLang === 'zh' ? 'zh-TW' : 'en');
+
+            const translatable = document.querySelectorAll('[data-zh][data-en]');
+            translatable.forEach(el => {
+                el.innerHTML = el.getAttribute(`data-${currentLang}`);
+            });
+
+            const notesEl = document.getElementById('sg-notes');
+            if (notesEl) {
+                notesEl.placeholder = (currentLang === 'zh')
+                    ? '記錄環球影城門票、濱海灣花園溫室時間、斑蘭蛋糕要買幾盒...'
+                    : 'Jot down USS tickets, Gardens schedule, or Pandan cake shopping list...';
+            }
+
+            renderMonthSelector();
+            updateDisplay();
+            showToast(currentLang === 'zh' ? '已切換為繁體中文介面' : 'Switched to English');
+        }
+
+        function toggleBookmark() {
+            const btn = document.getElementById('bookmark-btn');
+            if (!btn) return;
+            if (btn.textContent.trim() === '🔖') {
+                btn.textContent = '📍';
+                showToast(currentLang === 'zh' ? `已加入第 ${currentPage} 頁書籤` : `Bookmarked Page ${currentPage}`);
+            } else {
+                btn.textContent = '🔖';
+                showToast(currentLang === 'zh' ? '已移除書籤' : 'Bookmark removed');
+            }
+        }
+
+        function saveNotes() {
+            const notesEl = document.getElementById('sg-notes');
+            if (!notesEl) return;
+            try {
+                localStorage.setItem('singapore_journey_notes', notesEl.value);
+                const badge = document.getElementById('note-saved-badge');
+                if (badge) {
+                    badge.classList.remove('hidden');
+                    setTimeout(() => badge.classList.add('hidden'), 2000);
+                }
+                showToast(currentLang === 'zh' ? '旅遊筆記已儲存！' : 'Travel notes saved!');
+            } catch (e) {
+                showToast(currentLang === 'zh' ? '無法存取本機儲存空間' : 'Storage unavailable');
+            }
+        }
+
+        function clearNotes() {
+            const notesEl = document.getElementById('sg-notes');
+            if (!notesEl) return;
+            notesEl.value = '';
+            try {
+                localStorage.removeItem('singapore_journey_notes');
+            } catch (e) {}
+            showToast(currentLang === 'zh' ? '筆記已清除' : 'Notes cleared');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast-msg');
+            if (!toast) return;
+            toast.textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2200);
+        }
+
+        window.onload = function() {
+            try {
+                const savedNotes = localStorage.getItem('singapore_journey_notes');
+                const notesEl = document.getElementById('sg-notes');
+                if (savedNotes && notesEl) {
+                    notesEl.value = savedNotes;
+                }
+            } catch (e) {}
+            renderMonthSelector();
+            updateDisplay();
+        };
+
+        // Keyboard Arrow Navigation Support
+        document.addEventListener('keydown', e => {
+            const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
+            if (activeTag === 'textarea' || activeTag === 'input') return;
+            if (e.key === 'ArrowRight') nextPage();
+            if (e.key === 'ArrowLeft') prevPage();
+        });
+
+        // Touch Swipe Navigation Support
+        let touchStartX = 0;
+        let touchEndX = 0;
+        const bookArea = document.getElementById('book-content-area');
+        if (bookArea) {
+            bookArea.addEventListener('touchstart', e => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+
+            bookArea.addEventListener('touchend', e => {
+                touchEndX = e.changedTouches[0].screenX;
+                const diff = touchEndX - touchStartX;
+                if (diff < -55) nextPage();
+                if (diff > 55) prevPage();
+            }, { passive: true });
+        }
+    </script>
+</body>
+</html>
