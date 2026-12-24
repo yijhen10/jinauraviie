@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="zh-TW" id="html-root">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>澳洲雪梨港灣深度之旅電子書報 | Sydney Harbour Discovery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Plus Jakarta Sans', 'Noto Serif TC', serif;
+            background-color: #082f49;
+            color: #0f172a;
+            touch-action: pan-y;
+        }
+
+        .font-editorial {
+            font-family: 'Playfair Display', 'Noto Serif TC', serif;
+        }
+
+        /* Sydney Harbour Ocean Blue, Coastal Gold & Sail Cream Editorial Theme */
+        .syd-header {
+            border-bottom: 3px double #d97706;
+            border-top: 1px solid #d97706;
+        }
+
+        .drop-cap::first-letter {
+            font-size: 3.1rem;
+            float: left;
+            line-height: 0.82;
+            padding-right: 0.5rem;
+            padding-top: 0.2rem;
+            font-family: 'Playfair Display', 'Noto Serif TC', serif;
+            font-weight: 700;
+            color: #0369a1;
+        }
+
+        .page-slide {
+            display: none;
+            animation: fadeIn 0.35s ease-in-out forwards;
+        }
+        .page-slide.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f8fafc;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0284c7;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body class="flex justify-center items-center min-h-screen py-0 sm:py-3 px-0 sm:px-4">
+
+    <!-- Vertical E-Book Frame (Mobile-First 430px Max Width) -->
+    <div class="w-full max-w-[430px] h-[100dvh] sm:h-[92vh] sm:max-h-[880px] bg-[#fdfbf7] shadow-2xl sm:rounded-2xl overflow-hidden border-0 sm:border sm:border-[#bae6fd] flex flex-col justify-between relative select-none">
+
+        <!-- Persistent Top Navigation Bar -->
+        <div class="bg-[#0c4a6e] text-[#f8fafc] px-3 py-2.5 text-xs flex justify-between items-center tracking-wider font-mono z-20 shadow-md border-b border-[#fbbf24]/60">
+            <div class="flex items-center space-x-1.5">
+                <button onclick="toggleToc()" class="bg-[#082f49] hover:bg-[#0f172a] text-[#fef3c7] px-2 py-1 rounded text-[11px] flex items-center space-x-1 border border-[#fbbf24]/40 transition" title="Table of Contents / 目錄">
+                    <span>☰</span>
+                    <span data-zh="目錄" data-en="TOC">目錄</span>
+                </button>
+                <button onclick="toggleMapDrawer()" class="bg-[#082f49] hover:bg-[#0f172a] text-[#fde68a] px-2 py-1 rounded text-[11px] flex items-center space-x-1 border border-[#fbbf24]/40 transition" title="Interactive Map / 地圖導覽">
+                    <span>🗺️</span>
+                    <span data-zh="地圖" data-en="Map">地圖</span>
+                </button>
+                <span class="bg-[#082f49]/80 text-[#fde68a] px-1.5 py-0.5 rounded text-[10px] font-bold border border-[#fbbf24]/30" id="top-page-indicator">1 / 11</span>
+            </div>
+            <div class="flex items-center space-x-2">
+                <!-- Persistent Bilingual Toggle Button -->
+                <button onclick="toggleLanguage()" id="lang-btn" class="bg-[#f59e0b] hover:bg-[#d97706] text-[#082f49] px-2 py-1 rounded text-[10px] font-mono transition font-bold shadow-sm" title="Switch Language / 切換語言">
+                    EN / 繁中
+                </button>
+                <button onclick="toggleBookmark()" id="bookmark-btn" class="text-[#fef3c7] hover:text-white transition-colors text-sm" title="加入書籤 / Bookmark">
+                    🔖
+                </button>
+            </div>
+        </div>
+
+        <!-- Slide-Out Table of Contents Drawer -->
+        <div id="toc-drawer" class="hidden absolute inset-x-0 top-[44px] bottom-[56px] bg-[#fdfbf7]/98 backdrop-blur-md z-30 flex-col justify-between p-4 overflow-y-auto border-b border-[#bae6fd]">
+            <div class="space-y-2.5">
+                <div class="flex justify-between items-center border-b-2 border-[#d97706] pb-2">
+                    <h3 class="font-editorial font-bold text-lg text-[#0c4a6e]" data-zh="📖 雪梨電子書報目錄" data-en="📖 Sydney Edition Contents">📖 雪梨電子書報目錄</h3>
+                    <button onclick="toggleToc()" class="text-slate-600 hover:text-slate-900 font-mono text-xs px-2.5 py-1 bg-[#e0f2fe] rounded border border-[#7dd3fc]">✕</button>
+                </div>
+                <div class="grid grid-cols-1 gap-1.5 text-xs font-serif" id="toc-list">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </div>
+            <div class="pt-3 text-center text-[10px] font-mono text-slate-500">
+                Sydney Harbour Discovery • 11 Standalone Pages
+            </div>
+        </div>
+
+        <!-- Slide-Out Interactive Map Drawer -->
+        <div id="map-drawer" class="hidden absolute inset-x-0 top-[44px] bottom-[56px] bg-[#fdfbf7]/98 backdrop-blur-md z-30 flex-col justify-between p-4 overflow-y-auto border-b border-[#bae6fd]">
+            <div class="space-y-3">
+                <div class="flex justify-between items-center border-b-2 border-[#d97706] pb-2">
+                    <h3 class="font-editorial font-bold text-lg text-[#0c4a6e]" data-zh="🗺️ 雪梨五大景點路線圖" data-en="🗺️ Sydney Harbour Route Map">🗺️ 雪梨五大景點路線圖</h3>
+                    <button onclick="toggleMapDrawer()" class="text-slate-600 hover:text-slate-900 font-mono text-xs px-2.5 py-1 bg-[#e0f2fe] rounded border border-[#7dd3fc]">✕</button>
+                </div>
+                <p class="text-[11px] text-slate-600 font-serif" data-zh="點擊地圖上的 1～5 號地標圖示，立即跳轉至該景點介紹頁面：" data-en="Tap markers 1–5 on the map to jump directly to each destination:">
+                    點擊地圖上的 1～5 號地標圖示，立即跳轉至該景點介紹頁面：
+                </p>
+
+                <!-- Simplified SVG Map of Sydney Region -->
+                <div class="bg-[#e0f2fe] rounded-xl border border-[#7dd3fc] p-2 shadow-inner">
+                    <svg viewBox="0 0 360 220" class="w-full h-auto" role="img" aria-label="Sydney Harbour and Blue Mountains Map">
+                        <!-- Ocean & Harbour Labels -->
+                        <text x="295" y="198" text-anchor="middle" font-size="8" fill="#0369a1" font-family="monospace">Tasman Sea 塔斯曼海</text>
+
+                        <!-- Coastline / Landmass -->
+                        <path d="M0,0 L285,0 Q268,45 278,80 Q240,86 195,95 Q235,108 282,115 Q292,155 268,220 L0,220 Z"
+                              fill="#dcfce7" stroke="#0c4a6e" stroke-width="1.8"/>
+
+                        <!-- Sydney Harbour Water Channel -->
+                        <path d="M278,80 Q235,88 182,102 Q158,108 145,112 Q185,116 235,108 Q265,106 282,115 Z"
+                              fill="#7dd3fc" opacity="0.9"/>
+
+                        <!-- Connecting Route Line -->
+                        <path d="M62,108 L175,126 L212,92 L222,102 L278,158"
+                              fill="none" stroke="#0c4a6e" stroke-width="1.8" stroke-dasharray="4,3"/>
+
+                        <!-- Marker 4: Blue Mountains -->
+                        <g onclick="goToPage(7); toggleMapDrawer();" class="cursor-pointer">
+                            <circle cx="62" cy="108" r="10.5" fill="#15803d" stroke="#fef3c7" stroke-width="2"/>
+                            <text x="62" y="112" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="bold">4</text>
+                            <text x="62" y="88" text-anchor="middle" font-size="8" fill="#0f172a" font-weight="bold">藍山 Blue Mountains</text>
+                        </g>
+
+                        <!-- Marker 5: Darling Harbour & The Rocks -->
+                        <g onclick="goToPage(8); toggleMapDrawer();" class="cursor-pointer">
+                            <circle cx="175" cy="126" r="10.5" fill="#7c3aed" stroke="#fef3c7" stroke-width="2"/>
+                            <text x="175" y="130" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="bold">5</text>
+                            <text x="165" y="148" text-anchor="middle" font-size="8" fill="#0f172a" font-weight="bold">達令港 Darling Harbour</text>
+                        </g>
+
+                        <!-- Marker 2: Harbour Bridge -->
+                        <g onclick="goToPage(5); toggleMapDrawer();" class="cursor-pointer">
+                            <circle cx="212" cy="92" r="10.5" fill="#0284c7" stroke="#fef3c7" stroke-width="2"/>
+                            <text x="212" y="96" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="bold">2</text>
+                            <text x="208" y="74" text-anchor="middle" font-size="8" fill="#0f172a" font-weight="bold">港灣大橋 Bridge</text>
+                        </g>
+
+                        <!-- Marker 1: Sydney Opera House -->
+                        <g onclick="goToPage(4); toggleMapDrawer();" class="cursor-pointer">
+                            <circle cx="232" cy="106" r="10.5" fill="#0c4a6e" stroke="#fef3c7" stroke-width="2"/>
+                            <text x="232" y="110" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="bold">1</text>
+                            <text x="292" y="98" text-anchor="middle" font-size="8" fill="#0f172a" font-weight="bold">雪梨歌劇院</text>
+                        </g>
+
+                        <!-- Marker 3: Bondi Beach -->
+                        <g onclick="goToPage(6); toggleMapDrawer();" class="cursor-pointer">
+                            <circle cx="278" cy="158" r="10.5" fill="#d97706" stroke="#fef3c7" stroke-width="2"/>
+                            <text x="278" y="162" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="bold">3</text>
+                            <text x="232" y="176" text-anchor="middle" font-size="8" fill="#0f172a" font-weight="bold">邦代海灘 Bondi</text>
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- Quick Jump List -->
+                <div class="grid grid-cols-1 gap-1.5 text-xs">
+                    <button onclick="goToPage(4); toggleMapDrawer();" class="text-left px-3 py-1.5 rounded-lg bg-white hover:bg-[#e0f2fe] border border-[#cbd5e1] flex justify-between items-center">
+                        <span><strong>1.</strong> 雪梨歌劇院 Sydney Opera House</span><span class="font-mono text-[10px] text-slate-500">P.4</span>
+                    </button>
+                    <button onclick="goToPage(5); toggleMapDrawer();" class="text-left px-3 py-1.5 rounded-lg bg-white hover:bg-[#e0f2fe] border border-[#cbd5e1] flex justify-between items-center">
+                        <span><strong>2.</strong> 雪梨港灣大橋 Harbour Bridge</span><span class="font-mono text-[10px] text-slate-500">P.5</span>
+                    </button>
+                    <button onclick="goToPage(6); toggleMapDrawer();" class="text-left px-3 py-1.5 rounded-lg bg-white hover:bg-[#e0f2fe] border border-[#cbd5e1] flex justify-between items-center">
+                        <span><strong>3.</strong> 邦代海灘 Bondi Beach</span><span class="font-mono text-[10px] text-slate-500">P.6</span>
+                    </button>
+                    <button onclick="goToPage(7); toggleMapDrawer();" class="text-left px-3 py-1.5 rounded-lg bg-white hover:bg-[#e0f2fe] border border-[#cbd5e1] flex justify-between items-center">
+                        <span><strong>4.</strong> 藍山國家公園 Blue Mountains</span><span class="font-mono text-[10px] text-slate-500">P.7</span>
+                    </button>
+                    <button onclick="goToPage(8); toggleMapDrawer();" class="text-left px-3 py-1.5 rounded-lg bg-white hover:bg-[#e0f2fe] border border-[#cbd5e1] flex justify-between items-center">
+                        <span><strong>5.</strong> 達令港與岩石區 Darling Harbour</span><span class="font-mono text-[10px] text-slate-500">P.8</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Scrollable Content Container (11 Standalone Pages) -->
+        <div class="flex-1 overflow-y-auto px-5 py-4 space-y-4 relative" id="book-content-area">
+
+            <!-- PAGE 1: Editorial Cover Page -->
+            <div class="page-slide active flex-col justify-between h-full space-y-3" data-page="1">
+                <div class="text-center space-y-1.5 pt-1">
+                    <span class="bg-[#0c4a6e] text-[#fef3c7] border border-[#d97706] text-[10px] px-3 py-0.5 font-mono tracking-widest rounded-full uppercase" data-zh="澳洲雪梨港灣典藏版 2026" data-en="Sydney Harbour Edition 2026">澳洲雪梨港灣典藏版 2026</span>
+                    <h1 class="text-3xl font-bold font-editorial tracking-tight text-slate-900 leading-tight">
+                        <span class="text-[#0c4a6e] tracking-widest text-2xl block">SYDNEY • 澳洲雪梨</span>
+                        <span class="text-xl text-slate-900 block mt-0.5" data-zh="碧海白帆、陽光海岸與精品咖啡" data-en="Harbour Sails, Coastal Walks &amp; Coffee">碧海白帆、陽光海岸與精品咖啡</span>
+                    </h1>
+                    <p class="text-[11px] font-editorial italic text-[#b45309]" data-zh="Harbour Sails, Coastal Walks &amp; Coffee" data-en="碧海白帆、陽光海岸與精品咖啡">Harbour Sails, Coastal Walks &amp; Coffee</p>
+                </div>
+
+                <div class="relative rounded-xl overflow-hidden shadow-lg border border-[#bae6fd] group">
+                    <img src="https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?auto=format&fit=crop&w=900&q=80"
+                         onerror="this.src='https://placehold.co/600x400/0c4a6e/fef3c7?text=Sydney+Opera+House'"
+                         alt="Sydney Opera House and Harbour" class="w-full h-44 object-cover transform group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#082f49]/90 via-[#082f49]/45 to-transparent p-3 text-white">
+                        <p class="text-[10px] font-mono text-[#fde68a] uppercase tracking-wider" data-zh="南半球海港明珠 • HARBOUR CITY" data-en="THE HARBOUR CITY • NSW">南半球海港明珠 • HARBOUR CITY</p>
+                        <p class="text-xs font-serif font-medium" data-zh="雪梨歌劇院、港灣大橋、邦代海灘與藍山國家公園" data-en="Opera House, Harbour Bridge, Bondi &amp; Blue Mountains">雪梨歌劇院、港灣大橋、邦代海灘與藍山國家公園</p>
+                    </div>
+                </div>
+
+                <div class="bg-[#e0f2fe]/60 p-3.5 rounded-xl border border-[#bae6fd] text-xs text-slate-800 leading-relaxed space-y-1.5">
+                    <p class="drop-cap" data-zh="歡迎翻閱《澳洲雪梨港灣深度之旅》。這座融合湛藍海港、世界級建築與悠閒咖啡文化的南半球魅力大城，從陽光灑落的雪梨歌劇院白帆、浪花拍岸的邦代海灘步道，到壯麗的藍山尤加利樹林與新鮮海產，帶您體驗最迷人的澳式生活。" data-en="Welcome to Sydney Harbour Discovery. Where sparkling blue waters meet iconic architecture and laid-back café culture—explore the Opera House sails, Bondi coastal walks, the misty Blue Mountains, and vibrant waterfront dining.">
+                        歡迎翻閱《澳洲雪梨港灣深度之旅》。這座融合湛藍海港、世界級建築與悠閒咖啡文化的南半球魅力大城，從陽光灑落的雪梨歌劇院白帆、浪花拍岸的邦代海灘步道，到壯麗的藍山尤加利樹林與新鮮海產，帶您體驗最迷人的澳式生活。
+                    </p>
+                </div>
+
+                <div class="pt-0.5 text-center">
+                    <button onclick="goToPage(2)" class="w-full bg-[#0c4a6e] hover:bg-[#082f49] text-[#fef3c7] border border-[#d97706] text-xs py-3 rounded-lg font-mono uppercase tracking-widest shadow-md transition-all active:scale-95" data-zh="開始閱讀 / Start Reading ➔" data-en="Start Reading / 開始閱讀 ➔">
+                        開始閱讀 / Start Reading ➔
+                    </button>
+                </div>
+            </div>
+
+            <!-- PAGE 2: Sydney Overview & Travel Basics -->
+            <div class="page-slide flex-col space-y-3" data-page="2">
+                <div class="syd-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 01 • 城市與交通概況" data-en="Chapter 01 • City &amp; Transport">Chapter 01 • 城市與交通概況</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="雪梨地理概況與實用資訊" data-en="Sydney Overview &amp; Essentials">雪梨地理概況與實用資訊</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px] pr-1">
+                    <div class="grid grid-cols-2 gap-2 bg-[#e0f2fe]/60 p-2.5 rounded-lg border border-[#bae6fd] font-mono text-[11px]">
+                        <div>
+                            <span class="text-slate-500 block text-[9px]" data-zh="主要機場 / AIRPORT" data-en="AIRPORT">主要機場 / AIRPORT</span>
+                            <strong class="text-[#0c4a6e]" data-zh="金斯福德史密斯機場 (SYD)" data-en="Sydney Airport (SYD)">金斯福德史密斯機場 (SYD)</strong>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 block text-[9px]" data-zh="大眾運輸 / TRANSIT" data-en="TRANSIT">大眾運輸 / TRANSIT</span>
+                            <strong class="text-slate-900" data-zh="Opal 卡 / 信用卡感應" data-en="Opal / Contactless Card">Opal 卡 / 信用卡感應</strong>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 block text-[9px]" data-zh="流通貨幣 / CURRENCY" data-en="CURRENCY">流通貨幣 / CURRENCY</span>
+                            <strong class="text-slate-900" data-zh="澳幣 AUD (A$)" data-en="Australian Dollar (AUD)">澳幣 AUD (A$)</strong>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 block text-[9px]" data-zh="時差 / TIME ZONE" data-en="TIME ZONE">時差 / TIME ZONE</span>
+                            <strong class="text-slate-900" data-zh="比台灣快 2–3 小時" data-en="AEST (UTC+10/+11)">比台灣快 2–3 小時</strong>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-3 rounded-lg border border-[#bae6fd] space-y-1.5 shadow-sm">
+                        <h3 class="font-editorial font-bold text-[#0c4a6e] text-sm" data-zh="⛴️ 搭渡輪與火車，直接刷信用卡就通！" data-en="⛴️ Seamless Tap-On with Contactless Card">⛴️ 搭渡輪與火車，直接刷信用卡就通！</h3>
+                        <p data-zh="雪梨的火車、公車、輕軌與<strong>海港渡輪（Ferry）</strong>全面支援 <strong>Visa / Mastercard 感應信用卡或 Apple Pay</strong>，不必另外購買 Opal 卡，且<strong>週五至週日享有單日最高車資上限優惠</strong>，搭渡輪看歌劇院最划算！" data-en="No Opal card needed! Tap your contactless Visa/Mastercard or Apple Pay on Sydney trains, buses, light rail, and ferries—with lower daily fare caps from Friday to Sunday.">
+                            雪梨的火車、公車、輕軌與<strong>海港渡輪（Ferry）</strong>全面支援 <strong>Visa / Mastercard 感應信用卡或 Apple Pay</strong>，不必另外購買 Opal 卡，且<strong>週五至週日享有單日最高車資上限優惠</strong>，搭渡輪看歌劇院最划算！
+                        </p>
+                    </div>
+
+                    <button onclick="toggleMapDrawer()" class="w-full text-center bg-[#0c4a6e] hover:bg-[#082f49] text-[#fef3c7] py-2.5 rounded-lg font-mono text-[11px] transition shadow-sm">
+                        🗺️ <span data-zh="點此開啟互動式雪梨路線圖" data-en="Open Interactive Sydney Route Map">點此開啟互動式雪梨路線圖</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- PAGE 3: Interactive 12-Month Weather & Clothing Guide -->
+            <div class="page-slide flex-col space-y-3" data-page="3">
+                <div class="syd-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 02 • 全年氣候與穿搭" data-en="Chapter 02 • Weather &amp; Clothing">Chapter 02 • 全年氣候與穿搭</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="雪梨四季氣候與穿搭指南" data-en="Interactive 12-Month Weather &amp; Packing">雪梨四季氣候與穿搭指南</h2>
+                </div>
+
+                <p class="text-[11px] text-slate-600 font-serif" data-zh="雪梨位於南半球，<strong>季節與台灣完全相反</strong>（12–2 月為盛夏、6–8 月為冬季）！點擊月份查看氣溫與活動：" data-en="Sydney is in the Southern Hemisphere—seasons are opposite to the north! Tap any month for events &amp; tips:">
+                    雪梨位於南半球，<strong>季節與台灣完全相反</strong>（12–2 月為盛夏、6–8 月為冬季）！點擊月份查看氣溫與活動：
+                </p>
+
+                <!-- 12-Month Interactive Grid -->
+                <div class="grid grid-cols-4 gap-1.5" id="month-selector">
+                    <!-- Populated by JS -->
+                </div>
+
+                <!-- Dynamic Month Detail Card -->
+                <div id="month-detail-card" class="bg-white p-3.5 rounded-xl border-2 border-[#d97706]/50 shadow-sm space-y-2 text-xs text-slate-800">
+                    <!-- Populated by JS -->
+                </div>
+
+                <div class="bg-[#e0f2fe]/60 p-2.5 rounded-lg border border-[#bae6fd] text-[11px] text-slate-700 space-y-1">
+                    <strong class="text-[#0c4a6e] block font-editorial" data-zh="🕶️ 澳洲防曬與插座小提醒" data-en="🕶️ Strong UV &amp; Plug Adapter">🕶️ 澳洲防曬與插座小提醒</strong>
+                    <p data-zh="澳洲紫外線極強，全年建議攜帶<strong>太陽眼鏡、高係數防曬乳與帽子</strong>；此外當地使用<strong>八字型三孔插座</strong>，出發前記得準備轉接頭。" data-en="Australia has intense UV rays year-round—always pack sunglasses and SPF 50+. Don't forget a Type I plug adapter for electronics.">
+                        澳洲紫外線極強，全年建議攜帶<strong>太陽眼鏡、高係數防曬乳與帽子</strong>；此外當地使用<strong>八字型三孔插座</strong>，出發前記得準備轉接頭。
+                    </p>
+                </div>
+            </div>
+
+            <!-- PAGE 4: Destination 1 - Sydney Opera House -->
+            <div class="page-slide flex-col space-y-3" data-page="4">
+                <div class="syd-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 03 • 精選景點 [1/5]" data-en="Chapter 03 • Destination [1/5]">Chapter 03 • 精選景點 [1/5]</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="1. 雪梨歌劇院 | Opera House" data-en="1. Sydney Opera House">1. 雪梨歌劇院 | Opera House</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#bae6fd]">
+                        <img src="https://images.unsplash.com/photo-1523059623039-a9ed027e7fad?auto=format&fit=crop&w=900&q=80"
+                             onerror="this.src='https://placehold.co/600x360/0c4a6e/fef3c7?text=Sydney+Opera+House'"
+                             alt="Sydney Opera House Sails" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="列名世界文化遺產的<strong>雪梨歌劇院（Sydney Opera House）</strong>由丹麥建築師烏松設計，超過一百萬片乳白與微黃瓷磚拼貼出的貝殼白帆，在海港陽光與夕陽下閃耀著迷人光澤，是 20 世紀最具代表性的建築奇蹟。" data-en="A UNESCO World Heritage masterpiece designed by Jørn Utzon, the Sydney Opera House gleams with over a million ceramic tiles forming its iconic billowing sails right on Bennelong Point.">
+                        列名世界文化遺產的<strong>雪梨歌劇院（Sydney Opera House）</strong>由丹麥建築師烏松設計，超過一百萬片乳白與微黃瓷磚拼貼出的貝殼白帆，在海港陽光與夕陽下閃耀著迷人光澤，是 20 世紀最具代表性的建築奇蹟。
+                    </p>
+                    <div class="bg-[#e0f2fe]/60 p-2.5 rounded-lg border border-[#bae6fd] text-[11px]">
+                        <strong class="text-[#0c4a6e]" data-zh="🥂 最佳體驗推薦：" data-en="🥂 Insider Tip:">🥂 最佳體驗推薦：</strong>
+                        <span data-zh="除了報名官方中文導覽入內參觀，也很推薦傍晚在戶外的 <strong>Opera Bar</strong> 點一杯澳洲白酒，伴著海風欣賞港灣大橋夕陽！" data-en="Join a guided backstage tour, or sip a glass of Australian wine outdoors at Opera Bar as sunset lights up the Harbour Bridge.">
+                            除了報名官方中文導覽入內參觀，也很推薦傍晚在戶外的 <strong>Opera Bar</strong> 點一杯澳洲白酒，伴著海風欣賞港灣大橋夕陽！
+                        </span>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Sydney+Opera+House" target="_blank" class="block text-center bg-[#0c4a6e] hover:bg-[#082f49] text-[#fef3c7] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：雪梨歌劇院" data-en="Open Google Maps: Opera House">開啟 Google Maps：雪梨歌劇院</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 5: Destination 2 - Sydney Harbour Bridge -->
+            <div class="page-slide flex-col space-y-3" data-page="5">
+                <div class="syd-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 03 • 精選景點 [2/5]" data-en="Chapter 03 • Destination [2/5]">Chapter 03 • 精選景點 [2/5]</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="2. 雪梨港灣大橋 | Harbour Bridge" data-en="2. Sydney Harbour Bridge">2. 雪梨港灣大橋 | Harbour Bridge</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#bae6fd]">
+                        <img src="https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?auto=format&fit=crop&w=900&q=80"
+                             onerror="this.src='https://placehold.co/600x360/0284c7/fef3c7?text=Sydney+Harbour+Bridge'"
+                             alt="Sydney Harbour Bridge View" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="當地人暱稱為「大衣架（Coathanger）」的<strong>雪梨港灣大橋（Sydney Harbour Bridge）</strong>是全球最寬的鋼拱橋。旅人除了免費步行橫越橋面欣賞港灣美景，也能挑戰刺激的<strong>攀登大橋（BridgeClimb）</strong>，站上距離海面 134 公尺的橋頂！" data-en="Affectionately nicknamed 'The Coathanger', the Sydney Harbour Bridge spans the sparkling harbour. Walk across for free along the pedestrian path, or tackle the legendary BridgeClimb 134m above the water.">
+                        當地人暱稱為「大衣架（Coathanger）」的<strong>雪梨港灣大橋（Sydney Harbour Bridge）</strong>是全球最寬的鋼拱橋。旅人除了免費步行橫越橋面欣賞港灣美景，也能挑戰刺激的<strong>攀登大橋（BridgeClimb）</strong>，站上距離海面 134 公尺的橋頂！
+                    </p>
+                    <div class="bg-[#e0f2fe]/60 p-2.5 rounded-lg border border-[#bae6fd] text-[11px]">
+                        <strong class="text-[#0c4a6e]" data-zh="📸 必拍同框視角：" data-en="📸 Best Photo Spot:">📸 必拍同框視角：</strong>
+                        <span data-zh="步行至皇家植物園內的<strong>麥覺理夫人的座椅（Mrs Macquarie's Chair）</strong>，就能一次拍下歌劇院與港灣大橋同框的明信片神景！" data-en="Head to Mrs Macquarie's Chair inside the Royal Botanic Garden for the iconic postcard shot framing both the Opera House and Bridge.">
+                            步行至皇家植物園內的<strong>麥覺理夫人的座椅（Mrs Macquarie's Chair）</strong>，就能一次拍下歌劇院與港灣大橋同框的明信片神景！
+                        </span>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Sydney+Harbour+Bridge" target="_blank" class="block text-center bg-[#0c4a6e] hover:bg-[#082f49] text-[#fef3c7] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：港灣大橋" data-en="Open Google Maps: Harbour Bridge">開啟 Google Maps：港灣大橋</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 6: Destination 3 - Bondi Beach -->
+            <div class="page-slide flex-col space-y-3" data-page="6">
+                <div class="syd-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 03 • 精選景點 [3/5]" data-en="Chapter 03 • Destination [3/5]">Chapter 03 • 精選景點 [3/5]</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="3. 邦代海灘 | Bondi Beach" data-en="3. Bondi Beach &amp; Coastal Walk">3. 邦代海灘 | Bondi Beach</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#bae6fd]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdtpz4YYmWTc2dGq_x0fweRQGbq1EBhP6TgzdmhB87uA&s=10"
+                             onerror="this.src='https://placehold.co/600x360/d97706/fef3c7?text=Bondi+Beach+Sydney'"
+                             alt="Bondi Beach Coastline Sydney" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="距離市區僅 30 分鐘的<strong>邦代海灘（Bondi Beach）</strong>是雪梨陽光生活的代名詞！金黃細沙與湛藍海浪吸引全球衝浪客，海邊緊鄰著 IG 超火紅的天然海水無邊際泳池 <strong>Bondi Icebergs Pool</strong>。" data-en="Just 30 minutes from downtown, Bondi Beach embodies Sydney's coastal lifestyle—famous for golden sands, rolling surf breaks, and the iconic ocean-fed Bondi Icebergs Pool.">
+                        距離市區僅 30 分鐘的<strong>邦代海灘（Bondi Beach）</strong>是雪梨陽光生活的代名詞！金黃細沙與湛藍海浪吸引全球衝浪客，海邊緊鄰著 IG 超火紅的天然海水無邊際泳池 <strong>Bondi Icebergs Pool</strong>。
+                    </p>
+                    <div class="bg-[#e0f2fe]/60 p-2.5 rounded-lg border border-[#bae6fd] text-[11px]">
+                        <strong class="text-[#0c4a6e]" data-zh="🥾 世界最美海岸步道：" data-en="🥾 Bondi to Coogee Walk:">🥾 世界最美海岸步道：</strong>
+                        <span data-zh="強烈推薦走一段<strong>邦代到庫吉（Bondi to Coogee）</strong>海岸步道（全長 6 公里），沿途欣賞懸崖、碧海與野餐草地，舒暢無比！" data-en="Stroll the scenic 6km Bondi to Coogee Coastal Walk past dramatic sandstone cliffs, turquoise bays, and breezy cafés.">
+                            強烈推薦走一段<strong>邦代到庫吉（Bondi to Coogee）</strong>海岸步道（全長 6 公里），沿途欣賞懸崖、碧海與野餐草地，舒暢無比！
+                        </span>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Bondi+Beach+Sydney" target="_blank" class="block text-center bg-[#0c4a6e] hover:bg-[#082f49] text-[#fef3c7] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：邦代海灘" data-en="Open Google Maps: Bondi Beach">開啟 Google Maps：邦代海灘</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 7: Destination 4 - Blue Mountains -->
+            <div class="page-slide flex-col space-y-3" data-page="7">
+                <div class="syd-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 03 • 精選景點 [4/5]" data-en="Chapter 03 • Destination [4/5]">Chapter 03 • 精選景點 [4/5]</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="4. 藍山國家公園 | Blue Mountains" data-en="4. Blue Mountains National Park">4. 藍山國家公園 | Blue Mountains</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#bae6fd]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTCzYkzB8tO8pY_ejOG5DThBJDvu-0uZmEgAQ2ICSGidA&s=10"
+                             onerror="this.src='https://placehold.co/600x360/15803d/fef3c7?text=Blue+Mountains+Australia'"
+                             alt="Blue Mountains Eucalypt Forest" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="距離雪梨約 2 小時車程的世界自然遺產<strong>藍山國家公園（Blue Mountains）</strong>，因滿山尤加利樹揮發的天然精油在陽光折射下呈現夢幻淡藍霧氣而得名。必訪傳奇地標<strong>三姊妹岩（Three Sisters）</strong>與回音角觀景台。" data-en="About two hours west of Sydney, this UNESCO-listed wilderness gets its name from the blue mist rising off vast eucalyptus forests. Don't miss the dramatic Three Sisters rock formation at Echo Point.">
+                        距離雪梨約 2 小時車程的世界自然遺產<strong>藍山國家公園（Blue Mountains）</strong>，因滿山尤加利樹揮發的天然精油在陽光折射下呈現夢幻淡藍霧氣而得名。必訪傳奇地標<strong>三姊妹岩（Three Sisters）</strong>與回音角觀景台。
+                    </p>
+                    <div class="bg-[#e0f2fe]/60 p-2.5 rounded-lg border border-[#bae6fd] text-[11px]">
+                        <strong class="text-[#0c4a6e]" data-zh="🚡 景觀世界 Scenic World：" data-en="🚡 Scenic World Rides:">🚡 景觀世界 Scenic World：</strong>
+                        <span data-zh="推薦搭乘坡度高達 52 度的全球最陡森林小火車 <strong>Scenic Railway</strong> 衝入雨林谷底，再搭高空玻璃纜車橫越壯麗峽谷。" data-en="Ride the world's steepest passenger railway (52° incline) into the ancient rainforest, then glide across the valley on the glass-floored Skyway.">
+                            推薦搭乘坡度高達 52 度的全球最陡森林小火車 <strong>Scenic Railway</strong> 衝入雨林谷底，再搭高空玻璃纜車橫越壯麗峽谷。
+                        </span>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Three+Sisters+Blue+Mountains+Australia" target="_blank" class="block text-center bg-[#0c4a6e] hover:bg-[#082f49] text-[#fef3c7] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：藍山三姊妹岩" data-en="Open Google Maps: Three Sisters">開啟 Google Maps：藍山三姊妹岩</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 8: Destination 5 - Darling Harbour & The Rocks -->
+            <div class="page-slide flex-col space-y-3" data-page="8">
+                <div class="syd-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 03 • 精選景點 [5/5]" data-en="Chapter 03 • Destination [5/5]">Chapter 03 • 精選景點 [5/5]</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="5. 達令港與岩石區 | Darling Harbour" data-en="5. Darling Harbour &amp; The Rocks">5. 達令港與岩石區 | Darling Harbour</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#bae6fd]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRXdqNgpEWcVMGiqCkD0T9CEpXphjf9myKqSWumiaHmjA&s=10"
+                             onerror="this.src='https://placehold.co/600x360/7c3aed/fef3c7?text=Darling+Harbour+Sydney'"
+                             alt="Sydney Darling Harbour Skyline" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="<strong>達令港（Darling Harbour）</strong>是雪梨最熱鬧的港灣娛樂中心，集結了<strong>雪梨水族館、杜莎夫人蠟像館</strong>與景觀餐廳，每週六晚間常有免費海上煙火！而相鄰的<strong>岩石區（The Rocks）</strong>則是雪梨最古老的發源地，充滿砂岩老建築與石板小巷。" data-en="Vibrant Darling Harbour buzzes with waterfront dining, SEA LIFE Aquarium, and weekend fireworks. Nearby, historic The Rocks charms visitors with sandstone laneways, cozy pubs, and weekend artisan markets.">
+                        <strong>達令港（Darling Harbour）</strong>是雪梨最熱鬧的港灣娛樂中心，集結了<strong>雪梨水族館、杜莎夫人蠟像館</strong>與景觀餐廳，每週六晚間常有免費海上煙火！而相鄰的<strong>岩石區（The Rocks）</strong>則是雪梨最古老的發源地，充滿砂岩老建築與石板小巷。
+                    </p>
+                    <div class="bg-[#e0f2fe]/60 p-2.5 rounded-lg border border-[#bae6fd] text-[11px]">
+                        <strong class="text-[#0c4a6e]" data-zh="🎨 週末市集必逛：" data-en="🎨 The Rocks Weekend Markets:">🎨 週末市集必逛：</strong>
+                        <span data-zh="週六與週日造訪岩石區，別錯過充滿手作飾品、澳洲羊毛製品與街頭美食的 <strong>The Rocks Markets</strong>，氣氛超級 Chill！" data-en="Visit The Rocks Markets on Saturdays and Sundays for local artisan crafts, gourmet street food, and live music.">
+                            週六與週日造訪岩石區，別錯過充滿手作飾品、澳洲羊毛製品與街頭美食的 <strong>The Rocks Markets</strong>，氣氛超級 Chill！
+                        </span>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Darling+Harbour+Sydney" target="_blank" class="block text-center bg-[#0c4a6e] hover:bg-[#082f49] text-[#fef3c7] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：達令港導航" data-en="Open Google Maps: Darling Harbour">開啟 Google Maps：達令港導航</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 9: Sydney Food & Dining -->
+            <div class="page-slide flex-col space-y-3" data-page="9">
+                <div class="syd-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 04 • 雪梨必吃美食" data-en="Chapter 04 • Sydney Gastronomy">Chapter 04 • 雪梨必吃美食</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="現撈海鮮、早午餐與精品咖啡" data-en="Seafood, Brunch &amp; Flat White">現撈海鮮、早午餐與精品咖啡</h2>
+                </div>
+
+                <div class="space-y-2 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px] pr-1">
+                    <div class="bg-white p-2.5 rounded-lg border border-[#bae6fd] shadow-sm space-y-0.5">
+                        <h3 class="font-editorial font-bold text-[#0c4a6e] text-sm" data-zh="🦞 雪梨魚市場 (Sydney Fish Market)" data-en="🦞 Sydney Fish Market">🦞 雪梨魚市場 (Sydney Fish Market)</h3>
+                        <p class="text-[11px]" data-zh="南半球最大海鮮市場！現剖肥美<strong>澳洲生蠔、焗烤龍蝦、生魚片與酥脆炸魚薯條</strong>，坐在港邊露天座位大啖海鮮超享受。" data-en="The largest seafood market in the Southern Hemisphere—feast on freshly shucked Sydney rock oysters, grilled lobster, and crisp fish &amp; chips.">
+                            南半球最大海鮮市場！現剖肥美<strong>澳洲生蠔、焗烤龍蝦、生魚片與酥脆炸魚薯條</strong>，坐在港邊露天座位大啖海鮮超享受。
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-2.5 rounded-lg border border-[#bae6fd] shadow-sm space-y-0.5">
+                        <h3 class="font-editorial font-bold text-[#0c4a6e] text-sm" data-zh="☕ 澳式早午餐 &amp; Flat White 咖啡" data-en="☕ Aussie Brunch &amp; Flat White">☕ 澳式早午餐 &amp; Flat White 咖啡</h3>
+                        <p class="text-[11px]" data-zh="雪梨人超熱愛 Brunch！推薦必點 <strong>酪梨酸種吐司（Smashed Avo）</strong>或 <strong>The Grounds of Alexandria</strong> 網美莊園早午餐，再配一杯澳洲起源的絲滑 <strong>Flat White</strong>。" data-en="Kick off the morning with Smashed Avo on sourdough and a velvety Australian Flat White at iconic spots like The Grounds of Alexandria.">
+                            雪梨人超熱愛 Brunch！推薦必點 <strong>酪梨酸種吐司（Smashed Avo）</strong>或 <strong>The Grounds of Alexandria</strong> 網美莊園早午餐，再配一杯澳洲起源的絲滑 <strong>Flat White</strong>。
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-2.5 rounded-lg border border-[#bae6fd] shadow-sm space-y-0.5">
+                        <h3 class="font-editorial font-bold text-[#0c4a6e] text-sm" data-zh="🍰 Black Star 西瓜草莓蛋糕" data-en="🍰 Black Star Strawberry Watermelon Cake">🍰 Black Star 西瓜草莓蛋糕</h3>
+                        <p class="text-[11px]" data-zh="雪梨最具代表性的傳奇甜點！杏仁蛋白酥、玫瑰鮮奶油、清爽脆甜西瓜與新鮮草莓層層堆疊，清爽不膩一吃就愛上。" data-en="Sydney's most photographed dessert—layering almond dacquoise, rose-scented cream, crisp fresh watermelon, and strawberries.">
+                            雪梨最具代表性的傳奇甜點！杏仁蛋白酥、玫瑰鮮奶油、清爽脆甜西瓜與新鮮草莓層層堆疊，清爽不膩一吃就愛上。
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-2.5 rounded-lg border border-[#d97706] shadow-sm space-y-1">
+                        <h3 class="font-editorial font-bold text-[#0c4a6e] text-sm" data-zh="🥩 澳洲和牛牛排 &amp; 德式豬腳" data-en="🥩 Aussie Steak &amp; Harbour Dining">🥩 澳洲和牛牛排 &amp; 德式豬腳</h3>
+                        <p class="text-[11px]" data-zh="推薦岩石區的 <strong>The Bavarian</strong> 酥脆豬腳，或是達令港畔的 <strong>Hurricane's Grill</strong> 炭烤肋排與多汁澳洲牛排。" data-en="Indulge in smoky ribs and prime Australian steaks at Hurricane's Grill right by Darling Harbour.">
+                            推薦岩石區的 <strong>The Bavarian</strong> 酥脆豬腳，或是達令港畔的 <strong>Hurricane's Grill</strong> 炭烤肋排與多汁澳洲牛排。
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 10: Shopping & Souvenirs -->
+            <div class="page-slide flex-col space-y-3" data-page="10">
+                <div class="syd-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 05 • 逛街購物與伴手禮" data-en="Chapter 05 • Shopping &amp; Souvenirs">Chapter 05 • 逛街購物與伴手禮</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="維多利亞女王大廈與必買清單" data-en="QVB &amp; Must-Buy Souvenirs">維多利亞女王大廈與必買清單</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px] pr-1">
+                    <!-- Shopping Section -->
+                    <div class="space-y-1.5">
+                        <h3 class="font-editorial font-bold text-[#0c4a6e] text-sm border-b border-[#bae6fd] pb-0.5" data-zh="🛍️ 經典歷史商場" data-en="🛍️ Iconic Shopping Arcades">🛍️ 經典歷史商場</h3>
+
+                        <div class="bg-white p-2.5 rounded-lg border border-[#bae6fd] shadow-sm space-y-1">
+                            <div class="flex justify-between items-center">
+                                <strong class="text-[#0c4a6e]" data-zh="維多利亞女王大廈 (QVB)" data-en="Queen Victoria Building (QVB)">維多利亞女王大廈 (QVB)</strong>
+                                <a href="https://www.google.com/maps/search/?api=1&query=Queen+Victoria+Building+Sydney" target="_blank" class="text-[10px] font-mono text-[#b45309] underline">Maps</a>
+                            </div>
+                            <p class="text-[11px] text-slate-600" data-zh="被譽為「全球最美購物中心」之一！擁有百年羅馬復興式彩色玻璃圓頂、復古時鐘與眾多精品咖啡廳，非常適合散步採買。" data-en="Hailed as one of the world's prettiest arcades, QVB features stained-glass domes, grand clocks, and upscale boutiques.">
+                                被譽為「全球最美購物中心」之一！擁有百年羅馬復興式彩色玻璃圓頂、復古時鐘與眾多精品咖啡廳，非常適合散步採買。
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Souvenirs Section -->
+                    <div class="space-y-1.5 pt-1">
+                        <h3 class="font-editorial font-bold text-[#0c4a6e] text-sm border-b border-[#bae6fd] pb-0.5" data-zh="🎁 澳洲必買伴手禮清單" data-en="🎁 Must-Buy Australian Souvenirs">🎁 澳洲必買伴手禮清單</h3>
+
+                        <div class="bg-white p-2.5 rounded-lg border border-[#d97706] shadow-sm space-y-1">
+                            <div class="flex justify-between items-center">
+                                <strong class="text-[#0c4a6e]" data-zh="Aesop 護膚品 &amp; 木瓜霜 (Lucas' Papaw)" data-en="Aesop Skincare &amp; Lucas' Papaw">Aesop 護膚品 &amp; 木瓜霜 (Lucas' Papaw)</strong>
+                                <a href="https://www.google.com/maps/search/?api=1&query=Chemist+Warehouse+Sydney" target="_blank" class="text-[10px] font-mono text-[#b45309] underline">Maps</a>
+                            </div>
+                            <p class="text-[11px] text-slate-600" data-zh="澳洲國民品牌 <strong>Aesop</strong>（當地買最划算）、<strong>Chemist Warehouse 藥妝店</strong>必掃的紅管神奇木瓜霜與保健品（Swisse / Blackmores）。" data-en="Pick up Aussie luxury skincare Aesop, plus Chemist Warehouse staples like Lucas' Papaw ointment and Swisse vitamins.">
+                                澳洲國民品牌 <strong>Aesop</strong>（當地買最划算）、<strong>Chemist Warehouse 藥妝店</strong>必掃的紅管神奇木瓜霜與保健品（Swisse / Blackmores）。
+                            </p>
+                        </div>
+
+                        <div class="bg-white p-2.5 rounded-lg border border-[#d97706] shadow-sm space-y-1">
+                            <div class="flex justify-between items-center">
+                                <strong class="text-[#0c4a6e]" data-zh="Tim Tam 巧克力餅乾 &amp; T2 茶葉" data-en="Tim Tam Biscuits &amp; T2 Tea">Tim Tam 巧克力餅乾 &amp; T2 茶葉</strong>
+                                <a href="https://www.google.com/maps/search/?api=1&query=T2+Tea+Sydney" target="_blank" class="text-[10px] font-mono text-[#b45309] underline">Maps</a>
+                            </div>
+                            <p class="text-[11px] text-slate-600" data-zh="超市（Woolworths / Coles）必囤的国民餅乾 <strong>Tim Tam</strong>，以及包裝超時髦的澳洲茶品牌 <strong>T2 Tea</strong> 禮盒。" data-en="Grab classic Tim Tam biscuits at local supermarkets and beautifully packaged loose-leaf tea tins from T2 Tea.">
+                                超市（Woolworths / Coles）必囤的國民餅乾 <strong>Tim Tam</strong>，以及包裝超時髦的澳洲茶品牌 <strong>T2 Tea</strong> 禮盒。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 11: Personal Travel Notes Scratchpad -->
+            <div class="page-slide flex-col space-y-3" data-page="11">
+                <div class="syd-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 06 • 旅遊筆記本" data-en="Chapter 06 • Travel Notes">Chapter 06 • 旅遊筆記本</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="雪梨行程筆記與出發清單" data-en="Personal Travel Notes">雪梨行程筆記與出發清單</h2>
+                </div>
+
+                <div class="space-y-3 text-xs text-slate-800">
+                    <div class="bg-white p-3.5 rounded-xl border border-[#d97706] shadow-sm space-y-2">
+                        <label for="syd-notes" class="font-editorial font-bold text-[#0c4a6e] text-xs flex justify-between items-center">
+                            <span data-zh="✒️ 旅客私人筆記本 (自動本機保存)" data-en="✒️ Personal Travel Notes Scratchpad">✒️ 旅客私人筆記本 (自動本機保存)</span>
+                            <span id="note-saved-badge" class="text-[10px] font-mono text-emerald-700 hidden" data-zh="✓ 已儲存" data-en="✓ Saved">✓ 已儲存</span>
+                        </label>
+                        <textarea id="syd-notes" rows="9"
+                            class="w-full p-2.5 rounded-lg border border-[#bae6fd] bg-[#fdfbf7] text-xs text-slate-800 focus:ring-2 focus:ring-[#0284c7] focus:outline-none resize-none leading-relaxed"
+                            placeholder="記錄歌劇院導覽時段、藍山一日遊集合點、木瓜霜與 Tim Tam 要買幾份..."></textarea>
+                        <div class="flex space-x-2">
+                            <button onclick="saveNotes()" class="flex-1 bg-[#0c4a6e] hover:bg-[#082f49] text-[#fef3c7] text-xs py-2 rounded-lg font-mono uppercase tracking-wider transition" data-zh="儲存筆記" data-en="Save Notes">
+                                儲存筆記
+                            </button>
+                            <button onclick="clearNotes()" class="bg-[#e0f2fe] hover:bg-[#bae6fd] text-slate-700 text-xs px-4 py-2 rounded-lg font-mono transition" data-zh="清除" data-en="Clear">
+                                清除
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#e0f2fe]/60 p-3 rounded-lg border border-[#bae6fd] text-[11px] text-slate-700">
+                        <strong class="text-[#0c4a6e] block font-editorial mb-1" data-zh="✅ 出發前快速檢查清單" data-en="✅ Quick Pre-Trip Checklist">✅ 出發前快速檢查清單</strong>
+                        <p data-zh="• 透過官方 Australian ETA App 提前申請澳洲電子簽證<br>• 準備好感應式信用卡或 Apple Pay（直接搭火車與渡輪）<br>• 攜帶八字型三孔轉接頭、高係數防曬乳與太陽眼鏡<br>• 澳洲海關檢疫極嚴格，食物與藥品務必誠實申報" data-en="• Apply for your Australian ETA via the official app before departure<br>• Bring a contactless card or Apple Pay for trains &amp; ferries<br>• Pack a Type I plug adapter, SPF 50+ sunscreen &amp; sunglasses<br>• Declare all food, wooden items, and medicines at customs">
+                            • 透過官方 Australian ETA App 提前申請澳洲電子簽證<br>
+                            • 準備好感應式信用卡或 Apple Pay（直接搭火車與渡輪）<br>
+                            • 攜帶八字型三孔轉接頭、高係數防曬乳與太陽眼鏡<br>
+                            • 澳洲海關檢疫極嚴格，食物與藥品務必誠實申報
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Bottom Navigation Bar -->
+        <div class="bg-[#e0f2fe] border-t border-[#bae6fd] px-4 py-2.5 flex justify-between items-center z-20">
+            <button onclick="prevPage()" id="prev-btn" class="bg-white hover:bg-[#fdfbf7] text-slate-800 px-3.5 py-2 rounded-lg text-xs font-mono font-bold shadow-sm border border-[#7dd3fc] disabled:opacity-40 transition-all" data-zh="◀ 上一頁" data-en="◀ Prev">
+                ◀ 上一頁
+            </button>
+            <div class="flex flex-col items-center">
+                <span class="text-xs font-mono font-bold text-[#0c4a6e]" id="page-indicator">1 / 11</span>
+                <div class="w-24 h-1.5 bg-[#bae6fd] rounded-full overflow-hidden mt-1">
+                    <div id="progress-bar" class="h-full bg-[#0c4a6e] transition-all duration-300" style="width: 9.1%;"></div>
+                </div>
+            </div>
+            <button onclick="nextPage()" id="next-btn" class="bg-[#0c4a6e] hover:bg-[#082f49] text-[#fef3c7] border border-[#d97706]/60 px-3.5 py-2 rounded-lg text-xs font-mono font-bold shadow-sm transition-all" data-zh="下一頁 ▶" data-en="Next ▶">
+                下一頁 ▶
+            </button>
+        </div>
+
+        <!-- Floating Status Toast -->
+        <div id="toast-msg" class="hidden absolute bottom-16 left-1/2 transform -translate-x-1/2 bg-[#082f49]/95 text-[#fef3c7] border border-[#d97706] text-[11px] font-mono px-3.5 py-1.5 rounded-full shadow-lg z-40 whitespace-nowrap"></div>
+
+    </div>
+
+    <!-- JavaScript for Interactive Pages, Map Drawer, 12-Month Weather Selector, TOC, LocalStorage Notes & Bilingual Toggle -->
+    <script>
+        let currentPage = 1;
+        const totalPages = 11;
+        let currentLang = 'zh';
+        let selectedMonthIndex = 11; // Default to December (Australian Summer & NYE)
+
+        const tocData = [
+            { page: 1, zh: "封面 • 澳洲雪梨港灣之旅", en: "Cover • Sydney Harbour" },
+            { page: 2, zh: "01. 城市地理與渡輪交通", en: "01. City &amp; Ferry Guide" },
+            { page: 3, zh: "02. 雪梨四季氣候與穿搭", en: "02. 12-Month Weather &amp; Packing" },
+            { page: 4, zh: "03. [1/5] 雪梨歌劇院 Opera House", en: "03. [1/5] Sydney Opera House" },
+            { page: 5, zh: "04. [2/5] 雪梨港灣大橋 Bridge", en: "04. [2/5] Harbour Bridge" },
+            { page: 6, zh: "05. [3/5] 邦代海灘 Bondi Beach", en: "05. [3/5] Bondi Beach" },
+            { page: 7, zh: "06. [4/5] 藍山國家公園", en: "06. [4/5] Blue Mountains" },
+            { page: 8, zh: "07. [5/5] 達令港與岩石區", en: "07. [5/5] Darling Harbour &amp; Rocks" },
+            { page: 9, zh: "08. 現撈海鮮、早午餐與咖啡", en: "08. Seafood, Brunch &amp; Coffee" },
+            { page: 10, zh: "09. 女王大廈與必買伴手禮", en: "09. QVB &amp; Souvenirs" },
+            { page: 11, zh: "10. 旅客私人筆記本與清單", en: "10. Travel Notes &amp; Checklist" }
+        ];
+
+        const monthlyWeatherData = [
+            {
+                mZh: "1月", mEn: "Jan", temp: "19°C ~ 26°C", precip: "☀️ Summer / 南半球盛夏",
+                icon: "🏖️",
+                highlightZh: "陽光最燦爛的海灘季節！非常適合前往邦代海灘戲水與參加澳洲國慶日（1/26）活動。",
+                highlightEn: "Peak beach season! Perfect for Bondi Beach swims and Australia Day (Jan 26).",
+                clothZh: "夏裝、泳裝、墨鏡、遮陽帽與高係數防曬乳。",
+                clothEn: "Summer wear, swimwear, sunglasses, sun hat &amp; SPF 50+."
+            },
+            {
+                mZh: "2月", mEn: "Feb", temp: "19°C ~ 26°C", precip: "☀️ Warm / 溫暖晴朗",
+                icon: "🌞",
+                highlightZh: "海水溫暖舒適，夜間常有雪梨歌劇院戶外藝文活動與海港微風。",
+                highlightEn: "Warm ocean waters and lively outdoor harbour events all month.",
+                clothZh: "輕薄夏裝、太陽眼鏡、舒適涼鞋與隨身水壺。",
+                clothEn: "Light summer clothes, shades, sandals &amp; water bottle."
+            },
+            {
+                mZh: "3月", mEn: "Mar", temp: "18°C ~ 25°C", precip: "🌤️ Early Autumn / 初秋舒適",
+                icon: "🍂",
+                highlightZh: "氣溫稍微下降，陽光依然柔和溫暖，是健行海岸步道與藍山的絕佳月份。",
+                highlightEn: "Pleasant temperatures make it ideal for coastal walks and Blue Mountains hikes.",
+                clothZh: "短袖搭薄長袖外套、好走的運動鞋與防曬乳。",
+                clothEn: "Short sleeves with a light layer, sneakers &amp; sunscreen."
+            },
+            {
+                mZh: "4月", mEn: "Apr", temp: "15°C ~ 22°C", precip: "🌤️ Autumn / 秋高氣爽",
+                icon: "🍁",
+                highlightZh: "氣候清爽宜人，藍山地區與皇家植物園展現迷人的秋日色彩。",
+                highlightEn: "Crisp autumn days bring golden foliage to the Blue Mountains.",
+                clothZh: "薄長袖、針織外套、長褲與步行鞋。",
+                clothEn: "Long sleeves, light knitwear, trousers &amp; walking shoes."
+            },
+            {
+                mZh: "5月", mEn: "May", temp: "12°C ~ 20°C", precip: "🎆 Vivid Sydney / 燈光節",
+                icon: "✨",
+                highlightZh: "年度盛事 <strong>Vivid Sydney 繽紛雪梨燈光音樂節</strong> 登場，歌劇院與整座海港化身夢幻光影秀！",
+                highlightEn: "Vivid Sydney lights up the Opera House and harbour with stunning projections!",
+                clothZh: "保暖外套、圍巾、長袖上衣與好走的夜拍鞋。",
+                clothEn: "Warm jacket, scarf, long sleeves &amp; comfortable walking shoes."
+            },
+            {
+                mZh: "6月", mEn: "Jun", temp: "9°C ~ 17°C", precip: "❄️ Winter / 冬季涼爽",
+                icon: "🐋",
+                highlightZh: "Vivid Sydney 持續點亮夜空，同時進入<strong>海上賞鯨季</strong>，能看見座頭鯨北上！",
+                highlightEn: "Vivid continues alongside peak humpback whale-watching season along the coast.",
+                clothZh: "厚外套、毛衣、長褲，早晚海邊風大建議戴圍巾。",
+                clothEn: "Warm coat, sweater, jeans &amp; a scarf for breezy evenings."
+            },
+            {
+                mZh: "7月", mEn: "Jul", temp: "8°C ~ 17°C", precip: "❄️ Cool / 乾冷晴朗",
+                icon: "🧣",
+                highlightZh: "全年氣溫最低但晴天率高，非常適合在岩石區咖啡廳喝熱咖啡、逛博物館與賞鯨。",
+                highlightEn: "Coolest month with crisp sunny days—great for museums, cafés &amp; whale watching.",
+                clothZh: "防風外套、針織衫、保暖內搭與舒適靴子。",
+                clothEn: "Windproof coat, knitwear, thermal layer &amp; comfy boots."
+            },
+            {
+                mZh: "8月", mEn: "Aug", temp: "9°C ~ 18°C", precip: "🌤️ Crisp / 冬末初春",
+                icon: "☕",
+                highlightZh: "海邊舉辦著名的路跑活動 City2Surf，氣溫漸漸回暖，旅遊人潮相對舒適。",
+                highlightEn: "Crisp sunny mornings and fewer crowds make sightseeing relaxing.",
+                clothZh: "風衣或薄羽絨、長袖上衣與太陽眼鏡。",
+                clothEn: "Trench coat or light down jacket, long sleeves &amp; shades."
+            },
+            {
+                mZh: "9月", mEn: "Sep", temp: "11°C ~ 20°C", precip: "🌸 Spring / 春暖花開",
+                icon: "🌷",
+                highlightZh: "南半球春天報到！皇家植物園百花齊放，氣候不冷不熱最適合自由行。",
+                highlightEn: "Spring blooms across the Royal Botanic Garden with mild, sunny days.",
+                clothZh: "薄外套、長袖或短袖層次穿搭與運動鞋。",
+                clothEn: "Light jacket, layered tops &amp; comfortable sneakers."
+            },
+            {
+                mZh: "10月", mEn: "Oct", temp: "14°C ~ 22°C", precip: "🌸 Jacaranda / 藍花楹季",
+                icon: "💜",
+                highlightZh: "夢幻紫色<strong>藍花楹（Jacaranda）</strong>盛開！雪梨大學與 Kirribilli 街道宛如紫色花海隧道。",
+                highlightEn: "Magical purple Jacaranda trees bloom across Sydney Uni &amp; Kirribilli!",
+                clothZh: "春裝洋蔥式穿搭、墨鏡與輕便薄外套。",
+                clothEn: "Layered spring outfits, sunglasses &amp; a light cardigan."
+            },
+            {
+                mZh: "11月", mEn: "Nov", temp: "16°C ~ 24°C", precip: "☀️ Late Spring / 藍花楹尾聲",
+                icon: "⛵",
+                highlightZh: "早夏氣息濃厚，海上白帆點點，非常適合搭渡輪去曼利海灘（Manly Beach）散步。",
+                highlightEn: "Early summer warmth—ideal for a ferry ride to Manly Beach.",
+                clothZh: "短袖、薄外套、遮陽帽與防曬乳。",
+                clothEn: "Short sleeves, light layer, sun hat &amp; sunscreen."
+            },
+            {
+                mZh: "12月", mEn: "Dec", temp: "18°C ~ 25°C", precip: "🎆 Summer / 盛夏與跨年",
+                icon: "🎄",
+                highlightZh: "全球最早迎接跨年的城市之一！雪梨港灣跨年煙火與陽光聖誕節氣氛嗨到最高點。",
+                highlightEn: "Sunny Christmas vibes and the world-famous New Year's Eve harbour fireworks!",
+                clothZh: "透氣夏裝、墨鏡、高係數防曬乳與薄外套（防夜風）。",
+                clothEn: "Breathable summer wear, sunglasses, SPF 50+ &amp; a light layer."
+            }
+        ];
+
+        function renderToc() {
+            const tocList = document.getElementById('toc-list');
+            if (!tocList) return;
+            tocList.innerHTML = tocData.map(item => `
+                <button onclick="goToPage(${item.page}); toggleToc();"
+                        class="text-left px-3 py-1.5 rounded-lg transition flex justify-between items-center ${item.page === currentPage ? 'bg-[#0c4a6e] text-[#fef3c7] font-bold border border-[#d97706]' : 'bg-white hover:bg-[#e0f2fe] text-slate-800 border border-[#bae6fd]'}">
+                    <span>${currentLang === 'zh' ? item.zh : item.en}</span>
+                    <span class="font-mono text-[10px] opacity-80">P.${item.page}</span>
+                </button>
+            `).join('');
+        }
+
+        function renderMonthSelector() {
+            const selector = document.getElementById('month-selector');
+            if (!selector) return;
+            selector.innerHTML = monthlyWeatherData.map((m, idx) => `
+                <button onclick="selectMonth(${idx})"
+                        class="py-1.5 px-1 rounded-lg font-mono text-[11px] transition border ${idx === selectedMonthIndex ? 'bg-[#0c4a6e] text-[#fef3c7] border-[#d97706] font-bold shadow-sm' : 'bg-white hover:bg-[#e0f2fe] text-slate-700 border-[#bae6fd]'}">
+                    ${currentLang === 'zh' ? m.mZh : m.mEn}
+                </button>
+            `).join('');
+            renderMonthDetail();
+        }
+
+        function renderMonthDetail() {
+            const card = document.getElementById('month-detail-card');
+            if (!card) return;
+            const m = monthlyWeatherData[selectedMonthIndex];
+            card.innerHTML = `
+                <div class="flex justify-between items-center border-b border-[#bae6fd] pb-2">
+                    <div class="flex items-center space-x-2">
+                        <span class="text-2xl">${m.icon}</span>
+                        <div>
+                            <h3 class="font-editorial font-bold text-base text-slate-900">${currentLang === 'zh' ? m.mZh + ' 氣候與亮點' : m.mEn + ' Climate & Highlights'}</h3>
+                            <span class="text-[10px] font-mono text-[#b45309]">${m.precip}</span>
+                        </div>
+                    </div>
+                    <div class="bg-[#e0f2fe] px-2.5 py-1 rounded-lg border border-[#7dd3fc] font-mono font-bold text-[#0c4a6e] text-xs">
+                        ${m.temp}
+                    </div>
+                </div>
+                <div class="space-y-1.5">
+                    <div>
+                        <strong class="text-slate-900 font-editorial block text-[11px]">${currentLang === 'zh' ? '✨ 季節亮點：' : '✨ Seasonal Highlights:'}</strong>
+                        <p class="text-slate-700 text-[11px]">${currentLang === 'zh' ? m.highlightZh : m.highlightEn}</p>
+                    </div>
+                    <div>
+                        <strong class="text-slate-900 font-editorial block text-[11px]">${currentLang === 'zh' ? '🧥 穿搭與行李建議：' : '🧥 Clothing & Packing Advice:'}</strong>
+                        <p class="text-slate-700 text-[11px]">${currentLang === 'zh' ? m.clothZh : m.clothEn}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectMonth(idx) {
+            selectedMonthIndex = idx;
+            renderMonthSelector();
+        }
+
+        function updateDisplay() {
+            const slides = document.querySelectorAll('.page-slide');
+            slides.forEach(slide => {
+                const pageNum = parseInt(slide.getAttribute('data-page'), 10);
+                if (pageNum === currentPage) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+
+            const pageLabel = `${currentPage} / ${totalPages}`;
+            const indicator = document.getElementById('page-indicator');
+            if (indicator) indicator.textContent = pageLabel;
+            const topIndicator = document.getElementById('top-page-indicator');
+            if (topIndicator) topIndicator.textContent = pageLabel;
+
+            const progressBar = document.getElementById('progress-bar');
+            if (progressBar) progressBar.style.width = `${(currentPage / totalPages) * 100}%`;
+
+            const prevBtn = document.getElementById('prev-btn');
+            if (prevBtn) {
+                prevBtn.disabled = (currentPage === 1);
+                prevBtn.textContent = (currentLang === 'zh') ? '◀ 上一頁' : '◀ Prev';
+            }
+
+            const nextBtn = document.getElementById('next-btn');
+            if (nextBtn) {
+                if (currentPage === totalPages) {
+                    nextBtn.textContent = (currentLang === 'zh') ? '回封面 ↺' : 'Cover ↺';
+                } else {
+                    nextBtn.textContent = (currentLang === 'zh') ? '下一頁 ▶' : 'Next ▶';
+                }
+            }
+
+            const bookArea = document.getElementById('book-content-area');
+            if (bookArea) {
+                bookArea.scrollTop = 0;
+            }
+
+            renderToc();
+        }
+
+        function nextPage() {
+            if (currentPage < totalPages) {
+                currentPage++;
+            } else {
+                currentPage = 1;
+            }
+            updateDisplay();
+        }
+
+        function prevPage() {
+            if (currentPage > 1) {
+                currentPage--;
+                updateDisplay();
+            }
+        }
+
+        function goToPage(page) {
+            if (page >= 1 && page <= totalPages) {
+                currentPage = page;
+                updateDisplay();
+            }
+        }
+
+        function toggleToc() {
+            const drawer = document.getElementById('toc-drawer');
+            const mapDrawer = document.getElementById('map-drawer');
+            if (mapDrawer && !mapDrawer.classList.contains('hidden')) {
+                mapDrawer.classList.add('hidden');
+                mapDrawer.classList.remove('flex');
+            }
+            if (!drawer) return;
+            if (drawer.classList.contains('hidden')) {
+                renderToc();
+                drawer.classList.remove('hidden');
+                drawer.classList.add('flex');
+            } else {
+                drawer.classList.add('hidden');
+                drawer.classList.remove('flex');
+            }
+        }
+
+        function toggleMapDrawer() {
+            const mapDrawer = document.getElementById('map-drawer');
+            const tocDrawer = document.getElementById('toc-drawer');
+            if (tocDrawer && !tocDrawer.classList.contains('hidden')) {
+                tocDrawer.classList.add('hidden');
+                tocDrawer.classList.remove('flex');
+            }
+            if (!mapDrawer) return;
+            if (mapDrawer.classList.contains('hidden')) {
+                mapDrawer.classList.remove('hidden');
+                mapDrawer.classList.add('flex');
+            } else {
+                mapDrawer.classList.add('hidden');
+                mapDrawer.classList.remove('flex');
+            }
+        }
+
+        function toggleLanguage() {
+            currentLang = (currentLang === 'zh') ? 'en' : 'zh';
+            const htmlRoot = document.getElementById('html-root');
+            if (htmlRoot) htmlRoot.setAttribute('lang', currentLang === 'zh' ? 'zh-TW' : 'en');
+
+            const translatable = document.querySelectorAll('[data-zh][data-en]');
+            translatable.forEach(el => {
+                el.innerHTML = el.getAttribute(`data-${currentLang}`);
+            });
+
+            const notesEl = document.getElementById('syd-notes');
+            if (notesEl) {
+                notesEl.placeholder = (currentLang === 'zh')
+                    ? '記錄歌劇院導覽時段、藍山一日遊集合點、木瓜霜與 Tim Tam 要買幾份...'
+                    : 'Jot down Opera House tour times, Blue Mountains plans, or souvenir lists...';
+            }
+
+            renderMonthSelector();
+            updateDisplay();
+            showToast(currentLang === 'zh' ? '已切換為繁體中文介面' : 'Switched to English');
+        }
+
+        function toggleBookmark() {
+            const btn = document.getElementById('bookmark-btn');
+            if (!btn) return;
+            if (btn.textContent.trim() === '🔖') {
+                btn.textContent = '📍';
+                showToast(currentLang === 'zh' ? `已加入第 ${currentPage} 頁書籤` : `Bookmarked Page ${currentPage}`);
+            } else {
+                btn.textContent = '🔖';
+                showToast(currentLang === 'zh' ? '已移除書籤' : 'Bookmark removed');
+            }
+        }
+
+        function saveNotes() {
+            const notesEl = document.getElementById('syd-notes');
+            if (!notesEl) return;
+            try {
+                localStorage.setItem('sydney_journey_notes', notesEl.value);
+                const badge = document.getElementById('note-saved-badge');
+                if (badge) {
+                    badge.classList.remove('hidden');
+                    setTimeout(() => badge.classList.add('hidden'), 2000);
+                }
+                showToast(currentLang === 'zh' ? '旅遊筆記已儲存！' : 'Travel notes saved!');
+            } catch (e) {
+                showToast(currentLang === 'zh' ? '無法存取本機儲存空間' : 'Storage unavailable');
+            }
+        }
+
+        function clearNotes() {
+            const notesEl = document.getElementById('syd-notes');
+            if (!notesEl) return;
+            notesEl.value = '';
+            try {
+                localStorage.removeItem('sydney_journey_notes');
+            } catch (e) {}
+            showToast(currentLang === 'zh' ? '筆記已清除' : 'Notes cleared');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast-msg');
+            if (!toast) return;
+            toast.textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2200);
+        }
+
+        window.onload = function() {
+            try {
+                const savedNotes = localStorage.getItem('sydney_journey_notes');
+                const notesEl = document.getElementById('syd-notes');
+                if (savedNotes && notesEl) {
+                    notesEl.value = savedNotes;
+                }
+            } catch (e) {}
+            renderMonthSelector();
+            updateDisplay();
+        };
+
+        // Keyboard Arrow Navigation Support
+        document.addEventListener('keydown', e => {
+            const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
+            if (activeTag === 'textarea' || activeTag === 'input') return;
+            if (e.key === 'ArrowRight') nextPage();
+            if (e.key === 'ArrowLeft') prevPage();
+        });
+
+        // Touch Swipe Navigation Support
+        let touchStartX = 0;
+        let touchEndX = 0;
+        const bookArea = document.getElementById('book-content-area');
+        if (bookArea) {
+            bookArea.addEventListener('touchstart', e => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+
+            bookArea.addEventListener('touchend', e => {
+                touchEndX = e.changedTouches[0].screenX;
+                const diff = touchEndX - touchStartX;
+                if (diff < -55) nextPage();
+                if (diff > 55) prevPage();
+            }, { passive: true });
+        }
+    </script>
+</body>
+</html>
