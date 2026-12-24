@@ -77,7 +77,7 @@
                     <span>🗺️</span>
                     <span data-zh="地圖" data-en="Map">地圖</span>
                 </button>
-                <span class="bg-[#082f49]/80 text-[#fde68a] px-1.5 py-0.5 rounded text-[10px] font-bold border border-[#fbbf24]/30" id="top-page-indicator">1 / 11</span>
+                <span class="bg-[#082f49]/80 text-[#fde68a] px-1.5 py-0.5 rounded text-[10px] font-bold border border-[#fbbf24]/30" id="top-page-indicator">1 / 12</span>
             </div>
             <div class="flex items-center space-x-2">
                 <!-- Persistent Bilingual Toggle Button -->
@@ -102,7 +102,7 @@
                 </div>
             </div>
             <div class="pt-3 text-center text-[10px] font-mono text-slate-500">
-                Sydney Harbour Discovery • 11 Standalone Pages
+                Sydney Harbour Discovery • 12 Standalone Pages
             </div>
         </div>
 
@@ -110,11 +110,11 @@
         <div id="map-drawer" class="hidden absolute inset-x-0 top-[44px] bottom-[56px] bg-[#fdfbf7]/98 backdrop-blur-md z-30 flex-col justify-between p-4 overflow-y-auto border-b border-[#bae6fd]">
             <div class="space-y-3">
                 <div class="flex justify-between items-center border-b-2 border-[#d97706] pb-2">
-                    <h3 class="font-editorial font-bold text-lg text-[#0c4a6e]" data-zh="🗺️ 雪梨五大景點路線圖" data-en="🗺️ Sydney Harbour Route Map">🗺️ 雪梨五大景點路線圖</h3>
+                    <h3 class="font-editorial font-bold text-lg text-[#0c4a6e]" data-zh="🗺️ 雪梨六大景點路線圖" data-en="🗺️ Sydney Harbour Route Map">🗺️ 雪梨六大景點路線圖</h3>
                     <button onclick="toggleMapDrawer()" class="text-slate-600 hover:text-slate-900 font-mono text-xs px-2.5 py-1 bg-[#e0f2fe] rounded border border-[#7dd3fc]">✕</button>
                 </div>
-                <p class="text-[11px] text-slate-600 font-serif" data-zh="點擊地圖上的 1～5 號地標圖示，立即跳轉至該景點介紹頁面：" data-en="Tap markers 1–5 on the map to jump directly to each destination:">
-                    點擊地圖上的 1～5 號地標圖示，立即跳轉至該景點介紹頁面：
+                <p class="text-[11px] text-slate-600 font-serif" data-zh="點擊地圖上的 1～6 號地標圖示，立即跳轉至該景點介紹頁面：" data-en="Tap markers 1–6 on the map to jump directly to each destination:">
+                    點擊地圖上的 1～6 號地標圖示，立即跳轉至該景點介紹頁面：
                 </p>
 
                 <!-- Simplified SVG Map of Sydney Region -->
@@ -132,7 +132,7 @@
                               fill="#7dd3fc" opacity="0.9"/>
 
                         <!-- Connecting Route Line -->
-                        <path d="M62,108 L175,126 L212,92 L222,102 L278,158"
+                        <path d="M62,108 L175,126 L212,92 L205,74 L232,106 L278,158"
                               fill="none" stroke="#0c4a6e" stroke-width="1.8" stroke-dasharray="4,3"/>
 
                         <!-- Marker 4: Blue Mountains -->
@@ -153,7 +153,14 @@
                         <g onclick="goToPage(5); toggleMapDrawer();" class="cursor-pointer">
                             <circle cx="212" cy="92" r="10.5" fill="#0284c7" stroke="#fef3c7" stroke-width="2"/>
                             <text x="212" y="96" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="bold">2</text>
-                            <text x="208" y="74" text-anchor="middle" font-size="8" fill="#0f172a" font-weight="bold">港灣大橋 Bridge</text>
+                            <text x="255" y="84" text-anchor="middle" font-size="8" fill="#0f172a" font-weight="bold">港灣大橋</text>
+                        </g>
+
+                        <!-- Marker 6: Luna Park Sydney -->
+                        <g onclick="goToPage(9); toggleMapDrawer();" class="cursor-pointer">
+                            <circle cx="205" cy="70" r="10.5" fill="#e11d48" stroke="#fef3c7" stroke-width="2"/>
+                            <text x="205" y="74" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="bold">6</text>
+                            <text x="155" y="64" text-anchor="middle" font-size="8" fill="#0f172a" font-weight="bold">月神公園 Luna Park</text>
                         </g>
 
                         <!-- Marker 1: Sydney Opera House -->
@@ -189,11 +196,14 @@
                     <button onclick="goToPage(8); toggleMapDrawer();" class="text-left px-3 py-1.5 rounded-lg bg-white hover:bg-[#e0f2fe] border border-[#cbd5e1] flex justify-between items-center">
                         <span><strong>5.</strong> 達令港與岩石區 Darling Harbour</span><span class="font-mono text-[10px] text-slate-500">P.8</span>
                     </button>
+                    <button onclick="goToPage(9); toggleMapDrawer();" class="text-left px-3 py-1.5 rounded-lg bg-white hover:bg-[#e0f2fe] border border-[#cbd5e1] flex justify-between items-center">
+                        <span><strong>6.</strong> 雪梨月神公園 Luna Park Sydney</span><span class="font-mono text-[10px] text-slate-500">P.9</span>
+                    </button>
                 </div>
             </div>
         </div>
 
-        <!-- Main Scrollable Content Container (11 Standalone Pages) -->
+        <!-- Main Scrollable Content Container (12 Standalone Pages) -->
         <div class="flex-1 overflow-y-auto px-5 py-4 space-y-4 relative" id="book-content-area">
 
             <!-- PAGE 1: Editorial Cover Page -->
@@ -302,7 +312,7 @@
             <!-- PAGE 4: Destination 1 - Sydney Opera House -->
             <div class="page-slide flex-col space-y-3" data-page="4">
                 <div class="syd-header pb-2">
-                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 03 • 精選景點 [1/5]" data-en="Chapter 03 • Destination [1/5]">Chapter 03 • 精選景點 [1/5]</p>
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 03 • 精選景點 [1/6]" data-en="Chapter 03 • Destination [1/6]">Chapter 03 • 精選景點 [1/6]</p>
                     <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="1. 雪梨歌劇院 | Opera House" data-en="1. Sydney Opera House">1. 雪梨歌劇院 | Opera House</h2>
                 </div>
 
@@ -330,7 +340,7 @@
             <!-- PAGE 5: Destination 2 - Sydney Harbour Bridge -->
             <div class="page-slide flex-col space-y-3" data-page="5">
                 <div class="syd-header pb-2">
-                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 03 • 精選景點 [2/5]" data-en="Chapter 03 • Destination [2/5]">Chapter 03 • 精選景點 [2/5]</p>
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 03 • 精選景點 [2/6]" data-en="Chapter 03 • Destination [2/6]">Chapter 03 • 精選景點 [2/6]</p>
                     <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="2. 雪梨港灣大橋 | Harbour Bridge" data-en="2. Sydney Harbour Bridge">2. 雪梨港灣大橋 | Harbour Bridge</h2>
                 </div>
 
@@ -358,7 +368,7 @@
             <!-- PAGE 6: Destination 3 - Bondi Beach -->
             <div class="page-slide flex-col space-y-3" data-page="6">
                 <div class="syd-header pb-2">
-                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 03 • 精選景點 [3/5]" data-en="Chapter 03 • Destination [3/5]">Chapter 03 • 精選景點 [3/5]</p>
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 03 • 精選景點 [3/6]" data-en="Chapter 03 • Destination [3/6]">Chapter 03 • 精選景點 [3/6]</p>
                     <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="3. 邦代海灘 | Bondi Beach" data-en="3. Bondi Beach &amp; Coastal Walk">3. 邦代海灘 | Bondi Beach</h2>
                 </div>
 
@@ -386,7 +396,7 @@
             <!-- PAGE 7: Destination 4 - Blue Mountains -->
             <div class="page-slide flex-col space-y-3" data-page="7">
                 <div class="syd-header pb-2">
-                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 03 • 精選景點 [4/5]" data-en="Chapter 03 • Destination [4/5]">Chapter 03 • 精選景點 [4/5]</p>
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 03 • 精選景點 [4/6]" data-en="Chapter 03 • Destination [4/6]">Chapter 03 • 精選景點 [4/6]</p>
                     <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="4. 藍山國家公園 | Blue Mountains" data-en="4. Blue Mountains National Park">4. 藍山國家公園 | Blue Mountains</h2>
                 </div>
 
@@ -414,7 +424,7 @@
             <!-- PAGE 8: Destination 5 - Darling Harbour & The Rocks -->
             <div class="page-slide flex-col space-y-3" data-page="8">
                 <div class="syd-header pb-2">
-                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 03 • 精選景點 [5/5]" data-en="Chapter 03 • Destination [5/5]">Chapter 03 • 精選景點 [5/5]</p>
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 03 • 精選景點 [5/6]" data-en="Chapter 03 • Destination [5/6]">Chapter 03 • 精選景點 [5/6]</p>
                     <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="5. 達令港與岩石區 | Darling Harbour" data-en="5. Darling Harbour &amp; The Rocks">5. 達令港與岩石區 | Darling Harbour</h2>
                 </div>
 
@@ -439,8 +449,36 @@
                 </div>
             </div>
 
-            <!-- PAGE 9: Sydney Food & Dining -->
+            <!-- PAGE 9: Destination 6 - Luna Park Sydney -->
             <div class="page-slide flex-col space-y-3" data-page="9">
+                <div class="syd-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 03 • 精選景點 [6/6]" data-en="Chapter 03 • Destination [6/6]">Chapter 03 • 精選景點 [6/6]</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="6. 雪梨月神公園 | Luna Park Sydney" data-en="6. Luna Park Sydney">6. 雪梨月神公園 | Luna Park Sydney</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#bae6fd]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBEdWcrKS8dUXej-ZrrAZ9EOWy7BNi1la5Ly30w14E4A&s=10"
+                             onerror="this.src='https://placehold.co/600x360/e11d48/fef3c7?text=Luna+Park+Sydney'"
+                             alt="Luna Park Sydney Entrance" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="坐落於雪梨港北岸 Milsons Point 的<strong>雪梨月神公園（Luna Park Sydney）</strong>開幕於 1935 年，以高達 9 公尺、充滿復古裝飾藝術風格的<strong>巨大笑臉大門</strong>聞名。園區<strong>免費入園</strong>，非常適合散步拍照，或購票暢玩海景摩天輪與經典遊樂設施！" data-en="Opened in 1935 on the north shore at Milsons Point, Luna Park Sydney is famous for its towering Art Deco smiling face entrance. Entry is free—stroll along the boardwalk for retro charm, or buy ride passes for the Harbour-side Ferris wheel and classic thrills.">
+                        坐落於雪梨港北岸 Milsons Point 的<strong>雪梨月神公園（Luna Park Sydney）</strong>開幕於 1935 年，以高達 9 公尺、充滿復古裝飾藝術風格的<strong>巨大笑臉大門</strong>聞名。園區<strong>免費入園</strong>，非常適合散步拍照，或購票暢玩海景摩天輪與經典遊樂設施！
+                    </p>
+                    <div class="bg-[#e0f2fe]/60 p-2.5 rounded-lg border border-[#bae6fd] text-[11px]">
+                        <strong class="text-[#0c4a6e]" data-zh="⛴️ 交通與夜景亮點：" data-en="⛴️ Ferry &amp; Night View Tip:">⛴️ 交通與夜景亮點：</strong>
+                        <span data-zh="從環形碼頭搭乘渡輪直達 <strong>Milsons Point 碼頭</strong>只要約 6 分鐘！傍晚點燈後搭乘摩天輪，能將港灣大橋與雪梨歌劇院的璀璨夜景盡收眼底。" data-en="Take a scenic 6-minute ferry from Circular Quay to Milsons Point Wharf. Ride the Ferris wheel at dusk for glittering views of the Harbour Bridge and Opera House.">
+                            從環形碼頭搭乘渡輪直達 <strong>Milsons Point 碼頭</strong>只要約 6 分鐘！傍晚點燈後搭乘摩天輪，能將港灣大橋與雪梨歌劇院的璀璨夜景盡收眼底。
+                        </span>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Luna+Park+Sydney" target="_blank" class="block text-center bg-[#0c4a6e] hover:bg-[#082f49] text-[#fef3c7] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：雪梨月神公園" data-en="Open Google Maps: Luna Park Sydney">開啟 Google Maps：雪梨月神公園</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 10: Sydney Food & Dining -->
+            <div class="page-slide flex-col space-y-3" data-page="10">
                 <div class="syd-header pb-2">
                     <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 04 • 雪梨必吃美食" data-en="Chapter 04 • Sydney Gastronomy">Chapter 04 • 雪梨必吃美食</p>
                     <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="現撈海鮮、早午餐與精品咖啡" data-en="Seafood, Brunch &amp; Flat White">現撈海鮮、早午餐與精品咖啡</h2>
@@ -477,8 +515,8 @@
                 </div>
             </div>
 
-            <!-- PAGE 10: Shopping & Souvenirs -->
-            <div class="page-slide flex-col space-y-3" data-page="10">
+            <!-- PAGE 11: Shopping & Souvenirs -->
+            <div class="page-slide flex-col space-y-3" data-page="11">
                 <div class="syd-header pb-2">
                     <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 05 • 逛街購物與伴手禮" data-en="Chapter 05 • Shopping &amp; Souvenirs">Chapter 05 • 逛街購物與伴手禮</p>
                     <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="維多利亞女王大廈與必買清單" data-en="QVB &amp; Must-Buy Souvenirs">維多利亞女王大廈與必買清單</h2>
@@ -527,8 +565,8 @@
                 </div>
             </div>
 
-            <!-- PAGE 11: Personal Travel Notes Scratchpad -->
-            <div class="page-slide flex-col space-y-3" data-page="11">
+            <!-- PAGE 12: Personal Travel Notes Scratchpad -->
+            <div class="page-slide flex-col space-y-3" data-page="12">
                 <div class="syd-header pb-2">
                     <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 06 • 旅遊筆記本" data-en="Chapter 06 • Travel Notes">Chapter 06 • 旅遊筆記本</p>
                     <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="雪梨行程筆記與出發清單" data-en="Personal Travel Notes">雪梨行程筆記與出發清單</h2>
@@ -573,9 +611,9 @@
                 ◀ 上一頁
             </button>
             <div class="flex flex-col items-center">
-                <span class="text-xs font-mono font-bold text-[#0c4a6e]" id="page-indicator">1 / 11</span>
+                <span class="text-xs font-mono font-bold text-[#0c4a6e]" id="page-indicator">1 / 12</span>
                 <div class="w-24 h-1.5 bg-[#bae6fd] rounded-full overflow-hidden mt-1">
-                    <div id="progress-bar" class="h-full bg-[#0c4a6e] transition-all duration-300" style="width: 9.1%;"></div>
+                    <div id="progress-bar" class="h-full bg-[#0c4a6e] transition-all duration-300" style="width: 8.3%;"></div>
                 </div>
             </div>
             <button onclick="nextPage()" id="next-btn" class="bg-[#0c4a6e] hover:bg-[#082f49] text-[#fef3c7] border border-[#d97706]/60 px-3.5 py-2 rounded-lg text-xs font-mono font-bold shadow-sm transition-all" data-zh="下一頁 ▶" data-en="Next ▶">
@@ -591,7 +629,7 @@
     <!-- JavaScript for Interactive Pages, Map Drawer, 12-Month Weather Selector, TOC, LocalStorage Notes & Bilingual Toggle -->
     <script>
         let currentPage = 1;
-        const totalPages = 11;
+        const totalPages = 12;
         let currentLang = 'zh';
         let selectedMonthIndex = 11; // Default to December (Australian Summer & NYE)
 
@@ -599,14 +637,15 @@
             { page: 1, zh: "封面 • 澳洲雪梨港灣之旅", en: "Cover • Sydney Harbour" },
             { page: 2, zh: "01. 城市地理與渡輪交通", en: "01. City &amp; Ferry Guide" },
             { page: 3, zh: "02. 雪梨四季氣候與穿搭", en: "02. 12-Month Weather &amp; Packing" },
-            { page: 4, zh: "03. [1/5] 雪梨歌劇院 Opera House", en: "03. [1/5] Sydney Opera House" },
-            { page: 5, zh: "04. [2/5] 雪梨港灣大橋 Bridge", en: "04. [2/5] Harbour Bridge" },
-            { page: 6, zh: "05. [3/5] 邦代海灘 Bondi Beach", en: "05. [3/5] Bondi Beach" },
-            { page: 7, zh: "06. [4/5] 藍山國家公園", en: "06. [4/5] Blue Mountains" },
-            { page: 8, zh: "07. [5/5] 達令港與岩石區", en: "07. [5/5] Darling Harbour &amp; Rocks" },
-            { page: 9, zh: "08. 現撈海鮮、早午餐與咖啡", en: "08. Seafood, Brunch &amp; Coffee" },
-            { page: 10, zh: "09. 女王大廈與必買伴手禮", en: "09. QVB &amp; Souvenirs" },
-            { page: 11, zh: "10. 旅客私人筆記本與清單", en: "10. Travel Notes &amp; Checklist" }
+            { page: 4, zh: "03. [1/6] 雪梨歌劇院 Opera House", en: "03. [1/6] Sydney Opera House" },
+            { page: 5, zh: "04. [2/6] 雪梨港灣大橋 Bridge", en: "04. [2/6] Harbour Bridge" },
+            { page: 6, zh: "05. [3/6] 邦代海灘 Bondi Beach", en: "05. [3/6] Bondi Beach" },
+            { page: 7, zh: "06. [4/6] 藍山國家公園", en: "06. [4/6] Blue Mountains" },
+            { page: 8, zh: "07. [5/6] 達令港與岩石區", en: "07. [5/6] Darling Harbour &amp; Rocks" },
+            { page: 9, zh: "08. [6/6] 雪梨月神公園 Luna Park", en: "08. [6/6] Luna Park Sydney" },
+            { page: 10, zh: "09. 現撈海鮮、早午餐與咖啡", en: "09. Seafood, Brunch &amp; Coffee" },
+            { page: 11, zh: "10. 女王大廈與必買伴手禮", en: "10. QVB &amp; Souvenirs" },
+            { page: 12, zh: "11. 旅客私人筆記本與清單", en: "11. Travel Notes &amp; Checklist" }
         ];
 
         const monthlyWeatherData = [
