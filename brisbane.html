@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="zh-TW" id="html-root">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>澳洲布里斯本陽光河岸深度之旅電子書報 | Brisbane River City Discovery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Plus Jakarta Sans', 'Noto Serif TC', serif;
+            background-color: #134e4a;
+            color: #0f172a;
+            touch-action: pan-y;
+        }
+
+        .font-editorial {
+            font-family: 'Playfair Display', 'Noto Serif TC', serif;
+        }
+
+        /* Brisbane River Teal, Subtropical Sun Gold & Warm Cream Editorial Theme */
+        .bne-header {
+            border-bottom: 3px double #d97706;
+            border-top: 1px solid #d97706;
+        }
+
+        .drop-cap::first-letter {
+            font-size: 3.1rem;
+            float: left;
+            line-height: 0.82;
+            padding-right: 0.5rem;
+            padding-top: 0.2rem;
+            font-family: 'Playfair Display', 'Noto Serif TC', serif;
+            font-weight: 700;
+            color: #0f766e;
+        }
+
+        .page-slide {
+            display: none;
+            animation: fadeIn 0.35s ease-in-out forwards;
+        }
+        .page-slide.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f8fafc;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0d9488;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body class="flex justify-center items-center min-h-screen py-0 sm:py-3 px-0 sm:px-4">
+
+    <!-- Vertical E-Book Frame (Mobile-First 430px Max Width) -->
+    <div class="w-full max-w-[430px] h-[100dvh] sm:h-[92vh] sm:max-h-[880px] bg-[#fdfbf7] shadow-2xl sm:rounded-2xl overflow-hidden border-0 sm:border sm:border-[#99f6e4] flex flex-col justify-between relative select-none">
+
+        <!-- Persistent Top Navigation Bar -->
+        <div class="bg-[#0f766e] text-[#f8fafc] px-3 py-2.5 text-xs flex justify-between items-center tracking-wider font-mono z-20 shadow-md border-b border-[#fbbf24]/60">
+            <div class="flex items-center space-x-1.5">
+                <button onclick="toggleToc()" class="bg-[#115e59] hover:bg-[#042f2e] text-[#fef3c7] px-2 py-1 rounded text-[11px] flex items-center space-x-1 border border-[#fbbf24]/40 transition" title="Table of Contents / 目錄">
+                    <span>☰</span>
+                    <span data-zh="目錄" data-en="TOC">目錄</span>
+                </button>
+                <button onclick="toggleMapDrawer()" class="bg-[#115e59] hover:bg-[#042f2e] text-[#fde68a] px-2 py-1 rounded text-[11px] flex items-center space-x-1 border border-[#fbbf24]/40 transition" title="Interactive Map / 地圖導覽">
+                    <span>🗺️</span>
+                    <span data-zh="地圖" data-en="Map">地圖</span>
+                </button>
+                <span class="bg-[#115e59]/80 text-[#fde68a] px-1.5 py-0.5 rounded text-[10px] font-bold border border-[#fbbf24]/30" id="top-page-indicator">1 / 11</span>
+            </div>
+            <div class="flex items-center space-x-2">
+                <!-- Persistent Bilingual Toggle Button -->
+                <button onclick="toggleLanguage()" id="lang-btn" class="bg-[#f59e0b] hover:bg-[#d97706] text-[#042f2e] px-2 py-1 rounded text-[10px] font-mono transition font-bold shadow-sm" title="Switch Language / 切換語言">
+                    EN / 繁中
+                </button>
+                <button onclick="toggleBookmark()" id="bookmark-btn" class="text-[#fef3c7] hover:text-white transition-colors text-sm" title="加入書籤 / Bookmark">
+                    🔖
+                </button>
+            </div>
+        </div>
+
+        <!-- Slide-Out Table of Contents Drawer -->
+        <div id="toc-drawer" class="hidden absolute inset-x-0 top-[44px] bottom-[56px] bg-[#fdfbf7]/98 backdrop-blur-md z-30 flex-col justify-between p-4 overflow-y-auto border-b border-[#99f6e4]">
+            <div class="space-y-2.5">
+                <div class="flex justify-between items-center border-b-2 border-[#d97706] pb-2">
+                    <h3 class="font-editorial font-bold text-lg text-[#0f766e]" data-zh="📖 布里斯本電子書報目錄" data-en="📖 Brisbane Edition Contents">📖 布里斯本電子書報目錄</h3>
+                    <button onclick="toggleToc()" class="text-slate-600 hover:text-slate-900 font-mono text-xs px-2.5 py-1 bg-[#ccfbf1] rounded border border-[#5eead4]">✕</button>
+                </div>
+                <div class="grid grid-cols-1 gap-1.5 text-xs font-serif" id="toc-list">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </div>
+            <div class="pt-3 text-center text-[10px] font-mono text-slate-500">
+                Brisbane River City Discovery • 11 Standalone Pages
+            </div>
+        </div>
+
+        <!-- Slide-Out Interactive Map Drawer -->
+        <div id="map-drawer" class="hidden absolute inset-x-0 top-[44px] bottom-[56px] bg-[#fdfbf7]/98 backdrop-blur-md z-30 flex-col justify-between p-4 overflow-y-auto border-b border-[#99f6e4]">
+            <div class="space-y-3">
+                <div class="flex justify-between items-center border-b-2 border-[#d97706] pb-2">
+                    <h3 class="font-editorial font-bold text-lg text-[#0f766e]" data-zh="🗺️ 布里斯本五大景點路線圖" data-en="🗺️ Brisbane River Route Map">🗺️ 布里斯本五大景點路線圖</h3>
+                    <button onclick="toggleMapDrawer()" class="text-slate-600 hover:text-slate-900 font-mono text-xs px-2.5 py-1 bg-[#ccfbf1] rounded border border-[#5eead4]">✕</button>
+                </div>
+                <p class="text-[11px] text-slate-600 font-serif" data-zh="點擊地圖上的 1～5 號地標圖示，立即跳轉至該景點介紹頁面：" data-en="Tap markers 1–5 on the map to jump directly to each destination:">
+                    點擊地圖上的 1～5 號地標圖示，立即跳轉至該景點介紹頁面：
+                </p>
+
+                <!-- Simplified SVG Map of Brisbane River & Moreton Bay -->
+                <div class="bg-[#e0f2fe] rounded-xl border border-[#7dd3fc] p-2 shadow-inner">
+                    <svg viewBox="0 0 360 220" class="w-full h-auto" role="img" aria-label="Brisbane River and Moreton Island Map">
+                        <!-- Moreton Bay Label -->
+                        <text x="295" y="198" text-anchor="middle" font-size="8" fill="#0369a1" font-family="monospace">Moreton Bay 摩頓灣</text>
+
+                        <!-- Landmass -->
+                        <path d="M0,0 L255,0 Q245,55 268,95 Q255,145 245,220 L0,220 Z"
+                              fill="#dcfce7" stroke="#0f766e" stroke-width="1.8"/>
+
+                        <!-- Winding Brisbane River -->
+                        <path d="M35,195 Q75,165 110,138 Q145,112 185,126 Q218,136 226,95 Q232,68 258,52"
+                              fill="none" stroke="#38bdf8" stroke-width="11" stroke-linecap="round" opacity="0.85"/>
+
+                        <!-- Moreton Island -->
+                        <path d="M298,38 Q325,52 332,96 Q328,135 305,152 Q294,132 296,88 Q294,55 298,38 Z"
+                              fill="#bbf7d0" stroke="#0f766e" stroke-width="1.5"/>
+
+                        <!-- Connecting Route Line -->
+                        <path d="M88,154 L152,118 L188,125 L220,96 L310,92"
+                              fill="none" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="4,3"/>
+
+                        <!-- Marker 2: Lone Pine Koala Sanctuary -->
+                        <g onclick="goToPage(5); toggleMapDrawer();" class="cursor-pointer">
+                            <circle cx="88" cy="154" r="10.5" fill="#15803d" stroke="#fef3c7" stroke-width="2"/>
+                            <text x="88" y="158" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="bold">2</text>
+                            <text x="88" y="178" text-anchor="middle" font-size="8" fill="#0f172a" font-weight="bold">龍柏無尾熊動物園</text>
+                        </g>
+
+                        <!-- Marker 1: South Bank Parklands -->
+                        <g onclick="goToPage(4); toggleMapDrawer();" class="cursor-pointer">
+                            <circle cx="152" cy="118" r="10.5" fill="#0f766e" stroke="#fef3c7" stroke-width="2"/>
+                            <text x="152" y="122" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="bold">1</text>
+                            <text x="128" y="98" text-anchor="middle" font-size="8" fill="#0f172a" font-weight="bold">南岸公園 South Bank</text>
+                        </g>
+
+                        <!-- Marker 3: Story Bridge & Howard Smith Wharves -->
+                        <g onclick="goToPage(6); toggleMapDrawer();" class="cursor-pointer">
+                            <circle cx="195" cy="126" r="10.5" fill="#d97706" stroke="#fef3c7" stroke-width="2"/>
+                            <text x="195" y="130" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="bold">3</text>
+                            <text x="198" y="148" text-anchor="middle" font-size="8" fill="#0f172a" font-weight="bold">故事橋 &amp; 碼頭</text>
+                        </g>
+
+                        <!-- Marker 4: Mount Coot-tha / City CBD -->
+                        <g onclick="goToPage(7); toggleMapDrawer();" class="cursor-pointer">
+                            <circle cx="220" cy="96" r="10.5" fill="#0284c7" stroke="#fef3c7" stroke-width="2"/>
+                            <text x="220" y="100" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="bold">4</text>
+                            <text x="190" y="76" text-anchor="middle" font-size="8" fill="#0f172a" font-weight="bold">市中心 &amp; 庫薩山</text>
+                        </g>
+
+                        <!-- Marker 5: Moreton Island -->
+                        <g onclick="goToPage(8); toggleMapDrawer();" class="cursor-pointer">
+                            <circle cx="312" cy="92" r="10.5" fill="#7c3aed" stroke="#fef3c7" stroke-width="2"/>
+                            <text x="312" y="96" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="bold">5</text>
+                            <text x="308" y="68" text-anchor="middle" font-size="8" fill="#0f172a" font-weight="bold">摩頓島 Moreton</text>
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- Quick Jump List -->
+                <div class="grid grid-cols-1 gap-1.5 text-xs">
+                    <button onclick="goToPage(4); toggleMapDrawer();" class="text-left px-3 py-1.5 rounded-lg bg-white hover:bg-[#ccfbf1] border border-[#cbd5e1] flex justify-between items-center">
+                        <span><strong>1.</strong> 南岸公園與人工沙灘 South Bank</span><span class="font-mono text-[10px] text-slate-500">P.4</span>
+                    </button>
+                    <button onclick="goToPage(5); toggleMapDrawer();" class="text-left px-3 py-1.5 rounded-lg bg-white hover:bg-[#ccfbf1] border border-[#cbd5e1] flex justify-between items-center">
+                        <span><strong>2.</strong> 龍柏無尾熊動物園 Lone Pine</span><span class="font-mono text-[10px] text-slate-500">P.5</span>
+                    </button>
+                    <button onclick="goToPage(6); toggleMapDrawer();" class="text-left px-3 py-1.5 rounded-lg bg-white hover:bg-[#ccfbf1] border border-[#cbd5e1] flex justify-between items-center">
+                        <span><strong>3.</strong> 故事橋與霍華德史密斯碼頭</span><span class="font-mono text-[10px] text-slate-500">P.6</span>
+                    </button>
+                    <button onclick="goToPage(7); toggleMapDrawer();" class="text-left px-3 py-1.5 rounded-lg bg-white hover:bg-[#ccfbf1] border border-[#cbd5e1] flex justify-between items-center">
+                        <span><strong>4.</strong> 庫薩山觀景台與市政廳</span><span class="font-mono text-[10px] text-slate-500">P.7</span>
+                    </button>
+                    <button onclick="goToPage(8); toggleMapDrawer();" class="text-left px-3 py-1.5 rounded-lg bg-white hover:bg-[#ccfbf1] border border-[#cbd5e1] flex justify-between items-center">
+                        <span><strong>5.</strong> 摩頓島 (海豚島) Moreton Island</span><span class="font-mono text-[10px] text-slate-500">P.8</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Scrollable Content Container (11 Standalone Pages) -->
+        <div class="flex-1 overflow-y-auto px-5 py-4 space-y-4 relative" id="book-content-area">
+
+            <!-- PAGE 1: Editorial Cover Page -->
+            <div class="page-slide active flex-col justify-between h-full space-y-3" data-page="1">
+                <div class="text-center space-y-1.5 pt-1">
+                    <span class="bg-[#0f766e] text-[#fef3c7] border border-[#d97706] text-[10px] px-3 py-0.5 font-mono tracking-widest rounded-full uppercase" data-zh="澳洲布里斯本陽光典藏版 2026" data-en="Brisbane River City Edition 2026">澳洲布里斯本陽光典藏版 2026</span>
+                    <h1 class="text-3xl font-bold font-editorial tracking-tight text-slate-900 leading-tight">
+                        <span class="text-[#0f766e] tracking-widest text-2xl block">BRISBANE • 布里斯本</span>
+                        <span class="text-xl text-slate-900 block mt-0.5" data-zh="陽光河岸、無尾熊與悠閒慢活" data-en="Sunny Riverbanks, Koalas &amp; Relaxed Vibes">陽光河岸、無尾熊與悠閒慢活</span>
+                    </h1>
+                    <p class="text-[11px] font-editorial italic text-[#b45309]" data-zh="Sunny Riverbanks, Koalas &amp; Relaxed Vibes" data-en="陽光河岸、無尾熊與悠閒慢活">Sunny Riverbanks, Koalas &amp; Relaxed Vibes</p>
+                </div>
+
+                <div class="relative rounded-xl overflow-hidden shadow-lg border border-[#99f6e4] group">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRjQwjmTK5as_KqDVn9_r44xlB0cIQ03TTvZUmiKtVRCA&s=10"
+                         onerror="this.src='https://placehold.co/600x400/0f766e/fef3c7?text=Brisbane+River+City'"
+                         alt="Brisbane River and Skyline" class="w-full h-44 object-cover transform group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#042f2e]/90 via-[#042f2e]/45 to-transparent p-3 text-white">
+                        <p class="text-[10px] font-mono text-[#fde68a] uppercase tracking-wider" data-zh="昆士蘭陽光之都 • RIVER CITY" data-en="SUNSHINE STATE CAPITAL • QLD">昆士蘭陽光之都 • RIVER CITY</p>
+                        <p class="text-xs font-serif font-medium" data-zh="南岸公園、龍柏無尾熊、故事橋與摩頓島海豚" data-en="South Bank, Lone Pine Koalas, Story Bridge &amp; Moreton Island">南岸公園、龍柏無尾熊、故事橋與摩頓島海豚</p>
+                    </div>
+                </div>
+
+                <div class="bg-[#ccfbf1]/60 p-3.5 rounded-xl border border-[#99f6e4] text-xs text-slate-800 leading-relaxed space-y-1.5">
+                    <p class="drop-cap" data-zh="歡迎翻閱《澳洲布里斯本陽光河岸之旅》。全年超過 280 天放晴的昆士蘭首府，蜿蜒的布里斯本河串聯起南岸人工沙灘、故事橋夜景與綠意盎然的庫薩山；無論是近距離看無尾熊、搭船出海去摩頓島餵海豚，還是在河畔喝一杯澳式咖啡，都讓人徹底愛上這座陽光之城。" data-en="Welcome to Brisbane River City Discovery. Blessed with over 280 sunny days a year, Queensland's capital winds gracefully along the Brisbane River—offering sandy riverfront lagoons, adorable koalas, twilight Story Bridge views, and wild dolphin encounters on Moreton Island.">
+                        歡迎翻閱《澳洲布里斯本陽光河岸之旅》。全年超過 280 天放晴的昆士蘭首府，蜿蜒的布里斯本河串聯起南岸人工沙灘、故事橋夜景與綠意盎然的庫薩山；無論是近距離看無尾熊、搭船出海去摩頓島餵海豚，還是在河畔喝一杯澳式咖啡，都讓人徹底愛上這座陽光之城。
+                    </p>
+                </div>
+
+                <div class="pt-0.5 text-center">
+                    <button onclick="goToPage(2)" class="w-full bg-[#0f766e] hover:bg-[#115e59] text-[#fef3c7] border border-[#d97706] text-xs py-3 rounded-lg font-mono uppercase tracking-widest shadow-md transition-all active:scale-95" data-zh="開始閱讀 / Start Reading ➔" data-en="Start Reading / 開始閱讀 ➔">
+                        開始閱讀 / Start Reading ➔
+                    </button>
+                </div>
+            </div>
+
+            <!-- PAGE 2: Brisbane Overview & Travel Basics -->
+            <div class="page-slide flex-col space-y-3" data-page="2">
+                <div class="bne-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 01 • 城市與交通概況" data-en="Chapter 01 • City &amp; Transport">Chapter 01 • 城市與交通概況</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="布里斯本交通與實用資訊" data-en="Brisbane Overview &amp; Essentials">布里斯本交通與實用資訊</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px] pr-1">
+                    <div class="grid grid-cols-2 gap-2 bg-[#ccfbf1]/60 p-2.5 rounded-lg border border-[#99f6e4] font-mono text-[11px]">
+                        <div>
+                            <span class="text-slate-500 block text-[9px]" data-zh="主要機場 / AIRPORT" data-en="AIRPORT">主要機場 / AIRPORT</span>
+                            <strong class="text-[#0f766e]" data-zh="布里斯本機場 (BNE)" data-en="Brisbane Airport (BNE)">布里斯本機場 (BNE)</strong>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 block text-[9px]" data-zh="超省錢交通 / TRANSIT" data-en="TRANSIT">超省錢交通 / TRANSIT</span>
+                            <strong class="text-slate-900" data-zh="Translink (50¢ 均一價)" data-en="Translink (50¢ Flat Fare)">Translink (50¢ 均一價)</strong>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 block text-[9px]" data-zh="流通貨幣 / CURRENCY" data-en="CURRENCY">流通貨幣 / CURRENCY</span>
+                            <strong class="text-slate-900" data-zh="澳幣 AUD (A$)" data-en="Australian Dollar (AUD)">澳幣 AUD (A$)</strong>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 block text-[9px]" data-zh="時差 / TIME ZONE" data-en="TIME ZONE">時差 / TIME ZONE</span>
+                            <strong class="text-slate-900" data-zh="比台灣快 2 小時 (無日光節約)" data-en="AEST (UTC+10, Year-Round)">比台灣快 2 小時 (無日光節約)</strong>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-3 rounded-lg border border-[#99f6e4] space-y-1.5 shadow-sm">
+                        <h3 class="font-editorial font-bold text-[#0f766e] text-sm" data-zh="⛴️ 搭渡輪只要 50 分澳幣！還能免費搭 CityHopper" data-en="⛴️ 50¢ Public Transit &amp; Free Ferries">⛴️ 搭渡輪只要 50 分澳幣！還能免費搭 CityHopper</h3>
+                        <p data-zh="昆士蘭東南部大眾運輸（火車、公車與 <strong>CityCat 渡輪</strong>）實施超狂的 <strong>50 cent（約台幣 10 元）均一票價</strong>，直接刷 Visa / Mastercard 感應卡就能搭！另外還有行駛市中心免費的紅色 <strong>CityHopper 觀光渡輪</strong>。" data-en="South East Queensland offers a flat 50-cent fare on trains, buses, and CityCat ferries—just tap your contactless card! Plus, the red CityHopper ferry loops through downtown for free.">
+                            昆士蘭東南部大眾運輸（火車、公車與 <strong>CityCat 渡輪</strong>）實施超狂的 <strong>50 cent（約台幣 10 元）均一票價</strong>，直接刷 Visa / Mastercard 感應卡就能搭！另外還有行駛市中心免費的紅色 <strong>CityHopper 觀光渡輪</strong>。
+                        </p>
+                    </div>
+
+                    <button onclick="toggleMapDrawer()" class="w-full text-center bg-[#0f766e] hover:bg-[#115e59] text-[#fef3c7] py-2.5 rounded-lg font-mono text-[11px] transition shadow-sm">
+                        🗺️ <span data-zh="點此開啟互動式布里斯本路線圖" data-en="Open Interactive Brisbane Route Map">點此開啟互動式布里斯本路線圖</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- PAGE 3: Interactive 12-Month Weather & Clothing Guide -->
+            <div class="page-slide flex-col space-y-3" data-page="3">
+                <div class="bne-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 02 • 全年氣候與穿搭" data-en="Chapter 02 • Weather &amp; Clothing">Chapter 02 • 全年氣候與穿搭</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="布里斯本四季氣候與穿搭指南" data-en="Interactive 12-Month Weather &amp; Packing">布里斯本四季氣候與穿搭指南</h2>
+                </div>
+
+                <p class="text-[11px] text-slate-600 font-serif" data-zh="布里斯本屬亞熱帶氣候，冬天不冷、陽光充足！點擊月份查看氣溫、季節亮點與穿搭建議：" data-en="Subtropical Brisbane stays sunny and mild even in winter! Tap any month for events &amp; packing tips:">
+                    布里斯本屬亞熱帶氣候，冬天不冷、陽光充足！點擊月份查看氣溫、季節亮點與穿搭建議：
+                </p>
+
+                <!-- 12-Month Interactive Grid -->
+                <div class="grid grid-cols-4 gap-1.5" id="month-selector">
+                    <!-- Populated by JS -->
+                </div>
+
+                <!-- Dynamic Month Detail Card -->
+                <div id="month-detail-card" class="bg-white p-3.5 rounded-xl border-2 border-[#d97706]/50 shadow-sm space-y-2 text-xs text-slate-800">
+                    <!-- Populated by JS -->
+                </div>
+
+                <div class="bg-[#ccfbf1]/60 p-2.5 rounded-lg border border-[#99f6e4] text-[11px] text-slate-700 space-y-1">
+                    <strong class="text-[#0f766e] block font-editorial" data-zh="🕶️ 陽光防曬與插座小提醒" data-en="🕶️ Strong UV &amp; Plug Adapter">🕶️ 陽光防曬與插座小提醒</strong>
+                    <p data-zh="昆士蘭陽光熱情，全年建議攜帶<strong>太陽眼鏡、高係數防曬乳與帽子</strong>；當地使用<strong>八字型三孔插座</strong>，出發前記得準備轉接頭。" data-en="Queensland sunshine is strong year-round—pack sunglasses and SPF 50+. Don't forget a Type I plug adapter.">
+                        昆士蘭陽光熱情，全年建議攜帶<strong>太陽眼鏡、高係數防曬乳與帽子</strong>；當地使用<strong>八字型三孔插座</strong>，出發前記得準備轉接頭。
+                    </p>
+                </div>
+            </div>
+
+            <!-- PAGE 4: Destination 1 - South Bank Parklands -->
+            <div class="page-slide flex-col space-y-3" data-page="4">
+                <div class="bne-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 03 • 精選景點 [1/5]" data-en="Chapter 03 • Destination [1/5]">Chapter 03 • 精選景點 [1/5]</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="1. 南岸公園與人工沙灘 | South Bank" data-en="1. South Bank Parklands">1. 南岸公園與人工沙灘 | South Bank</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#99f6e4]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSTZYGJUOfKR3AVuO4e0-bCCY27gQAP2FWtZwgBtLjF5w&s=10"
+                             alt="South Bank Parklands Brisbane" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="坐落於布里斯本河畔的<strong>南岸公園（South Bank Parklands）</strong>是市民最愛的休閒後花園。這裡不僅有澳洲唯一位於市中心的免費人工沙灘 <strong>Streets Beach</strong>，還有超高人氣的 <strong>BRISBANE 彩色地標</strong>、熱帶九重葛花廊與雪白摩天輪！" data-en="Sitting right across the river from downtown, South Bank Parklands features Streets Beach—Australia's only inner-city man-made sandy lagoon—alongside the Wheel of Brisbane, bougainvillea walkways, and riverside lawns.">
+                        坐落於布里斯本河畔的<strong>南岸公園（South Bank Parklands）</strong>是市民最愛的休閒後花園。這裡不僅有澳洲唯一位於市中心的免費人工沙灘 <strong>Streets Beach</strong>，還有超高人氣的 <strong>BRISBANE 彩色地標</strong>、熱帶九重葛花廊與雪白摩天輪！
+                    </p>
+                    <div class="bg-[#ccfbf1]/60 p-2.5 rounded-lg border border-[#99f6e4] text-[11px]">
+                        <strong class="text-[#0f766e]" data-zh="🎨 藝文與週末市集：" data-en="🎨 Cultural Precinct &amp; Markets:">🎨 藝文與週末市集：</strong>
+                        <span data-zh="旁邊緊鄰免費入場的<strong>昆士蘭現代美術館（GOMA）</strong>；每週五晚間至週日還能在 <strong>Collective Markets</strong> 逛文創手作市集！" data-en="Right next door is the free Gallery of Modern Art (GOMA), and Friday–Sunday brings the lively Collective Markets.">
+                            旁邊緊鄰免費入場的<strong>昆士蘭現代美術館（GOMA）</strong>；每週五晚間至週日還能在 <strong>Collective Markets</strong> 逛文創手作市集！
+                        </span>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=South+Bank+Parklands+Brisbane" target="_blank" class="block text-center bg-[#0f766e] hover:bg-[#115e59] text-[#fef3c7] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：南岸公園" data-en="Open Google Maps: South Bank">開啟 Google Maps：南岸公園</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 5: Destination 2 - Lone Pine Koala Sanctuary -->
+            <div class="page-slide flex-col space-y-3" data-page="5">
+                <div class="bne-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 03 • 精選景點 [2/5]" data-en="Chapter 03 • Destination [2/5]">Chapter 03 • 精選景點 [2/5]</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="2. 龍柏無尾熊動物園 | Lone Pine" data-en="2. Lone Pine Koala Sanctuary">2. 龍柏無尾熊動物園 | Lone Pine</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#99f6e4]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTHAixqmGfuR1_sFFbT486kKqJM9r-i-sbvGinvDOgxgA&s=10"
+                             alt="Lone Pine Koala Sanctuary" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="創立於 1927 年的<strong>龍柏無尾熊保護區（Lone Pine Koala Sanctuary）</strong>是全球歷史最悠久、規模最大的無尾熊保育園區！園內居住超過 100 隻萌翻天的無尾熊，還能近距離在草地上親手餵食自由走動的<strong>袋鼠群</strong>、觀賞澳洲牧羊犬趕羊秀。" data-en="Established in 1927, Lone Pine is the world's oldest and largest koala sanctuary. Spot over 100 sleepy koalas up close, hand-feed free-ranging kangaroos in an open meadow, and catch sheepdog shows.">
+                        創立於 1927 年的<strong>龍柏無尾熊保護區（Lone Pine Koala Sanctuary）</strong>是全球歷史最悠久、規模最大的無尾熊保育園區！園內居住超過 100 隻萌翻天的無尾熊，還能近距離在草地上親手餵食自由走動的<strong>袋鼠群</strong>、觀賞澳洲牧羊犬趕羊秀。
+                    </p>
+                    <div class="bg-[#ccfbf1]/60 p-2.5 rounded-lg border border-[#99f6e4] text-[11px]">
+                        <strong class="text-[#0f766e]" data-zh="🚌 交通小貼士：" data-en="🚌 Getting There:">🚌 交通小貼士：</strong>
+                        <span data-zh="從市區搭 <strong>430 號公車</strong>約 40 分鐘直達門口，或選擇搭乘浪漫的 <strong>Mirimar 觀光河船</strong>沿布里斯本河悠閒前往！" data-en="Hop on bus 430 directly from downtown (~40 mins), or cruise down the Brisbane River aboard the Mirimar Riverboat.">
+                            從市區搭 <strong>430 號公車</strong>約 40 分鐘直達門口，或選擇搭乘浪漫的 <strong>Mirimar 觀光河船</strong>沿布里斯本河悠閒前往！
+                        </span>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Lone+Pine+Koala+Sanctuary+Brisbane" target="_blank" class="block text-center bg-[#0f766e] hover:bg-[#115e59] text-[#fef3c7] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：龍柏無尾熊保護區" data-en="Open Google Maps: Lone Pine">開啟 Google Maps：龍柏無尾熊保護區</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 6: Destination 3 - Story Bridge & Howard Smith Wharves -->
+            <div class="page-slide flex-col space-y-3" data-page="6">
+                <div class="bne-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 03 • 精選景點 [3/5]" data-en="Chapter 03 • Destination [3/5]">Chapter 03 • 精選景點 [3/5]</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="3. 故事橋與河畔碼頭 | Story Bridge" data-en="3. Story Bridge &amp; HSW">3. 故事橋與河畔碼頭 | Story Bridge</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#99f6e4]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDAM_M9mfRWqkMfT0IJ1Nc6EVJA-cjFb56sBxiCwBmtQ&s=10"
+                             alt="Story Bridge and Howard Smith Wharves" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="橫跨布里斯本河的<strong>故事橋（Story Bridge）</strong>是澳洲少數能進行高空攀登的鋼鐵拱橋，夜晚點燈後倒映在河面極為迷人。而橋正下方的<strong>霍華德史密斯碼頭（Howard Smith Wharves）</strong>則由百年老倉庫改建為最具氛圍的精釀啤酒廠與景觀餐廳區。" data-en="Spanning the Brisbane River, the heritage-listed Story Bridge glows brilliantly at night and offers thrilling Adventure Climbs. Directly beneath it sits Howard Smith Wharves—a lively riverfront hub of craft breweries and dining.">
+                        橫跨布里斯本河的<strong>故事橋（Story Bridge）</strong>是澳洲少數能進行高空攀登的鋼鐵拱橋，夜晚點燈後倒映在河面極為迷人。而橋正下方的<strong>霍華德史密斯碼頭（Howard Smith Wharves）</strong>則由百年老倉庫改建為最具氛圍的精釀啤酒廠與景觀餐廳區。
+                    </p>
+                    <div class="bg-[#ccfbf1]/60 p-2.5 rounded-lg border border-[#99f6e4] text-[11px]">
+                        <strong class="text-[#0f766e]" data-zh="🍻 黃昏最 Chill 行程：" data-en="🍻 Best Sunset Vibe:">🍻 黃昏最 Chill 行程：</strong>
+                        <span data-zh="傍晚到河畔的 <strong>Felons Brewing Co.</strong> 點一杯現釀啤酒配披薩，看著故事橋在夕陽與紫紅色晚霞中亮起燈光！" data-en="Grab a craft beer and wood-fired pizza at Felons Brewing Co. as sunset paints the sky behind the illuminated bridge.">
+                            傍晚到河畔的 <strong>Felons Brewing Co.</strong> 點一杯現釀啤酒配披薩，看著故事橋在夕陽與紫紅色晚霞中亮起燈光！
+                        </span>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Howard+Smith+Wharves+Brisbane" target="_blank" class="block text-center bg-[#0f766e] hover:bg-[#115e59] text-[#fef3c7] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：故事橋與碼頭" data-en="Open Google Maps: Story Bridge">開啟 Google Maps：故事橋與碼頭</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 7: Destination 4 - Mount Coot-tha & City Hall -->
+            <div class="page-slide flex-col space-y-3" data-page="7">
+                <div class="bne-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 03 • 精選景點 [4/5]" data-en="Chapter 03 • Destination [4/5]">Chapter 03 • 精選景點 [4/5]</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="4. 庫薩山觀景台與市政廳 | Mt Coot-tha" data-en="4. Mt Coot-tha &amp; City Hall">4. 庫薩山觀景台與市政廳 | Mt Coot-tha</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#99f6e4]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQuEwtg0Zu66OGVck9b9ZifTynTipnXyP-mVfzys_90bA&s=10"
+                             alt="Mount Coot-tha Lookout Brisbane" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="想一覽整座布里斯本的全景與摩頓灣遠景，絕不能錯過<strong>庫薩山觀景台（Mount Coot-tha Lookout）</strong>！而位於市中心的<strong>布里斯本市政廳（Brisbane City Hall）</strong>則擁有典雅的新古典主義砂岩建築，並提供<strong>免費登上鐘樓觀景台</strong>的導覽服務。" data-en="For sweeping 180-degree views of the skyline out to Moreton Bay, head up to Mount Coot-tha Lookout. Back in the CBD, explore the grand sandstone Brisbane City Hall and ride its free historic clock tower tour.">
+                        想一覽整座布里斯本的全景與摩頓灣遠景，絕不能錯過<strong>庫薩山觀景台（Mount Coot-tha Lookout）</strong>！而位於市中心的<strong>布里斯本市政廳（Brisbane City Hall）</strong>則擁有典雅的新古典主義砂岩建築，並提供<strong>免費登上鐘樓觀景台</strong>的導覽服務。
+                    </p>
+                    <div class="bg-[#ccfbf1]/60 p-2.5 rounded-lg border border-[#99f6e4] text-[11px]">
+                        <strong class="text-[#0f766e]" data-zh="🌿 順遊植物園：" data-en="🌿 Botanic Gardens:">🌿 順遊植物園：</strong>
+                        <span data-zh="庫薩山腳下就是佔地廣闊的 <strong>Brisbane Botanic Gardens</strong>，裡面有日式庭園、熱帶溫室與仙人掌區，免費又好拍！" data-en="At the foot of Mt Coot-tha, stroll the free Brisbane Botanic Gardens featuring Japanese gardens and lush subtropical domes.">
+                            庫薩山腳下就是佔地廣闊的 <strong>Brisbane Botanic Gardens</strong>，裡面有日式庭園、熱帶溫室與仙人掌區，免費又好拍！
+                        </span>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Mount+Coot-tha+Lookout+Brisbane" target="_blank" class="block text-center bg-[#0f766e] hover:bg-[#115e59] text-[#fef3c7] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：庫薩山觀景台" data-en="Open Google Maps: Mt Coot-tha">開啟 Google Maps：庫薩山觀景台</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 8: Destination 5 - Moreton Island -->
+            <div class="page-slide flex-col space-y-3" data-page="8">
+                <div class="bne-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 03 • 精選景點 [5/5]" data-en="Chapter 03 • Destination [5/5]">Chapter 03 • 精選景點 [5/5]</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="5. 摩頓島 (海豚島) | Moreton Island" data-en="5. Moreton Island (Tangalooma)">5. 摩頓島 (海豚島) | Moreton Island</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#99f6e4]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTsEFm7VjkcgodSXS_bq83jK8k_q7ieh6lwgEza4d3Ljw&s=10"
+                             alt="Moreton Island Crystal Clear Waters" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="從布里斯本搭渡輪僅需 75 分鐘，就能抵達世界第三大沙島<strong>摩頓島（Moreton Island）</strong>！這裡擁有清澈見底的<strong>天閣露瑪沉船區（Tangalooma Wrecks）</strong>浮潛秘境、刺激的沙漠滑沙體驗，以及傍晚令人感動的<strong>親手餵食野生海豚</strong>活動。" data-en="Just a 75-minute ferry from Brisbane, Moreton Island is the world's third-largest sand island—famous for snorkeling around the Tangalooma Wrecks, high-speed sand tobogganing, and hand-feeding wild bottlenose dolphins at sunset.">
+                        從布里斯本搭渡輪僅需 75 分鐘，就能抵達世界第三大沙島<strong>摩頓島（Moreton Island）</strong>！這裡擁有清澈見底的<strong>天閣露瑪沉船區（Tangalooma Wrecks）</strong>浮潛秘境、刺激的沙漠滑沙體驗，以及傍晚令人感動的<strong>親手餵食野生海豚</strong>活動。
+                    </p>
+                    <div class="bg-[#ccfbf1]/60 p-2.5 rounded-lg border border-[#99f6e4] text-[11px]">
+                        <strong class="text-[#0f766e]" data-zh="🐬 一日遊預約提醒：" data-en="🐬 Day Trip Booking Tip:">🐬 一日遊預約提醒：</strong>
+                        <span data-zh="天閣露瑪渡假村的野生海豚餵食名額非常搶手，建議出發前至少 <strong>2–4 週</strong>先在官網預訂含船票的套票行程。" data-en="Spots for the wild dolphin feeding sell out fast—book your Tangalooma Resort ferry day-pass at least 2–4 weeks in advance.">
+                            天閣露瑪渡假村的野生海豚餵食名額非常搶手，建議出發前至少 <strong>2–4 週</strong>先在官網預訂含船票的套票行程。
+                        </span>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Tangalooma+Island+Resort+Moreton+Island" target="_blank" class="block text-center bg-[#0f766e] hover:bg-[#115e59] text-[#fef3c7] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：摩頓島天閣露瑪" data-en="Open Google Maps: Moreton Island">開啟 Google Maps：摩頓島天閣露瑪</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 9: Brisbane Food & Dining -->
+            <div class="page-slide flex-col space-y-3" data-page="9">
+                <div class="bne-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 04 • 布里斯本必吃美食" data-en="Chapter 04 • Brisbane Gastronomy">Chapter 04 • 布里斯本必吃美食</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="貨櫃夜市、澳式早午餐與咖啡" data-en="Eat Street, Brunch &amp; Coffee">貨櫃夜市、澳式早午餐與咖啡</h2>
+                </div>
+
+                <div class="space-y-2 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px] pr-1">
+                    <div class="bg-white p-2.5 rounded-lg border border-[#99f6e4] shadow-sm space-y-0.5">
+                        <h3 class="font-editorial font-bold text-[#0f766e] text-sm" data-zh="🎪 Eat Street Northshore 貨櫃夜市" data-en="🎪 Eat Street Northshore">🎪 Eat Street Northshore 貨櫃夜市</h3>
+                        <p class="text-[11px]" data-zh="布里斯本超有活力的週末貨櫃市集！週五至週日開放，匯聚全球 70 多間特色美食攤位與現場樂團演出，氣氛嗨翻天。" data-en="A vibrant weekend market built from shipping containers along the river—featuring 70+ global food stalls and live bands (Fri–Sun).">
+                            布里斯本超有活力的週末貨櫃市集！週五至週日開放，匯聚全球 70 多間特色美食攤位與現場樂團演出，氣氛嗨翻天。
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-2.5 rounded-lg border border-[#99f6e4] shadow-sm space-y-0.5">
+                        <h3 class="font-editorial font-bold text-[#0f766e] text-sm" data-zh="☕ 澳式早午餐 &amp; Flat White 咖啡" data-en="☕ Aussie Brunch &amp; Flat White">☕ 澳式早午餐 &amp; Flat White 咖啡</h3>
+                        <p class="text-[11px]" data-zh="推薦西區（West End）與紐斯特德（Newstead）的獨立咖啡廳，點一份酪梨酸種吐司配上一杯香濃絲滑的 <strong>Flat White</strong>。" data-en="Explore cozy indie cafés in West End and Newstead for smashed avocado toast and a velvety Australian Flat White.">
+                            推薦西區（West End）與紐斯特德（Newstead）的獨立咖啡廳，點一份酪梨酸種吐司配上一杯香濃絲滑的 <strong>Flat White</strong>。
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-2.5 rounded-lg border border-[#99f6e4] shadow-sm space-y-0.5">
+                        <h3 class="font-editorial font-bold text-[#0f766e] text-sm" data-zh="🍦 Messina 手工義式冰淇淋" data-en="🍦 Gelato Messina South Bank">🍦 Messina 手工義式冰淇淋</h3>
+                        <p class="text-[11px]" data-zh="澳洲超高人氣的排隊名店，南岸公園分店每日提供超過 40 種濃郁創意口味，散步完來一球超消暑！" data-en="Australia's cult-favorite gelateria in South Bank, scooping over 40 rich, inventive daily flavors.">
+                            澳洲超高人氣的排隊名店，南岸公園分店每日提供超過 40 種濃郁創意口味，散步完來一球超消暑！
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-2.5 rounded-lg border border-[#d97706] shadow-sm space-y-1">
+                        <h3 class="font-editorial font-bold text-[#0f766e] text-sm" data-zh="🦞 摩頓灣扁龍蝦 (Moreton Bay Bug)" data-en="🦞 Moreton Bay Bugs &amp; Steaks">🦞 摩頓灣扁龍蝦 (Moreton Bay Bug)</h3>
+                        <p class="text-[11px]" data-zh="來到昆士蘭絕對要品嚐當地特產<strong>摩頓灣扁龍蝦</strong>，肉質鮮甜彈牙，佐上蒜香奶油清烤就非常美味。" data-en="Don't miss local Moreton Bay Bugs—sweet, tender slipper lobsters grilled simply with garlic butter.">
+                            來到昆士蘭絕對要品嚐當地特產<strong>摩頓灣扁龍蝦</strong>，肉質鮮甜彈牙，佐上蒜香奶油清烤就非常美味。
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 10: Shopping & Souvenirs -->
+            <div class="page-slide flex-col space-y-3" data-page="10">
+                <div class="bne-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 05 • 逛街購物與伴手禮" data-en="Chapter 05 • Shopping &amp; Souvenirs">Chapter 05 • 逛街購物與伴手禮</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="皇后街商圈與澳洲必買清單" data-en="Queen Street Mall &amp; Souvenirs">皇后街商圈與澳洲必買清單</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px] pr-1">
+                    <!-- Shopping Section -->
+                    <div class="space-y-1.5">
+                        <h3 class="font-editorial font-bold text-[#0f766e] text-sm border-b border-[#99f6e4] pb-0.5" data-zh="🛍️ 必逛購物街區" data-en="🛍️ Top Shopping Precincts">🛍️ 必逛購物街區</h3>
+
+                        <div class="bg-white p-2.5 rounded-lg border border-[#99f6e4] shadow-sm space-y-1">
+                            <div class="flex justify-between items-center">
+                                <strong class="text-[#0f766e]" data-zh="皇后街購物中心 (Queen Street Mall)" data-en="Queen Street Mall">皇后街購物中心 (Queen Street Mall)</strong>
+                                <a href="https://www.google.com/maps/search/?api=1&query=Queen+Street+Mall+Brisbane" target="_blank" class="text-[10px] font-mono text-[#b45309] underline">Maps</a>
+                            </div>
+                            <p class="text-[11px] text-slate-600" data-zh="布里斯本市中心最熱鬧的露天步行街，匯集 Myer、David Jones 百貨與超過 700 間時尚品牌店。" data-en="Brisbane's bustling pedestrian retail heart with over 700 specialty stores and major department stores.">
+                                布里斯本市中心最熱鬧的露天步行街，匯集 Myer、David Jones 百貨與超過 700 間時尚品牌店。
+                            </p>
+                        </div>
+
+                        <div class="bg-white p-2.5 rounded-lg border border-[#99f6e4] shadow-sm space-y-1">
+                            <div class="flex justify-between items-center">
+                                <strong class="text-[#0f766e]" data-zh="詹姆斯街 (James Street)" data-en="James Street Precinct">詹姆斯街 (James Street)</strong>
+                                <a href="https://www.google.com/maps/search/?api=1&query=James+Street+Brisbane" target="_blank" class="text-[10px] font-mono text-[#b45309] underline">Maps</a>
+                            </div>
+                            <p class="text-[11px] text-slate-600" data-zh="充滿綠意與設計感的精品選物街區，推薦喜歡澳洲設計師品牌與質感咖啡廳的旅人。" data-en="A leafy lifestyle strip packed with Australian designer boutiques, homewares, and stylish cafés.">
+                                充滿綠意與設計感的精品選物街區，推薦喜歡澳洲設計師品牌與質感咖啡廳的旅人。
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Souvenirs Section -->
+                    <div class="space-y-1.5 pt-1">
+                        <h3 class="font-editorial font-bold text-[#0f766e] text-sm border-b border-[#99f6e4] pb-0.5" data-zh="🎁 澳洲必買伴手禮清單" data-en="🎁 Must-Buy Australian Souvenirs">🎁 澳洲必買伴手禮清單</h3>
+
+                        <div class="bg-white p-2.5 rounded-lg border border-[#d97706] shadow-sm space-y-1">
+                            <div class="flex justify-between items-center">
+                                <strong class="text-[#0f766e]" data-zh="Aesop 護膚品 &amp; 木瓜霜 (Lucas' Papaw)" data-en="Aesop Skincare &amp; Lucas' Papaw">Aesop 護膚品 &amp; 木瓜霜 (Lucas' Papaw)</strong>
+                                <a href="https://www.google.com/maps/search/?api=1&query=Chemist+Warehouse+Brisbane" target="_blank" class="text-[10px] font-mono text-[#b45309] underline">Maps</a>
+                            </div>
+                            <p class="text-[11px] text-slate-600" data-zh="澳洲國民品牌 <strong>Aesop</strong>（當地買超划算）、<strong>Chemist Warehouse</strong> 必掃的昆士蘭原產紅管神奇木瓜霜與保健品。" data-en="Pick up Aussie luxury skincare Aesop and Queensland-made Lucas' Papaw ointment at Chemist Warehouse.">
+                                澳洲國民品牌 <strong>Aesop</strong>（當地買超划算）、<strong>Chemist Warehouse</strong> 必掃的昆士蘭原產紅管神奇木瓜霜與保健品。
+                            </p>
+                        </div>
+
+                        <div class="bg-white p-2.5 rounded-lg border border-[#d97706] shadow-sm space-y-1">
+                            <div class="flex justify-between items-center">
+                                <strong class="text-[#0f766e]" data-zh="Tim Tam 巧克力餅乾 &amp; T2 茶葉" data-en="Tim Tam Biscuits &amp; T2 Tea">Tim Tam 巧克力餅乾 &amp; T2 茶葉</strong>
+                                <a href="https://www.google.com/maps/search/?api=1&query=T2+Tea+Brisbane" target="_blank" class="text-[10px] font-mono text-[#b45309] underline">Maps</a>
+                            </div>
+                            <p class="text-[11px] text-slate-600" data-zh="超市（Woolworths / Coles）必囤的國民餅乾 <strong>Tim Tam</strong>，以及包裝時髦的 <strong>T2 Tea</strong> 澳洲茶葉禮盒。" data-en="Grab classic Tim Tam biscuits at local supermarkets and beautifully packaged tea tins from T2.">
+                                超市（Woolworths / Coles）必囤的國民餅乾 <strong>Tim Tam</strong>，以及包裝時髦的 <strong>T2 Tea</strong> 澳洲茶葉禮盒。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 11: Personal Travel Notes Scratchpad -->
+            <div class="page-slide flex-col space-y-3" data-page="11">
+                <div class="bne-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 06 • 旅遊筆記本" data-en="Chapter 06 • Travel Notes">Chapter 06 • 旅遊筆記本</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="布里斯本行程筆記與出發清單" data-en="Personal Travel Notes">布里斯本行程筆記與出發清單</h2>
+                </div>
+
+                <div class="space-y-3 text-xs text-slate-800">
+                    <div class="bg-white p-3.5 rounded-xl border border-[#d97706] shadow-sm space-y-2">
+                        <label for="bne-notes" class="font-editorial font-bold text-[#0f766e] text-xs flex justify-between items-center">
+                            <span data-zh="✒️ 旅客私人筆記本 (自動本機保存)" data-en="✒️ Personal Travel Notes Scratchpad">✒️ 旅客私人筆記本 (自動本機保存)</span>
+                            <span id="note-saved-badge" class="text-[10px] font-mono text-emerald-700 hidden" data-zh="✓ 已儲存" data-en="✓ Saved">✓ 已儲存</span>
+                        </label>
+                        <textarea id="bne-notes" rows="9"
+                            class="w-full p-2.5 rounded-lg border border-[#99f6e4] bg-[#fdfbf7] text-xs text-slate-800 focus:ring-2 focus:ring-[#0d9488] focus:outline-none resize-none leading-relaxed"
+                            placeholder="記錄摩頓島渡輪班次、龍柏無尾熊公車時間、木瓜霜與 Tim Tam 要買幾份..."></textarea>
+                        <div class="flex space-x-2">
+                            <button onclick="saveNotes()" class="flex-1 bg-[#0f766e] hover:bg-[#115e59] text-[#fef3c7] text-xs py-2 rounded-lg font-mono uppercase tracking-wider transition" data-zh="儲存筆記" data-en="Save Notes">
+                                儲存筆記
+                            </button>
+                            <button onclick="clearNotes()" class="bg-[#ccfbf1] hover:bg-[#99f6e4] text-slate-700 text-xs px-4 py-2 rounded-lg font-mono transition" data-zh="清除" data-en="Clear">
+                                清除
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#ccfbf1]/60 p-3 rounded-lg border border-[#99f6e4] text-[11px] text-slate-700">
+                        <strong class="text-[#0f766e] block font-editorial mb-1" data-zh="✅ 出發前快速檢查清單" data-en="✅ Quick Pre-Trip Checklist">✅ 出發前快速檢查清單</strong>
+                        <p data-zh="• 透過官方 Australian ETA App 提前申請澳洲電子簽證<br>• 準備好感應式信用卡或 Apple Pay（享 50¢ 搭火車與渡輪）<br>• 攜帶八字型三孔轉接頭、高係數防曬乳與太陽眼鏡<br>• 澳洲海關檢疫極嚴格，食物與藥品務必誠實申報" data-en="• Apply for your Australian ETA via the official app before departure<br>• Bring a contactless card or Apple Pay for 50¢ transit rides<br>• Pack a Type I plug adapter, SPF 50+ sunscreen &amp; sunglasses<br>• Declare all food, wooden items, and medicines at customs">
+                            • 透過官方 Australian ETA App 提前申請澳洲電子簽證<br>
+                            • 準備好感應式信用卡或 Apple Pay（享 50¢ 搭火車與渡輪）<br>
+                            • 攜帶八字型三孔轉接頭、高係數防曬乳與太陽眼鏡<br>
+                            • 澳洲海關檢疫極嚴格，食物與藥品務必誠實申報
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Bottom Navigation Bar -->
+        <div class="bg-[#ccfbf1] border-t border-[#99f6e4] px-4 py-2.5 flex justify-between items-center z-20">
+            <button onclick="prevPage()" id="prev-btn" class="bg-white hover:bg-[#fdfbf7] text-slate-800 px-3.5 py-2 rounded-lg text-xs font-mono font-bold shadow-sm border border-[#5eead4] disabled:opacity-40 transition-all" data-zh="◀ 上一頁" data-en="◀ Prev">
+                ◀ 上一頁
+            </button>
+            <div class="flex flex-col items-center">
+                <span class="text-xs font-mono font-bold text-[#0f766e]" id="page-indicator">1 / 11</span>
+                <div class="w-24 h-1.5 bg-[#99f6e4] rounded-full overflow-hidden mt-1">
+                    <div id="progress-bar" class="h-full bg-[#0f766e] transition-all duration-300" style="width: 9.1%;"></div>
+                </div>
+            </div>
+            <button onclick="nextPage()" id="next-btn" class="bg-[#0f766e] hover:bg-[#115e59] text-[#fef3c7] border border-[#d97706]/60 px-3.5 py-2 rounded-lg text-xs font-mono font-bold shadow-sm transition-all" data-zh="下一頁 ▶" data-en="Next ▶">
+                下一頁 ▶
+            </button>
+        </div>
+
+        <!-- Floating Status Toast -->
+        <div id="toast-msg" class="hidden absolute bottom-16 left-1/2 transform -translate-x-1/2 bg-[#042f2e]/95 text-[#fef3c7] border border-[#d97706] text-[11px] font-mono px-3.5 py-1.5 rounded-full shadow-lg z-40 whitespace-nowrap"></div>
+
+    </div>
+
+    <!-- JavaScript for Interactive Pages, Map Drawer, 12-Month Weather Selector, TOC, LocalStorage Notes & Bilingual Toggle -->
+    <script>
+        let currentPage = 1;
+        const totalPages = 11;
+        let currentLang = 'zh';
+        let selectedMonthIndex = 11; // Default to December (Sunny Summer & Christmas)
+
+        const tocData = [
+            { page: 1, zh: "封面 • 布里斯本陽光河岸之旅", en: "Cover • Brisbane River City" },
+            { page: 2, zh: "01. 城市交通與 50¢ 渡輪攻略", en: "01. City &amp; 50¢ Transit Guide" },
+            { page: 3, zh: "02. 布里斯本四季氣候與穿搭", en: "02. 12-Month Weather &amp; Packing" },
+            { page: 4, zh: "03. [1/5] 南岸公園 South Bank", en: "03. [1/5] South Bank Parklands" },
+            { page: 5, zh: "04. [2/5] 龍柏無尾熊動物園", en: "04. [2/5] Lone Pine Koalas" },
+            { page: 6, zh: "05. [3/5] 故事橋與河畔碼頭", en: "05. [3/5] Story Bridge &amp; HSW" },
+            { page: 7, zh: "06. [4/5] 庫薩山觀景台與市政廳", en: "06. [4/5] Mt Coot-tha &amp; City Hall" },
+            { page: 8, zh: "07. [5/5] 摩頓島 (海豚島)", en: "07. [5/5] Moreton Island" },
+            { page: 9, zh: "08. 貨櫃夜市、早午餐與咖啡", en: "08. Eat Street, Brunch &amp; Coffee" },
+            { page: 10, zh: "09. 皇后街商圈與澳洲伴手禮", en: "09. Shopping &amp; Souvenirs" },
+            { page: 11, zh: "10. 旅客私人筆記本與清單", en: "10. Travel Notes &amp; Checklist" }
+        ];
+
+        const monthlyWeatherData = [
+            {
+                mZh: "1月", mEn: "Jan", temp: "21°C ~ 30°C", precip: "☀️ Summer / 炎熱夏季",
+                icon: "🏖️",
+                highlightZh: "南岸人工沙灘與摩頓島水上活動最熱門的季節，午後偶有短暫雷陣雨。",
+                highlightEn: "Peak beach season for Streets Beach and Moreton Island snorkeling; expect brief afternoon showers.",
+                clothZh: "輕薄透氣夏裝、泳裝、墨鏡與高係數防曬乳。",
+                clothEn: "Airy summer wear, swimwear, sunglasses &amp; SPF 50+."
+            },
+            {
+                mZh: "2月", mEn: "Feb", temp: "21°C ~ 30°C", precip: "🌦️ Warm / 溫暖偶雨",
+                icon: "🌞",
+                highlightZh: "海水溫暖適合浮潛，建議將戶外行程排在上午，下午逛美術館或咖啡廳。",
+                highlightEn: "Warm tropical days—plan outdoor adventures in the morning and museums in the afternoon.",
+                clothZh: "快乾夏裝、太陽眼鏡、遮陽帽與折疊傘。",
+                clothEn: "Quick-dry clothes, shades, sun hat &amp; compact umbrella."
+            },
+            {
+                mZh: "3月", mEn: "Mar", temp: "20°C ~ 29°C", precip: "🌤️ Early Autumn / 初秋舒適",
+                icon: "🍃",
+                highlightZh: "夏季高溫稍退，微風徐徐，非常適合散步南岸公園與搭乘渡輪。",
+                highlightEn: "Warm days with gentler humidity—ideal for riverfront strolls and ferry rides.",
+                clothZh: "短袖夏裝、墨鏡與舒適步行鞋。",
+                clothEn: "Short sleeves, sunglasses &amp; comfy walking shoes."
+            },
+            {
+                mZh: "4月", mEn: "Apr", temp: "17°C ~ 27°C", precip: "🌤️ Autumn / 乾爽晴朗",
+                icon: "🍂",
+                highlightZh: "降雨減少、晴天率高，是造訪龍柏無尾熊保護區與庫薩山的最佳月份之一。",
+                highlightEn: "Low rainfall and mild sunshine make it great for Lone Pine and Mt Coot-tha.",
+                clothZh: "短袖搭配薄長袖外套、太陽眼鏡與步行鞋。",
+                clothEn: "Short sleeves with a light layer, shades &amp; sneakers."
+            },
+            {
+                mZh: "5月", mEn: "May", temp: "14°C ~ 24°C", precip: "☀️ Mild / 涼爽宜人",
+                icon: "☕",
+                highlightZh: "早晚微涼但白天陽光溫暖，喝咖啡、逛週末市集超級舒服。",
+                highlightEn: "Crisp mornings and warm sunny afternoons—perfect café and market weather.",
+                clothZh: "薄長袖或短袖配針織外套、長褲。",
+                clothEn: "Light long sleeves or cardigan with trousers."
+            },
+            {
+                mZh: "6月", mEn: "Jun", temp: "11°C ~ 22°C", precip: "🌤️ Winter / 暖冬晴朗",
+                icon: "🐋",
+                highlightZh: "正式進入<strong>座頭鯨賞鯨季</strong>！白天依然有 20°C 以上，是澳洲最暖的冬天。",
+                highlightEn: "Humpback whale-watching season begins! Mild sunny days around 22°C.",
+                clothZh: "保暖外套、長袖上衣與圍巾（早晚與出海防風）。",
+                clothEn: "Light coat, long sleeves &amp; a scarf for breezy mornings or cruises."
+            },
+            {
+                mZh: "7月", mEn: "Jul", temp: "10°C ~ 22°C", precip: "🌤️ Cool / 乾爽少雨",
+                icon: "🧣",
+                highlightZh: "全年最乾爽的月份，藍天白雲天天報到，賞鯨成功率極高！",
+                highlightEn: "Driest month with clear blue skies—peak time for whale watching.",
+                clothZh: "風衣或毛衣、長褲與舒適運動鞋。",
+                clothEn: "Windbreaker or sweater, jeans &amp; walking shoes."
+            },
+            {
+                mZh: "8月", mEn: "Aug", temp: "11°C ~ 23°C", precip: "☀️ Sunny / 冬末盛會",
+                icon: "🎡",
+                highlightZh: "昆士蘭最大農業嘉年華 <strong>Ekka 皇家展覽會</strong>登場，整座城市充滿嘉年華氣氛！",
+                highlightEn: "Brisbane's iconic Ekka Royal Queensland Show brings rides and food fairs.",
+                clothZh: "洋蔥式穿搭（短袖＋外套）、太陽眼鏡與防曬。",
+                clothEn: "Layered outfits, sunglasses &amp; sunscreen."
+            },
+            {
+                mZh: "9月", mEn: "Sep", temp: "14°C ~ 26°C", precip: "🎆 Spring / 藝術節煙火",
+                icon: "✨",
+                highlightZh: "年度盛事 <strong>Brisbane Festival</strong> 與超震撼的 <strong>Riverfire 河岸煙火秀</strong> 點亮整條河！",
+                highlightEn: "Brisbane Festival kicks off with the spectacular Riverfire fireworks show!",
+                clothZh: "春裝短袖搭薄外套、夜拍好走的球鞋。",
+                clothEn: "Spring layers, light jacket &amp; comfortable sneakers."
+            },
+            {
+                mZh: "10月", mEn: "Oct", temp: "16°C ~ 27°C", precip: "🌸 Jacaranda / 藍花楹季",
+                icon: "💜",
+                highlightZh: "夢幻紫色<strong>藍花楹（Jacaranda）</strong>盛開！昆士蘭大學與 New Farm Park 化為紫色仙境。",
+                highlightEn: "Purple Jacaranda blossoms carpet UQ campus and New Farm Park!",
+                clothZh: "透氣春裝、遮陽帽與墨鏡。",
+                clothEn: "Breathable spring wear, sun hat &amp; shades."
+            },
+            {
+                mZh: "11月", mEn: "Nov", temp: "19°C ~ 28°C", precip: "☀️ Late Spring / 早夏陽光",
+                icon: "⛵",
+                highlightZh: "初夏氣氛濃厚，非常適合週末去 Eat Street 貨櫃夜市吃美食吹河風。",
+                highlightEn: "Warm early summer evenings ideal for Eat Street Northshore.",
+                clothZh: "輕便夏裝、防曬乳與薄外套。",
+                clothEn: "Light summer clothes, SPF 50+ &amp; a light layer."
+            },
+            {
+                mZh: "12月", mEn: "Dec", temp: "21°C ~ 29°C", precip: "🎄 Summer / 陽光聖誕",
+                icon: "🎆",
+                highlightZh: "南岸公園聖誕燈飾與市政廳免費光雕投影登場，跨年河岸煙火超熱鬧！",
+                highlightEn: "Festive City Hall light projections and sparkling New Year's Eve river fireworks!",
+                clothZh: "透氣夏裝、墨鏡、高係數防曬乳與折疊傘。",
+                clothEn: "Breathable summer wear, sunglasses, SPF 50+ &amp; compact umbrella."
+            }
+        ];
+
+        function renderToc() {
+            const tocList = document.getElementById('toc-list');
+            if (!tocList) return;
+            tocList.innerHTML = tocData.map(item => `
+                <button onclick="goToPage(${item.page}); toggleToc();"
+                        class="text-left px-3 py-1.5 rounded-lg transition flex justify-between items-center ${item.page === currentPage ? 'bg-[#0f766e] text-[#fef3c7] font-bold border border-[#d97706]' : 'bg-white hover:bg-[#ccfbf1] text-slate-800 border border-[#99f6e4]'}">
+                    <span>${currentLang === 'zh' ? item.zh : item.en}</span>
+                    <span class="font-mono text-[10px] opacity-80">P.${item.page}</span>
+                </button>
+            `).join('');
+        }
+
+        function renderMonthSelector() {
+            const selector = document.getElementById('month-selector');
+            if (!selector) return;
+            selector.innerHTML = monthlyWeatherData.map((m, idx) => `
+                <button onclick="selectMonth(${idx})"
+                        class="py-1.5 px-1 rounded-lg font-mono text-[11px] transition border ${idx === selectedMonthIndex ? 'bg-[#0f766e] text-[#fef3c7] border-[#d97706] font-bold shadow-sm' : 'bg-white hover:bg-[#ccfbf1] text-slate-700 border-[#99f6e4]'}">
+                    ${currentLang === 'zh' ? m.mZh : m.mEn}
+                </button>
+            `).join('');
+            renderMonthDetail();
+        }
+
+        function renderMonthDetail() {
+            const card = document.getElementById('month-detail-card');
+            if (!card) return;
+            const m = monthlyWeatherData[selectedMonthIndex];
+            card.innerHTML = `
+                <div class="flex justify-between items-center border-b border-[#99f6e4] pb-2">
+                    <div class="flex items-center space-x-2">
+                        <span class="text-2xl">${m.icon}</span>
+                        <div>
+                            <h3 class="font-editorial font-bold text-base text-slate-900">${currentLang === 'zh' ? m.mZh + ' 氣候與亮點' : m.mEn + ' Climate & Highlights'}</h3>
+                            <span class="text-[10px] font-mono text-[#b45309]">${m.precip}</span>
+                        </div>
+                    </div>
+                    <div class="bg-[#ccfbf1] px-2.5 py-1 rounded-lg border border-[#5eead4] font-mono font-bold text-[#0f766e] text-xs">
+                        ${m.temp}
+                    </div>
+                </div>
+                <div class="space-y-1.5">
+                    <div>
+                        <strong class="text-slate-900 font-editorial block text-[11px]">${currentLang === 'zh' ? '✨ 季節亮點：' : '✨ Seasonal Highlights:'}</strong>
+                        <p class="text-slate-700 text-[11px]">${currentLang === 'zh' ? m.highlightZh : m.highlightEn}</p>
+                    </div>
+                    <div>
+                        <strong class="text-slate-900 font-editorial block text-[11px]">${currentLang === 'zh' ? '🧥 穿搭與行李建議：' : '🧥 Clothing & Packing Advice:'}</strong>
+                        <p class="text-slate-700 text-[11px]">${currentLang === 'zh' ? m.clothZh : m.clothEn}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectMonth(idx) {
+            selectedMonthIndex = idx;
+            renderMonthSelector();
+        }
+
+        function updateDisplay() {
+            const slides = document.querySelectorAll('.page-slide');
+            slides.forEach(slide => {
+                const pageNum = parseInt(slide.getAttribute('data-page'), 10);
+                if (pageNum === currentPage) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+
+            const pageLabel = `${currentPage} / ${totalPages}`;
+            const indicator = document.getElementById('page-indicator');
+            if (indicator) indicator.textContent = pageLabel;
+            const topIndicator = document.getElementById('top-page-indicator');
+            if (topIndicator) topIndicator.textContent = pageLabel;
+
+            const progressBar = document.getElementById('progress-bar');
+            if (progressBar) progressBar.style.width = `${(currentPage / totalPages) * 100}%`;
+
+            const prevBtn = document.getElementById('prev-btn');
+            if (prevBtn) {
+                prevBtn.disabled = (currentPage === 1);
+                prevBtn.textContent = (currentLang === 'zh') ? '◀ 上一頁' : '◀ Prev';
+            }
+
+            const nextBtn = document.getElementById('next-btn');
+            if (nextBtn) {
+                if (currentPage === totalPages) {
+                    nextBtn.textContent = (currentLang === 'zh') ? '回封面 ↺' : 'Cover ↺';
+                } else {
+                    nextBtn.textContent = (currentLang === 'zh') ? '下一頁 ▶' : 'Next ▶';
+                }
+            }
+
+            const bookArea = document.getElementById('book-content-area');
+            if (bookArea) {
+                bookArea.scrollTop = 0;
+            }
+
+            renderToc();
+        }
+
+        function nextPage() {
+            if (currentPage < totalPages) {
+                currentPage++;
+            } else {
+                currentPage = 1;
+            }
+            updateDisplay();
+        }
+
+        function prevPage() {
+            if (currentPage > 1) {
+                currentPage--;
+                updateDisplay();
+            }
+        }
+
+        function goToPage(page) {
+            if (page >= 1 && page <= totalPages) {
+                currentPage = page;
+                updateDisplay();
+            }
+        }
+
+        function toggleToc() {
+            const drawer = document.getElementById('toc-drawer');
+            const mapDrawer = document.getElementById('map-drawer');
+            if (mapDrawer && !mapDrawer.classList.contains('hidden')) {
+                mapDrawer.classList.add('hidden');
+                mapDrawer.classList.remove('flex');
+            }
+            if (!drawer) return;
+            if (drawer.classList.contains('hidden')) {
+                renderToc();
+                drawer.classList.remove('hidden');
+                drawer.classList.add('flex');
+            } else {
+                drawer.classList.add('hidden');
+                drawer.classList.remove('flex');
+            }
+        }
+
+        function toggleMapDrawer() {
+            const mapDrawer = document.getElementById('map-drawer');
+            const tocDrawer = document.getElementById('toc-drawer');
+            if (tocDrawer && !tocDrawer.classList.contains('hidden')) {
+                tocDrawer.classList.add('hidden');
+                tocDrawer.classList.remove('flex');
+            }
+            if (!mapDrawer) return;
+            if (mapDrawer.classList.contains('hidden')) {
+                mapDrawer.classList.remove('hidden');
+                mapDrawer.classList.add('flex');
+            } else {
+                mapDrawer.classList.add('hidden');
+                mapDrawer.classList.remove('flex');
+            }
+        }
+
+        function toggleLanguage() {
+            currentLang = (currentLang === 'zh') ? 'en' : 'zh';
+            const htmlRoot = document.getElementById('html-root');
+            if (htmlRoot) htmlRoot.setAttribute('lang', currentLang === 'zh' ? 'zh-TW' : 'en');
+
+            const translatable = document.querySelectorAll('[data-zh][data-en]');
+            translatable.forEach(el => {
+                el.innerHTML = el.getAttribute(`data-${currentLang}`);
+            });
+
+            const notesEl = document.getElementById('bne-notes');
+            if (notesEl) {
+                notesEl.placeholder = (currentLang === 'zh')
+                    ? '記錄摩頓島渡輪班次、龍柏無尾熊公車時間、木瓜霜與 Tim Tam 要買幾份...'
+                    : 'Jot down Moreton Island ferry times, Lone Pine plans, or souvenir lists...';
+            }
+
+            renderMonthSelector();
+            updateDisplay();
+            showToast(currentLang === 'zh' ? '已切換為繁體中文介面' : 'Switched to English');
+        }
+
+        function toggleBookmark() {
+            const btn = document.getElementById('bookmark-btn');
+            if (!btn) return;
+            if (btn.textContent.trim() === '🔖') {
+                btn.textContent = '📍';
+                showToast(currentLang === 'zh' ? `已加入第 ${currentPage} 頁書籤` : `Bookmarked Page ${currentPage}`);
+            } else {
+                btn.textContent = '🔖';
+                showToast(currentLang === 'zh' ? '已移除書籤' : 'Bookmark removed');
+            }
+        }
+
+        function saveNotes() {
+            const notesEl = document.getElementById('bne-notes');
+            if (!notesEl) return;
+            try {
+                localStorage.setItem('brisbane_journey_notes', notesEl.value);
+                const badge = document.getElementById('note-saved-badge');
+                if (badge) {
+                    badge.classList.remove('hidden');
+                    setTimeout(() => badge.classList.add('hidden'), 2000);
+                }
+                showToast(currentLang === 'zh' ? '旅遊筆記已儲存！' : 'Travel notes saved!');
+            } catch (e) {
+                showToast(currentLang === 'zh' ? '無法存取本機儲存空間' : 'Storage unavailable');
+            }
+        }
+
+        function clearNotes() {
+            const notesEl = document.getElementById('bne-notes');
+            if (!notesEl) return;
+            notesEl.value = '';
+            try {
+                localStorage.removeItem('brisbane_journey_notes');
+            } catch (e) {}
+            showToast(currentLang === 'zh' ? '筆記已清除' : 'Notes cleared');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast-msg');
+            if (!toast) return;
+            toast.textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2200);
+        }
+
+        window.onload = function() {
+            try {
+                const savedNotes = localStorage.getItem('brisbane_journey_notes');
+                const notesEl = document.getElementById('bne-notes');
+                if (savedNotes && notesEl) {
+                    notesEl.value = savedNotes;
+                }
+            } catch (e) {}
+            renderMonthSelector();
+            updateDisplay();
+        };
+
+        // Keyboard Arrow Navigation Support
+        document.addEventListener('keydown', e => {
+            const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
+            if (activeTag === 'textarea' || activeTag === 'input') return;
+            if (e.key === 'ArrowRight') nextPage();
+            if (e.key === 'ArrowLeft') prevPage();
+        });
+
+        // Touch Swipe Navigation Support
+        let touchStartX = 0;
+        let touchEndX = 0;
+        const bookArea = document.getElementById('book-content-area');
+        if (bookArea) {
+            bookArea.addEventListener('touchstart', e => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+
+            bookArea.addEventListener('touchend', e => {
+                touchEndX = e.changedTouches[0].screenX;
+                const diff = touchEndX - touchStartX;
+                if (diff < -55) nextPage();
+                if (diff > 55) prevPage();
+            }, { passive: true });
+        }
+    </script>
+</body>
+</html>
