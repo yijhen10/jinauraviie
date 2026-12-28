@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="zh-TW" id="html-root">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>菲律賓宿霧蔚藍跳島深度之旅電子書報 | Cebu Island Discovery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Plus Jakarta Sans', 'Noto Serif TC', serif;
+            background-color: #06394d;
+            color: #0f172a;
+            touch-action: pan-y;
+        }
+
+        .font-editorial {
+            font-family: 'Playfair Display', 'Noto Serif TC', serif;
+        }
+
+        /* Cebu Tropical Ocean Cyan, Coral Gold & Sand Cream Editorial Theme */
+        .cebu-header {
+            border-bottom: 3px double #f59e0b;
+            border-top: 1px solid #f59e0b;
+        }
+
+        .drop-cap::first-letter {
+            font-size: 3.1rem;
+            float: left;
+            line-height: 0.82;
+            padding-right: 0.5rem;
+            padding-top: 0.2rem;
+            font-family: 'Playfair Display', 'Noto Serif TC', serif;
+            font-weight: 700;
+            color: #0284c7;
+        }
+
+        .page-slide {
+            display: none;
+            animation: fadeIn 0.35s ease-in-out forwards;
+        }
+        .page-slide.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f8fafc;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0ea5e9;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body class="flex justify-center items-center min-h-screen py-0 sm:py-3 px-0 sm:px-4">
+
+    <!-- Vertical E-Book Frame (Mobile-First 430px Max Width) -->
+    <div class="w-full max-w-[430px] h-[100dvh] sm:h-[92vh] sm:max-h-[880px] bg-[#fdfbf7] shadow-2xl sm:rounded-2xl overflow-hidden border-0 sm:border sm:border-[#7dd3fc] flex flex-col justify-between relative select-none">
+
+        <!-- Persistent Top Navigation Bar -->
+        <div class="bg-[#0369a1] text-[#f8fafc] px-3 py-2.5 text-xs flex justify-between items-center tracking-wider font-mono z-20 shadow-md border-b border-[#fbbf24]/60">
+            <div class="flex items-center space-x-1.5">
+                <button onclick="toggleToc()" class="bg-[#075985] hover:bg-[#0c4a6e] text-[#fef3c7] px-2 py-1 rounded text-[11px] flex items-center space-x-1 border border-[#fbbf24]/40 transition" title="Table of Contents / 目錄">
+                    <span>☰</span>
+                    <span data-zh="目錄" data-en="TOC">目錄</span>
+                </button>
+                <button onclick="toggleMapDrawer()" class="bg-[#075985] hover:bg-[#0c4a6e] text-[#fde68a] px-2 py-1 rounded text-[11px] flex items-center space-x-1 border border-[#fbbf24]/40 transition" title="Interactive Map / 地圖導覽">
+                    <span>🗺️</span>
+                    <span data-zh="地圖" data-en="Map">地圖</span>
+                </button>
+                <span class="bg-[#075985]/80 text-[#fde68a] px-1.5 py-0.5 rounded text-[10px] font-bold border border-[#fbbf24]/30" id="top-page-indicator">1 / 11</span>
+            </div>
+            <div class="flex items-center space-x-2">
+                <!-- Persistent Bilingual Toggle Button -->
+                <button onclick="toggleLanguage()" id="lang-btn" class="bg-[#f59e0b] hover:bg-[#d97706] text-[#06394d] px-2 py-1 rounded text-[10px] font-mono transition font-bold shadow-sm" title="Switch Language / 切換語言">
+                    EN / 繁中
+                </button>
+                <button onclick="toggleBookmark()" id="bookmark-btn" class="text-[#fef3c7] hover:text-white transition-colors text-sm" title="加入書籤 / Bookmark">
+                    🔖
+                </button>
+            </div>
+        </div>
+
+        <!-- Slide-Out Table of Contents Drawer -->
+        <div id="toc-drawer" class="hidden absolute inset-x-0 top-[44px] bottom-[56px] bg-[#fdfbf7]/98 backdrop-blur-md z-30 flex-col justify-between p-4 overflow-y-auto border-b border-[#7dd3fc]">
+            <div class="space-y-2.5">
+                <div class="flex justify-between items-center border-b-2 border-[#f59e0b] pb-2">
+                    <h3 class="font-editorial font-bold text-lg text-[#0369a1]" data-zh="📖 宿霧電子書報目錄" data-en="📖 Cebu Edition Contents">📖 宿霧電子書報目錄</h3>
+                    <button onclick="toggleToc()" class="text-slate-600 hover:text-slate-900 font-mono text-xs px-2.5 py-1 bg-[#e0f2fe] rounded border border-[#7dd3fc]">✕</button>
+                </div>
+                <div class="grid grid-cols-1 gap-1.5 text-xs font-serif" id="toc-list">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </div>
+            <div class="pt-3 text-center text-[10px] font-mono text-slate-500">
+                Cebu Island Discovery • 11 Standalone Pages
+            </div>
+        </div>
+
+        <!-- Slide-Out Interactive Map Drawer -->
+        <div id="map-drawer" class="hidden absolute inset-x-0 top-[44px] bottom-[56px] bg-[#fdfbf7]/98 backdrop-blur-md z-30 flex-col justify-between p-4 overflow-y-auto border-b border-[#7dd3fc]">
+            <div class="space-y-3">
+                <div class="flex justify-between items-center border-b-2 border-[#f59e0b] pb-2">
+                    <h3 class="font-editorial font-bold text-lg text-[#0369a1]" data-zh="🗺️ 宿霧五大景點路線圖" data-en="🗺️ Cebu &amp; Bohol Route Map">🗺️ 宿霧五大景點路線圖</h3>
+                    <button onclick="toggleMapDrawer()" class="text-slate-600 hover:text-slate-900 font-mono text-xs px-2.5 py-1 bg-[#e0f2fe] rounded border border-[#7dd3fc]">✕</button>
+                </div>
+                <p class="text-[11px] text-slate-600 font-serif" data-zh="點擊地圖上的 1～5 號地標圖示，立即跳轉至該景點介紹頁面：" data-en="Tap markers 1–5 on the map to jump directly to each destination:">
+                    點擊地圖上的 1～5 號地標圖示，立即跳轉至該景點介紹頁面：
+                </p>
+
+                <!-- Simplified SVG Map of Cebu & Bohol -->
+                <div class="bg-[#e0f2fe] rounded-xl border border-[#7dd3fc] p-2 shadow-inner">
+                    <svg viewBox="0 0 360 220" class="w-full h-auto" role="img" aria-label="Cebu and Bohol Map">
+                        <!-- Sea Labels -->
+                        <text x="68" y="135" text-anchor="middle" font-size="8" fill="#0369a1" font-family="monospace">Tañon Strait</text>
+                        <text x="275" y="198" text-anchor="middle" font-size="8" fill="#0369a1" font-family="monospace">Bohol Sea 薄荷海</text>
+
+                        <!-- Cebu Island Silhouette -->
+                        <path d="M185,18 Q202,42 190,82 Q178,125 158,162 Q142,188 128,195 Q118,185 128,158 Q144,118 158,78 Q170,38 185,18 Z"
+                              fill="#dcfce7" stroke="#0369a1" stroke-width="1.8"/>
+
+                        <!-- Mactan Island -->
+                        <path d="M196,86 Q210,82 214,94 Q202,102 196,86 Z"
+                              fill="#bbf7d0" stroke="#0369a1" stroke-width="1.2"/>
+
+                        <!-- Bohol Island Silhouette -->
+                        <path d="M236,112 Q278,96 312,118 Q322,148 292,168 Q254,174 232,148 Q224,128 236,112 Z"
+                              fill="#dcfce7" stroke="#0369a1" stroke-width="1.8"/>
+
+                        <!-- Connecting Route Line -->
+                        <path d="M186,88 L138,144 L132,182 L272,138"
+                              fill="none" stroke="#0369a1" stroke-width="1.6" stroke-dasharray="4,3"/>
+
+                        <!-- Marker 4: Cebu City Heritage -->
+                        <g onclick="goToPage(7); toggleMapDrawer();" class="cursor-pointer">
+                            <circle cx="176" cy="84" r="10.5" fill="#d97706" stroke="#fef3c7" stroke-width="2"/>
+                            <text x="176" y="88" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="bold">4</text>
+                            <text x="128" y="72" text-anchor="middle" font-size="8" fill="#0f172a" font-weight="bold">宿霧市區 Cebu City</text>
+                        </g>
+
+                        <!-- Marker 5: Mactan Island -->
+                        <g onclick="goToPage(8); toggleMapDrawer();" class="cursor-pointer">
+                            <circle cx="208" cy="92" r="10.5" fill="#7c3aed" stroke="#fef3c7" stroke-width="2"/>
+                            <text x="208" y="96" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="bold">5</text>
+                            <text x="258" y="86" text-anchor="middle" font-size="8" fill="#0f172a" font-weight="bold">資生堂島 &amp; 麥克坦</text>
+                        </g>
+
+                        <!-- Marker 2: Moalboal -->
+                        <g onclick="goToPage(5); toggleMapDrawer();" class="cursor-pointer">
+                            <circle cx="138" cy="144" r="10.5" fill="#0284c7" stroke="#fef3c7" stroke-width="2"/>
+                            <text x="138" y="148" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="bold">2</text>
+                            <text x="84" y="148" text-anchor="middle" font-size="8" fill="#0f172a" font-weight="bold">墨寶 Moalboal</text>
+                        </g>
+
+                        <!-- Marker 1: Oslob Whale Sharks -->
+                        <g onclick="goToPage(4); toggleMapDrawer();" class="cursor-pointer">
+                            <circle cx="132" cy="182" r="10.5" fill="#0369a1" stroke="#fef3c7" stroke-width="2"/>
+                            <text x="132" y="186" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="bold">1</text>
+                            <text x="80" y="186" text-anchor="middle" font-size="8" fill="#0f172a" font-weight="bold">歐斯陸 Oslob</text>
+                        </g>
+
+                        <!-- Marker 3: Bohol Island -->
+                        <g onclick="goToPage(6); toggleMapDrawer();" class="cursor-pointer">
+                            <circle cx="272" cy="138" r="10.5" fill="#15803d" stroke="#fef3c7" stroke-width="2"/>
+                            <text x="272" y="142" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="bold">3</text>
+                            <text x="274" y="160" text-anchor="middle" font-size="8" fill="#0f172a" font-weight="bold">薄荷島 Bohol</text>
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- Quick Jump List -->
+                <div class="grid grid-cols-1 gap-1.5 text-xs">
+                    <button onclick="goToPage(4); toggleMapDrawer();" class="text-left px-3 py-1.5 rounded-lg bg-white hover:bg-[#e0f2fe] border border-[#cbd5e1] flex justify-between items-center">
+                        <span><strong>1.</strong> 歐斯陸鯨鯊共游 Oslob</span><span class="font-mono text-[10px] text-slate-500">P.4</span>
+                    </button>
+                    <button onclick="goToPage(5); toggleMapDrawer();" class="text-left px-3 py-1.5 rounded-lg bg-white hover:bg-[#e0f2fe] border border-[#cbd5e1] flex justify-between items-center">
+                        <span><strong>2.</strong> 墨寶沙丁魚風暴 Moalboal</span><span class="font-mono text-[10px] text-slate-500">P.5</span>
+                    </button>
+                    <button onclick="goToPage(6); toggleMapDrawer();" class="text-left px-3 py-1.5 rounded-lg bg-white hover:bg-[#e0f2fe] border border-[#cbd5e1] flex justify-between items-center">
+                        <span><strong>3.</strong> 薄荷島巧克力山與眼鏡猴 Bohol</span><span class="font-mono text-[10px] text-slate-500">P.6</span>
+                    </button>
+                    <button onclick="goToPage(7); toggleMapDrawer();" class="text-left px-3 py-1.5 rounded-lg bg-white hover:bg-[#e0f2fe] border border-[#cbd5e1] flex justify-between items-center">
+                        <span><strong>4.</strong> 麥哲倫十字架與宿霧市區</span><span class="font-mono text-[10px] text-slate-500">P.7</span>
+                    </button>
+                    <button onclick="goToPage(8); toggleMapDrawer();" class="text-left px-3 py-1.5 rounded-lg bg-white hover:bg-[#e0f2fe] border border-[#cbd5e1] flex justify-between items-center">
+                        <span><strong>5.</strong> 麥克坦島與資生堂島跳島</span><span class="font-mono text-[10px] text-slate-500">P.8</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Scrollable Content Container (11 Standalone Pages) -->
+        <div class="flex-1 overflow-y-auto px-5 py-4 space-y-4 relative" id="book-content-area">
+
+            <!-- PAGE 1: Editorial Cover Page -->
+            <div class="page-slide active flex-col justify-between h-full space-y-3" data-page="1">
+                <div class="text-center space-y-1.5 pt-1">
+                    <span class="bg-[#0369a1] text-[#fef3c7] border border-[#f59e0b] text-[10px] px-3 py-0.5 font-mono tracking-widest rounded-full uppercase" data-zh="菲律賓宿霧蔚藍典藏版 2026" data-en="Cebu Island Edition 2026">菲律賓宿霧蔚藍典藏版 2026</span>
+                    <h1 class="text-3xl font-bold font-editorial tracking-tight text-slate-900 leading-tight">
+                        <span class="text-[#0369a1] tracking-widest text-2xl block">CEBU • 宿霧</span>
+                        <span class="text-xl text-slate-900 block mt-0.5" data-zh="鯨鯊共游、沙丁魚風暴與薄荷島" data-en="Whale Sharks, Sardine Runs &amp; Islands">鯨鯊共游、沙丁魚風暴與薄荷島</span>
+                    </h1>
+                    <p class="text-[11px] font-editorial italic text-[#b45309]" data-zh="Whale Sharks, Sardine Runs &amp; Islands" data-en="鯨鯊共游、沙丁魚風暴與薄荷島">Whale Sharks, Sardine Runs &amp; Islands</p>
+                </div>
+
+                <div class="relative rounded-xl overflow-hidden shadow-lg border border-[#7dd3fc] group">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRICRd5swhjI0IzoV29BQP03wCbt6KMZRNXIHXZ9kzYhQ&s=10"
+                         onerror="this.src='https://placehold.co/600x400/0369a1/fef3c7?text=Cebu+Philippines'"
+                         alt="Cebu Crystal Clear Beach" class="w-full h-44 object-cover transform group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#06394d]/90 via-[#06394d]/45 to-transparent p-3 text-white">
+                        <p class="text-[10px] font-mono text-[#fde68a] uppercase tracking-wider" data-zh="南方皇后之城 • QUEEN CITY" data-en="QUEEN CITY OF THE SOUTH">南方皇后之城 • QUEEN CITY</p>
+                        <p class="text-xs font-serif font-medium" data-zh="歐斯陸鯨鯊、墨寶浮潛、薄荷島與資生堂島跳島" data-en="Oslob, Moalboal, Bohol &amp; Caohagan Island">歐斯陸鯨鯊、墨寶浮潛、薄荷島與資生堂島跳島</p>
+                    </div>
+                </div>
+
+                <div class="bg-[#e0f2fe]/60 p-3.5 rounded-xl border border-[#7dd3fc] text-xs text-slate-800 leading-relaxed space-y-1.5">
+                    <p class="drop-cap" data-zh="歡迎翻閱《菲律賓宿霧蔚藍跳島之旅》。從台灣直飛僅需 3 小時就能投入這片果凍般的透明大海！無論是與溫柔的歐斯陸鯨鯊共游、潛入墨寶震撼的沙丁魚風暴，還是前往薄荷島探訪超萌眼鏡猴與巧克力山，都是此生難忘的海島假期。" data-en="Welcome to Cebu Island Discovery. Just a short flight away lies a paradise of crystal-clear waters—swim alongside gentle Oslob whale sharks, snorkel Moalboal's dazzling sardine run, and explore Bohol's iconic Chocolate Hills and tiny tarsiers.">
+                        歡迎翻閱《菲律賓宿霧蔚藍跳島之旅》。從台灣直飛僅需 3 小時就能投入這片果凍般的透明大海！無論是與溫柔的歐斯陸鯨鯊共游、潛入墨寶震撼的沙丁魚風暴，還是前往薄荷島探訪超萌眼鏡猴與巧克力山，都是此生難忘的海島假期。
+                    </p>
+                </div>
+
+                <div class="pt-0.5 text-center">
+                    <button onclick="goToPage(2)" class="w-full bg-[#0369a1] hover:bg-[#075985] text-[#fef3c7] border border-[#f59e0b] text-xs py-3 rounded-lg font-mono uppercase tracking-widest shadow-md transition-all active:scale-95" data-zh="開始閱讀 / Start Reading ➔" data-en="Start Reading / 開始閱讀 ➔">
+                        開始閱讀 / Start Reading ➔
+                    </button>
+                </div>
+            </div>
+
+            <!-- PAGE 2: Cebu Overview & Travel Basics -->
+            <div class="page-slide flex-col space-y-3" data-page="2">
+                <div class="cebu-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 01 • 城市與交通概況" data-en="Chapter 01 • City &amp; Transport">Chapter 01 • 城市與交通概況</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="宿霧地理概況與實用資訊" data-en="Cebu Overview &amp; Essentials">宿霧地理概況與實用資訊</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px] pr-1">
+                    <div class="grid grid-cols-2 gap-2 bg-[#e0f2fe]/60 p-2.5 rounded-lg border border-[#7dd3fc] font-mono text-[11px]">
+                        <div>
+                            <span class="text-slate-500 block text-[9px]" data-zh="主要機場 / AIRPORT" data-en="AIRPORT">主要機場 / AIRPORT</span>
+                            <strong class="text-[#0369a1]" data-zh="麥克坦-宿霧機場 (CEB)" data-en="Mactan-Cebu (CEB)">麥克坦-宿霧機場 (CEB)</strong>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 block text-[9px]" data-zh="當地交通 / TRANSIT" data-en="TRANSIT">當地交通 / TRANSIT</span>
+                            <strong class="text-slate-900" data-zh="Grab 叫車 / 包車 / 渡輪" data-en="Grab App / Private Van / Ferry">Grab 叫車 / 包車 / 渡輪</strong>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 block text-[9px]" data-zh="流通貨幣 / CURRENCY" data-en="CURRENCY">流通貨幣 / CURRENCY</span>
+                            <strong class="text-slate-900" data-zh="菲律賓披索 (PHP / ₱)" data-en="Philippine Peso (PHP)">菲律賓披索 (PHP / ₱)</strong>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 block text-[9px]" data-zh="時差 / TIME ZONE" data-en="TIME ZONE">時差 / TIME ZONE</span>
+                            <strong class="text-slate-900" data-zh="與台灣無時差 (UTC+8)" data-en="Same as Taipei (UTC+8)">與台灣無時差 (UTC+8)</strong>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-3 rounded-lg border border-[#7dd3fc] space-y-1.5 shadow-sm">
+                        <h3 class="font-editorial font-bold text-[#0369a1] text-sm" data-zh="🚐 宿霧移動密技：Grab 與包車一日遊" data-en="🚐 Getting Around Cebu Easily">🚐 宿霧移動密技：Grab 與包車一日遊</h3>
+                        <p data-zh="在宿霧市區與麥克坦島推薦使用 <strong>Grab App</strong> 叫車，價格透明不怕喊價；至於前往南部<strong>歐斯陸或墨寶</strong>車程約 3–3.5 小時，建議直接預訂<strong>私人包車或一日遊套票</strong>，凌晨出發最省力！" data-en="Use the Grab App around Cebu City and Mactan Island for fair, fixed fares. For southern trips to Oslob or Moalboal (~3 hrs), booking a private van or guided day tour saves time and energy.">
+                            在宿霧市區與麥克坦島推薦使用 <strong>Grab App</strong> 叫車，價格透明不怕喊價；至於前往南部<strong>歐斯陸或墨寶</strong>車程約 3–3.5 小時，建議直接預訂<strong>私人包車或一日遊套票</strong>，凌晨出發最省力！
+                        </p>
+                    </div>
+
+                    <button onclick="toggleMapDrawer()" class="w-full text-center bg-[#0369a1] hover:bg-[#075985] text-[#fef3c7] py-2.5 rounded-lg font-mono text-[11px] transition shadow-sm">
+                        🗺️ <span data-zh="點此開啟互動式宿霧路線圖" data-en="Open Interactive Cebu Route Map">點此開啟互動式宿霧路線圖</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- PAGE 3: Interactive 12-Month Weather & Clothing Guide -->
+            <div class="page-slide flex-col space-y-3" data-page="3">
+                <div class="cebu-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 02 • 全年氣候與穿搭" data-en="Chapter 02 • Weather &amp; Clothing">Chapter 02 • 全年氣候與穿搭</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="宿霧四季氣候與穿搭指南" data-en="Interactive 12-Month Weather &amp; Packing">宿霧四季氣候與穿搭指南</h2>
+                </div>
+
+                <p class="text-[11px] text-slate-600 font-serif" data-zh="宿霧全年溫暖（25°C–32°C），<strong>12–5 月乾季</strong>是出海跳島的最佳時機！點擊月份查看氣溫與活動：" data-en="Warm year-round (25°C–32°C), with Dec–May being the sunny dry season ideal for island hopping!">
+                    宿霧全年溫暖（25°C–32°C），<strong>12–5 月乾季</strong>是出海跳島的最佳時機！點擊月份查看氣溫與活動：
+                </p>
+
+                <!-- 12-Month Interactive Grid -->
+                <div class="grid grid-cols-4 gap-1.5" id="month-selector">
+                    <!-- Populated by JS -->
+                </div>
+
+                <!-- Dynamic Month Detail Card -->
+                <div id="month-detail-card" class="bg-white p-3.5 rounded-xl border-2 border-[#f59e0b]/50 shadow-sm space-y-2 text-xs text-slate-800">
+                    <!-- Populated by JS -->
+                </div>
+
+                <div class="bg-[#e0f2fe]/60 p-2.5 rounded-lg border border-[#7dd3fc] text-[11px] text-slate-700 space-y-1">
+                    <strong class="text-[#0369a1] block font-editorial" data-zh="🐠 海洋友善防曬小提醒" data-en="🐠 Reef-Safe Sunscreen Reminder">🐠 海洋友善防曬小提醒</strong>
+                    <p data-zh="與鯨鯊共游時<strong>嚴禁擦拭任何防曬乳或彩妝</strong>，建議直接穿著長袖<strong>水母衣（Rash Guard）</strong>物理防曬，保護皮膚也守護海洋生態！" data-en="Sunscreen is strictly prohibited during whale shark swims—wear a long-sleeve rash guard to stay protected while keeping the reef healthy.">
+                        與鯨鯊共游時<strong>嚴禁擦拭任何防曬乳或彩妝</strong>，建議直接穿著長袖<strong>水母衣（Rash Guard）</strong>物理防曬，保護皮膚也守護海洋生態！
+                    </p>
+                </div>
+            </div>
+
+            <!-- PAGE 4: Destination 1 - Oslob Whale Sharks -->
+            <div class="page-slide flex-col space-y-3" data-page="4">
+                <div class="cebu-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 03 • 精選景點 [1/5]" data-en="Chapter 03 • Destination [1/5]">Chapter 03 • 精選景點 [1/5]</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="1. 歐斯陸鯨鯊共游 | Oslob" data-en="1. Oslob Whale Shark Watching">1. 歐斯陸鯨鯊共游 | Oslob</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#7dd3fc]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSOjWakY-am1Dq25Yk6xtMRaCae_KUJIUIdpBux4FvyfQ&s=10"
+                             onerror="this.src='https://placehold.co/600x360/0369a1/fef3c7?text=Oslob+Whale+Shark'"
+                             alt="Cebu Ocean Snorkeling" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="來到宿霧最令人震撼的夢幻體驗，就是在南部漁村<strong>歐斯陸（Oslob）</strong>與海洋中最溫柔的巨人——<strong>鯨鯊（Whale Shark）</strong>近距離共游！看著身長數公尺的鯨鯊在清澈的藍海中優雅游過，絕對讓人畢生難忘。" data-en="Experience the thrill of a lifetime in Oslob, swimming alongside gentle giant whale sharks in clear coastal waters—a truly unforgettable bucket-list adventure.">
+                        來到宿霧最令人震撼的夢幻體驗，就是在南部漁村<strong>歐斯陸（Oslob）</strong>與海洋中最溫柔的巨人——<strong>鯨鯊（Whale Shark）</strong>近距離共游！看著身長數公尺的鯨鯊在清澈的藍海中優雅游過，絕對讓人畢生難忘。
+                    </p>
+                    <div class="bg-[#e0f2fe]/60 p-2.5 rounded-lg border border-[#7dd3fc] text-[11px]">
+                        <strong class="text-[#0369a1]" data-zh="🌊 行程順遊推薦：" data-en="🌊 Combo Tip:">🌊 行程順遊推薦：</strong>
+                        <span data-zh="看完鯨鯊後，非常推薦順遊車程僅 20 分鐘的<strong>圖馬洛格瀑布（Tumalog Falls）</strong>或搭船前往夢幻白沙拖尾海灘<strong>蘇米龍島（Sumilon Island）</strong>！" data-en="Pair your morning swim with nearby Tumalog Falls or a quick boat ride to the crystal-clear sandbar of Sumilon Island.">
+                            看完鯨鯊後，非常推薦順遊車程僅 20 分鐘的<strong>圖馬洛格瀑布（Tumalog Falls）</strong>或搭船前往夢幻白沙拖尾海灘<strong>蘇米龍島（Sumilon Island）</strong>！
+                        </span>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Oslob+Whale+Shark+Watching+Cebu" target="_blank" class="block text-center bg-[#0369a1] hover:bg-[#075985] text-[#fef3c7] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：歐斯陸鯨鯊" data-en="Open Google Maps: Oslob">開啟 Google Maps：歐斯陸鯨鯊</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 5: Destination 2 - Moalboal Sardine Run -->
+            <div class="page-slide flex-col space-y-3" data-page="5">
+                <div class="cebu-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 03 • 精選景點 [2/5]" data-en="Chapter 03 • Destination [2/5]">Chapter 03 • 精選景點 [2/5]</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="2. 墨寶沙丁魚風暴 | Moalboal" data-en="2. Moalboal Sardine Run">2. 墨寶沙丁魚風暴 | Moalboal</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#7dd3fc]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS53vtiqNZ1FgtoWwtSiGychZd5MUBXVvoZ7uD9HkgWKA&s=10"
+                             onerror="this.src='https://placehold.co/600x360/0284c7/fef3c7?text=Moalboal+Sardine+Run'"
+                             alt="Coral Reef and School of Fish" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="位於宿霧西岸的<strong>墨寶（Moalboal）</strong>是世界級浮潛聖地！只需從 Panagsama 海灘游出去幾十公尺，就能親眼目睹數百萬條沙丁魚組成的銀色<strong>「沙丁魚風暴（Sardine Run）」</strong>，還能幸運遇見野生綠蠵龜！" data-en="Just meters off Panagsama Beach, Moalboal offers one of the world's easiest and most mesmerizing natural wonders—millions of shimmering sardines swirling in unison, plus wild sea turtles.">
+                        位於宿霧西岸的<strong>墨寶（Moalboal）</strong>是世界級浮潛聖地！只需從 Panagsama 海灘游出去幾十公尺，就能親眼目睹數百萬條沙丁魚組成的銀色<strong>「沙丁魚風暴（Sardine Run）」</strong>，還能幸運遇見野生綠蠵龜！
+                    </p>
+                    <div class="bg-[#e0f2fe]/60 p-2.5 rounded-lg border border-[#7dd3fc] text-[11px]">
+                        <strong class="text-[#0369a1]" data-zh="🏞️ 喜歡刺激必加：" data-en="🏞️ Adventure Add-On:">🏞️ 喜歡刺激必加：</strong>
+                        <span data-zh="下午可順遊附近的<strong>嘉華山瀑布（Kawasan Falls）</strong>挑戰超好玩的溯溪跳水（Canyoneering），清澈的牛奶藍溪水超夢幻！" data-en="Add a thrilling canyoneering trip at nearby Kawasan Falls—jumping and sliding through glowing turquoise pools.">
+                            下午可順遊附近的<strong>嘉華山瀑布（Kawasan Falls）</strong>挑戰超好玩的溯溪跳水（Canyoneering），清澈的牛奶藍溪水超夢幻！
+                        </span>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Panagsama+Beach+Moalboal+Cebu" target="_blank" class="block text-center bg-[#0369a1] hover:bg-[#075985] text-[#fef3c7] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：墨寶沙丁魚" data-en="Open Google Maps: Moalboal">開啟 Google Maps：墨寶沙丁魚</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 6: Destination 3 - Bohol Island -->
+            <div class="page-slide flex-col space-y-3" data-page="6">
+                <div class="cebu-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 03 • 精選景點 [3/5]" data-en="Chapter 03 • Destination [3/5]">Chapter 03 • 精選景點 [3/5]</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="3. 薄荷島巧克力山與眼鏡猴 | Bohol" data-en="3. Bohol Chocolate Hills &amp; Tarsiers">3. 薄荷島巧克力山與眼鏡猴 | Bohol</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#7dd3fc]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRejEPZyhd2-HLURvmqXFM87fpTx1RjTyNfPAvuRooweg&s=10"
+                             onerror="this.src='https://placehold.co/600x360/15803d/fef3c7?text=Bohol+Chocolate+Hills'"
+                             alt="Lush Tropical Hills" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="從宿霧市區搭 <strong>OceanJet 渡輪</strong>約 2 小時即可抵達鄰近的<strong>薄荷島（Bohol）</strong>！島上擁有超過 1,200 座圓錐形山丘組成的世界奇景<strong>巧克力山（Chocolate Hills）</strong>，還能近距離觀察全球體型最小的靈長類<strong>眼鏡猴（Tarsier）</strong>。" data-en="Just a 2-hour OceanJet ferry from Cebu City, Bohol charms visitors with over 1,200 dome-shaped Chocolate Hills and the adorable, tiny Philippine tarsiers nestled in sanctuary trees.">
+                        從宿霧市區搭 <strong>OceanJet 渡輪</strong>約 2 小時即可抵達鄰近的<strong>薄荷島（Bohol）</strong>！島上擁有超過 1,200 座圓錐形山丘組成的世界奇景<strong>巧克力山（Chocolate Hills）</strong>，還能近距離觀察全球體型最小的靈長類<strong>眼鏡猴（Tarsier）</strong>。
+                    </p>
+                    <div class="bg-[#e0f2fe]/60 p-2.5 rounded-lg border border-[#7dd3fc] text-[11px]">
+                        <strong class="text-[#0369a1]" data-zh="🐬 薄荷島跳島推薦：" data-en="🐬 Balicasag Island Hopping:">🐬 薄荷島跳島推薦：</strong>
+                        <span data-zh="清晨從邦勞島（Panglao）出海追逐野生海豚，再到潛水天堂<strong>巴里卡薩島（Balicasag）</strong>欣賞壯麗大斷層與海龜！" data-en="Set sail early from Panglao to spot wild dolphins and snorkel the vibrant coral wall of Balicasag Island.">
+                            清晨從邦勞島（Panglao）出海追逐野生海豚，再到潛水天堂<strong>巴里卡薩島（Balicasag）</strong>欣賞壯麗大斷層與海龜！
+                        </span>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Chocolate+Hills+Bohol+Philippines" target="_blank" class="block text-center bg-[#0369a1] hover:bg-[#075985] text-[#fef3c7] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：薄荷島巧克力山" data-en="Open Google Maps: Bohol">開啟 Google Maps：薄荷島巧克力山</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 7: Destination 4 - Cebu City Heritage -->
+            <div class="page-slide flex-col space-y-3" data-page="7">
+                <div class="cebu-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 03 • 精選景點 [4/5]" data-en="Chapter 03 • Destination [4/5]">Chapter 03 • 精選景點 [4/5]</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="4. 麥哲倫十字架與宿霧市區" data-en="4. Cebu City Heritage Sites">4. 麥哲倫十字架與宿霧市區</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#7dd3fc]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS9eCUBKiQnxyVeHZ8OCSu9VcYokY_aXCxUh-7SW89tzg&s=10"
+                             onerror="this.src='https://placehold.co/600x360/d97706/fef3c7?text=Cebu+City+Heritage'"
+                             alt="Cebu Historic Landmark" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="宿霧是菲律賓歷史最悠久的城市，市中心保留了濃厚的西班牙殖民文化：必訪 1521 年由航海家麥哲倫立下的<strong>麥哲倫十字架（Magellan's Cross）</strong>、緊鄰的<strong>聖嬰大教堂（Basilica del Santo Niño）</strong>，以及古老的<strong>聖佩德羅堡（Fort San Pedro）</strong>。" data-en="Explore the oldest city in the Philippines: visit Magellan's Cross (1521), the revered Basilica del Santo Niño, and the historic stone walls of Fort San Pedro.">
+                        宿霧是菲律賓歷史最悠久的城市，市中心保留了濃厚的西班牙殖民文化：必訪 1521 年由航海家麥哲倫立下的<strong>麥哲倫十字架（Magellan's Cross）</strong>、緊鄰的<strong>聖嬰大教堂（Basilica del Santo Niño）</strong>，以及古老的<strong>聖佩德羅堡（Fort San Pedro）</strong>。
+                    </p>
+                    <div class="bg-[#e0f2fe]/60 p-2.5 rounded-lg border border-[#7dd3fc] text-[11px]">
+                        <strong class="text-[#0369a1]" data-zh="🌇 夜景加碼推薦：" data-en="🌇 Scenic Lookout:">🌇 夜景加碼推薦：</strong>
+                        <span data-zh="傍晚可搭車上<strong>莉亞神殿（Temple of Leah）</strong>或 <strong>TOPS Lookout</strong>，一邊吹晚風一邊欣賞璀璨的宿霧市區百萬夜景！" data-en="Head up to Temple of Leah or TOPS Lookout at sunset for panoramic views of the sparkling city below.">
+                            傍晚可搭車上<strong>莉亞神殿（Temple of Leah）</strong>或 <strong>TOPS Lookout</strong>，一邊吹晚風一邊欣賞璀璨的宿霧市區百萬夜景！
+                        </span>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Magellans+Cross+Cebu+City" target="_blank" class="block text-center bg-[#0369a1] hover:bg-[#075985] text-[#fef3c7] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：麥哲倫十字架" data-en="Open Google Maps: Magellan's Cross">開啟 Google Maps：麥哲倫十字架</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 8: Destination 5 - Mactan & Caohagan Island -->
+            <div class="page-slide flex-col space-y-3" data-page="8">
+                <div class="cebu-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 03 • 精選景點 [5/5]" data-en="Chapter 03 • Destination [5/5]">Chapter 03 • 精選景點 [5/5]</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="5. 麥克坦島與資生堂島跳島" data-en="5. Mactan &amp; Caohagan Island">5. 麥克坦島與資生堂島跳島</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#7dd3fc]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcStirzpNvLGNTtmdOyz9BJ_W2Sb0EFQP6nZfm_E6TJ11g&s=10"
+                             onerror="this.src='https://placehold.co/600x360/7c3aed/fef3c7?text=Caohagan+Island+Cebu'"
+                             alt="Tropical White Sand Beach" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="機場所在的<strong>麥克坦島（Mactan Island）</strong>聚集了香格里拉、Jpark 等頂級海濱度假村，也是出海跳島的大本營！搭乘傳統螃蟹船出發，造訪因廣告爆紅的<strong>資生堂島（Caohagan Island）</strong>與珊瑚保育區<strong>娜魯蘇安島（Nalusuan）</strong>。" data-en="Home to luxury beachfront resorts like Shangri-La, Mactan Island is your launchpad for classic bankas (outrigger boat) island hopping to postcard-perfect Caohagan Island and Nalusuan Marine Sanctuary.">
+                        機場所在的<strong>麥克坦島（Mactan Island）</strong>聚集了香格里拉、Jpark 等頂級海濱度假村，也是出海跳島的大本營！搭乘傳統螃蟹船出發，造訪因廣告爆紅的<strong>資生堂島（Caohagan Island）</strong>與珊瑚保育區<strong>娜魯蘇安島（Nalusuan）</strong>。
+                    </p>
+                    <div class="bg-[#e0f2fe]/60 p-2.5 rounded-lg border border-[#7dd3fc] text-[11px]">
+                        <strong class="text-[#0369a1]" data-zh="🦞 島上現烤海鮮：" data-en="🦞 Island BBQ Feast:">🦞 島上現烤海鮮：</strong>
+                        <span data-zh="資生堂島上有熱情的漁民現賣新鮮海膽、賴尿蝦與大明蝦，現場炭烤沾上微酸的金桔醬油，海味爆棚！" data-en="Enjoy freshly grilled seafood straight from local islanders on Caohagan, paired with tangy calamansi soy sauce.">
+                            資生堂島上有熱情的漁民現賣新鮮海膽、賴尿蝦與大明蝦，現場炭烤沾上微酸的金桔醬油，海味爆棚！
+                        </span>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Caohagan+Island+Cebu" target="_blank" class="block text-center bg-[#0369a1] hover:bg-[#075985] text-[#fef3c7] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：資生堂島" data-en="Open Google Maps: Caohagan Island">開啟 Google Maps：資生堂島</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 9: Cebu Food & Dining -->
+            <div class="page-slide flex-col space-y-3" data-page="9">
+                <div class="cebu-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 04 • 宿霧必吃美食" data-en="Chapter 04 • Cebu Gastronomy">Chapter 04 • 宿霧必吃美食</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="經典脆皮烤乳豬與熱帶冰沙" data-en="Lechon, Seafood &amp; Halo-Halo">經典脆皮烤乳豬與熱帶冰沙</h2>
+                </div>
+
+                <div class="space-y-2 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px] pr-1">
+                    <div class="bg-white p-2.5 rounded-lg border border-[#7dd3fc] shadow-sm space-y-0.5">
+                        <h3 class="font-editorial font-bold text-[#0369a1] text-sm" data-zh="🐷 宿霧脆皮烤乳豬 (Lechon)" data-en="🐷 Cebu Lechon (Roast Pig)">🐷 宿霧脆皮烤乳豬 (Lechon)</h3>
+                        <p class="text-[11px]" data-zh="宿霧最具代表性的國寶美食！腹內塞入香茅、大蒜與青蔥炭烤，外皮焦脆、肉質多汁，推薦名店 <strong>House of Lechon</strong> 或 <strong>Rico's Lechon</strong>。" data-en="Famed across the Philippines for its crackling golden skin and savory herb-stuffed meat—try House of Lechon or Rico's.">
+                            宿霧最具代表性的國寶美食！腹內塞入香茅、大蒜與青蔥炭烤，外皮焦脆、肉質多汁，推薦名店 <strong>House of Lechon</strong> 或 <strong>Rico's Lechon</strong>。
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-2.5 rounded-lg border border-[#7dd3fc] shadow-sm space-y-0.5">
+                        <h3 class="font-editorial font-bold text-[#0369a1] text-sm" data-zh="🥭 芒果冰沙 &amp; Halo-Halo" data-en="🥭 Fresh Mango Shake &amp; Halo-Halo">🥭 芒果冰沙 &amp; Halo-Halo</h3>
+                        <p class="text-[11px]" data-zh="宿霧盛產香甜無比的芒果！每餐必點一杯濃郁的 <strong>Green / Ripe Mango Shake</strong>，還有紫薯冰淇淋配挫冰的國民甜點 <strong>Halo-Halo</strong>。" data-en="Sip sweet, silky Cebu Mango Shakes with every meal, and cool off with colorful Halo-Halo topped with ube ice cream.">
+                            宿霧盛產香甜無比的芒果！每餐必點一杯濃郁的 <strong>Green / Ripe Mango Shake</strong>，還有紫薯冰淇淋配挫冰的國民甜點 <strong>Halo-Halo</strong>。
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-2.5 rounded-lg border border-[#7dd3fc] shadow-sm space-y-0.5">
+                        <h3 class="font-editorial font-bold text-[#0369a1] text-sm" data-zh="🍗 快樂蜂 (Jollibee) 炸雞" data-en="🍗 Jollibee Chickenjoy">🍗 快樂蜂 (Jollibee) 炸雞</h3>
+                        <p class="text-[11px]" data-zh="菲律賓國民速食龍頭！酥脆多汁的 <strong>Chickenjoy 炸雞</strong>沾上香濃肉汁，再配上一杯甜滋滋的義大利麵與水蜜桃芒果派，超有在地感。" data-en="A Filipino cultural icon—crunchy Chickenjoy served with savory gravy and a warm Peach Mango Pie.">
+                            菲律賓國民速食龍頭！酥脆多汁的 <strong>Chickenjoy 炸雞</strong>沾上香濃肉汁，再配上一杯甜滋滋的義大利麵與水蜜桃芒果派，超有在地感。
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-2.5 rounded-lg border border-[#f59e0b] shadow-sm space-y-1">
+                        <h3 class="font-editorial font-bold text-[#0369a1] text-sm" data-zh="🍖 炭烤串燒夜市 (Sugbo Mercado)" data-en="🍖 Sugbo Mercado Night Market">🍖 炭烤串燒夜市 (Sugbo Mercado)</h3>
+                        <p class="text-[11px]" data-zh="位於 IT Park 的超人氣文青夜市，週四至週日傍晚開放，環境乾淨又能一次吃遍菲式串燒、蒜香飯與異國美食。" data-en="Cebu's favorite weekend food market at IT Park (Thu–Sun), serving grilled skewers, garlic rice, and global street food.">
+                            位於 IT Park 的超人氣文青夜市，週四至週日傍晚開放，環境乾淨又能一次吃遍菲式串燒、蒜香飯與異國美食。
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 10: Shopping & Souvenirs -->
+            <div class="page-slide flex-col space-y-3" data-page="10">
+                <div class="cebu-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 05 • 逛街購物與伴手禮" data-en="Chapter 05 • Shopping &amp; Souvenirs">Chapter 05 • 逛街購物與伴手禮</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="大型商場與宿霧必買伴手禮" data-en="Shopping Malls &amp; Souvenirs">大型商場與宿霧必買伴手禮</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px] pr-1">
+                    <!-- Shopping Section -->
+                    <div class="space-y-1.5">
+                        <h3 class="font-editorial font-bold text-[#0369a1] text-sm border-b border-[#7dd3fc] pb-0.5" data-zh="🛍️ 必逛大型商場" data-en="🛍️ Top Shopping Malls">🛍️ 必逛大型商場</h3>
+
+                        <div class="bg-white p-2.5 rounded-lg border border-[#7dd3fc] shadow-sm space-y-1">
+                            <div class="flex justify-between items-center">
+                                <strong class="text-[#0369a1]" data-zh="SM Seaside &amp; Ayala Center Cebu" data-en="SM Seaside &amp; Ayala Center">SM Seaside &amp; Ayala Center Cebu</strong>
+                                <a href="https://www.google.com/maps/search/?api=1&query=Ayala+Center+Cebu" target="_blank" class="text-[10px] font-mono text-[#b45309] underline">Maps</a>
+                            </div>
+                            <p class="text-[11px] text-slate-600" data-zh="宿霧市區最舒適好逛的兩大綜合商場，冷氣涼爽、換匯方便，還能一次買齊所有超市零食與沙灘度假衣物。" data-en="Modern air-conditioned malls with great dining, money changers, supermarkets, and resort-wear boutiques.">
+                                宿霧市區最舒適好逛的兩大綜合商場，冷氣涼爽、換匯方便，還能一次買齊所有超市零食與沙灘度假衣物。
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Souvenirs Section -->
+                    <div class="space-y-1.5 pt-1">
+                        <h3 class="font-editorial font-bold text-[#0369a1] text-sm border-b border-[#7dd3fc] pb-0.5" data-zh="🎁 人氣必買伴手禮清單" data-en="🎁 Must-Buy Cebu Souvenirs">🎁 人氣必買伴手禮清單</h3>
+
+                        <div class="bg-white p-2.5 rounded-lg border border-[#f59e0b] shadow-sm space-y-1">
+                            <div class="flex justify-between items-center">
+                                <strong class="text-[#0369a1]" data-zh="7D / 宿霧芒果乾 &amp; 巧克力芒果乾" data-en="7D &amp; Chocolate Dried Mangoes">7D / 宿霧芒果乾 &amp; 巧克力芒果乾</strong>
+                                <a href="https://www.google.com/maps/search/?api=1&query=7D+Mango+Cebu" target="_blank" class="text-[10px] font-mono text-[#b45309] underline">Maps</a>
+                            </div>
+                            <p class="text-[11px] text-slate-600" data-zh="宿霧最經典的伴手禮！推薦厚實酸甜的 <strong>7D 芒果乾</strong>、以及沾了半層濃郁黑巧克力的 <strong>Cebu Brand 巧克力芒果乾</strong>。" data-en="Bring home tangy-sweet 7D Dried Mangoes and decadent dark-chocolate-dipped mango slices.">
+                                宿霧最經典的伴手禮！推薦厚實酸甜的 <strong>7D 芒果乾</strong>、以及沾了半層濃郁黑巧克力的 <strong>Cebu Brand 巧克力芒果乾</strong>。
+                            </p>
+                        </div>
+
+                        <div class="bg-white p-2.5 rounded-lg border border-[#f59e0b] shadow-sm space-y-1">
+                            <div class="flex justify-between items-center">
+                                <strong class="text-[#0369a1]" data-zh="香蕉脆片 &amp; 宿霧吉他鑰匙圈" data-en="Banana Chips &amp; Handcrafted Guitars">香蕉脆片 &amp; 宿霧吉他鑰匙圈</strong>
+                                <a href="https://www.google.com/maps/search/?api=1&query=SM+City+Cebu" target="_blank" class="text-[10px] font-mono text-[#b45309] underline">Maps</a>
+                            </div>
+                            <p class="text-[11px] text-slate-600" data-zh="超市必掃的香脆 <strong>Jovy's 香蕉脆片</strong>、椰子油護髮產品，以及麥克坦島著名的手工烏克麗麗與木製吉他紀念品。" data-en="Grab crispy Jovy's Banana Chips, virgin coconut oil products, and handcrafted ukulele souvenirs from Mactan.">
+                                超市必掃的香脆 <strong>Jovy's 香蕉脆片</strong>、椰子油護髮產品，以及麥克坦島著名的手工烏克麗麗與木製吉他紀念品。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 11: Personal Travel Notes Scratchpad -->
+            <div class="page-slide flex-col space-y-3" data-page="11">
+                <div class="cebu-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 06 • 旅遊筆記本" data-en="Chapter 06 • Travel Notes">Chapter 06 • 旅遊筆記本</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="宿霧行程筆記與出發清單" data-en="Personal Travel Notes">宿霧行程筆記與出發清單</h2>
+                </div>
+
+                <div class="space-y-3 text-xs text-slate-800">
+                    <div class="bg-white p-3.5 rounded-xl border border-[#f59e0b] shadow-sm space-y-2">
+                        <label for="cebu-notes" class="font-editorial font-bold text-[#0369a1] text-xs flex justify-between items-center">
+                            <span data-zh="✒️ 旅客私人筆記本 (自動本機保存)" data-en="✒️ Personal Travel Notes Scratchpad">✒️ 旅客私人筆記本 (自動本機保存)</span>
+                            <span id="note-saved-badge" class="text-[10px] font-mono text-emerald-700 hidden" data-zh="✓ 已儲存" data-en="✓ Saved">✓ 已儲存</span>
+                        </label>
+                        <textarea id="cebu-notes" rows="9"
+                            class="w-full p-2.5 rounded-lg border border-[#7dd3fc] bg-[#fdfbf7] text-xs text-slate-800 focus:ring-2 focus:ring-[#0ea5e9] focus:outline-none resize-none leading-relaxed"
+                            placeholder="記錄歐斯陸出發時間、薄荷島船班、芒果乾要買幾包..."></textarea>
+                        <div class="flex space-x-2">
+                            <button onclick="saveNotes()" class="flex-1 bg-[#0369a1] hover:bg-[#075985] text-[#fef3c7] text-xs py-2 rounded-lg font-mono uppercase tracking-wider transition" data-zh="儲存筆記" data-en="Save Notes">
+                                儲存筆記
+                            </button>
+                            <button onclick="clearNotes()" class="bg-[#e0f2fe] hover:bg-[#bae6fd] text-slate-700 text-xs px-4 py-2 rounded-lg font-mono transition" data-zh="清除" data-en="Clear">
+                                清除
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#e0f2fe]/60 p-3 rounded-lg border border-[#7dd3fc] text-[11px] text-slate-700">
+                        <strong class="text-[#0369a1] block font-editorial mb-1" data-zh="✅ 出發前快速檢查清單" data-en="✅ Quick Pre-Trip Checklist">✅ 出發前快速檢查清單</strong>
+                        <p data-zh="• 確認菲律賓電子簽證 (eTA) 與線上填寫 <strong>eTravel</strong><br>• 準備長袖水母衣、防水手機袋、浮潛面鏡與珊瑚友善防曬乳<br>• 下載好 Grab App 並準備好美金大鈔至當地商場換披索<br>• 備妥個人腸胃藥與暈船藥（出海跳島與長途車程必備）" data-en="• Prepare your visa/entry docs &amp; submit <strong>eTravel</strong> online<br>• Pack a rash guard, waterproof phone pouch &amp; reef-safe SPF<br>• Download Grab App &amp; bring clean USD bills for money changers<br>• Pack motion-sickness tablets for boat rides &amp; road trips">
+                            • 確認菲律賓電子簽證 (eTA) 與線上填寫 <strong>eTravel</strong><br>
+                            • 準備長袖水母衣、防水手機袋、浮潛面鏡與珊瑚友善防曬乳<br>
+                            • 下載好 Grab App 並準備好美金大鈔至當地商場換披索<br>
+                            • 備妥個人腸胃藥與暈船藥（出海跳島與長途車程必備）
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Bottom Navigation Bar -->
+        <div class="bg-[#e0f2fe] border-t border-[#7dd3fc] px-4 py-2.5 flex justify-between items-center z-20">
+            <button onclick="prevPage()" id="prev-btn" class="bg-white hover:bg-[#fdfbf7] text-slate-800 px-3.5 py-2 rounded-lg text-xs font-mono font-bold shadow-sm border border-[#7dd3fc] disabled:opacity-40 transition-all" data-zh="◀ 上一頁" data-en="◀ Prev">
+                ◀ 上一頁
+            </button>
+            <div class="flex flex-col items-center">
+                <span class="text-xs font-mono font-bold text-[#0369a1]" id="page-indicator">1 / 11</span>
+                <div class="w-24 h-1.5 bg-[#bae6fd] rounded-full overflow-hidden mt-1">
+                    <div id="progress-bar" class="h-full bg-[#0369a1] transition-all duration-300" style="width: 9.1%;"></div>
+                </div>
+            </div>
+            <button onclick="nextPage()" id="next-btn" class="bg-[#0369a1] hover:bg-[#075985] text-[#fef3c7] border border-[#f59e0b]/60 px-3.5 py-2 rounded-lg text-xs font-mono font-bold shadow-sm transition-all" data-zh="下一頁 ▶" data-en="Next ▶">
+                下一頁 ▶
+            </button>
+        </div>
+
+        <!-- Floating Status Toast -->
+        <div id="toast-msg" class="hidden absolute bottom-16 left-1/2 transform -translate-x-1/2 bg-[#06394d]/95 text-[#fef3c7] border border-[#f59e0b] text-[11px] font-mono px-3.5 py-1.5 rounded-full shadow-lg z-40 whitespace-nowrap"></div>
+
+    </div>
+
+    <!-- JavaScript for Interactive Pages, Map Drawer, 12-Month Weather Selector, TOC, LocalStorage Notes & Bilingual Toggle -->
+    <script>
+        let currentPage = 1;
+        const totalPages = 11;
+        let currentLang = 'zh';
+        let selectedMonthIndex = 0; // Default to January (Sinulog Festival & Dry Season)
+
+        const tocData = [
+            { page: 1, zh: "封面 • 宿霧蔚藍跳島之旅", en: "Cover • Cebu Island Discovery" },
+            { page: 2, zh: "01. 宿霧交通與 Grab 攻略", en: "01. City &amp; Grab Guide" },
+            { page: 3, zh: "02. 宿霧全年氣候與穿搭", en: "02. 12-Month Weather &amp; Packing" },
+            { page: 4, zh: "03. [1/5] 歐斯陸鯨鯊共游", en: "03. [1/5] Oslob Whale Sharks" },
+            { page: 5, zh: "04. [2/5] 墨寶沙丁魚風暴", en: "04. [2/5] Moalboal Sardine Run" },
+            { page: 6, zh: "05. [3/5] 薄荷島與巧克力山", en: "05. [3/5] Bohol Island" },
+            { page: 7, zh: "06. [4/5] 麥哲倫十字架與市區", en: "06. [4/5] Cebu City Heritage" },
+            { page: 8, zh: "07. [5/5] 麥克坦與資生堂島", en: "07. [5/5] Mactan &amp; Caohagan" },
+            { page: 9, zh: "08. 脆皮烤乳豬與熱帶冰沙", en: "08. Lechon, Shakes &amp; Markets" },
+            { page: 10, zh: "09. 大型商場與必買伴手禮", en: "09. Malls &amp; Souvenirs" },
+            { page: 11, zh: "10. 旅客私人筆記本與清單", en: "10. Travel Notes &amp; Checklist" }
+        ];
+
+        const monthlyWeatherData = [
+            {
+                mZh: "1月", mEn: "Jan", temp: "24°C ~ 30°C", precip: "☀️ Best / 乾爽旺季",
+                icon: "🎉",
+                highlightZh: "菲律賓最盛大的 <strong>Sinulog 聖嬰節嘉年華</strong> 在宿霧登場，整座城市載歌載舞超熱鬧！",
+                highlightEn: "Cebu bursts into life for the famous Sinulog Festival—colorful parades and street parties!",
+                clothZh: "透氣夏裝、水母衣、墨鏡與舒適涼鞋。",
+                clothEn: "Breathable summer wear, rash guard, shades &amp; sandals."
+            },
+            {
+                mZh: "2月", mEn: "Feb", temp: "24°C ~ 30°C", precip: "☀️ Best / 晴朗少雨",
+                icon: "🌞",
+                highlightZh: "海況穩定、能見度極佳，是歐斯陸鯨鯊與墨寶浮潛的黃金月份。",
+                highlightEn: "Calm turquoise seas and clear skies—prime time for Oslob and Moalboal.",
+                clothZh: "輕薄夏裝、泳裝、遮陽帽與海洋友善防曬乳。",
+                clothEn: "Light summer clothes, swimwear, sun hat &amp; reef-safe SPF."
+            },
+            {
+                mZh: "3月", mEn: "Mar", temp: "25°C ~ 31°C", precip: "☀️ Dry / 陽光燦爛",
+                icon: "🏖️",
+                highlightZh: "天氣越來越晴朗，薄荷島巧克力山開始轉為迷人的乾燥咖啡色。",
+                highlightEn: "Sunny dry days turn Bohol's Chocolate Hills into their iconic cocoa brown.",
+                clothZh: "透氣短袖、水母衣、太陽眼鏡與防水袋。",
+                clothEn: "Short sleeves, rash guard, shades &amp; dry bag."
+            },
+            {
+                mZh: "4月", mEn: "Apr", temp: "26°C ~ 32°C", precip: "☀️ Peak Summer / 盛夏",
+                icon: "🕶️",
+                highlightZh: "菲律賓夏季，陽光熱烈、海水清澈見底，非常適合資生堂島跳島。",
+                highlightEn: "Peak tropical summer with crystal-clear water ideal for Caohagan Island.",
+                clothZh: "極透氣夏裝、遮陽帽、墨鏡與多喝水。",
+                clothEn: "Airy summer wear, sun hat, shades &amp; stay hydrated."
+            },
+            {
+                mZh: "5月", mEn: "May", temp: "26°C ~ 33°C", precip: "☀️ Hot / 乾季尾聲",
+                icon: "🥭",
+                highlightZh: "宿霧<strong>芒果最甜美的產季</strong>！每天喝一杯現打芒果冰沙超級幸福。",
+                highlightEn: "Peak Cebu mango season—enjoy ultra-sweet mango shakes everywhere!",
+                clothZh: "輕薄夏裝、水母衣與防曬裝備。",
+                clothEn: "Light outfits, rash guard &amp; sun protection."
+            },
+            {
+                mZh: "6月", mEn: "Jun", temp: "25°C ~ 32°C", precip: "🌦️ Transition / 偶陣雨",
+                icon: "🌦️",
+                highlightZh: "雨季緩緩展開，但大多為午後短暫陣雨，早上的海面依然非常美。",
+                highlightEn: "Brief afternoon showers start appearing, leaving bright sunny mornings.",
+                clothZh: "快乾夏裝、折疊傘與防滑涼鞋。",
+                clothEn: "Quick-dry wear, compact umbrella &amp; grippy sandals."
+            },
+            {
+                mZh: "7月", mEn: "Jul", temp: "25°C ~ 31°C", precip: "🌧️ Wet / 午後雷雨",
+                icon: "☔",
+                highlightZh: "降雨機率較高但淡季飯店價格划算，適合安排高級海濱度假村放空。",
+                highlightEn: "Great value resort rates—plan water trips in the morning and spa time later.",
+                clothZh: "快乾衣物、輕便雨衣或折疊傘。",
+                clothEn: "Quick-dry clothes, light rain jacket or umbrella."
+            },
+            {
+                mZh: "8月", mEn: "Aug", temp: "25°C ~ 31°C", precip: "🌧️ Wet / 雨季中段",
+                icon: "🏝️",
+                highlightZh: "薄荷島與市區景點人潮較少，記得出發前留意海上氣象預報。",
+                highlightEn: "Fewer crowds at popular sights; check sea forecasts before boat tours.",
+                clothZh: "透氣快乾夏裝、防水拖鞋與雨具。",
+                clothEn: "Quick-dry wear, waterproof sandals &amp; rain gear."
+            },
+            {
+                mZh: "9月", mEn: "Sep", temp: "25°C ~ 31°C", precip: "🌦️ Showers / 偶有降雨",
+                icon: "🐠",
+                highlightZh: "水下生態依然豐富，雨後天空常出現絕美夕陽與彩虹。",
+                highlightEn: "Vibrant marine life continues alongside dramatic post-rain sunsets.",
+                clothZh: "夏裝、薄外套（商場冷氣強）與折疊傘。",
+                clothEn: "Summer wear, light jacket for A/C &amp; umbrella."
+            },
+            {
+                mZh: "10月", mEn: "Oct", temp: "25°C ~ 31°C", precip: "🌦️ Warm / 轉晴之際",
+                icon: "⛅",
+                highlightZh: "雨量開始遞減，是非常適合規劃長假出海的平價月份。",
+                highlightEn: "Rainfall eases up—great shoulder-season balance of price and weather.",
+                clothZh: "透氣短袖、水母衣與輕便雨具。",
+                clothEn: "Short sleeves, rash guard &amp; light rain gear."
+            },
+            {
+                mZh: "11月", mEn: "Nov", temp: "25°C ~ 31°C", precip: "🌤️ Pleasant / 進入乾季",
+                icon: "⛵",
+                highlightZh: "氣候逐漸穩定乾爽，跳島與薄荷島行程開始進入旅遊旺季。",
+                highlightEn: "Sunny, calmer weather returns just in time for island-hopping season.",
+                clothZh: "輕便夏裝、太陽眼鏡與防曬乳。",
+                clothEn: "Light summer clothes, shades &amp; SPF."
+            },
+            {
+                mZh: "12月", mEn: "Dec", temp: "24°C ~ 30°C", precip: "☀️ Dry / 聖誕旺季",
+                icon: "🎄",
+                highlightZh: "菲律賓擁有全球最長的聖誕季！商場與度假村充滿熱鬧海島聖誕氛圍。",
+                highlightEn: "Festive tropical Christmas decorations light up resorts and malls!",
+                clothZh: "夏裝、薄外套（商場冷氣強）與墨鏡。",
+                clothEn: "Summer wear, light layer for A/C &amp; sunglasses."
+            }
+        ];
+
+        function renderToc() {
+            const tocList = document.getElementById('toc-list');
+            if (!tocList) return;
+            tocList.innerHTML = tocData.map(item => `
+                <button onclick="goToPage(${item.page}); toggleToc();"
+                        class="text-left px-3 py-1.5 rounded-lg transition flex justify-between items-center ${item.page === currentPage ? 'bg-[#0369a1] text-[#fef3c7] font-bold border border-[#f59e0b]' : 'bg-white hover:bg-[#e0f2fe] text-slate-800 border border-[#7dd3fc]'}">
+                    <span>${currentLang === 'zh' ? item.zh : item.en}</span>
+                    <span class="font-mono text-[10px] opacity-80">P.${item.page}</span>
+                </button>
+            `).join('');
+        }
+
+        function renderMonthSelector() {
+            const selector = document.getElementById('month-selector');
+            if (!selector) return;
+            selector.innerHTML = monthlyWeatherData.map((m, idx) => `
+                <button onclick="selectMonth(${idx})"
+                        class="py-1.5 px-1 rounded-lg font-mono text-[11px] transition border ${idx === selectedMonthIndex ? 'bg-[#0369a1] text-[#fef3c7] border-[#f59e0b] font-bold shadow-sm' : 'bg-white hover:bg-[#e0f2fe] text-slate-700 border-[#7dd3fc]'}">
+                    ${currentLang === 'zh' ? m.mZh : m.mEn}
+                </button>
+            `).join('');
+            renderMonthDetail();
+        }
+
+        function renderMonthDetail() {
+            const card = document.getElementById('month-detail-card');
+            if (!card) return;
+            const m = monthlyWeatherData[selectedMonthIndex];
+            card.innerHTML = `
+                <div class="flex justify-between items-center border-b border-[#7dd3fc] pb-2">
+                    <div class="flex items-center space-x-2">
+                        <span class="text-2xl">${m.icon}</span>
+                        <div>
+                            <h3 class="font-editorial font-bold text-base text-slate-900">${currentLang === 'zh' ? m.mZh + ' 氣候與亮點' : m.mEn + ' Climate & Highlights'}</h3>
+                            <span class="text-[10px] font-mono text-[#b45309]">${m.precip}</span>
+                        </div>
+                    </div>
+                    <div class="bg-[#e0f2fe] px-2.5 py-1 rounded-lg border border-[#7dd3fc] font-mono font-bold text-[#0369a1] text-xs">
+                        ${m.temp}
+                    </div>
+                </div>
+                <div class="space-y-1.5">
+                    <div>
+                        <strong class="text-slate-900 font-editorial block text-[11px]">${currentLang === 'zh' ? '✨ 季節亮點：' : '✨ Seasonal Highlights:'}</strong>
+                        <p class="text-slate-700 text-[11px]">${currentLang === 'zh' ? m.highlightZh : m.highlightEn}</p>
+                    </div>
+                    <div>
+                        <strong class="text-slate-900 font-editorial block text-[11px]">${currentLang === 'zh' ? '🧥 穿搭與行李建議：' : '🧥 Clothing & Packing Advice:'}</strong>
+                        <p class="text-slate-700 text-[11px]">${currentLang === 'zh' ? m.clothZh : m.clothEn}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectMonth(idx) {
+            selectedMonthIndex = idx;
+            renderMonthSelector();
+        }
+
+        function updateDisplay() {
+            const slides = document.querySelectorAll('.page-slide');
+            slides.forEach(slide => {
+                const pageNum = parseInt(slide.getAttribute('data-page'), 10);
+                if (pageNum === currentPage) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+
+            const pageLabel = `${currentPage} / ${totalPages}`;
+            const indicator = document.getElementById('page-indicator');
+            if (indicator) indicator.textContent = pageLabel;
+            const topIndicator = document.getElementById('top-page-indicator');
+            if (topIndicator) topIndicator.textContent = pageLabel;
+
+            const progressBar = document.getElementById('progress-bar');
+            if (progressBar) progressBar.style.width = `${(currentPage / totalPages) * 100}%`;
+
+            const prevBtn = document.getElementById('prev-btn');
+            if (prevBtn) {
+                prevBtn.disabled = (currentPage === 1);
+                prevBtn.textContent = (currentLang === 'zh') ? '◀ 上一頁' : '◀ Prev';
+            }
+
+            const nextBtn = document.getElementById('next-btn');
+            if (nextBtn) {
+                if (currentPage === totalPages) {
+                    nextBtn.textContent = (currentLang === 'zh') ? '回封面 ↺' : 'Cover ↺';
+                } else {
+                    nextBtn.textContent = (currentLang === 'zh') ? '下一頁 ▶' : 'Next ▶';
+                }
+            }
+
+            const bookArea = document.getElementById('book-content-area');
+            if (bookArea) {
+                bookArea.scrollTop = 0;
+            }
+
+            renderToc();
+        }
+
+        function nextPage() {
+            if (currentPage < totalPages) {
+                currentPage++;
+            } else {
+                currentPage = 1;
+            }
+            updateDisplay();
+        }
+
+        function prevPage() {
+            if (currentPage > 1) {
+                currentPage--;
+                updateDisplay();
+            }
+        }
+
+        function goToPage(page) {
+            if (page >= 1 && page <= totalPages) {
+                currentPage = page;
+                updateDisplay();
+            }
+        }
+
+        function toggleToc() {
+            const drawer = document.getElementById('toc-drawer');
+            const mapDrawer = document.getElementById('map-drawer');
+            if (mapDrawer && !mapDrawer.classList.contains('hidden')) {
+                mapDrawer.classList.add('hidden');
+                mapDrawer.classList.remove('flex');
+            }
+            if (!drawer) return;
+            if (drawer.classList.contains('hidden')) {
+                renderToc();
+                drawer.classList.remove('hidden');
+                drawer.classList.add('flex');
+            } else {
+                drawer.classList.add('hidden');
+                drawer.classList.remove('flex');
+            }
+        }
+
+        function toggleMapDrawer() {
+            const mapDrawer = document.getElementById('map-drawer');
+            const tocDrawer = document.getElementById('toc-drawer');
+            if (tocDrawer && !tocDrawer.classList.contains('hidden')) {
+                tocDrawer.classList.add('hidden');
+                tocDrawer.classList.remove('flex');
+            }
+            if (!mapDrawer) return;
+            if (mapDrawer.classList.contains('hidden')) {
+                mapDrawer.classList.remove('hidden');
+                mapDrawer.classList.add('flex');
+            } else {
+                mapDrawer.classList.add('hidden');
+                mapDrawer.classList.remove('flex');
+            }
+        }
+
+        function toggleLanguage() {
+            currentLang = (currentLang === 'zh') ? 'en' : 'zh';
+            const htmlRoot = document.getElementById('html-root');
+            if (htmlRoot) htmlRoot.setAttribute('lang', currentLang === 'zh' ? 'zh-TW' : 'en');
+
+            const translatable = document.querySelectorAll('[data-zh][data-en]');
+            translatable.forEach(el => {
+                el.innerHTML = el.getAttribute(`data-${currentLang}`);
+            });
+
+            const notesEl = document.getElementById('cebu-notes');
+            if (notesEl) {
+                notesEl.placeholder = (currentLang === 'zh')
+                    ? '記錄歐斯陸出發時間、薄荷島船班、芒果乾要買幾包...'
+                    : 'Jot down Oslob pickup time, Bohol ferry schedule, or souvenir list...';
+            }
+
+            renderMonthSelector();
+            updateDisplay();
+            showToast(currentLang === 'zh' ? '已切換為繁體中文介面' : 'Switched to English');
+        }
+
+        function toggleBookmark() {
+            const btn = document.getElementById('bookmark-btn');
+            if (!btn) return;
+            if (btn.textContent.trim() === '🔖') {
+                btn.textContent = '📍';
+                showToast(currentLang === 'zh' ? `已加入第 ${currentPage} 頁書籤` : `Bookmarked Page ${currentPage}`);
+            } else {
+                btn.textContent = '🔖';
+                showToast(currentLang === 'zh' ? '已移除書籤' : 'Bookmark removed');
+            }
+        }
+
+        function saveNotes() {
+            const notesEl = document.getElementById('cebu-notes');
+            if (!notesEl) return;
+            try {
+                localStorage.setItem('cebu_journey_notes', notesEl.value);
+                const badge = document.getElementById('note-saved-badge');
+                if (badge) {
+                    badge.classList.remove('hidden');
+                    setTimeout(() => badge.classList.add('hidden'), 2000);
+                }
+                showToast(currentLang === 'zh' ? '旅遊筆記已儲存！' : 'Travel notes saved!');
+            } catch (e) {
+                showToast(currentLang === 'zh' ? '無法存取本機儲存空間' : 'Storage unavailable');
+            }
+        }
+
+        function clearNotes() {
+            const notesEl = document.getElementById('cebu-notes');
+            if (!notesEl) return;
+            notesEl.value = '';
+            try {
+                localStorage.removeItem('cebu_journey_notes');
+            } catch (e) {}
+            showToast(currentLang === 'zh' ? '筆記已清除' : 'Notes cleared');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast-msg');
+            if (!toast) return;
+            toast.textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2200);
+        }
+
+        window.onload = function() {
+            try {
+                const savedNotes = localStorage.getItem('cebu_journey_notes');
+                const notesEl = document.getElementById('cebu-notes');
+                if (savedNotes && notesEl) {
+                    notesEl.value = savedNotes;
+                }
+            } catch (e) {}
+            renderMonthSelector();
+            updateDisplay();
+        };
+
+        // Keyboard Arrow Navigation Support
+        document.addEventListener('keydown', e => {
+            const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
+            if (activeTag === 'textarea' || activeTag === 'input') return;
+            if (e.key === 'ArrowRight') nextPage();
+            if (e.key === 'ArrowLeft') prevPage();
+        });
+
+        // Touch Swipe Navigation Support
+        let touchStartX = 0;
+        let touchEndX = 0;
+        const bookArea = document.getElementById('book-content-area');
+        if (bookArea) {
+            bookArea.addEventListener('touchstart', e => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+
+            bookArea.addEventListener('touchend', e => {
+                touchEndX = e.changedTouches[0].screenX;
+                const diff = touchEndX - touchStartX;
+                if (diff < -55) nextPage();
+                if (diff > 55) prevPage();
+            }, { passive: true });
+        }
+    </script>
+</body>
+</html>
