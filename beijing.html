@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="zh-TW" id="html-root">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中國北京古都文化深度之旅電子書報 | Beijing Discovery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Plus Jakarta Sans', 'Noto Serif TC', serif;
+            background-color: #450a0a;
+            color: #0f172a;
+            touch-action: pan-y;
+        }
+
+        .font-editorial {
+            font-family: 'Playfair Display', 'Noto Serif TC', serif;
+        }
+
+        /* Beijing Imperial Crimson, Glazed Tile Gold & Rice Paper Editorial Theme */
+        .bj-header {
+            border-bottom: 3px double #b45309;
+            border-top: 1px solid #b45309;
+        }
+
+        .drop-cap::first-letter {
+            font-size: 3.1rem;
+            float: left;
+            line-height: 0.82;
+            padding-right: 0.5rem;
+            padding-top: 0.2rem;
+            font-family: 'Playfair Display', 'Noto Serif TC', serif;
+            font-weight: 700;
+            color: #991b1b;
+        }
+
+        .page-slide {
+            display: none;
+            animation: fadeIn 0.35s ease-in-out forwards;
+        }
+        .page-slide.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fef2f2;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #991b1b;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body class="flex justify-center items-center min-h-screen py-0 sm:py-3 px-0 sm:px-4">
+
+    <!-- Vertical E-Book Frame (Mobile-First 430px Max Width) -->
+    <div class="w-full max-w-[430px] h-[100dvh] sm:h-[92vh] sm:max-h-[880px] bg-[#fdfaf5] shadow-2xl sm:rounded-2xl overflow-hidden border-0 sm:border sm:border-[#fecaca] flex flex-col justify-between relative select-none">
+
+        <!-- Persistent Top Navigation Bar -->
+        <div class="bg-[#7f1d1d] text-[#fefce8] px-3 py-2.5 text-xs flex justify-between items-center tracking-wider font-mono z-20 shadow-md border-b border-[#fbbf24]/60">
+            <div class="flex items-center space-x-1.5">
+                <button onclick="toggleToc()" class="bg-[#450a0a] hover:bg-[#310606] text-[#fef3c7] px-2 py-1 rounded text-[11px] flex items-center space-x-1 border border-[#fbbf24]/40 transition" title="Table of Contents / 目錄">
+                    <span>☰</span>
+                    <span data-zh="目錄" data-en="TOC">目錄</span>
+                </button>
+                <button onclick="toggleMapDrawer()" class="bg-[#450a0a] hover:bg-[#310606] text-[#fde68a] px-2 py-1 rounded text-[11px] flex items-center space-x-1 border border-[#fbbf24]/40 transition" title="Interactive Map / 地圖導覽">
+                    <span>🗺️</span>
+                    <span data-zh="地圖" data-en="Map">地圖</span>
+                </button>
+                <span class="bg-[#450a0a]/80 text-[#fde68a] px-1.5 py-0.5 rounded text-[10px] font-bold border border-[#fbbf24]/30" id="top-page-indicator">1 / 12</span>
+            </div>
+            <div class="flex items-center space-x-2">
+                <!-- Persistent Bilingual Toggle Button -->
+                <button onclick="toggleLanguage()" id="lang-btn" class="bg-[#d97706] hover:bg-[#b45309] text-[#fefce8] px-2 py-1 rounded text-[10px] font-mono transition font-bold shadow-sm" title="Switch Language / 切換語言">
+                    EN / 繁中
+                </button>
+                <button onclick="toggleBookmark()" id="bookmark-btn" class="text-[#fef3c7] hover:text-white transition-colors text-sm" title="加入書籤 / Bookmark">
+                    🔖
+                </button>
+            </div>
+        </div>
+
+        <!-- Slide-Out Table of Contents Drawer -->
+        <div id="toc-drawer" class="hidden absolute inset-x-0 top-[44px] bottom-[56px] bg-[#fdfaf5]/98 backdrop-blur-md z-30 flex-col justify-between p-4 overflow-y-auto border-b border-[#fecaca]">
+            <div class="space-y-2.5">
+                <div class="flex justify-between items-center border-b-2 border-[#b45309] pb-2">
+                    <h3 class="font-editorial font-bold text-lg text-[#7f1d1d]" data-zh="📖 北京電子書報目錄" data-en="📖 Beijing Edition Contents">📖 北京電子書報目錄</h3>
+                    <button onclick="toggleToc()" class="text-slate-600 hover:text-slate-900 font-mono text-xs px-2.5 py-1 bg-[#fee2e2] rounded border border-[#fca5a5]">✕</button>
+                </div>
+                <div class="grid grid-cols-1 gap-1.5 text-xs font-serif" id="toc-list">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </div>
+            <div class="pt-3 text-center text-[10px] font-mono text-slate-500">
+                Beijing Imperial &amp; Cultural Discovery • 12 Standalone Pages
+            </div>
+        </div>
+
+        <!-- Slide-Out Interactive Map Drawer -->
+        <div id="map-drawer" class="hidden absolute inset-x-0 top-[44px] bottom-[56px] bg-[#fdfaf5]/98 backdrop-blur-md z-30 flex-col justify-between p-4 overflow-y-auto border-b border-[#fecaca]">
+            <div class="space-y-3">
+                <div class="flex justify-between items-center border-b-2 border-[#b45309] pb-2">
+                    <h3 class="font-editorial font-bold text-lg text-[#7f1d1d]" data-zh="🗺️ 北京五大景點路線圖" data-en="🗺️ Beijing Route Map">🗺️ 北京五大景點路線圖</h3>
+                    <button onclick="toggleMapDrawer()" class="text-slate-600 hover:text-slate-900 font-mono text-xs px-2.5 py-1 bg-[#fee2e2] rounded border border-[#fca5a5]">✕</button>
+                </div>
+                <p class="text-[11px] text-slate-600 font-serif" data-zh="點擊地圖上的 1～5 號地標圖示，立即跳轉至該景點介紹頁面：" data-en="Tap markers 1–5 on the map to jump directly to each destination:">
+                    點擊地圖上的 1～5 號地標圖示，立即跳轉至該景點介紹頁面：
+                </p>
+
+                <!-- Simplified SVG Map of Beijing Central Axis & Landmarks -->
+                <div class="bg-[#fef3c7]/40 rounded-xl border border-[#fde68a] p-2 shadow-inner">
+                    <svg viewBox="0 0 360 220" class="w-full h-auto" role="img" aria-label="Beijing Map">
+                        <!-- Central Axis Guide Line -->
+                        <line x1="180" y1="10" x2="180" y2="210" stroke="#991b1b" stroke-width="1" stroke-dasharray="3,3" opacity="0.45"/>
+                        <text x="180" y="212" text-anchor="middle" font-size="7" fill="#7f1d1d" font-family="monospace">北京中軸線 Central Axis</text>
+
+                        <!-- Ring Road Outline -->
+                        <rect x="95" y="75" width="170" height="105" rx="18" fill="none" stroke="#d97706" stroke-width="1.2" opacity="0.4"/>
+
+                        <!-- Connecting Route Line -->
+                        <path d="M180,125 L180,168 L180,90 L102,68 L268,36"
+                              fill="none" stroke="#7f1d1d" stroke-width="1.6" stroke-dasharray="4,3"/>
+
+                        <!-- Marker 2: Mutianyu Great Wall (Northeast) -->
+                        <g onclick="goToPage(5); toggleMapDrawer();" class="cursor-pointer">
+                            <circle cx="268" cy="36" r="10.5" fill="#b45309" stroke="#fef3c7" stroke-width="2"/>
+                            <text x="268" y="40" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="bold">2</text>
+                            <text x="268" y="58" text-anchor="middle" font-size="8" fill="#0f172a" font-weight="bold">慕田峪長城 Great Wall</text>
+                        </g>
+
+                        <!-- Marker 3: Summer Palace (Northwest) -->
+                        <g onclick="goToPage(6); toggleMapDrawer();" class="cursor-pointer">
+                            <circle cx="102" cy="68" r="10.5" fill="#047857" stroke="#fef3c7" stroke-width="2"/>
+                            <text x="102" y="72" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="bold">3</text>
+                            <text x="72" y="52" text-anchor="middle" font-size="8" fill="#0f172a" font-weight="bold">頤和園 Summer Palace</text>
+                        </g>
+
+                        <!-- Marker 5: Nanluoguxiang & Shichahai Hutongs -->
+                        <g onclick="goToPage(8); toggleMapDrawer();" class="cursor-pointer">
+                            <circle cx="180" cy="90" r="10.5" fill="#991b1b" stroke="#fef3c7" stroke-width="2"/>
+                            <text x="180" y="94" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="bold">5</text>
+                            <text x="242" y="93" text-anchor="middle" font-size="8" fill="#0f172a" font-weight="bold">南鑼鼓巷 &amp; 什剎海</text>
+                        </g>
+
+                        <!-- Marker 1: Forbidden City & Jingshan -->
+                        <g onclick="goToPage(4); toggleMapDrawer();" class="cursor-pointer">
+                            <circle cx="180" cy="128" r="10.5" fill="#7f1d1d" stroke="#fef3c7" stroke-width="2"/>
+                            <text x="180" y="132" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="bold">1</text>
+                            <text x="245" y="131" text-anchor="middle" font-size="8" fill="#0f172a" font-weight="bold">故宮紫禁城 &amp; 景山</text>
+                        </g>
+
+                        <!-- Marker 4: Temple of Heaven -->
+                        <g onclick="goToPage(7); toggleMapDrawer();" class="cursor-pointer">
+                            <circle cx="180" cy="168" r="10.5" fill="#1d4ed8" stroke="#fef3c7" stroke-width="2"/>
+                            <text x="180" y="172" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="bold">4</text>
+                            <text x="236" y="171" text-anchor="middle" font-size="8" fill="#0f172a" font-weight="bold">天壇公園 Temple of Heaven</text>
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- Quick Jump List -->
+                <div class="grid grid-cols-1 gap-1.5 text-xs">
+                    <button onclick="goToPage(4); toggleMapDrawer();" class="text-left px-3 py-1.5 rounded-lg bg-white hover:bg-[#fee2e2] border border-[#cbd5e1] flex justify-between items-center">
+                        <span><strong>1.</strong> 故宮博物院（紫禁城）與景山公園</span><span class="font-mono text-[10px] text-slate-500">P.4</span>
+                    </button>
+                    <button onclick="goToPage(5); toggleMapDrawer();" class="text-left px-3 py-1.5 rounded-lg bg-white hover:bg-[#fee2e2] border border-[#cbd5e1] flex justify-between items-center">
+                        <span><strong>2.</strong> 慕田峪長城（萬里長城精華段）</span><span class="font-mono text-[10px] text-slate-500">P.5</span>
+                    </button>
+                    <button onclick="goToPage(6); toggleMapDrawer();" class="text-left px-3 py-1.5 rounded-lg bg-white hover:bg-[#fee2e2] border border-[#cbd5e1] flex justify-between items-center">
+                        <span><strong>3.</strong> 頤和園皇家湖山園林</span><span class="font-mono text-[10px] text-slate-500">P.6</span>
+                    </button>
+                    <button onclick="goToPage(7); toggleMapDrawer();" class="text-left px-3 py-1.5 rounded-lg bg-white hover:bg-[#fee2e2] border border-[#cbd5e1] flex justify-between items-center">
+                        <span><strong>4.</strong> 天壇公園（祈年殿）</span><span class="font-mono text-[10px] text-slate-500">P.7</span>
+                    </button>
+                    <button onclick="goToPage(8); toggleMapDrawer();" class="text-left px-3 py-1.5 rounded-lg bg-white hover:bg-[#fee2e2] border border-[#cbd5e1] flex justify-between items-center">
+                        <span><strong>5.</strong> 南鑼鼓巷與什剎海胡同</span><span class="font-mono text-[10px] text-slate-500">P.8</span>
+                    </button>
+                </div>
+
+                <!-- Direct Google Maps Links -->
+                <div class="pt-1 space-y-1.5">
+                    <a href="https://www.google.com/maps/search/?api=1&query=Beijing+China" target="_blank" class="block text-center bg-[#7f1d1d] hover:bg-[#450a0a] text-[#fef3c7] py-2 rounded-lg font-mono text-[11px] shadow transition">
+                        📍 <span data-zh="在 Google 地圖開啟北京總覽" data-en="Open Beijing in Google Maps">在 Google 地圖開啟北京總覽</span>
+                    </a>
+                    <a href="https://www.google.com/maps/dir/?api=1&origin=Forbidden+City+Beijing&destination=Mutianyu+Great+Wall&waypoints=Temple+of+Heaven+Beijing|Summer+Palace+Beijing" target="_blank" class="block text-center bg-white hover:bg-[#fee2e2] text-[#7f1d1d] border border-[#7f1d1d] py-2 rounded-lg font-mono text-[11px] transition">
+                        🧭 <span data-zh="開啟 Google 地圖串聯路線導航" data-en="Launch Multi-Stop Route in Google Maps">開啟 Google 地圖串聯路線導航</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Scrollable Content Container (12 Standalone Pages) -->
+        <div class="flex-1 overflow-y-auto px-5 py-4 space-y-4 relative" id="book-content-area">
+
+            <!-- PAGE 1: Editorial Cover Page -->
+            <div class="page-slide active flex-col justify-between h-full space-y-3" data-page="1">
+                <div class="text-center space-y-1.5 pt-1">
+                    <span class="bg-[#7f1d1d] text-[#fef3c7] border border-[#b45309] text-[10px] px-3 py-0.5 font-mono tracking-widest rounded-full uppercase" data-zh="中國北京古都文化典藏版 2026" data-en="Beijing Imperial Capital Edition 2026">中國北京古都文化典藏版 2026</span>
+                    <h1 class="text-3xl font-bold font-editorial tracking-tight text-slate-900 leading-tight">
+                        <span class="text-[#7f1d1d] tracking-widest text-2xl block">BEIJING • 北京</span>
+                        <span class="text-xl text-slate-900 block mt-0.5" data-zh="紫禁皇城、萬里長城與胡同煙火" data-en="Imperial Palaces, Great Wall &amp; Hutongs">紫禁皇城、萬里長城與胡同煙火</span>
+                    </h1>
+                    <p class="text-[11px] font-editorial italic text-[#b45309]" data-zh="Imperial Palaces, Great Wall &amp; Hutongs" data-en="紫禁皇城、萬里長城與胡同煙火">Imperial Palaces, Great Wall &amp; Hutongs</p>
+                </div>
+
+                <div class="relative rounded-xl overflow-hidden shadow-lg border border-[#fecaca] group">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQRhkTRDr13sfRENTSNfuY46IF3w9zZ896eF8Wl326zSQ&s=10"
+                         alt="Beijing Forbidden City" class="w-full h-44 object-cover transform group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#450a0a]/90 via-[#450a0a]/45 to-transparent p-3 text-white">
+                        <p class="text-[10px] font-mono text-[#fde68a] uppercase tracking-wider" data-zh="千年古都 • IMPERIAL CAPITAL" data-en="IMPERIAL CAPITAL • CHINA">千年古都 • IMPERIAL CAPITAL</p>
+                        <p class="text-xs font-serif font-medium" data-zh="故宮紫禁城、慕田峪長城、頤和園、天壇與胡同" data-en="Forbidden City, Great Wall, Summer Palace &amp; Hutongs">故宮紫禁城、慕田峪長城、頤和園、天壇與胡同</p>
+                    </div>
+                </div>
+
+                <div class="bg-[#fee2e2]/50 p-3.5 rounded-xl border border-[#fecaca] text-xs text-slate-800 leading-relaxed space-y-1.5">
+                    <p class="drop-cap" data-zh="歡迎翻閱《中國北京古都文化深度之旅》。這座承載千年皇朝氣韻與當代脈動的世界名城，沿著壯麗的中軸線串聯起紅牆黃瓦的故宮紫禁城、巍峨的萬里長城、如畫的頤和園與天壇，更有充滿京味兒的胡同慢活與烤鴨銅鍋美食，帶您細品四季分明的北國風華！" data-en="Welcome to Beijing Discovery. Where centuries-old imperial grandeur meets lively hutong culture, China's capital dazzles along its historic Central Axis with the Forbidden City, the Great Wall, the Summer Palace, Temple of Heaven, and legendary Peking duck.">
+                        歡迎翻閱《中國北京古都文化深度之旅》。這座承載千年皇朝氣韻與當代脈動的世界名城，沿著壯麗的中軸線串聯起紅牆黃瓦的故宮紫禁城、巍峨的萬里長城、如畫的頤和園與天壇，更有充滿京味兒的胡同慢活與烤鴨銅鍋美食，帶您細品四季分明的北國風華！
+                    </p>
+                </div>
+
+                <div class="pt-0.5 text-center">
+                    <button onclick="goToPage(2)" class="w-full bg-[#7f1d1d] hover:bg-[#450a0a] text-[#fef3c7] border border-[#b45309] text-xs py-3 rounded-lg font-mono uppercase tracking-widest shadow-md transition-all active:scale-95" data-zh="開始閱讀 / Start Reading ➔" data-en="Start Reading / 開始閱讀 ➔">
+                        開始閱讀 / Start Reading ➔
+                    </button>
+                </div>
+            </div>
+
+            <!-- PAGE 2: Beijing Overview & Travel Basics -->
+            <div class="page-slide flex-col space-y-3" data-page="2">
+                <div class="bj-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 01 • 城市與交通概況" data-en="Chapter 01 • City &amp; Transport">Chapter 01 • 城市與交通概況</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="北京地理概況與實用資訊" data-en="Beijing Overview &amp; Essentials">北京地理概況與實用資訊</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px] pr-1">
+                    <div class="grid grid-cols-2 gap-2 bg-[#fee2e2]/50 p-2.5 rounded-lg border border-[#fecaca] font-mono text-[11px]">
+                        <div>
+                            <span class="text-slate-500 block text-[9px]" data-zh="主要機場 / AIRPORT" data-en="AIRPORT">主要機場 / AIRPORT</span>
+                            <strong class="text-[#7f1d1d]" data-zh="首都 (PEK) / 大興 (PKX)" data-en="PEK / PKX Airports">首都 (PEK) / 大興 (PKX)</strong>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 block text-[9px]" data-zh="當地交通 / TRANSIT" data-en="TRANSIT">當地交通 / TRANSIT</span>
+                            <strong class="text-slate-900" data-zh="地鐵 / 公交 / 滴滴出行" data-en="Subway / Bus / DiDi">地鐵 / 公交 / 滴滴出行</strong>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 block text-[9px]" data-zh="流通貨幣 / CURRENCY" data-en="CURRENCY">流通貨幣 / CURRENCY</span>
+                            <strong class="text-slate-900" data-zh="人民幣 CNY (¥)" data-en="Renminbi (CNY)">人民幣 CNY (¥)</strong>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 block text-[9px]" data-zh="時差 / TIME ZONE" data-en="TIME ZONE">時差 / TIME ZONE</span>
+                            <strong class="text-slate-900" data-zh="與台灣無時差 (UTC+8)" data-en="CST (UTC+8)">與台灣無時差 (UTC+8)</strong>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-3 rounded-lg border border-[#fecaca] space-y-1.5 shadow-sm">
+                        <h3 class="font-editorial font-bold text-[#7f1d1d] text-sm" data-zh="🚇 暢遊京城必備：地鐵、支付與預約" data-en="🚇 Subway, Mobile Pay &amp; Bookings">暢遊京城必備：地鐵、支付與預約</h3>
+                        <p data-zh="北京地鐵路網極為發達，建議提前綁定<strong>支付寶或微信支付</strong>（可直接掃碼搭地鐵、買小吃與叫滴滴）。熱門景點如<strong>故宮博物院須提前 7 天在官方小程序實名預約</strong>，且週一閉館，規劃行程時務必留意！" data-en="Beijing's subway covers almost every landmark. Link Alipay or WeChat Pay for seamless transit and payments. Book Forbidden City tickets 7 days in advance via its official mini-program (closed Mondays)!">
+                            北京地鐵路網極為發達，建議提前綁定<strong>支付寶或微信支付</strong>（可直接掃碼搭地鐵、買小吃與叫滴滴）。熱門景點如<strong>故宮博物院須提前 7 天在官方小程序實名預約</strong>，且週一閉館，規劃行程時務必留意！
+                        </p>
+                    </div>
+
+                    <button onclick="toggleMapDrawer()" class="w-full text-center bg-[#7f1d1d] hover:bg-[#450a0a] text-[#fef3c7] py-2.5 rounded-lg font-mono text-[11px] transition shadow-sm">
+                        🗺️ <span data-zh="點此開啟互動式北京路線圖" data-en="Open Interactive Beijing Route Map">點此開啟互動式北京路線圖</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- PAGE 3: Interactive 12-Month Weather & Clothing Guide -->
+            <div class="page-slide flex-col space-y-3" data-page="3">
+                <div class="bj-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 02 • 全年氣候與穿搭" data-en="Chapter 02 • Weather &amp; Clothing">Chapter 02 • 全年氣候與穿搭</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="北京四季氣候與穿搭指南" data-en="Interactive 12-Month Weather &amp; Packing">北京四季氣候與穿搭指南</h2>
+                </div>
+
+                <p class="text-[11px] text-slate-600 font-serif" data-zh="北京四季分明，春秋（4–5月、9–10月）最舒適宜人。點擊月份查看亮點與穿搭：" data-en="Beijing has four distinct seasons; spring and autumn are ideal. Tap any month for details:">
+                    北京四季分明，春秋（4–5月、9–10月）最舒適宜人。點擊月份查看亮點與穿搭：
+                </p>
+
+                <!-- 12-Month Interactive Grid -->
+                <div class="grid grid-cols-4 gap-1.5" id="month-selector">
+                    <!-- Populated by JS -->
+                </div>
+
+                <!-- Dynamic Month Detail Card -->
+                <div id="month-detail-card" class="bg-white p-3.5 rounded-xl border-2 border-[#b45309]/50 shadow-sm space-y-2 text-xs text-slate-800">
+                    <!-- Populated by JS -->
+                </div>
+
+                <div class="bg-[#fee2e2]/50 p-2.5 rounded-lg border border-[#fecaca] text-[11px] text-slate-700 space-y-1">
+                    <strong class="text-[#7f1d1d] block font-editorial" data-zh="🧣 步行與保濕小提醒" data-en="🧣 Walking &amp; Skincare Tips">🧣 步行與保濕小提醒</strong>
+                    <p data-zh="北京氣候偏乾燥，護唇膏與保濕乳液必帶。故宮、頤和園與長城均需大量步行，務必穿著<strong>極度舒適好走的運動鞋</strong>，冬季則採洋蔥式防風保暖穿搭。" data-en="Beijing is quite dry—pack lip balm and moisturizer. Bring your best walking shoes for the Forbidden City and Great Wall, plus windproof layers in winter.">
+                        北京氣候偏乾燥，護唇膏與保濕乳液必帶。故宮、頤和園與長城均需大量步行，務必穿著<strong>極度舒適好走的運動鞋</strong>，冬季則採洋蔥式防風保暖穿搭。
+                    </p>
+                </div>
+            </div>
+
+            <!-- PAGE 4: Destination 1 - Forbidden City & Jingshan Park -->
+            <div class="page-slide flex-col space-y-3" data-page="4">
+                <div class="bj-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 03 • 精選景點 [1/5]" data-en="Chapter 03 • Destination [1/5]">Chapter 03 • 精選景點 [1/5]</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="1. 故宮紫禁城與景山公園" data-en="1. Forbidden City &amp; Jingshan">1. 故宮紫禁城與景山公園</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#fecaca]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT3TSdNvjTA1UWqEpov7MmXegd6LymTf7_TdJExlPmTFw&s=10"
+                             alt="Forbidden City Beijing" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="世界規模最大的木構宮殿建築群——<strong>故宮博物院（紫禁城）</strong>，紅牆琉璃瓦見證了明清兩代二十四位帝王的輝煌歷史。走出北門神武門後，過馬路即可登上<strong>景山公園萬春亭</strong>，將整座紫禁城金頂全景盡收眼底！" data-en="The world's largest surviving wooden palace complex, the Forbidden City showcases centuries of Ming and Qing royal splendor. Exit the north gate and climb Jingshan Park for the iconic panoramic view of golden rooftops.">
+                        世界規模最大的木構宮殿建築群——<strong>故宮博物院（紫禁城）</strong>，紅牆琉璃瓦見證了明清兩代二十四位帝王的輝煌歷史。走出北門神武門後，過馬路即可登上<strong>景山公園萬春亭</strong>，將整座紫禁城金頂全景盡收眼底！
+                    </p>
+                    <div class="bg-[#fee2e2]/50 p-2.5 rounded-lg border border-[#fecaca] text-[11px]">
+                        <strong class="text-[#7f1d1d]" data-zh="🎫 預約與動線貼士：" data-en="🎫 Booking Tip:">🎫 預約與動線貼士：</strong>
+                        <span data-zh="由南門<strong>午門</strong>進、北門<strong>神武門</strong>出（單向通行）。務必於<strong>晚間 20:00 準時搶 7 天後的門票</strong>，週一休館（法定假日除外）。" data-en="One-way entry via Meridian Gate (south) and exit via Gate of Divine Prowess (north). Book online 7 days ahead; closed Mondays.">
+                            由南門<strong>午門</strong>進、北門<strong>神武門</strong>出（單向通行）。務必於<strong>晚間 20:00 準時搶 7 天後的門票</strong>，週一休館（法定假日除外）。
+                        </span>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Forbidden+City+Beijing" target="_blank" class="block text-center bg-[#7f1d1d] hover:bg-[#450a0a] text-[#fef3c7] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：故宮博物院" data-en="Open Google Maps: Forbidden City">開啟 Google Maps：故宮博物院</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 5: Destination 2 - Mutianyu Great Wall -->
+            <div class="page-slide flex-col space-y-3" data-page="5">
+                <div class="bj-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 03 • 精選景點 [2/5]" data-en="Chapter 03 • Destination [2/5]">Chapter 03 • 精選景點 [2/5]</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="2. 慕田峪長城 | Great Wall" data-en="2. Mutianyu Great Wall">2. 慕田峪長城 | Great Wall</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#fecaca]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR7vrqtiTR0VdYYkXkfGdxlNA6HDHhk-1Bm1s_BeJU8UA&s=10"
+                             alt="Mutianyu Great Wall" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="「不到長城非好漢！」相比八達嶺的人潮，<strong>慕田峪長城</strong>植被覆蓋率高達 90% 以上，景色秀麗壯闊且遊客較少，更提供方便的<strong>纜車上山與刺激好玩的管軌滑道下山</strong>，四季風光各具震撼魅力。" data-en="Less crowded and surrounded by lush forest, the Mutianyu section offers stunning mountain vistas along with a scenic cable car up and a thrilling toboggan slide back down.">
+                        「不到長城非好漢！」相比八達嶺的人潮，<strong>慕田峪長城</strong>植被覆蓋率高達 90% 以上，景色秀麗壯闊且遊客較少，更提供方便的<strong>纜車上山與刺激好玩的管軌滑道下山</strong>，四季風光各具震撼魅力。
+                    </p>
+                    <div class="bg-[#fee2e2]/50 p-2.5 rounded-lg border border-[#fecaca] text-[11px]">
+                        <strong class="text-[#7f1d1d]" data-zh="🍁 最佳賞景季節：" data-en="🍁 Best Season:">🍁 最佳賞景季節：</strong>
+                        <span data-zh="<strong>10 月下旬至 11 月初</strong>漫山紅葉染遍敵樓，是最絕美的拍照時節！建議搭乘直通車巴士早上出發，避開午後逆光。" data-en="Late October to early November paints the mountains in vibrant autumn foliage. Go early via direct shuttle bus.">
+                            <strong>10 月下旬至 11 月初</strong>漫山紅葉染遍敵樓，是最絕美的拍照時節！建議搭乘直通車巴士早上出發，避開午後逆光。
+                        </span>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Mutianyu+Great+Wall+Beijing" target="_blank" class="block text-center bg-[#7f1d1d] hover:bg-[#450a0a] text-[#fef3c7] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：慕田峪長城" data-en="Open Google Maps: Mutianyu Great Wall">開啟 Google Maps：慕田峪長城</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 6: Destination 3 - Summer Palace -->
+            <div class="page-slide flex-col space-y-3" data-page="6">
+                <div class="bj-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 03 • 精選景點 [3/5]" data-en="Chapter 03 • Destination [3/5]">Chapter 03 • 精選景點 [3/5]</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="3. 頤和園 | Summer Palace" data-en="3. Summer Palace">3. 頤和園 | Summer Palace</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#fecaca]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTA1V7rfR4Hsi9Nfp3CHMr7EAUuf4A0K4YaIKn026MG1g&s=10"
+                             alt="Beijing Summer Palace" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="中國現存規模最宏偉的皇家園林<strong>頤和園</strong>，以昆明湖與萬壽山為骨架，融合江南水鄉的溫婉與北方皇家的氣派。必逛彩繪繽紛的<strong>長廊</strong>、巍峨的<strong>佛香閣</strong>，以及傍晚絕美的<strong>十七孔橋金光穿洞</strong>。" data-en="China's grandest imperial garden blends Kunming Lake and Longevity Hill with classical halls, the painted Long Corridor, Tower of Buddhist Incense, and the picturesque Seventeen-Arch Bridge.">
+                        中國現存規模最宏偉的皇家園林<strong>頤和園</strong>，以昆明湖與萬壽山為骨架，融合江南水鄉的溫婉與北方皇家的氣派。必逛彩繪繽紛的<strong>長廊</strong>、巍峨的<strong>佛香閣</strong>，以及傍晚絕美的<strong>十七孔橋金光穿洞</strong>。
+                    </p>
+                    <div class="bg-[#fee2e2]/50 p-2.5 rounded-lg border border-[#fecaca] text-[11px]">
+                        <strong class="text-[#7f1d1d]" data-zh="🚤 推薦遊園方式：" data-en="🚤 Visiting Tip:">🚤 推薦遊園方式：</strong>
+                        <span data-zh="由<strong>東宮門</strong>進入，沿著長廊漫步至石舫，天氣暖和時可搭乘<strong>昆明湖遊船</strong>直達十七孔橋，省力又愜意！" data-en="Enter at East Palace Gate, stroll the Long Corridor, and take a boat ride across Kunming Lake to the Seventeen-Arch Bridge.">
+                            由<strong>東宮門</strong>進入，沿著長廊漫步至石舫，天氣暖和時可搭乘<strong>昆明湖遊船</strong>直達十七孔橋，省力又愜意！
+                        </span>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Summer+Palace+Beijing" target="_blank" class="block text-center bg-[#7f1d1d] hover:bg-[#450a0a] text-[#fef3c7] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：頤和園" data-en="Open Google Maps: Summer Palace">開啟 Google Maps：頤和園</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 7: Destination 4 - Temple of Heaven -->
+            <div class="page-slide flex-col space-y-3" data-page="7">
+                <div class="bj-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 03 • 精選景點 [4/5]" data-en="Chapter 03 • Destination [4/5]">Chapter 03 • 精選景點 [4/5]</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="4. 天壇公園 | Temple of Heaven" data-en="4. Temple of Heaven">4. 天壇公園 | Temple of Heaven</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#fecaca]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTK7bQlbDR4QG1jDCu55Bbk7a8dZExr3f4l1J3sfyESlw&s=10"
+                             alt="Temple of Heaven Beijing" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="明清兩代皇帝祭天祈穀的聖地，也是北京最代表性的地標建築之一。三重藍色琉璃瓦圓頂的<strong>祈年殿</strong>象徵「天圓地方」，不用一釘一鐵便巍然矗立數百年；旁邊還有神奇聲學構造的<strong>回音壁與圜丘壇</strong>。" data-en="Once the sacred site where Ming and Qing emperors prayed for good harvests, the triple-gabled blue-tiled Hall of Prayer for Good Harvests is an architectural masterpiece built without nails.">
+                        明清兩代皇帝祭天祈穀的聖地，也是北京最代表性的地標建築之一。三重藍色琉璃瓦圓頂的<strong>祈年殿</strong>象徵「天圓地方」，不用一釘一鐵便巍然矗立數百年；旁邊還有神奇聲學構造的<strong>回音壁與圜丘壇</strong>。
+                    </p>
+                    <div class="bg-[#fee2e2]/50 p-2.5 rounded-lg border border-[#fecaca] text-[11px]">
+                        <strong class="text-[#7f1d1d]" data-zh="🌅 清晨必看人文風景：" data-en="🌅 Morning Local Life:">🌅 清晨必看人文風景：</strong>
+                        <span data-zh="早上 8 點前進入公園，能看到大量當地長輩打太極、踢毽子與唱京劇，體驗最地道的北京晨間活力！" data-en="Arrive early to watch locals practicing tai chi, singing Peking opera, and playing shuttlecock in the cypress groves.">
+                            早上 8 點前進入公園，能看到大量當地長輩打太極、踢毽子與唱京劇，體驗最地道的北京晨間活力！
+                        </span>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Temple+of+Heaven+Beijing" target="_blank" class="block text-center bg-[#7f1d1d] hover:bg-[#450a0a] text-[#fef3c7] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：天壇公園" data-en="Open Google Maps: Temple of Heaven">開啟 Google Maps：天壇公園</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 8: Destination 5 - Nanluoguxiang & Shichahai Hutongs -->
+            <div class="page-slide flex-col space-y-3" data-page="8">
+                <div class="bj-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 03 • 精選景點 [5/5]" data-en="Chapter 03 • Destination [5/5]">Chapter 03 • 精選景點 [5/5]</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="5. 南鑼鼓巷與什剎海胡同" data-en="5. Hutongs &amp; Shichahai">5. 南鑼鼓巷與什剎海胡同</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#fecaca]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS8fI0MwUiKfSljonhAoggGOKRI-kGJ0Ww2kVWHa7jTlw&s=10"
+                             alt="Beijing Hutongs and Shichahai" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="想感受最道地的老北京煙火氣，一定要走進灰牆青瓦的胡同！從文創咖啡館林立的<strong>南鑼鼓巷</strong>拐進安靜的<strong>五道營胡同</strong>，一路散步到湖光瀲灩的<strong>什剎海與鼓樓</strong>，白天悠閒騎行、晚上湖邊酒吧微醺超級迷人。" data-en="Step into grey-brick alleyways for authentic Beijing life! Wander from lively Nanluoguxiang to artsy Wudaoying Hutong, then stroll along Shichahai Lake beside the historic Drum and Bell Towers.">
+                        想感受最道地的老北京煙火氣，一定要走進灰牆青瓦的胡同！從文創咖啡館林立的<strong>南鑼鼓巷</strong>拐進安靜的<strong>五道營胡同</strong>，一路散步到湖光瀲灩的<strong>什剎海與鼓樓</strong>，白天悠閒騎行、晚上湖邊酒吧微醺超級迷人。
+                    </p>
+                    <div class="bg-[#fee2e2]/50 p-2.5 rounded-lg border border-[#fecaca] text-[11px]">
+                        <strong class="text-[#7f1d1d]" data-zh="🌙 夜間順遊推薦：" data-en="🌙 Evening Pick:">🌙 夜間順遊推薦：</strong>
+                        <span data-zh="傍晚在<strong>銀錠橋</strong>看「燕京小八景」之一的西山落日，之後逛逛附近的<strong>煙袋斜街</strong>吃冰糖葫蘆與老北京酸奶。" data-en="Catch the sunset from Silver Ingot Bridge, then browse Yandai Xiejie for candied hawthorn skewers and local snacks.">
+                            傍晚在<strong>銀錠橋</strong>看「燕京小八景」之一的西山落日，之後逛逛附近的<strong>煙袋斜街</strong>吃冰糖葫蘆與老北京酸奶。
+                        </span>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Shichahai+Beijing" target="_blank" class="block text-center bg-[#7f1d1d] hover:bg-[#450a0a] text-[#fef3c7] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：什剎海胡同" data-en="Open Google Maps: Shichahai">開啟 Google Maps：什剎海胡同</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 9: Beijing Food & Dining -->
+            <div class="page-slide flex-col space-y-3" data-page="9">
+                <div class="bj-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 04 • 北京必吃美食" data-en="Chapter 04 • Beijing Food Guide">Chapter 04 • 北京必吃美食</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="京味經典烤鴨與銅鍋涮肉" data-en="Peking Duck, Hotpot &amp; Snacks">京味經典烤鴨與銅鍋涮肉</h2>
+                </div>
+
+                <div class="space-y-2 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px] pr-1">
+                    <div class="bg-white p-2.5 rounded-lg border border-[#fecaca] shadow-sm space-y-0.5">
+                        <h3 class="font-editorial font-bold text-[#7f1d1d] text-sm" data-zh="🦆 北京果木烤鴨 (Peking Duck)" data-en="🦆 Roast Peking Duck">🦆 北京果木烤鴨 (Peking Duck)</h3>
+                        <p class="text-[11px]" data-zh="外皮酥脆油亮、肉質鮮嫩！推薦老字號<strong>四季民福（故宮店景觀絕佳）</strong>、<strong>大董</strong>或<strong>全聚德</strong>，鴨皮蘸白糖、捲荷葉餅配甜麵醬簡直絕配。" data-en="Crispy mahogany skin paired with thin pancakes, scallions, and sweet bean sauce—try Siji Minfu, Da Dong, or Quanjude.">
+                            外皮酥脆油亮、肉質鮮嫩！推薦老字號<strong>四季民福（故宮店景觀絕佳）</strong>、<strong>大董</strong>或<strong>全聚德</strong>，鴨皮蘸白糖、捲荷葉餅配甜麵醬簡直絕配。
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-2.5 rounded-lg border border-[#fecaca] shadow-sm space-y-0.5">
+                        <h3 class="font-editorial font-bold text-[#7f1d1d] text-sm" data-zh="🍲 老北京銅鍋涮羊肉" data-en="🍲 Copper-Pot Mutton Hotpot">🍲 老北京銅鍋涮羊肉</h3>
+                        <p class="text-[11px]" data-zh="炭火燒滾清湯銅鍋，涮入鮮切手切羊肉，再蘸上濃郁醇香的<strong>麻醬與韭菜花</strong>！必試<strong>聚寶源</strong>或<strong>東來順</strong>，秋冬吃超過癮。" data-en="Tender hand-sliced lamb swirled in a charcoal copper pot, dipped into rich sesame paste and chive flower sauce at Jubaoyuan or Donglaishun.">
+                            炭火燒滾清湯銅鍋，涮入鮮切手切羊肉，再蘸上濃郁醇香的<strong>麻醬與韭菜花</strong>！必試<strong>聚寶源</strong>或<strong>東來順</strong>，秋冬吃超過癮。
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-2.5 rounded-lg border border-[#fecaca] shadow-sm space-y-0.5">
+                        <h3 class="font-editorial font-bold text-[#7f1d1d] text-sm" data-zh="🍜 老北京炸醬麵 &amp; 鹵煮火燒" data-en="🍜 Zhajiangmian &amp; Street Eats">🍜 老北京炸醬麵 &amp; 鹵煮火燒</h3>
+                        <p class="text-[11px]" data-zh="手擀麵條拌上慢火熬製的黃醬與菜碼（黃瓜絲、豆芽、蘿蔔絲），推薦<strong>方磚廠69號炸醬麵</strong>或<strong>海碗居</strong>。" data-en="Chewy wheat noodles topped with savory fermented soybean pork sauce and crisp julienned veggies—try Fangzhuanchang No. 69.">
+                            手擀麵條拌上慢火熬製的黃醬與菜碼（黃瓜絲、豆芽、蘿蔔絲），推薦<strong>方磚廠69號炸醬麵</strong>或<strong>海碗居</strong>。
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-2.5 rounded-lg border border-[#b45309] shadow-sm space-y-1">
+                        <h3 class="font-editorial font-bold text-[#7f1d1d] text-sm" data-zh="🍢 冰糖葫蘆、瓷瓶酸奶 &amp; 豆汁焦圈" data-en="🍢 Tanghulu, Yogurt &amp; Douzhi">🍢 冰糖葫蘆、瓷瓶酸奶 &amp; 豆汁焦圈</h3>
+                        <p class="text-[11px]" data-zh="逛胡同必來一串酸甜脆口的<strong>山楂冰糖葫蘆</strong>與傳統白瓷瓶酸奶；勇者可挑戰發酵風味十足的<strong>老北京豆汁兒</strong>配焦圈！" data-en="Snack on glazed hawthorn skewers and classic ceramic-jar yogurt—and daredevils can try fermented mung bean douzhi!">
+                            逛胡同必來一串酸甜脆口的<strong>山楂冰糖葫蘆</strong>與傳統白瓷瓶酸奶；勇者可挑戰發酵風味十足的<strong>老北京豆汁兒</strong>配焦圈！
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 10: Shopping & Souvenirs -->
+            <div class="page-slide flex-col space-y-3" data-page="10">
+                <div class="bj-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 05 • 逛街購物與伴手禮" data-en="Chapter 05 • Shopping &amp; Souvenirs">Chapter 05 • 逛街購物與伴手禮</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="王府井商圈與京味伴手禮" data-en="Wangfujing &amp; Must-Buy Souvenirs">王府井商圈與京味伴手禮</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px] pr-1">
+                    <!-- Shopping Section -->
+                    <div class="space-y-1.5">
+                        <h3 class="font-editorial font-bold text-[#7f1d1d] text-sm border-b border-[#fecaca] pb-0.5" data-zh="🛍️ 必逛潮流商圈與老街" data-en="🛍️ Top Shopping Districts">🛍️ 必逛潮流商圈與老街</h3>
+
+                        <div class="bg-white p-2.5 rounded-lg border border-[#fecaca] shadow-sm space-y-1">
+                            <div class="flex justify-between items-center">
+                                <strong class="text-[#7f1d1d]" data-zh="王府井步行街 &amp; 前門大柵欄" data-en="Wangfujing &amp; Qianmen Street">王府井步行街 &amp; 前門大柵欄</strong>
+                                <a href="https://www.google.com/maps/search/?api=1&query=Wangfujing+Street+Beijing" target="_blank" class="text-[10px] font-mono text-[#b45309] underline">Maps</a>
+                            </div>
+                            <p class="text-[11px] text-slate-600" data-zh="王府井集合現代百貨與百年老字號；<strong>前門大街與大柵欄</strong>則充滿復古叮噹車與京味旗艦店；潮流人士推薦去<strong>三里屯太古里</strong>！" data-en="Wangfujing mixes malls with heritage brands, Qianmen exudes classic charm, and Sanlitun Taikoo Li is Beijing's fashion hub.">
+                                王府井集合現代百貨與百年老字號；<strong>前門大街與大柵欄</strong>則充滿復古叮噹車與京味旗艦店；潮流人士推薦去<strong>三里屯太古里</strong>！
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Souvenirs Section -->
+                    <div class="space-y-1.5 pt-1">
+                        <h3 class="font-editorial font-bold text-[#7f1d1d] text-sm border-b border-[#fecaca] pb-0.5" data-zh="🎁 人氣必買伴手禮清單" data-en="🎁 Must-Buy Beijing Souvenirs">🎁 人氣必買伴手禮清單</h3>
+
+                        <div class="bg-white p-2.5 rounded-lg border border-[#b45309] shadow-sm space-y-1">
+                            <div class="flex justify-between items-center">
+                                <strong class="text-[#7f1d1d]" data-zh="稻香村京八件 &amp; 吳裕泰茉莉花茶" data-en="Daoxiangcun Pastries &amp; Wuyutai Tea">稻香村京八件 &amp; 吳裕泰茉莉花茶</strong>
+                                <a href="https://www.google.com/maps/search/?api=1&query=Qianmen+Street+Beijing" target="_blank" class="text-[10px] font-mono text-[#b45309] underline">Maps</a>
+                            </div>
+                            <p class="text-[11px] text-slate-600" data-zh="認準<strong>三禾標誌的北京稻香村</strong>手工糕點（牛舌餅、棗花酥超熱賣），以及百年茶莊<strong>吳裕泰的茉莉花茶</strong>與花茶冰淇淋。" data-en="Grab classic boxed pastries from Daoxiangcun and fragrant jasmine tea leaves from century-old Wuyutai.">
+                                認準<strong>三禾標誌的北京稻香村</strong>手工糕點（牛舌餅、棗花酥超熱賣），以及百年茶莊<strong>吳裕泰的茉莉花茶</strong>與花茶冰淇淋。
+                            </p>
+                        </div>
+
+                        <div class="bg-white p-2.5 rounded-lg border border-[#b45309] shadow-sm space-y-1">
+                            <div class="flex justify-between items-center">
+                                <strong class="text-[#7f1d1d]" data-zh="故宮文創禮品 &amp; 內聯陞千層底布鞋" data-en="Forbidden City Gifts &amp; Cloth Shoes">故宮文創禮品 &amp; 內聯陞千層底布鞋</strong>
+                                <a href="https://www.google.com/maps/search/?api=1&query=Forbidden+City+Beijing" target="_blank" class="text-[10px] font-mono text-[#b45309] underline">Maps</a>
+                            </div>
+                            <p class="text-[11px] text-slate-600" data-zh="設計極具宮廷美學的<strong>故宮文創書籤、紙膠帶與彩妝</strong>，以及傳承百年工藝、透氣舒適的手工布鞋。" data-en="Pick up elegant imperial stationery, bookmarks, and cosmetics from the Palace Museum gift shops.">
+                                設計極具宮廷美學的<strong>故宮文創書籤、紙膠帶與彩妝</strong>，以及傳承百年工藝、透氣舒適的手工布鞋。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 11: Recommended 5-Day Beijing Itinerary -->
+            <div class="page-slide flex-col space-y-3" data-page="11">
+                <div class="bj-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 06 • 五日精華行程推薦" data-en="Chapter 06 • 5-Day Itinerary">Chapter 06 • 五日精華行程推薦</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="北京經典五日暢遊路線" data-en="Recommended 5-Day Beijing Plan">北京經典五日暢遊路線</h2>
+                </div>
+
+                <div class="space-y-2 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px] pr-1">
+                    <!-- Day 1 -->
+                    <div class="bg-white p-2.5 rounded-lg border border-[#fecaca] shadow-sm space-y-1">
+                        <div class="flex justify-between items-center border-b border-[#fee2e2] pb-1">
+                            <strong class="text-[#7f1d1d] font-editorial" data-zh="Day 1 • 紫禁皇城中軸線巡禮" data-en="Day 1 • Imperial Central Axis">Day 1 • 紫禁皇城中軸線巡禮</strong>
+                            <a href="https://www.google.com/maps/dir/?api=1&origin=Tiananmen+Square+Beijing&destination=Jingshan+Park+Beijing&waypoints=Forbidden+City+Beijing" target="_blank" class="text-[10px] font-mono text-[#b45309] underline">Google Maps</a>
+                        </div>
+                        <p class="text-[11px]" data-zh="上午<strong>天安門廣場 → 故宮博物院</strong> → 登上<strong>景山公園萬春亭</strong>俯瞰全景 → 傍晚吃<strong>四季民福烤鴨</strong> + 逛王府井" data-en="Tiananmen Square → Forbidden City → Jingshan Park panorama → Peking duck dinner &amp; Wangfujing">
+                            上午<strong>天安門廣場 → 故宮博物院</strong> → 登上<strong>景山公園萬春亭</strong>俯瞰全景 → 傍晚吃<strong>四季民福烤鴨</strong> + 逛王府井
+                        </p>
+                    </div>
+
+                    <!-- Day 2 -->
+                    <div class="bg-white p-2.5 rounded-lg border border-[#fecaca] shadow-sm space-y-1">
+                        <div class="flex justify-between items-center border-b border-[#fee2e2] pb-1">
+                            <strong class="text-[#7f1d1d] font-editorial" data-zh="Day 2 • 征服萬里長城一日遊" data-en="Day 2 • Great Wall Adventure">Day 2 • 征服萬里長城一日遊</strong>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Mutianyu+Great+Wall+Beijing" target="_blank" class="text-[10px] font-mono text-[#b45309] underline">Google Maps</a>
+                        </div>
+                        <p class="text-[11px]" data-zh="搭乘直通車前往<strong>慕田峪長城</strong>（纜車上、滑道下）→ 下午返回市區逛<strong>鳥巢與水立方</strong>夜景 → 吃<strong>銅鍋涮羊肉</strong>" data-en="Direct shuttle to Mutianyu Great Wall (cable car &amp; toboggan) → Olympic Park night lights → Copper-pot hotpot">
+                            搭乘直通車前往<strong>慕田峪長城</strong>（纜車上、滑道下）→ 下午返回市區逛<strong>鳥巢與水立方</strong>夜景 → 吃<strong>銅鍋涮羊肉</strong>
+                        </p>
+                    </div>
+
+                    <!-- Day 3 -->
+                    <div class="bg-white p-2.5 rounded-lg border border-[#fecaca] shadow-sm space-y-1">
+                        <div class="flex justify-between items-center border-b border-[#fee2e2] pb-1">
+                            <strong class="text-[#7f1d1d] font-editorial" data-zh="Day 3 • 皇家湖山園林與學府" data-en="Day 3 • Summer Palace &amp; West">Day 3 • 皇家湖山園林與學府</strong>
+                            <a href="https://www.google.com/maps/dir/?api=1&origin=Summer+Palace+Beijing&destination=Yuanmingyuan+Beijing" target="_blank" class="text-[10px] font-mono text-[#b45309] underline">Google Maps</a>
+                        </div>
+                        <p class="text-[11px]" data-zh="上午漫遊<strong>頤和園</strong>（長廊、昆明湖遊船、十七孔橋）→ 下午順遊<strong>圓明園遺址公園</strong> → 晚上逛<strong>五道口或三里屯</strong>" data-en="Summer Palace (Long Corridor, lake boat, Seventeen-Arch Bridge) → Old Summer Palace → Sanlitun evening">
+                            上午漫遊<strong>頤和園</strong>（長廊、昆明湖遊船、十七孔橋）→ 下午順遊<strong>圓明園遺址公園</strong> → 晚上逛<strong>五道口或三里屯</strong>
+                        </p>
+                    </div>
+
+                    <!-- Day 4 -->
+                    <div class="bg-white p-2.5 rounded-lg border border-[#fecaca] shadow-sm space-y-1">
+                        <div class="flex justify-between items-center border-b border-[#fee2e2] pb-1">
+                            <strong class="text-[#7f1d1d] font-editorial" data-zh="Day 4 • 天壇祈福與胡同慢活" data-en="Day 4 • Temple of Heaven &amp; Hutongs">Day 4 • 天壇祈福與胡同慢活</strong>
+                            <a href="https://www.google.com/maps/dir/?api=1&origin=Temple+of+Heaven+Beijing&destination=Shichahai+Beijing&waypoints=Qianmen+Street+Beijing|Nanluoguxiang+Beijing" target="_blank" class="text-[10px] font-mono text-[#b45309] underline">Google Maps</a>
+                        </div>
+                        <p class="text-[11px]" data-zh="清晨<strong>天壇公園祈年殿</strong> → 午餐<strong>前門大街吃炸醬麵</strong> → 下午<strong>南鑼鼓巷 &amp; 鼓樓</strong> → 傍晚<strong>什剎海</strong>看日落" data-en="Morning Temple of Heaven → Qianmen noodles → Nanluoguxiang &amp; Drum Tower → Shichahai sunset">
+                            清晨<strong>天壇公園祈年殿</strong> → 午餐<strong>前門大街吃炸醬麵</strong> → 下午<strong>南鑼鼓巷 &amp; 鼓樓</strong> → 傍晚<strong>什剎海</strong>看日落
+                        </p>
+                    </div>
+
+                    <!-- Day 5 -->
+                    <div class="bg-white p-2.5 rounded-lg border border-[#b45309] shadow-sm space-y-1">
+                        <div class="flex justify-between items-center border-b border-[#fef3c7] pb-1">
+                            <strong class="text-[#7f1d1d] font-editorial" data-zh="Day 5 • 伴手禮採買與滿載而歸" data-en="Day 5 • Souvenirs &amp; Departure">Day 5 • 伴手禮採買與滿載而歸</strong>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Beijing+Capital+International+Airport" target="_blank" class="text-[10px] font-mono text-[#b45309] underline">Google Maps</a>
+                        </div>
+                        <p class="text-[11px]" data-zh="上午採買<strong>北京稻香村京八件</strong>與<strong>吳裕泰茉莉花茶</strong> → 最後巡禮雍和宮或五道營胡同 → 前往機場返程" data-en="Shop Daoxiangcun pastries &amp; Wuyutai tea → Optional Lama Temple stroll → Head to airport">
+                            上午採買<strong>北京稻香村京八件</strong>與<strong>吳裕泰茉莉花茶</strong> → 最後巡禮雍和宮或五道營胡同 → 前往機場返程
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 12: Personal Travel Notes Scratchpad -->
+            <div class="page-slide flex-col space-y-3" data-page="12">
+                <div class="bj-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 07 • 旅遊筆記本" data-en="Chapter 07 • Travel Notes">Chapter 07 • 旅遊筆記本</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="北京行程筆記與出發清單" data-en="Personal Travel Notes">北京行程筆記與出發清單</h2>
+                </div>
+
+                <div class="space-y-3 text-xs text-slate-800">
+                    <div class="bg-white p-3.5 rounded-xl border border-[#b45309] shadow-sm space-y-2">
+                        <label for="bj-notes" class="font-editorial font-bold text-[#7f1d1d] text-xs flex justify-between items-center">
+                            <span data-zh="✒️ 旅客私人筆記本 (自動本機保存)" data-en="✒️ Personal Travel Notes Scratchpad">✒️ 旅客私人筆記本 (自動本機保存)</span>
+                            <span id="note-saved-badge" class="text-[10px] font-mono text-emerald-700 hidden" data-zh="✓ 已儲存" data-en="✓ Saved">✓ 已儲存</span>
+                        </label>
+                        <textarea id="bj-notes" rows="9"
+                            class="w-full p-2.5 rounded-lg border border-[#fecaca] bg-[#fdfaf5] text-xs text-slate-800 focus:ring-2 focus:ring-[#991b1b] focus:outline-none resize-none leading-relaxed"
+                            placeholder="記錄故宮預約日期、想吃的烤鴨店、稻香村伴手禮清單..."></textarea>
+                        <div class="flex space-x-2">
+                            <button onclick="saveNotes()" class="flex-1 bg-[#7f1d1d] hover:bg-[#450a0a] text-[#fef3c7] text-xs py-2 rounded-lg font-mono uppercase tracking-wider transition" data-zh="儲存筆記" data-en="Save Notes">
+                                儲存筆記
+                            </button>
+                            <button onclick="clearNotes()" class="bg-[#fee2e2] hover:bg-[#fecaca] text-slate-700 text-xs px-4 py-2 rounded-lg font-mono transition" data-zh="清除" data-en="Clear">
+                                清除
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#fee2e2]/50 p-3 rounded-lg border border-[#fecaca] text-[11px] text-slate-700">
+                        <strong class="text-[#7f1d1d] block font-editorial mb-1" data-zh="✅ 出發前快速檢查清單" data-en="✅ Quick Pre-Trip Checklist">✅ 出發前快速檢查清單</strong>
+                        <p data-zh="• 確認有效<strong>台胞證／護照</strong>，並提前 7 天預約故宮門票<br>• 下載好 <strong>支付寶、微信、高德地圖與滴滴出行 App</strong><br>• 準備極度好走的步行鞋、保濕護唇膏與防風外套<br>• 大陸雙扁孔插座與台灣手機充電器相容，但電壓為 220V" data-en="• Check valid travel documents &amp; pre-book Forbidden City 7 days ahead<br>• Set up Alipay, WeChat, Amap &amp; DiDi before arrival<br>• Pack comfy walking shoes, lip balm &amp; windproof layers<br>• Standard two-pin plugs fit directly (220V)">
+                            • 確認有效<strong>台胞證／護照</strong>，並提前 7 天預約故宮門票<br>
+                            • 下載好 <strong>支付寶、微信、高德地圖與滴滴出行 App</strong><br>
+                            • 準備極度好走的步行鞋、保濕護唇膏與防風外套<br>
+                            • 大陸雙扁孔插座與台灣手機充電器相容，但電壓為 220V
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Bottom Navigation Bar -->
+        <div class="bg-[#fee2e2] border-t border-[#fecaca] px-4 py-2.5 flex justify-between items-center z-20">
+            <button onclick="prevPage()" id="prev-btn" class="bg-white hover:bg-[#fdfaf5] text-slate-800 px-3.5 py-2 rounded-lg text-xs font-mono font-bold shadow-sm border border-[#fca5a5] disabled:opacity-40 transition-all" data-zh="◀ 上一頁" data-en="◀ Prev">
+                ◀ 上一頁
+            </button>
+            <div class="flex flex-col items-center">
+                <span class="text-xs font-mono font-bold text-[#7f1d1d]" id="page-indicator">1 / 12</span>
+                <div class="w-24 h-1.5 bg-[#fecaca] rounded-full overflow-hidden mt-1">
+                    <div id="progress-bar" class="h-full bg-[#7f1d1d] transition-all duration-300" style="width: 8.3%;"></div>
+                </div>
+            </div>
+            <button onclick="nextPage()" id="next-btn" class="bg-[#7f1d1d] hover:bg-[#450a0a] text-[#fef3c7] border border-[#b45309]/60 px-3.5 py-2 rounded-lg text-xs font-mono font-bold shadow-sm transition-all" data-zh="下一頁 ▶" data-en="Next ▶">
+                下一頁 ▶
+            </button>
+        </div>
+
+        <!-- Floating Status Toast -->
+        <div id="toast-msg" class="hidden absolute bottom-16 left-1/2 transform -translate-x-1/2 bg-[#450a0a]/95 text-[#fef3c7] border border-[#b45309] text-[11px] font-mono px-3.5 py-1.5 rounded-full shadow-lg z-40 whitespace-nowrap"></div>
+
+    </div>
+
+    <!-- JavaScript for Interactive Pages, Map Drawer, 12-Month Weather Selector, TOC, LocalStorage Notes & Bilingual Toggle -->
+    <script>
+        let currentPage = 1;
+        const totalPages = 12;
+        let currentLang = 'zh';
+        let selectedMonthIndex = 9; // Default to October (Golden Autumn Season)
+
+        const tocData = [
+            { page: 1, zh: "封面 • 北京古都文化之旅", en: "Cover • Beijing Discovery" },
+            { page: 2, zh: "01. 城市交通與預約攻略", en: "01. City &amp; Transit Guide" },
+            { page: 3, zh: "02. 北京四季氣候與穿搭", en: "02. 12-Month Weather &amp; Packing" },
+            { page: 4, zh: "03. [1/5] 故宮紫禁城與景山", en: "03. [1/5] Forbidden City &amp; Jingshan" },
+            { page: 5, zh: "04. [2/5] 慕田峪長城", en: "04. [2/5] Mutianyu Great Wall" },
+            { page: 6, zh: "05. [3/5] 頤和園皇家園林", en: "05. [3/5] Summer Palace" },
+            { page: 7, zh: "06. [4/5] 天壇公園祈年殿", en: "06. [4/5] Temple of Heaven" },
+            { page: 8, zh: "07. [5/5] 南鑼鼓巷與什剎海", en: "07. [5/5] Hutongs &amp; Shichahai" },
+            { page: 9, zh: "08. 北京烤鴨、銅鍋與必吃", en: "08. Beijing Food Guide" },
+            { page: 10, zh: "09. 王府井與京味伴手禮", en: "09. Shopping &amp; Souvenirs" },
+            { page: 11, zh: "10. 北京經典五日暢遊路線", en: "10. 5-Day Recommended Itinerary" },
+            { page: 12, zh: "11. 旅客私人筆記本與清單", en: "11. Travel Notes &amp; Checklist" }
+        ];
+
+        const monthlyWeatherData = [
+            {
+                mZh: "1月", mEn: "Jan", temp: "-8°C ~ 2°C", precip: "❄️ Cold / 嚴寒少雪",
+                icon: "🥶",
+                highlightZh: "全年最冷月份，但晴朗乾燥、遊客相對少。有機會欣賞白雪覆蓋紅牆的絕美紫禁城！",
+                highlightEn: "Coldest month with crisp blue skies and possible magical snow on the Forbidden City.",
+                clothZh: "長版羽絨服、發熱衣、圍巾、手套、毛帽與防滑保暖靴。",
+                clothEn: "Heavy down coat, thermals, scarf, gloves, beanie &amp; warm boots."
+            },
+            {
+                mZh: "2月", mEn: "Feb", temp: "-5°C ~ 5°C", precip: "🏮 CNY / 新春廟會",
+                icon: "🧧",
+                highlightZh: "春節期間地壇與廠甸廟會超級熱鬧，胡同掛滿紅燈籠，年味十足。",
+                highlightEn: "Festive Lunar New Year temple fairs light up Ditan Park and historic hutongs.",
+                clothZh: "厚羽絨外套、保暖內搭、護耳帽與保濕護膚品。",
+                clothEn: "Thick down jacket, warm layers, hat &amp; hydrating skincare."
+            },
+            {
+                mZh: "3月", mEn: "Mar", temp: "1°C ~ 12°C", precip: "🌬️ Early Spring / 早春微寒",
+                icon: "🌱",
+                highlightZh: "冰雪融化、氣溫回升，但早晚溫差大且偶有大風。",
+                highlightEn: "Spring begins warming up, though evenings stay chilly and breezy.",
+                clothZh: "防風大衣或輕羽絨、針織衫、長褲與墨鏡。",
+                clothEn: "Windproof coat, knitwear, trousers &amp; sunglasses."
+            },
+            {
+                mZh: "4月", mEn: "Apr", temp: "8°C ~ 20°C", precip: "🌸 Blossom / 春暖花開",
+                icon: "🌷",
+                highlightZh: "玉淵潭櫻花、頤和園桃花與海棠盛開，是非常適合漫步古蹟的舒適季節！",
+                highlightEn: "Cherry blossoms and magnolias bloom across Beijing's imperial parks.",
+                clothZh: "長袖襯衫、薄風衣或夾克、好走的運動鞋。",
+                clothEn: "Long sleeves, trench coat or jacket &amp; walking shoes."
+            },
+            {
+                mZh: "5月", mEn: "May", temp: "14°C ~ 26°C", precip: "☀️ Best / 初夏舒適",
+                icon: "🌤️",
+                highlightZh: "綠意盎然、陽光溫和，登慕田峪長城與遊頤和園的最佳時節之一。",
+                highlightEn: "Lush greenery and pleasant sunshine—ideal for the Great Wall.",
+                clothZh: "短袖搭薄外套、防曬乳、遮陽帽與太陽眼鏡。",
+                clothEn: "Short sleeves with a light layer, SPF, hat &amp; sunglasses."
+            },
+            {
+                mZh: "6月", mEn: "Jun", temp: "19°C ~ 30°C", precip: "🌞 Warm / 晴熱乾爽",
+                icon: "🕶️",
+                highlightZh: "日照時間長，適合安排什剎海傍晚遊湖與胡同夜遊。",
+                highlightEn: "Long sunny days great for evening strolls by Shichahai Lake.",
+                clothZh: "透氣夏裝、墨鏡、防曬乳與隨身水壺。",
+                clothEn: "Breathable summer wear, shades, SPF &amp; water bottle."
+            },
+            {
+                mZh: "7月", mEn: "Jul", temp: "22°C ~ 31°C", precip: "🌧️ Summer / 酷暑雷雨",
+                icon: "⛈️",
+                highlightZh: "全年最熱且降雨較多，建議白天多排故宮室內展廳或國家博物館吹冷氣。",
+                highlightEn: "Warmest and rainiest month—mix in indoor museums with A/C.",
+                clothZh: "輕薄夏裝、折疊傘、防曬裝備與補水小物。",
+                clothEn: "Light summer clothes, umbrella &amp; sun protection."
+            },
+            {
+                mZh: "8月", mEn: "Aug", temp: "21°C ~ 30°C", precip: "🌦️ Late Summer / 午後陣雨",
+                icon: "☔",
+                highlightZh: "立秋後早晚漸漸轉涼，荷花正盛開於北海公園與頤和園。",
+                highlightEn: "Lotus flowers peak in Beihai Park and early evenings cool down.",
+                clothZh: "透氣短袖、折疊傘與舒適涼鞋或運動鞋。",
+                clothEn: "Breathable tees, compact umbrella &amp; comfy shoes."
+            },
+            {
+                mZh: "9月", mEn: "Sep", temp: "14°C ~ 26°C", precip: "☀️ Best / 秋高氣爽",
+                icon: "🌾",
+                highlightZh: "進入北京全年最舒服的季節！天空湛藍高遠，拍照完全不修圖。",
+                highlightEn: "Crisp blue skies and mild temperatures kick off peak travel season.",
+                clothZh: "長袖或短袖配薄開襟衫、休閒長褲與步行鞋。",
+                clothEn: "Light layers, trousers &amp; comfortable walking shoes."
+            },
+            {
+                mZh: "10月", mEn: "Oct", temp: "7°C ~ 19°C", precip: "🍁 Best / 金秋紅葉",
+                icon: "🍂",
+                highlightZh: "一年中最美的黃金月份！長城紅葉、地壇銀杏大道與紅牆相映成畫！",
+                highlightEn: "Golden autumn perfection—fiery Great Wall foliage and golden ginkgo avenues!",
+                clothZh: "薄毛衣、風衣外套、圍巾與舒適步行鞋。",
+                clothEn: "Light sweater, trench coat, scarf &amp; walking shoes."
+            },
+            {
+                mZh: "11月", mEn: "Nov", temp: "0°C ~ 10°C", precip: "🍂 Late Autumn / 初冬微冷",
+                icon: "🧥",
+                highlightZh: "上旬仍可賞銀杏尾聲，中旬開始供暖，遊客漸少適合靜靜逛故宮。",
+                highlightEn: "Catch late ginkgo leaves early on before crisp winter settles in.",
+                clothZh: "羽絨衣或厚呢大衣、保暖內搭與圍巾。",
+                clothEn: "Down jacket or wool coat, warm layers &amp; scarf."
+            },
+            {
+                mZh: "12月", mEn: "Dec", temp: "-6°C ~ 3°C", precip: "❄️ Winter / 晴冷乾燥",
+                icon: "⛄",
+                highlightZh: "晴朗乾冷，頤和園與什剎海逐漸結冰，冬季氛圍滿點，室內暖氣充足。",
+                highlightEn: "Clear frosty days as Shichahai Lake begins to freeze over.",
+                clothZh: "長版羽絨外套、發熱衣、手套、毛帽與保濕乳液。",
+                clothEn: "Long down coat, thermals, gloves, beanie &amp; moisturizer."
+            }
+        ];
+
+        function renderToc() {
+            const tocList = document.getElementById('toc-list');
+            if (!tocList) return;
+            tocList.innerHTML = tocData.map(item => `
+                <button onclick="goToPage(${item.page}); toggleToc();"
+                        class="text-left px-3 py-1.5 rounded-lg transition flex justify-between items-center ${item.page === currentPage ? 'bg-[#7f1d1d] text-[#fef3c7] font-bold border border-[#b45309]' : 'bg-white hover:bg-[#fee2e2] text-slate-800 border border-[#fecaca]'}">
+                    <span>${currentLang === 'zh' ? item.zh : item.en}</span>
+                    <span class="font-mono text-[10px] opacity-80">P.${item.page}</span>
+                </button>
+            `).join('');
+        }
+
+        function renderMonthSelector() {
+            const selector = document.getElementById('month-selector');
+            if (!selector) return;
+            selector.innerHTML = monthlyWeatherData.map((m, idx) => `
+                <button onclick="selectMonth(${idx})"
+                        class="py-1.5 px-1 rounded-lg font-mono text-[11px] transition border ${idx === selectedMonthIndex ? 'bg-[#7f1d1d] text-[#fef3c7] border-[#b45309] font-bold shadow-sm' : 'bg-white hover:bg-[#fee2e2] text-slate-700 border-[#fecaca]'}">
+                    ${currentLang === 'zh' ? m.mZh : m.mEn}
+                </button>
+            `).join('');
+            renderMonthDetail();
+        }
+
+        function renderMonthDetail() {
+            const card = document.getElementById('month-detail-card');
+            if (!card) return;
+            const m = monthlyWeatherData[selectedMonthIndex];
+            card.innerHTML = `
+                <div class="flex justify-between items-center border-b border-[#fecaca] pb-2">
+                    <div class="flex items-center space-x-2">
+                        <span class="text-2xl">${m.icon}</span>
+                        <div>
+                            <h3 class="font-editorial font-bold text-base text-slate-900">${currentLang === 'zh' ? m.mZh + ' 氣候與亮點' : m.mEn + ' Climate & Highlights'}</h3>
+                            <span class="text-[10px] font-mono text-[#b45309]">${m.precip}</span>
+                        </div>
+                    </div>
+                    <div class="bg-[#fee2e2] px-2.5 py-1 rounded-lg border border-[#fca5a5] font-mono font-bold text-[#7f1d1d] text-xs">
+                        ${m.temp}
+                    </div>
+                </div>
+                <div class="space-y-1.5">
+                    <div>
+                        <strong class="text-slate-900 font-editorial block text-[11px]">${currentLang === 'zh' ? '✨ 季節亮點：' : '✨ Seasonal Highlights:'}</strong>
+                        <p class="text-slate-700 text-[11px]">${currentLang === 'zh' ? m.highlightZh : m.highlightEn}</p>
+                    </div>
+                    <div>
+                        <strong class="text-slate-900 font-editorial block text-[11px]">${currentLang === 'zh' ? '🧥 穿搭與行李建議：' : '🧥 Clothing & Packing Advice:'}</strong>
+                        <p class="text-slate-700 text-[11px]">${currentLang === 'zh' ? m.clothZh : m.clothEn}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectMonth(idx) {
+            selectedMonthIndex = idx;
+            renderMonthSelector();
+        }
+
+        function updateDisplay() {
+            const slides = document.querySelectorAll('.page-slide');
+            slides.forEach(slide => {
+                const pageNum = parseInt(slide.getAttribute('data-page'), 10);
+                if (pageNum === currentPage) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+
+            const pageLabel = `${currentPage} / ${totalPages}`;
+            const indicator = document.getElementById('page-indicator');
+            if (indicator) indicator.textContent = pageLabel;
+            const topIndicator = document.getElementById('top-page-indicator');
+            if (topIndicator) topIndicator.textContent = pageLabel;
+
+            const progressBar = document.getElementById('progress-bar');
+            if (progressBar) progressBar.style.width = `${(currentPage / totalPages) * 100}%`;
+
+            const prevBtn = document.getElementById('prev-btn');
+            if (prevBtn) {
+                prevBtn.disabled = (currentPage === 1);
+                prevBtn.textContent = (currentLang === 'zh') ? '◀ 上一頁' : '◀ Prev';
+            }
+
+            const nextBtn = document.getElementById('next-btn');
+            if (nextBtn) {
+                if (currentPage === totalPages) {
+                    nextBtn.textContent = (currentLang === 'zh') ? '回封面 ↺' : 'Cover ↺';
+                } else {
+                    nextBtn.textContent = (currentLang === 'zh') ? '下一頁 ▶' : 'Next ▶';
+                }
+            }
+
+            const bookArea = document.getElementById('book-content-area');
+            if (bookArea) {
+                bookArea.scrollTop = 0;
+            }
+
+            renderToc();
+        }
+
+        function nextPage() {
+            if (currentPage < totalPages) {
+                currentPage++;
+            } else {
+                currentPage = 1;
+            }
+            updateDisplay();
+        }
+
+        function prevPage() {
+            if (currentPage > 1) {
+                currentPage--;
+                updateDisplay();
+            }
+        }
+
+        function goToPage(page) {
+            if (page >= 1 && page <= totalPages) {
+                currentPage = page;
+                updateDisplay();
+            }
+        }
+
+        function toggleToc() {
+            const drawer = document.getElementById('toc-drawer');
+            const mapDrawer = document.getElementById('map-drawer');
+            if (mapDrawer && !mapDrawer.classList.contains('hidden')) {
+                mapDrawer.classList.add('hidden');
+                mapDrawer.classList.remove('flex');
+            }
+            if (!drawer) return;
+            if (drawer.classList.contains('hidden')) {
+                renderToc();
+                drawer.classList.remove('hidden');
+                drawer.classList.add('flex');
+            } else {
+                drawer.classList.add('hidden');
+                drawer.classList.remove('flex');
+            }
+        }
+
+        function toggleMapDrawer() {
+            const mapDrawer = document.getElementById('map-drawer');
+            const tocDrawer = document.getElementById('toc-drawer');
+            if (tocDrawer && !tocDrawer.classList.contains('hidden')) {
+                tocDrawer.classList.add('hidden');
+                tocDrawer.classList.remove('flex');
+            }
+            if (!mapDrawer) return;
+            if (mapDrawer.classList.contains('hidden')) {
+                mapDrawer.classList.remove('hidden');
+                mapDrawer.classList.add('flex');
+            } else {
+                mapDrawer.classList.add('hidden');
+                mapDrawer.classList.remove('flex');
+            }
+        }
+
+        function toggleLanguage() {
+            currentLang = (currentLang === 'zh') ? 'en' : 'zh';
+            const htmlRoot = document.getElementById('html-root');
+            if (htmlRoot) htmlRoot.setAttribute('lang', currentLang === 'zh' ? 'zh-TW' : 'en');
+
+            const translatable = document.querySelectorAll('[data-zh][data-en]');
+            translatable.forEach(el => {
+                el.innerHTML = el.getAttribute(`data-${currentLang}`);
+            });
+
+            const notesEl = document.getElementById('bj-notes');
+            if (notesEl) {
+                notesEl.placeholder = (currentLang === 'zh')
+                    ? '記錄故宮預約日期、想吃的烤鴨店、稻香村伴手禮清單...'
+                    : 'Jot down Forbidden City booking dates, Peking duck spots, or souvenir lists...';
+            }
+
+            renderMonthSelector();
+            updateDisplay();
+            showToast(currentLang === 'zh' ? '已切換為繁體中文介面' : 'Switched to English');
+        }
+
+        function toggleBookmark() {
+            const btn = document.getElementById('bookmark-btn');
+            if (!btn) return;
+            if (btn.textContent.trim() === '🔖') {
+                btn.textContent = '📍';
+                showToast(currentLang === 'zh' ? `已加入第 ${currentPage} 頁書籤` : `Bookmarked Page ${currentPage}`);
+            } else {
+                btn.textContent = '🔖';
+                showToast(currentLang === 'zh' ? '已移除書籤' : 'Bookmark removed');
+            }
+        }
+
+        function saveNotes() {
+            const notesEl = document.getElementById('bj-notes');
+            if (!notesEl) return;
+            try {
+                localStorage.setItem('beijing_journey_notes', notesEl.value);
+                const badge = document.getElementById('note-saved-badge');
+                if (badge) {
+                    badge.classList.remove('hidden');
+                    setTimeout(() => badge.classList.add('hidden'), 2000);
+                }
+                showToast(currentLang === 'zh' ? '旅遊筆記已儲存！' : 'Travel notes saved!');
+            } catch (e) {
+                showToast(currentLang === 'zh' ? '無法存取本機儲存空間' : 'Storage unavailable');
+            }
+        }
+
+        function clearNotes() {
+            const notesEl = document.getElementById('bj-notes');
+            if (!notesEl) return;
+            notesEl.value = '';
+            try {
+                localStorage.removeItem('beijing_journey_notes');
+            } catch (e) {}
+            showToast(currentLang === 'zh' ? '筆記已清除' : 'Notes cleared');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast-msg');
+            if (!toast) return;
+            toast.textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2200);
+        }
+
+        window.onload = function() {
+            try {
+                const savedNotes = localStorage.getItem('beijing_journey_notes');
+                const notesEl = document.getElementById('bj-notes');
+                if (savedNotes && notesEl) {
+                    notesEl.value = savedNotes;
+                }
+            } catch (e) {}
+            renderMonthSelector();
+            updateDisplay();
+        };
+
+        // Keyboard Arrow Navigation Support
+        document.addEventListener('keydown', e => {
+            const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
+            if (activeTag === 'textarea' || activeTag === 'input') return;
+            if (e.key === 'ArrowRight') nextPage();
+            if (e.key === 'ArrowLeft') prevPage();
+        });
+
+        // Touch Swipe Navigation Support
+        let touchStartX = 0;
+        let touchEndX = 0;
+        const bookArea = document.getElementById('book-content-area');
+        if (bookArea) {
+            bookArea.addEventListener('touchstart', e => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+
+            bookArea.addEventListener('touchend', e => {
+                touchEndX = e.changedTouches[0].screenX;
+                const diff = touchEndX - touchStartX;
+                if (diff < -55) nextPage();
+                if (diff > 55) prevPage();
+            }, { passive: true });
+        }
+    </script>
+</body>
+</html>
