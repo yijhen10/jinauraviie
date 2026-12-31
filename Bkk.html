@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="zh-TW" id="html-root">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>泰國曼谷都會佛寺深度之旅電子書報 | Bangkok Discovery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Plus Jakarta Sans', 'Noto Serif TC', serif;
+            background-color: #2e1065;
+            color: #0f172a;
+            touch-action: pan-y;
+        }
+
+        .font-editorial {
+            font-family: 'Playfair Display', 'Noto Serif TC', serif;
+        }
+
+        /* Bangkok Royal Purple, Temple Gold & Warm Cream Editorial Theme */
+        .bkk-header {
+            border-bottom: 3px double #d97706;
+            border-top: 1px solid #d97706;
+        }
+
+        .drop-cap::first-letter {
+            font-size: 3.1rem;
+            float: left;
+            line-height: 0.82;
+            padding-right: 0.5rem;
+            padding-top: 0.2rem;
+            font-family: 'Playfair Display', 'Noto Serif TC', serif;
+            font-weight: 700;
+            color: #6b21a8;
+        }
+
+        .page-slide {
+            display: none;
+            animation: fadeIn 0.35s ease-in-out forwards;
+        }
+        .page-slide.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f8fafc;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #7e22ce;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body class="flex justify-center items-center min-h-screen py-0 sm:py-3 px-0 sm:px-4">
+
+    <!-- Vertical E-Book Frame (Mobile-First 430px Max Width) -->
+    <div class="w-full max-w-[430px] h-[100dvh] sm:h-[92vh] sm:max-h-[880px] bg-[#fdfbf7] shadow-2xl sm:rounded-2xl overflow-hidden border-0 sm:border sm:border-[#e9d5ff] flex flex-col justify-between relative select-none">
+
+        <!-- Persistent Top Navigation Bar -->
+        <div class="bg-[#4c1d95] text-[#f8fafc] px-3 py-2.5 text-xs flex justify-between items-center tracking-wider font-mono z-20 shadow-md border-b border-[#fbbf24]/60">
+            <div class="flex items-center space-x-1.5">
+                <button onclick="toggleToc()" class="bg-[#2e1065] hover:bg-[#1e1b4b] text-[#fef3c7] px-2 py-1 rounded text-[11px] flex items-center space-x-1 border border-[#fbbf24]/40 transition" title="Table of Contents / 目錄">
+                    <span>☰</span>
+                    <span data-zh="目錄" data-en="TOC">目錄</span>
+                </button>
+                <button onclick="toggleMapDrawer()" class="bg-[#2e1065] hover:bg-[#1e1b4b] text-[#fde68a] px-2 py-1 rounded text-[11px] flex items-center space-x-1 border border-[#fbbf24]/40 transition" title="Interactive Map / 地圖導覽">
+                    <span>🗺️</span>
+                    <span data-zh="地圖" data-en="Map">地圖</span>
+                </button>
+                <span class="bg-[#2e1065]/80 text-[#fde68a] px-1.5 py-0.5 rounded text-[10px] font-bold border border-[#fbbf24]/30" id="top-page-indicator">1 / 12</span>
+            </div>
+            <div class="flex items-center space-x-2">
+                <!-- Persistent Bilingual Toggle Button -->
+                <button onclick="toggleLanguage()" id="lang-btn" class="bg-[#f59e0b] hover:bg-[#d97706] text-[#2e1065] px-2 py-1 rounded text-[10px] font-mono transition font-bold shadow-sm" title="Switch Language / 切換語言">
+                    EN / 繁中
+                </button>
+                <button onclick="toggleBookmark()" id="bookmark-btn" class="text-[#fef3c7] hover:text-white transition-colors text-sm" title="加入書籤 / Bookmark">
+                    🔖
+                </button>
+            </div>
+        </div>
+
+        <!-- Slide-Out Table of Contents Drawer -->
+        <div id="toc-drawer" class="hidden absolute inset-x-0 top-[44px] bottom-[56px] bg-[#fdfbf7]/98 backdrop-blur-md z-30 flex-col justify-between p-4 overflow-y-auto border-b border-[#e9d5ff]">
+            <div class="space-y-2.5">
+                <div class="flex justify-between items-center border-b-2 border-[#d97706] pb-2">
+                    <h3 class="font-editorial font-bold text-lg text-[#4c1d95]" data-zh="📖 曼谷電子書報目錄" data-en="📖 Bangkok Edition Contents">📖 曼谷電子書報目錄</h3>
+                    <button onclick="toggleToc()" class="text-slate-600 hover:text-slate-900 font-mono text-xs px-2.5 py-1 bg-[#f3e8ff] rounded border border-[#d8b4fe]">✕</button>
+                </div>
+                <div class="grid grid-cols-1 gap-1.5 text-xs font-serif" id="toc-list">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </div>
+            <div class="pt-3 text-center text-[10px] font-mono text-slate-500">
+                Bangkok Royal &amp; Modern Discovery • 12 Standalone Pages
+            </div>
+        </div>
+
+        <!-- Slide-Out Interactive Map Drawer -->
+        <div id="map-drawer" class="hidden absolute inset-x-0 top-[44px] bottom-[56px] bg-[#fdfbf7]/98 backdrop-blur-md z-30 flex-col justify-between p-4 overflow-y-auto border-b border-[#e9d5ff]">
+            <div class="space-y-3">
+                <div class="flex justify-between items-center border-b-2 border-[#d97706] pb-2">
+                    <h3 class="font-editorial font-bold text-lg text-[#4c1d95]" data-zh="🗺️ 曼谷五大景點路線圖" data-en="🗺️ Bangkok Route Map">🗺️ 曼谷五大景點路線圖</h3>
+                    <button onclick="toggleMapDrawer()" class="text-slate-600 hover:text-slate-900 font-mono text-xs px-2.5 py-1 bg-[#f3e8ff] rounded border border-[#d8b4fe]">✕</button>
+                </div>
+                <p class="text-[11px] text-slate-600 font-serif" data-zh="點擊地圖上的 1～5 號地標圖示，立即跳轉至該景點介紹頁面：" data-en="Tap markers 1–5 on the map to jump directly to each destination:">
+                    點擊地圖上的 1～5 號地標圖示，立即跳轉至該景點介紹頁面：
+                </p>
+
+                <!-- Simplified SVG Map of Bangkok Chao Phraya River & Districts -->
+                <div class="bg-[#fef9c3]/40 rounded-xl border border-[#fde047] p-2 shadow-inner">
+                    <svg viewBox="0 0 360 220" class="w-full h-auto" role="img" aria-label="Bangkok Map">
+                        <!-- Chao Phraya River -->
+                        <path d="M120,0 Q135,55 110,95 Q85,135 125,165 Q148,185 115,220" fill="none" stroke="#38bdf8" stroke-width="11" opacity="0.8"/>
+                        <text x="68" y="135" text-anchor="middle" font-size="8" fill="#0369a1" font-family="monospace">昭披耶河</text>
+                        <text x="68" y="146" text-anchor="middle" font-size="7" fill="#0369a1" font-family="monospace">Chao Phraya</text>
+
+                        <!-- Connecting Route Line -->
+                        <path d="M125,105 L145,155 L205,125 L265,135 L215,42"
+                              fill="none" stroke="#4c1d95" stroke-width="1.6" stroke-dasharray="4,3"/>
+
+                        <!-- Marker 4: Chatuchak Weekend Market (North) -->
+                        <g onclick="goToPage(7); toggleMapDrawer();" class="cursor-pointer">
+                            <circle cx="215" cy="42" r="10.5" fill="#15803d" stroke="#fef3c7" stroke-width="2"/>
+                            <text x="215" y="46" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="bold">4</text>
+                            <text x="282" y="45" text-anchor="middle" font-size="8" fill="#0f172a" font-weight="bold">恰圖恰市集 Chatuchak</text>
+                        </g>
+
+                        <!-- Marker 1: Grand Palace & Wat Arun -->
+                        <g onclick="goToPage(4); toggleMapDrawer();" class="cursor-pointer">
+                            <circle cx="112" cy="100" r="10.5" fill="#d97706" stroke="#fef3c7" stroke-width="2"/>
+                            <text x="112" y="104" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="bold">1</text>
+                            <text x="65" y="92" text-anchor="middle" font-size="8" fill="#0f172a" font-weight="bold">大皇宮 &amp; 鄭王廟</text>
+                        </g>
+
+                        <!-- Marker 2: ICONSIAM -->
+                        <g onclick="goToPage(5); toggleMapDrawer();" class="cursor-pointer">
+                            <circle cx="122" cy="158" r="10.5" fill="#4c1d95" stroke="#fef3c7" stroke-width="2"/>
+                            <text x="122" y="162" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="bold">2</text>
+                            <text x="122" y="182" text-anchor="middle" font-size="8" fill="#0f172a" font-weight="bold">ICONSIAM 暹羅天地</text>
+                        </g>
+
+                        <!-- Marker 3: Siam & Erawan Shrine -->
+                        <g onclick="goToPage(6); toggleMapDrawer();" class="cursor-pointer">
+                            <circle cx="205" cy="122" r="10.5" fill="#7c3aed" stroke="#fef3c7" stroke-width="2"/>
+                            <text x="205" y="126" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="bold">3</text>
+                            <text x="205" y="102" text-anchor="middle" font-size="8" fill="#0f172a" font-weight="bold">暹羅商圈 &amp; 四面佛</text>
+                        </g>
+
+                        <!-- Marker 5: Jodd Fairs & Nightlife -->
+                        <g onclick="goToPage(8); toggleMapDrawer();" class="cursor-pointer">
+                            <circle cx="268" cy="138" r="10.5" fill="#e11d48" stroke="#fef3c7" stroke-width="2"/>
+                            <text x="268" y="142" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="bold">5</text>
+                            <text x="275" y="160" text-anchor="middle" font-size="8" fill="#0f172a" font-weight="bold">喬德夜市 Jodd Fairs</text>
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- Quick Jump List -->
+                <div class="grid grid-cols-1 gap-1.5 text-xs">
+                    <button onclick="goToPage(4); toggleMapDrawer();" class="text-left px-3 py-1.5 rounded-lg bg-white hover:bg-[#f3e8ff] border border-[#cbd5e1] flex justify-between items-center">
+                        <span><strong>1.</strong> 大皇宮、玉佛寺與鄭王廟</span><span class="font-mono text-[10px] text-slate-500">P.4</span>
+                    </button>
+                    <button onclick="goToPage(5); toggleMapDrawer();" class="text-left px-3 py-1.5 rounded-lg bg-white hover:bg-[#f3e8ff] border border-[#cbd5e1] flex justify-between items-center">
+                        <span><strong>2.</strong> ICONSIAM 暹羅天地河岸</span><span class="font-mono text-[10px] text-slate-500">P.5</span>
+                    </button>
+                    <button onclick="goToPage(6); toggleMapDrawer();" class="text-left px-3 py-1.5 rounded-lg bg-white hover:bg-[#f3e8ff] border border-[#cbd5e1] flex justify-between items-center">
+                        <span><strong>3.</strong> 暹羅商圈與愛侶灣四面佛</span><span class="font-mono text-[10px] text-slate-500">P.6</span>
+                    </button>
+                    <button onclick="goToPage(7); toggleMapDrawer();" class="text-left px-3 py-1.5 rounded-lg bg-white hover:bg-[#f3e8ff] border border-[#cbd5e1] flex justify-between items-center">
+                        <span><strong>4.</strong> 恰圖恰週末市集 Chatuchak</span><span class="font-mono text-[10px] text-slate-500">P.7</span>
+                    </button>
+                    <button onclick="goToPage(8); toggleMapDrawer();" class="text-left px-3 py-1.5 rounded-lg bg-white hover:bg-[#f3e8ff] border border-[#cbd5e1] flex justify-between items-center">
+                        <span><strong>5.</strong> 喬德夜市與唐人街 Yaowarat</span><span class="font-mono text-[10px] text-slate-500">P.8</span>
+                    </button>
+                </div>
+
+                <!-- Direct Google Maps Links -->
+                <div class="pt-1 space-y-1.5">
+                    <a href="https://www.google.com/maps/search/?api=1&query=Bangkok+Thailand" target="_blank" class="block text-center bg-[#4c1d95] hover:bg-[#2e1065] text-[#fef3c7] py-2 rounded-lg font-mono text-[11px] shadow transition">
+                        📍 <span data-zh="在 Google 地圖開啟曼谷總覽" data-en="Open Bangkok in Google Maps">在 Google 地圖開啟曼谷總覽</span>
+                    </a>
+                    <a href="https://www.google.com/maps/dir/?api=1&origin=Grand+Palace+Bangkok&destination=Chatuchak+Weekend+Market+Bangkok&waypoints=ICONSIAM+Bangkok|Siam+Paragon+Bangkok" target="_blank" class="block text-center bg-white hover:bg-[#f3e8ff] text-[#4c1d95] border border-[#4c1d95] py-2 rounded-lg font-mono text-[11px] transition">
+                        🧭 <span data-zh="開啟 Google 地圖串聯路線導航" data-en="Launch Multi-Stop Route in Google Maps">開啟 Google 地圖串聯路線導航</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Scrollable Content Container (12 Standalone Pages) -->
+        <div class="flex-1 overflow-y-auto px-5 py-4 space-y-4 relative" id="book-content-area">
+
+            <!-- PAGE 1: Editorial Cover Page -->
+            <div class="page-slide active flex-col justify-between h-full space-y-3" data-page="1">
+                <div class="text-center space-y-1.5 pt-1">
+                    <span class="bg-[#4c1d95] text-[#fef3c7] border border-[#d97706] text-[10px] px-3 py-0.5 font-mono tracking-widest rounded-full uppercase" data-zh="泰國曼谷天使之城典藏版 2026" data-en="Bangkok City of Angels Edition 2026">泰國曼谷天使之城典藏版 2026</span>
+                    <h1 class="text-3xl font-bold font-editorial tracking-tight text-slate-900 leading-tight">
+                        <span class="text-[#4c1d95] tracking-widest text-2xl block">BANGKOK • 曼谷</span>
+                        <span class="text-xl text-slate-900 block mt-0.5" data-zh="金碧佛寺、河岸百貨與夜市饗宴" data-en="Golden Temples, Malls &amp; Night Markets">金碧佛寺、河岸百貨與夜市饗宴</span>
+                    </h1>
+                    <p class="text-[11px] font-editorial italic text-[#b45309]" data-zh="Golden Temples, Malls &amp; Night Markets" data-en="金碧佛寺、河岸百貨與夜市饗宴">Golden Temples, Malls &amp; Night Markets</p>
+                </div>
+
+                <div class="relative rounded-xl overflow-hidden shadow-lg border border-[#e9d5ff] group">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRdQgkUZX-kVZNvNdwmv_SNp_LqDzTUHKwm64NzXFuDpA&s=10"
+                         onerror="this.src='https://placehold.co/600x400/4c1d95/fef3c7?text=Bangkok+Wat+Arun'"
+                         alt="Bangkok Wat Arun Temple at Sunset" class="w-full h-44 object-cover transform group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#2e1065]/90 via-[#2e1065]/45 to-transparent p-3 text-white">
+                        <p class="text-[10px] font-mono text-[#fde68a] uppercase tracking-wider" data-zh="天使之城 • CITY OF ANGELS" data-en="CITY OF ANGELS • THAILAND">天使之城 • CITY OF ANGELS</p>
+                        <p class="text-xs font-serif font-medium" data-zh="大皇宮、鄭王廟、ICONSIAM、暹羅商圈與恰圖恰市集" data-en="Grand Palace, Wat Arun, ICONSIAM &amp; Chatuchak">大皇宮、鄭王廟、ICONSIAM、暹羅商圈與恰圖恰市集</p>
+                    </div>
+                </div>
+
+                <div class="bg-[#f3e8ff]/60 p-3.5 rounded-xl border border-[#e9d5ff] text-xs text-slate-800 leading-relaxed space-y-1.5">
+                    <p class="drop-cap" data-zh="歡迎翻閱《泰國曼谷都會佛寺深度之旅》。這座融合千年金色佛寺與未來感高空酒吧的魅力大城，沿著昭披耶河串聯起莊嚴的大皇宮與鄭王廟、超好逛的 ICONSIAM 與暹羅百貨群，以及讓人欲罷不能的夜市火山排骨與泰式按摩，帶您盡情探索不夜城曼谷！" data-en="Welcome to Bangkok Discovery. Where glittering royal temples meet sleek sky-high malls and vibrant street food, Thailand's capital dazzles along the Chao Phraya River with Wat Arun, ICONSIAM, Chatuchak Market, and unforgettable nightlife.">
+                        歡迎翻閱《泰國曼谷都會佛寺深度之旅》。這座融合千年金色佛寺與未來感高空酒吧的魅力大城，沿著昭披耶河串聯起莊嚴的大皇宮與鄭王廟、超好逛的 ICONSIAM 與暹羅百貨群，以及讓人欲罷不能的夜市火山排骨與泰式按摩，帶您盡情探索不夜城曼谷！
+                    </p>
+                </div>
+
+                <div class="pt-0.5 text-center">
+                    <button onclick="goToPage(2)" class="w-full bg-[#4c1d95] hover:bg-[#2e1065] text-[#fef3c7] border border-[#d97706] text-xs py-3 rounded-lg font-mono uppercase tracking-widest shadow-md transition-all active:scale-95" data-zh="開始閱讀 / Start Reading ➔" data-en="Start Reading / 開始閱讀 ➔">
+                        開始閱讀 / Start Reading ➔
+                    </button>
+                </div>
+            </div>
+
+            <!-- PAGE 2: Bangkok Overview & Travel Basics -->
+            <div class="page-slide flex-col space-y-3" data-page="2">
+                <div class="bkk-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 01 • 城市與交通概況" data-en="Chapter 01 • City &amp; Transport">Chapter 01 • 城市與交通概況</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="曼谷地理概況與實用資訊" data-en="Bangkok Overview &amp; Essentials">曼谷地理概況與實用資訊</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px] pr-1">
+                    <div class="grid grid-cols-2 gap-2 bg-[#f3e8ff]/60 p-2.5 rounded-lg border border-[#e9d5ff] font-mono text-[11px]">
+                        <div>
+                            <span class="text-slate-500 block text-[9px]" data-zh="主要機場 / AIRPORT" data-en="AIRPORT">主要機場 / AIRPORT</span>
+                            <strong class="text-[#4c1d95]" data-zh="素萬那普 (BKK) / 廊曼 (DMK)" data-en="BKK / DMK Airports">素萬那普 (BKK) / 廊曼 (DMK)</strong>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 block text-[9px]" data-zh="當地交通 / TRANSIT" data-en="TRANSIT">當地交通 / TRANSIT</span>
+                            <strong class="text-slate-900" data-zh="BTS / MRT / 渡輪 / Grab" data-en="BTS / MRT / Ferry / Grab">BTS / MRT / 渡輪 / Grab</strong>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 block text-[9px]" data-zh="流通貨幣 / CURRENCY" data-en="CURRENCY">流通貨幣 / CURRENCY</span>
+                            <strong class="text-slate-900" data-zh="泰銖 THB (฿)" data-en="Thai Baht (THB)">泰銖 THB (฿)</strong>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 block text-[9px]" data-zh="時差 / TIME ZONE" data-en="TIME ZONE">時差 / TIME ZONE</span>
+                            <strong class="text-slate-900" data-zh="比台灣慢 1 小時 (UTC+7)" data-en="ICT (UTC+7)">比台灣慢 1 小時 (UTC+7)</strong>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-3 rounded-lg border border-[#e9d5ff] space-y-1.5 shadow-sm">
+                        <h3 class="font-editorial font-bold text-[#4c1d95] text-sm" data-zh="🚆 避開塞車神器：BTS 空鐵與 MRT 地鐵" data-en="🚆 Beat Traffic with BTS, MRT &amp; Boat">🚆 避開塞車神器：BTS 空鐵與 MRT 地鐵</h3>
+                        <p data-zh="曼谷尖峰時段非常容易塞車，建議優先搭乘 <strong>BTS 空鐵（買兔子卡）</strong>與 <strong>MRT 地鐵（可直接刷 Visa/Mastercard 感應卡）</strong>，前往大皇宮與 ICONSIAM 則搭配<strong>昭披耶河觀光船</strong>最暢通！" data-en="Skip Bangkok traffic by riding the BTS Skytrain (Rabbit Card) and MRT Subway (tap contactless Visa/Mastercard directly). Take river boats to reach the Grand Palace and ICONSIAM effortlessly!">
+                            曼谷尖峰時段非常容易塞車，建議優先搭乘 <strong>BTS 空鐵（買兔子卡）</strong>與 <strong>MRT 地鐵（可直接刷 Visa/Mastercard 感應卡）</strong>，前往大皇宮與 ICONSIAM 則搭配<strong>昭披耶河觀光船</strong>最暢通！
+                        </p>
+                    </div>
+
+                    <button onclick="toggleMapDrawer()" class="w-full text-center bg-[#4c1d95] hover:bg-[#2e1065] text-[#fef3c7] py-2.5 rounded-lg font-mono text-[11px] transition shadow-sm">
+                        🗺️ <span data-zh="點此開啟互動式曼谷路線圖" data-en="Open Interactive Bangkok Route Map">點此開啟互動式曼谷路線圖</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- PAGE 3: Interactive 12-Month Weather & Clothing Guide -->
+            <div class="page-slide flex-col space-y-3" data-page="3">
+                <div class="bkk-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 02 • 全年氣候與穿搭" data-en="Chapter 02 • Weather &amp; Clothing">Chapter 02 • 全年氣候與穿搭</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="曼谷四季氣候與穿搭指南" data-en="Interactive 12-Month Weather &amp; Packing">曼谷四季氣候與穿搭指南</h2>
+                </div>
+
+                <p class="text-[11px] text-slate-600 font-serif" data-zh="曼谷分為涼季（11–2月）、熱季（3–5月）與雨季（6–10月）。點擊月份查看節慶與穿搭：" data-en="Bangkok has three seasons: cool (Nov–Feb), hot (Mar–May), and rainy (Jun–Oct). Tap any month:">
+                    曼谷分為涼季（11–2月）、熱季（3–5月）與雨季（6–10月）。點擊月份查看節慶與穿搭：
+                </p>
+
+                <!-- 12-Month Interactive Grid -->
+                <div class="grid grid-cols-4 gap-1.5" id="month-selector">
+                    <!-- Populated by JS -->
+                </div>
+
+                <!-- Dynamic Month Detail Card -->
+                <div id="month-detail-card" class="bg-white p-3.5 rounded-xl border-2 border-[#d97706]/50 shadow-sm space-y-2 text-xs text-slate-800">
+                    <!-- Populated by JS -->
+                </div>
+
+                <div class="bg-[#f3e8ff]/60 p-2.5 rounded-lg border border-[#e9d5ff] text-[11px] text-slate-700 space-y-1">
+                    <strong class="text-[#4c1d95] block font-editorial" data-zh="🙏 大皇宮與佛寺參觀禮儀" data-en="🙏 Temple Dress Code">🙏 大皇宮與佛寺參觀禮儀</strong>
+                    <p data-zh="進入大皇宮、玉佛寺與鄭王廟須穿著<strong>遮蓋肩膀與過膝</strong>的衣物（不可穿無袖、短褲或破洞牛仔褲）。百貨與捷運冷氣很強，建議隨身帶薄外套。" data-en="Cover shoulders and knees when visiting the Grand Palace and temples (no tank tops or shorts). Pack a light layer for strong A/C in malls and BTS.">
+                        進入大皇宮、玉佛寺與鄭王廟須穿著<strong>遮蓋肩膀與過膝</strong>的衣物（不可穿無袖、短褲或破洞牛仔褲）。百貨與捷運冷氣很強，建議隨身帶薄外套。
+                    </p>
+                </div>
+            </div>
+
+            <!-- PAGE 4: Destination 1 - Grand Palace & Wat Arun -->
+            <div class="page-slide flex-col space-y-3" data-page="4">
+                <div class="bkk-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 03 • 精選景點 [1/5]" data-en="Chapter 03 • Destination [1/5]">Chapter 03 • 精選景點 [1/5]</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="1. 大皇宮與鄭王廟 | Wat Arun" data-en="1. Grand Palace &amp; Wat Arun">1. 大皇宮與鄭王廟 | Wat Arun</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#e9d5ff]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSTrao12IOph3evgaBndpPSI-CBLqdhBVEIullfE2chIg&s=10"
+                             onerror="this.src='https://placehold.co/600x360/d97706/fef3c7?text=Grand+Palace+Bangkok'"
+                             alt="Bangkok Grand Palace Golden Spires" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="金碧輝煌的<strong>大皇宮（Grand Palace）</strong>與供奉國寶翡翠玉佛的<strong>玉佛寺</strong>是曼谷最神聖的皇家建築群。搭渡輪到河對岸即可造訪鑲滿彩色瓷片的<strong>鄭王廟（Wat Arun）</strong>，換上傳統泰服拍照超有氛圍！" data-en="Marvel at the dazzling golden spires of the Grand Palace and Emerald Buddha, then hop across the river to porcelain-studded Wat Arun—especially stunning dressed in traditional Thai attire.">
+                        金碧輝煌的<strong>大皇宮（Grand Palace）</strong>與供奉國寶翡翠玉佛的<strong>玉佛寺</strong>是曼谷最神聖的皇家建築群。搭渡輪到河對岸即可造訪鑲滿彩色瓷片的<strong>鄭王廟（Wat Arun）</strong>，換上傳統泰服拍照超有氛圍！
+                    </p>
+                    <div class="bg-[#f3e8ff]/60 p-2.5 rounded-lg border border-[#e9d5ff] text-[11px]">
+                        <strong class="text-[#4c1d95]" data-zh="🌇 絕美夕陽餐廳：" data-en="🌇 Sunset View Spot:">🌇 絕美夕陽餐廳：</strong>
+                        <span data-zh="傍晚推薦在鄭王廟對岸的景觀餐廳（如 <strong>Sala Rattanakosin</strong> 或 <strong>Eagle Nest</strong>）欣賞黎明寺點燈倒映河面！" data-en="Book a riverside table across from Wat Arun to watch its golden spire glow at dusk.">
+                            傍晚推薦在鄭王廟對岸的景觀餐廳（如 <strong>Sala Rattanakosin</strong> 或 <strong>Eagle Nest</strong>）欣賞黎明寺點燈倒映河面！
+                        </span>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Grand+Palace+Bangkok" target="_blank" class="block text-center bg-[#4c1d95] hover:bg-[#2e1065] text-[#fef3c7] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：大皇宮導航" data-en="Open Google Maps: Grand Palace">開啟 Google Maps：大皇宮導航</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 5: Destination 2 - ICONSIAM -->
+            <div class="page-slide flex-col space-y-3" data-page="5">
+                <div class="bkk-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 03 • 精選景點 [2/5]" data-en="Chapter 03 • Destination [2/5]">Chapter 03 • 精選景點 [2/5]</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="2. ICONSIAM 暹羅天地河岸" data-en="2. ICONSIAM Riverside Mall">2. ICONSIAM 暹羅天地河岸</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#e9d5ff]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSiuuY3dF1jtVeddCuodmivs_wwLF88NTh5Z9MDV2L30A&s=10"
+                             onerror="this.src='https://placehold.co/600x360/4c1d95/fef3c7?text=ICONSIAM+Bangkok'"
+                             alt="Bangkok Riverside Skyline" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="曼谷最浮誇華麗的河岸地標 <strong>ICONSIAM（暹羅天地）</strong>！最不能錯過位於 G 樓的<strong>室內水上市場（SookSiam）</strong>，把全泰國 77 府的傳統木屋、船麵與芒果糯米飯全部搬進冷氣房，逛起來超級舒服。" data-en="Bangkok's glittering riverside landmark features SookSiam—an air-conditioned indoor floating market celebrating street food and crafts from all 77 provinces of Thailand.">
+                        曼谷最浮誇華麗的河岸地標 <strong>ICONSIAM（暹羅天地）</strong>！最不能錯過位於 G 樓的<strong>室內水上市場（SookSiam）</strong>，把全泰國 77 府的傳統木屋、船麵與芒果糯米飯全部搬進冷氣房，逛起來超級舒服。
+                    </p>
+                    <div class="bg-[#f3e8ff]/60 p-2.5 rounded-lg border border-[#e9d5ff] text-[11px]">
+                        <strong class="text-[#4c1d95]" data-zh="✨ 必看免費水舞秀：" data-en="✨ Free Fountain Show:">✨ 必看免費水舞秀：</strong>
+                        <span data-zh="每晚 <strong>19:00 與 20:00</strong> 在河濱廣場有壯觀的音樂燈光水舞秀，還能順道到頂樓 <strong>Starbucks 旗艦店</strong>眺望昭披耶河夜景！" data-en="Catch the dazzling riverside fountain show nightly at 7 PM and 8 PM, or grab coffee at the panoramic Starbucks reserve deck.">
+                            每晚 <strong>19:00 與 20:00</strong> 在河濱廣場有壯觀的音樂燈光水舞秀，還能順道到頂樓 <strong>Starbucks 旗艦店</strong>眺望昭披耶河夜景！
+                        </span>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=ICONSIAM+Bangkok" target="_blank" class="block text-center bg-[#4c1d95] hover:bg-[#2e1065] text-[#fef3c7] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：ICONSIAM" data-en="Open Google Maps: ICONSIAM">開啟 Google Maps：ICONSIAM</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 6: Destination 3 - Siam District & Erawan Shrine -->
+            <div class="page-slide flex-col space-y-3" data-page="6">
+                <div class="bkk-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 03 • 精選景點 [3/5]" data-en="Chapter 03 • Destination [3/5]">Chapter 03 • 精選景點 [3/5]</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="3. 暹羅商圈與愛侶灣四面佛" data-en="3. Siam District &amp; Erawan Shrine">3. 暹羅商圈與愛侶灣四面佛</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#e9d5ff]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRPgO-_2ev8KtO0svgRnlgQI0bQz6kCu-E5NzCVhKV95g&s=10"
+                             onerror="this.src='https://placehold.co/600x360/7c3aed/fef3c7?text=Bangkok+Siam+District'"
+                             alt="Bangkok City Skyline and District" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="<strong>暹羅商圈（Siam）</strong>是曼谷的購物與潮流心臟！沿著空橋就能一口氣逛遍 <strong>Siam Paragon、Siam Center 與 CentralWorld</strong>，轉角便是香火鼎盛、祈求事業與平安超靈驗的<strong>愛侶灣四面佛（Erawan Shrine）</strong>。" data-en="Bangkok's shopping epicenter links Siam Paragon, Siam Center, and CentralWorld via breezy skywalks—just steps from the revered golden Erawan Shrine.">
+                        <strong>暹羅商圈（Siam）</strong>是曼谷的購物與潮流心臟！沿著空橋就能一口氣逛遍 <strong>Siam Paragon、Siam Center 與 CentralWorld</strong>，轉角便是香火鼎盛、祈求事業與平安超靈驗的<strong>愛侶灣四面佛（Erawan Shrine）</strong>。
+                    </p>
+                    <div class="bg-[#f3e8ff]/60 p-2.5 rounded-lg border border-[#e9d5ff] text-[11px]">
+                        <strong class="text-[#4c1d95]" data-zh="📸 順遊文青去處：" data-en="📸 Nearby Pick:">📸 順遊文青去處：</strong>
+                        <span data-zh="逛完百貨別忘了走去旁邊的<strong>曼谷藝術文化中心（BACC）</strong>吹冷氣看免費當代藝術展，或去 <strong>Siam Square</strong> 掃泰系服飾！" data-en="Pop into the Bangkok Art and Culture Centre (BACC) for free exhibitions, or browse indie Thai fashion in Siam Square.">
+                            逛完百貨別忘了走去旁邊的<strong>曼谷藝術文化中心（BACC）</strong>吹冷氣看免費當代藝術展，或去 <strong>Siam Square</strong> 掃泰系服飾！
+                        </span>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Siam+Paragon+Bangkok" target="_blank" class="block text-center bg-[#4c1d95] hover:bg-[#2e1065] text-[#fef3c7] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：暹羅百麗宮" data-en="Open Google Maps: Siam Paragon">開啟 Google Maps：暹羅百麗宮</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 7: Destination 4 - Chatuchak Weekend Market -->
+            <div class="page-slide flex-col space-y-3" data-page="7">
+                <div class="bkk-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 03 • 精選景點 [4/5]" data-en="Chapter 03 • Destination [4/5]">Chapter 03 • 精選景點 [4/5]</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="4. 恰圖恰週末市集 | Chatuchak" data-en="4. Chatuchak Weekend Market">4. 恰圖恰週末市集 | Chatuchak</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#e9d5ff]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTQ4fsSaD68QfdILmyKDp_i_9D7dk0Jd0LLvGb-xG-pnw&s=10"
+                             onerror="this.src='https://placehold.co/600x360/15803d/fef3c7?text=Chatuchak+Market'"
+                             alt="Bangkok Market Atmosphere" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="全球最大露天市集之一！擁有超過 <strong>15,000 個攤位</strong>、劃分 27 個區域，從設計感服飾、大象褲、藤編包、香氛蠟燭到復古家飾應有盡有，搭 <strong>BTS Mo Chit 站</strong>或 <strong>MRT Chatuchak Park 站</strong>直達。" data-en="One of the world's largest weekend markets boasts over 15,000 stalls across 27 sections—packing trendy fashion, ceramics, rattan bags, fragrances, and street snacks steps from BTS Mo Chit.">
+                        全球最大露天市集之一！擁有超過 <strong>15,000 個攤位</strong>、劃分 27 個區域，從設計感服飾、大象褲、藤編包、香氛蠟燭到復古家飾應有盡有，搭 <strong>BTS Mo Chit 站</strong>或 <strong>MRT Chatuchak Park 站</strong>直達。
+                    </p>
+                    <div class="bg-[#f3e8ff]/60 p-2.5 rounded-lg border border-[#e9d5ff] text-[11px]">
+                        <strong class="text-[#4c1d95]" data-zh="🥥 逛街消暑必吃：" data-en="🥥 Market Must-Try:">🥥 逛街消暑必吃：</strong>
+                        <span data-zh="只開<strong>週六、週日（09:00–18:00）</strong>。熱翻了一定要買一碗<strong>椰子冰淇淋（Coconut Ice Cream）</strong>，逛累了還能去對面的 <strong>Mixt Chatuchak</strong> 吹冷氣！" data-en="Open Sat–Sun (9 AM–6 PM). Cool down with a fresh coconut ice cream scoop inside a coconut shell!">
+                            只開<strong>週六、週日（09:00–18:00）</strong>。熱翻了一定要買一碗<strong>椰子冰淇淋（Coconut Ice Cream）</strong>，逛累了還能去對面的 <strong>Mixt Chatuchak</strong> 吹冷氣！
+                        </span>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Chatuchak+Weekend+Market+Bangkok" target="_blank" class="block text-center bg-[#4c1d95] hover:bg-[#2e1065] text-[#fef3c7] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：恰圖恰市集" data-en="Open Google Maps: Chatuchak">開啟 Google Maps：恰圖恰市集</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 8: Destination 5 - Jodd Fairs & Chinatown -->
+            <div class="page-slide flex-col space-y-3" data-page="8">
+                <div class="bkk-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 03 • 精選景點 [5/5]" data-en="Chapter 03 • Destination [5/5]">Chapter 03 • 精選景點 [5/5]</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="5. 喬德夜市與唐人街耀華力路" data-en="5. Jodd Fairs &amp; Chinatown">5. 喬德夜市與唐人街耀華力路</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#e9d5ff]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSp7NmFSVsWWa9fwYLwhi0qyqO4bhffys9q3cAYfhO2Pg&s=10"
+                             onerror="this.src='https://placehold.co/600x360/e11d48/fef3c7?text=Bangkok+Night+Market'"
+                             alt="Bangkok Chinatown Neon Night" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="曼谷越夜越熱鬧！純白帳篷設計的<strong>喬德夜市（Jodd Fairs）</strong>集結了超浮誇的火山排骨、水果西施冰沙與烤肉串；而霓虹閃耀的<strong>唐人街耀華力路（Yaowarat）</strong>則匯聚了多家米其林街頭小吃與燕窩魚翅老店。" data-en="Bangkok comes alive after dark! Feast on towering Volcano Pork Ribs and fruit smoothies at Jodd Fairs, or dive under glowing neon signs along Chinatown's Yaowarat Road for Michelin-listed street eats.">
+                        曼谷越夜越熱鬧！純白帳篷設計的<strong>喬德夜市（Jodd Fairs）</strong>集結了超浮誇的火山排骨、水果西施冰沙與烤肉串；而霓虹閃耀的<strong>唐人街耀華力路（Yaowarat）</strong>則匯聚了多家米其林街頭小吃與燕窩魚翅老店。
+                    </p>
+                    <div class="bg-[#f3e8ff]/60 p-2.5 rounded-lg border border-[#e9d5ff] text-[11px]">
+                        <strong class="text-[#4c1d95]" data-zh="🍸 曼谷高空酒吧微醺：" data-en="🍸 Rooftop Bar Pick:">🍸 曼谷高空酒吧微醺：</strong>
+                        <span data-zh="吃完宵夜還不捨得睡？推薦到 <strong>Tichuca 水母酒吧</strong> 或 <strong>Sky Bar（State Tower）</strong> 俯瞰整個曼谷百萬夜景！" data-en="Cap off the night with panoramic skyline cocktails at Tichuca Rooftop Bar or iconic Sky Bar.">
+                            吃完宵夜還不捨得睡？推薦到 <strong>Tichuca 水母酒吧</strong> 或 <strong>Sky Bar（State Tower）</strong> 俯瞰整個曼谷百萬夜景！
+                        </span>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Yaowarat+Road+Bangkok" target="_blank" class="block text-center bg-[#4c1d95] hover:bg-[#2e1065] text-[#fef3c7] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：曼谷唐人街" data-en="Open Google Maps: Chinatown">開啟 Google Maps：曼谷唐人街</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 9: Bangkok Food & Dining -->
+            <div class="page-slide flex-col space-y-3" data-page="9">
+                <div class="bkk-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 04 • 曼谷必吃美食" data-en="Chapter 04 • Bangkok Food Guide">Chapter 04 • 曼谷必吃美食</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="米其林必比登與街頭經典" data-en="Pad Thai, Boat Noodles &amp; More">米其林必比登與街頭經典</h2>
+                </div>
+
+                <div class="space-y-2 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px] pr-1">
+                    <div class="bg-white p-2.5 rounded-lg border border-[#e9d5ff] shadow-sm space-y-0.5">
+                        <h3 class="font-editorial font-bold text-[#4c1d95] text-sm" data-zh="🦐 泰式炒河粉 (Pad Thai) &amp; 火山排骨" data-en="🦐 Pad Thai &amp; Volcano Pork Ribs">🦐 泰式炒河粉 (Pad Thai) &amp; 火山排骨</h3>
+                        <p class="text-[11px]" data-zh="必朝聖老字號 <strong>鬼門炒河粉（Thip Samai）</strong> 搭配現榨橘子汁，或是喬德夜市酸辣過癮的<strong>火山排骨（Leng Saap）</strong>。" data-en="Savor legendary wok-fried Pad Thai at Thip Samai, or dive into spicy lime-chili Volcano Pork Ribs at Jodd Fairs.">
+                            必朝聖老字號 <strong>鬼門炒河粉（Thip Samai）</strong> 搭配現榨橘子汁，或是喬德夜市酸辣過癮的<strong>火山排骨（Leng Saap）</strong>。
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-2.5 rounded-lg border border-[#e9d5ff] shadow-sm space-y-0.5">
+                        <h3 class="font-editorial font-bold text-[#4c1d95] text-sm" data-zh="🍜 勝利紀念碑船麵 (Boat Noodles)" data-en="🍜 Victory Monument Boat Noodles">🍜 勝利紀念碑船麵 (Boat Noodles)</h3>
+                        <p class="text-[11px]" data-zh="一碗只要約 16–20 泰銖的超迷你船麵，湯頭濃郁帶點香料與藥膳氣息，和朋友一起疊高高碗公超級有趣！" data-en="Slurp rich, savory bite-sized bowls of Thai boat noodles for just ~18 THB each—stacking bowls high is part of the fun.">
+                            一碗只要約 16–20 泰銖的超迷你船麵，湯頭濃郁帶點香料與藥膳氣息，和朋友一起疊高高碗公超級有趣！
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-2.5 rounded-lg border border-[#e9d5ff] shadow-sm space-y-0.5">
+                        <h3 class="font-editorial font-bold text-[#4c1d95] text-sm" data-zh="🥭 芒果糯米飯 &amp; 泰式奶茶" data-en="🥭 Mango Sticky Rice &amp; Thai Tea">🥭 芒果糯米飯 &amp; 泰式奶茶</h3>
+                        <p class="text-[11px]" data-zh="香甜芒果搭配溫熱椰漿糯米飯（推薦 <strong>Mae Varee</strong>），再喝一杯<strong>手標牌泰式奶茶（ChaTraMue）</strong>或 <strong>After You 泰奶冰酥</strong>！" data-en="Indulge in ripe mango with warm coconut sticky rice at Mae Varee, plus ChaTraMue Thai iced tea or After You kakigori.">
+                            香甜芒果搭配溫熱椰漿糯米飯（推薦 <strong>Mae Varee</strong>），再喝一杯<strong>手標牌泰式奶茶（ChaTraMue）</strong>或 <strong>After You 泰奶冰酥</strong>！
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-2.5 rounded-lg border border-[#d97706] shadow-sm space-y-1">
+                        <h3 class="font-editorial font-bold text-[#4c1d95] text-sm" data-zh="🦀 建興酒家咖哩炒蟹 &amp; 紅大哥水門雞飯" data-en="🦀 Somboon Seafood &amp; Chicken Rice">🦀 建興酒家咖哩炒蟹 &amp; 紅大哥水門雞飯</h3>
+                        <p class="text-[11px]" data-zh="來曼谷必吃的濃郁下飯神菜——<strong>建興酒家（Somboon Seafood）咖哩炒蟹</strong>，以及連年榮獲必比登的<strong>紅大哥水門雞飯</strong>。" data-en="Try creamy yellow-curry crab at Somboon Seafood and tender poached chicken rice at Go-Ang Pratunam.">
+                            來曼谷必吃的濃郁下飯神菜——<strong>建興酒家（Somboon Seafood）咖哩炒蟹</strong>，以及連年榮獲必比登的<strong>紅大哥水門雞飯</strong>。
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 10: Shopping & Souvenirs -->
+            <div class="page-slide flex-col space-y-3" data-page="10">
+                <div class="bkk-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 05 • 逛街購物與伴手禮" data-en="Chapter 05 • Shopping &amp; Souvenirs">Chapter 05 • 逛街購物與伴手禮</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="Big C 大掃貨與曼谷必買清單" data-en="Big C &amp; Must-Buy Souvenirs">Big C 大掃貨與曼谷必買清單</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px] pr-1">
+                    <!-- Shopping Section -->
+                    <div class="space-y-1.5">
+                        <h3 class="font-editorial font-bold text-[#4c1d95] text-sm border-b border-[#e9d5ff] pb-0.5" data-zh="🛍️ 必逛百貨與平價超市" data-en="🛍️ Top Malls &amp; Supermarkets">🛍️ 必逛百貨與平價超市</h3>
+
+                        <div class="bg-white p-2.5 rounded-lg border border-[#e9d5ff] shadow-sm space-y-1">
+                            <div class="flex justify-between items-center">
+                                <strong class="text-[#4c1d95]" data-zh="Big C Supercenter (CentralWorld 對面)" data-en="Big C Supercenter (Ratchadamri)">Big C Supercenter (CentralWorld 對面)</strong>
+                                <a href="https://www.google.com/maps/search/?api=1&query=Big+C+Supercenter+Ratchadamri+Bangkok" target="_blank" class="text-[10px] font-mono text-[#b45309] underline">Maps</a>
+                            </div>
+                            <p class="text-[11px] text-slate-600" data-zh="台灣旅客的終極掃貨聖地！提供裝箱服務與退稅櫃檯，一次買齊所有泰國零食、海苔與藥妝。" data-en="The ultimate souvenir supermarket with box-packing counters and VAT refund right across from CentralWorld.">
+                                台灣旅客的終極掃貨聖地！提供裝箱服務與退稅櫃檯，一次買齊所有泰國零食、海苔與藥妝。
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Souvenirs Section -->
+                    <div class="space-y-1.5 pt-1">
+                        <h3 class="font-editorial font-bold text-[#4c1d95] text-sm border-b border-[#e9d5ff] pb-0.5" data-zh="🎁 人氣必買伴手禮清單" data-en="🎁 Must-Buy Bangkok Souvenirs">🎁 人氣必買伴手禮清單</h3>
+
+                        <div class="bg-white p-2.5 rounded-lg border border-[#d97706] shadow-sm space-y-1">
+                            <div class="flex justify-between items-center">
+                                <strong class="text-[#4c1d95]" data-zh="小老闆海苔、大哥花生豆 &amp; 手標泰奶" data-en="Tao Kae Noi, Koh-Kae &amp; ChaTraMue">小老闆海苔、大哥花生豆 &amp; 手標泰奶</strong>
+                                <a href="https://www.google.com/maps/search/?api=1&query=ChaTraMue+Bangkok" target="_blank" class="text-[10px] font-mono text-[#b45309] underline">Maps</a>
+                            </div>
+                            <p class="text-[11px] text-slate-600" data-zh="必囤 <strong>小老闆炸海苔</strong>、<strong>Koh-Kae 大哥花生豆</strong>、<strong>Pocky 香蕉／芒果口味</strong>與經典鐵罐 <strong>手標泰式茶葉</strong>。" data-en="Stock up on Tao Kae Noi seaweed, Koh-Kae peanuts, flavored Pocky, and classic ChaTraMue tea tins.">
+                                必囤 <strong>小老闆炸海苔</strong>、<strong>Koh-Kae 大哥花生豆</strong>、<strong>Pocky 香蕉／芒果口味</strong>與經典鐵罐 <strong>手標泰式茶葉</strong>。
+                            </p>
+                        </div>
+
+                        <div class="bg-white p-2.5 rounded-lg border border-[#d97706] shadow-sm space-y-1">
+                            <div class="flex justify-between items-center">
+                                <strong class="text-[#4c1d95]" data-zh="香氛品牌 (Karmakamet / PAÑPURI) &amp; 鼻通" data-en="Thai Aromatherapy &amp; Inhalers">香氛品牌 (Karmakamet / PAÑPURI) &amp; 鼻通</strong>
+                                <a href="https://www.google.com/maps/search/?api=1&query=Karmakamet+Bangkok" target="_blank" class="text-[10px] font-mono text-[#b45309] underline">Maps</a>
+                            </div>
+                            <p class="text-[11px] text-slate-600" data-zh="曼谷頂級精油擴香與香氛袋，以及藥妝店必掃的 <strong>POY-SIAN 薄荷鼻通</strong>與 <strong>Peppermint Field</strong> 鼻通。" data-en="Pick up chic Thai home fragrances like Karmakamet, plus classic Poy-Sian herbal inhalers.">
+                                曼谷頂級精油擴香與香氛袋，以及藥妝店必掃的 <strong>POY-SIAN 薄荷鼻通</strong>與 <strong>Peppermint Field</strong> 鼻通。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 11: Recommended 5-Day Bangkok Itinerary -->
+            <div class="page-slide flex-col space-y-3" data-page="11">
+                <div class="bkk-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 06 • 五日精華行程推薦" data-en="Chapter 06 • 5-Day Itinerary">Chapter 06 • 五日精華行程推薦</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="曼谷經典五日暢遊路線" data-en="Recommended 5-Day Bangkok Plan">曼谷經典五日暢遊路線</h2>
+                </div>
+
+                <div class="space-y-2 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px] pr-1">
+                    <!-- Day 1 -->
+                    <div class="bg-white p-2.5 rounded-lg border border-[#e9d5ff] shadow-sm space-y-1">
+                        <div class="flex justify-between items-center border-b border-[#f3e8ff] pb-1">
+                            <strong class="text-[#4c1d95] font-editorial" data-zh="Day 1 • 昭披耶河畔佛寺與泰服體驗" data-en="Day 1 • Royal River &amp; Temples">Day 1 • 昭披耶河畔佛寺與泰服體驗</strong>
+                            <a href="https://www.google.com/maps/dir/?api=1&origin=Grand+Palace+Bangkok&destination=ICONSIAM+Bangkok&waypoints=Wat+Arun+Bangkok" target="_blank" class="text-[10px] font-mono text-[#b45309] underline">Google Maps</a>
+                        </div>
+                        <p class="text-[11px]" data-zh="上午<strong>大皇宮與玉佛寺</strong> → 搭渡輪至<strong>鄭王廟穿泰服拍照</strong> → 傍晚逛 <strong>ICONSIAM 室內水上市場</strong> + 看水舞秀" data-en="Grand Palace &amp; Emerald Buddha → Ferry to Wat Arun (Thai costume photos) → ICONSIAM SookSiam &amp; fountain show">
+                            上午<strong>大皇宮與玉佛寺</strong> → 搭渡輪至<strong>鄭王廟穿泰服拍照</strong> → 傍晚逛 <strong>ICONSIAM 室內水上市場</strong> + 看水舞秀
+                        </p>
+                    </div>
+
+                    <!-- Day 2 -->
+                    <div class="bg-white p-2.5 rounded-lg border border-[#e9d5ff] shadow-sm space-y-1">
+                        <div class="flex justify-between items-center border-b border-[#f3e8ff] pb-1">
+                            <strong class="text-[#4c1d95] font-editorial" data-zh="Day 2 • 暹羅商圈購物與高空夜景" data-en="Day 2 • Siam Shopping &amp; Rooftop">Day 2 • 暹羅商圈購物與高空夜景</strong>
+                            <a href="https://www.google.com/maps/dir/?api=1&origin=Erawan+Shrine+Bangkok&destination=Big+C+Supercenter+Ratchadamri+Bangkok&waypoints=Siam+Paragon+Bangkok|CentralWorld+Bangkok" target="_blank" class="text-[10px] font-mono text-[#b45309] underline">Google Maps</a>
+                        </div>
+                        <p class="text-[11px]" data-zh="參拜<strong>愛侶灣四面佛</strong> → 午餐吃<strong>紅大哥水門雞飯</strong> → 逛 <strong>Siam Paragon &amp; CentralWorld</strong> → <strong>Big C 大掃貨</strong> → 高空酒吧小酌" data-en="Erawan Shrine → Go-Ang Chicken Rice → Siam Paragon &amp; CentralWorld → Big C haul → Rooftop cocktails">
+                            參拜<strong>愛侶灣四面佛</strong> → 午餐吃<strong>紅大哥水門雞飯</strong> → 逛 <strong>Siam Paragon &amp; CentralWorld</strong> → <strong>Big C 大掃貨</strong> → 高空酒吧小酌
+                        </p>
+                    </div>
+
+                    <!-- Day 3 -->
+                    <div class="bg-white p-2.5 rounded-lg border border-[#e9d5ff] shadow-sm space-y-1">
+                        <div class="flex justify-between items-center border-b border-[#f3e8ff] pb-1">
+                            <strong class="text-[#4c1d95] font-editorial" data-zh="Day 3 • 恰圖恰市集與喬德夜市" data-en="Day 3 • Chatuchak &amp; Jodd Fairs">Day 3 • 恰圖恰市集與喬德夜市</strong>
+                            <a href="https://www.google.com/maps/dir/?api=1&origin=Chatuchak+Weekend+Market+Bangkok&destination=Jodd+Fairs+Bangkok" target="_blank" class="text-[10px] font-mono text-[#b45309] underline">Google Maps</a>
+                        </div>
+                        <p class="text-[11px]" data-zh="白天狂逛<strong>恰圖恰週末市集</strong>（吃椰子冰）→ 下午泰式按摩 2 小時 → 晚上朝聖<strong>喬德夜市火山排骨</strong>" data-en="Chatuchak Weekend Market (coconut ice cream) → 2-hr Thai massage → Jodd Fairs Volcano Pork Ribs">
+                            白天狂逛<strong>恰圖恰週末市集</strong>（吃椰子冰）→ 下午泰式按摩 2 小時 → 晚上朝聖<strong>喬德夜市火山排骨</strong>
+                        </p>
+                    </div>
+
+                    <!-- Day 4 -->
+                    <div class="bg-white p-2.5 rounded-lg border border-[#e9d5ff] shadow-sm space-y-1">
+                        <div class="flex justify-between items-center border-b border-[#f3e8ff] pb-1">
+                            <strong class="text-[#4c1d95] font-editorial" data-zh="Day 4 • 勝利紀念碑船麵與唐人街" data-en="Day 4 • Boat Noodles &amp; Chinatown">Day 4 • 勝利紀念碑船麵與唐人街</strong>
+                            <a href="https://www.google.com/maps/dir/?api=1&origin=Victory+Monument+Bangkok&destination=Yaowarat+Road+Bangkok" target="_blank" class="text-[10px] font-mono text-[#b45309] underline">Google Maps</a>
+                        </div>
+                        <p class="text-[11px]" data-zh="午餐挑戰<strong>勝利紀念碑船麵</strong>疊碗 → 下午曼谷藝術文化中心 (BACC) 吹冷氣 → 晚上逛<strong>唐人街耀華力路</strong>吃米其林小吃" data-en="Victory Monument Boat Noodles → BACC modern art gallery → Yaowarat Chinatown street food">
+                            午餐挑戰<strong>勝利紀念碑船麵</strong>疊碗 → 下午曼谷藝術文化中心 (BACC) 吹冷氣 → 晚上逛<strong>唐人街耀華力路</strong>吃米其林小吃
+                        </p>
+                    </div>
+
+                    <!-- Day 5 -->
+                    <div class="bg-white p-2.5 rounded-lg border border-[#d97706] shadow-sm space-y-1">
+                        <div class="flex justify-between items-center border-b border-[#fef3c7] pb-1">
+                            <strong class="text-[#4c1d95] font-editorial" data-zh="Day 5 • 香氛採買、泰奶與滿載而歸" data-en="Day 5 • Aromatherapy &amp; Departure">Day 5 • 香氛採買、泰奶與滿載而歸</strong>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Suvarnabhumi+Airport+Bangkok" target="_blank" class="text-[10px] font-mono text-[#b45309] underline">Google Maps</a>
+                        </div>
+                        <p class="text-[11px]" data-zh="上午最後補貨<strong>芒果糯米飯 (Mae Varee)</strong> → 選購 <strong>Karmakamet 香氛</strong>與手標泰奶 → 前往素萬那普機場 (BKK)" data-en="Grab Mae Varee mango sticky rice → Shop Karmakamet fragrances &amp; tea tins → Head to BKK airport">
+                            上午最後補貨<strong>芒果糯米飯 (Mae Varee)</strong> → 選購 <strong>Karmakamet 香氛</strong>與手標泰奶 → 前往素萬那普機場 (BKK)
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 12: Personal Travel Notes Scratchpad -->
+            <div class="page-slide flex-col space-y-3" data-page="12">
+                <div class="bkk-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 07 • 旅遊筆記本" data-en="Chapter 07 • Travel Notes">Chapter 07 • 旅遊筆記本</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="曼谷行程筆記與出發清單" data-en="Personal Travel Notes">曼谷行程筆記與出發清單</h2>
+                </div>
+
+                <div class="space-y-3 text-xs text-slate-800">
+                    <div class="bg-white p-3.5 rounded-xl border border-[#d97706] shadow-sm space-y-2">
+                        <label for="bkk-notes" class="font-editorial font-bold text-[#4c1d95] text-xs flex justify-between items-center">
+                            <span data-zh="✒️ 旅客私人筆記本 (自動本機保存)" data-en="✒️ Personal Travel Notes Scratchpad">✒️ 旅客私人筆記本 (自動本機保存)</span>
+                            <span id="note-saved-badge" class="text-[10px] font-mono text-emerald-700 hidden" data-zh="✓ 已儲存" data-en="✓ Saved">✓ 已儲存</span>
+                        </label>
+                        <textarea id="bkk-notes" rows="9"
+                            class="w-full p-2.5 rounded-lg border border-[#e9d5ff] bg-[#fdfbf7] text-xs text-slate-800 focus:ring-2 focus:ring-[#7e22ce] focus:outline-none resize-none leading-relaxed"
+                            placeholder="記錄鄭王廟泰服店家、想吃的高空酒吧、Big C 必買清單..."></textarea>
+                        <div class="flex space-x-2">
+                            <button onclick="saveNotes()" class="flex-1 bg-[#4c1d95] hover:bg-[#2e1065] text-[#fef3c7] text-xs py-2 rounded-lg font-mono uppercase tracking-wider transition" data-zh="儲存筆記" data-en="Save Notes">
+                                儲存筆記
+                            </button>
+                            <button onclick="clearNotes()" class="bg-[#f3e8ff] hover:bg-[#e9d5ff] text-slate-700 text-xs px-4 py-2 rounded-lg font-mono transition" data-zh="清除" data-en="Clear">
+                                清除
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#f3e8ff]/60 p-3 rounded-lg border border-[#e9d5ff] text-[11px] text-slate-700">
+                        <strong class="text-[#4c1d95] block font-editorial mb-1" data-zh="✅ 出發前快速檢查清單" data-en="✅ Quick Pre-Trip Checklist">✅ 出發前快速檢查清單</strong>
+                        <p data-zh="• 下載好 <strong>Grab</strong> 與 <strong>Bolt App</strong>（半夜或去郊區超好用）<br>• 準備好感應式信用卡（直接感應搭 MRT 地鐵）與泰銖現金（夜市用）<br>• 攜帶遮肩／過膝的大皇宮佛寺參觀衣物與薄外套（防強冷氣）<br>• 泰國插座與台灣雙扁孔相容，一般手機充電器免轉接頭" data-en="• Download Grab and Bolt apps before arrival<br>• Carry contactless card for MRT &amp; Thai Baht cash for markets<br>• Pack modest temple attire &amp; a light jacket for A/C<br>• Most two-pin plugs work directly in Thailand">
+                            • 下載好 <strong>Grab</strong> 與 <strong>Bolt App</strong>（半夜或去郊區超好用）<br>
+                            • 準備好感應式信用卡（直接感應搭 MRT 地鐵）與泰銖現金（夜市用）<br>
+                            • 攜帶遮肩／過膝的大皇宮佛寺參觀衣物與薄外套（防強冷氣）<br>
+                            • 泰國插座與台灣雙扁孔相容，一般手機充電器免轉接頭
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Bottom Navigation Bar -->
+        <div class="bg-[#f3e8ff] border-t border-[#e9d5ff] px-4 py-2.5 flex justify-between items-center z-20">
+            <button onclick="prevPage()" id="prev-btn" class="bg-white hover:bg-[#fdfbf7] text-slate-800 px-3.5 py-2 rounded-lg text-xs font-mono font-bold shadow-sm border border-[#d8b4fe] disabled:opacity-40 transition-all" data-zh="◀ 上一頁" data-en="◀ Prev">
+                ◀ 上一頁
+            </button>
+            <div class="flex flex-col items-center">
+                <span class="text-xs font-mono font-bold text-[#4c1d95]" id="page-indicator">1 / 12</span>
+                <div class="w-24 h-1.5 bg-[#e9d5ff] rounded-full overflow-hidden mt-1">
+                    <div id="progress-bar" class="h-full bg-[#4c1d95] transition-all duration-300" style="width: 8.3%;"></div>
+                </div>
+            </div>
+            <button onclick="nextPage()" id="next-btn" class="bg-[#4c1d95] hover:bg-[#2e1065] text-[#fef3c7] border border-[#d97706]/60 px-3.5 py-2 rounded-lg text-xs font-mono font-bold shadow-sm transition-all" data-zh="下一頁 ▶" data-en="Next ▶">
+                下一頁 ▶
+            </button>
+        </div>
+
+        <!-- Floating Status Toast -->
+        <div id="toast-msg" class="hidden absolute bottom-16 left-1/2 transform -translate-x-1/2 bg-[#2e1065]/95 text-[#fef3c7] border border-[#d97706] text-[11px] font-mono px-3.5 py-1.5 rounded-full shadow-lg z-40 whitespace-nowrap"></div>
+
+    </div>
+
+    <!-- JavaScript for Interactive Pages, Map Drawer, 12-Month Weather Selector, TOC, LocalStorage Notes & Bilingual Toggle -->
+    <script>
+        let currentPage = 1;
+        const totalPages = 12;
+        let currentLang = 'zh';
+        let selectedMonthIndex = 11; // Default to December (Cool & Festive Season)
+
+        const tocData = [
+            { page: 1, zh: "封面 • 曼谷都會佛寺之旅", en: "Cover • Bangkok Discovery" },
+            { page: 2, zh: "01. 城市交通與 BTS/MRT 攻略", en: "01. City &amp; Transit Guide" },
+            { page: 3, zh: "02. 曼谷四季氣候與穿搭", en: "02. 12-Month Weather &amp; Packing" },
+            { page: 4, zh: "03. [1/5] 大皇宮與鄭王廟", en: "03. [1/5] Grand Palace &amp; Wat Arun" },
+            { page: 5, zh: "04. [2/5] ICONSIAM 暹羅天地", en: "04. [2/5] ICONSIAM Riverside" },
+            { page: 6, zh: "05. [3/5] 暹羅商圈與四面佛", en: "05. [3/5] Siam &amp; Erawan Shrine" },
+            { page: 7, zh: "06. [4/5] 恰圖恰週末市集", en: "06. [4/5] Chatuchak Market" },
+            { page: 8, zh: "07. [5/5] 喬德夜市與唐人街", en: "07. [5/5] Jodd Fairs &amp; Chinatown" },
+            { page: 9, zh: "08. 泰式炒河粉、船麵與必吃", en: "08. Bangkok Food Guide" },
+            { page: 10, zh: "09. Big C 大掃貨與必買伴手禮", en: "09. Shopping &amp; Souvenirs" },
+            { page: 11, zh: "10. 曼谷經典五日暢遊路線", en: "10. 5-Day Recommended Itinerary" },
+            { page: 12, zh: "11. 旅客私人筆記本與清單", en: "11. Travel Notes &amp; Checklist" }
+        ];
+
+        const monthlyWeatherData = [
+            {
+                mZh: "1月", mEn: "Jan", temp: "22°C ~ 32°C", precip: "☀️ Best / 涼季舒適",
+                icon: "🌤️",
+                highlightZh: "全年最乾爽宜人的黃金旅遊期！降雨極少、晚風涼爽，超適合逛恰圖恰與高空酒吧。",
+                highlightEn: "Ideal crisp weather with low humidity—great for Chatuchak and rooftop bars.",
+                clothZh: "輕便夏裝、墨鏡、遮陽帽與薄外套（捷運冷氣用）。",
+                clothEn: "Light summer wear, sunglasses &amp; a light jacket for A/C."
+            },
+            {
+                mZh: "2月", mEn: "Feb", temp: "24°C ~ 33°C", precip: "☀️ Dry / 晴朗少雨",
+                icon: "🌞",
+                highlightZh: "天氣穩定少雨，適逢農曆春節，唐人街耀華力路掛滿紅燈籠超級熱鬧！",
+                highlightEn: "Sunny dry days and vibrant Chinese New Year celebrations in Chinatown.",
+                clothZh: "透氣夏裝、舒適步行鞋與防曬乳。",
+                clothEn: "Breathable outfits, walking shoes &amp; sunscreen."
+            },
+            {
+                mZh: "3月", mEn: "Mar", temp: "26°C ~ 35°C", precip: "🌡️ Hot / 進入熱季",
+                icon: "🕶️",
+                highlightZh: "氣溫升高、陽光熱烈，建議白天安排百貨公司吹冷氣，傍晚再搭船逛河岸。",
+                highlightEn: "Hot sunny afternoons—ideal for air-conditioned malls and sunset river cruises.",
+                clothZh: "極透氣夏裝、墨鏡、防曬乳與多補水。",
+                clothEn: "Airy summer wear, shades, SPF &amp; stay hydrated."
+            },
+            {
+                mZh: "4月", mEn: "Apr", temp: "27°C ~ 36°C", precip: "💦 Songkran / 潑水節",
+                icon: "🎉",
+                highlightZh: "全年最嗨的<strong>泰國潑水節（Songkran，4/13–15）</strong>！席隆路與考山路水戰超瘋狂。",
+                highlightEn: "Thailand's epic Songkran water festival (Apr 13–15) erupts across Silom &amp; Khao San!",
+                clothZh: "快乾衣物、防水手機袋、護目鏡與防滑涼鞋。",
+                clothEn: "Quick-dry clothes, waterproof phone pouch &amp; water sandals."
+            },
+            {
+                mZh: "5月", mEn: "May", temp: "26°C ~ 35°C", precip: "🌦️ Transition / 芒果季",
+                icon: "🥭",
+                highlightZh: "初夏陣雨降溫，同時也是<strong>泰國芒果與山竹最甜美的產季</strong>！",
+                highlightEn: "Refreshing early showers alongside peak sweet mango and mangosteen season.",
+                clothZh: "透氣夏裝、折疊傘與舒適步行鞋。",
+                clothEn: "Breathable clothes, compact umbrella &amp; comfy shoes."
+            },
+            {
+                mZh: "6月", mEn: "Jun", temp: "26°C ~ 34°C", precip: "🌦️ Green / 偶陣雨",
+                icon: "🌦️",
+                highlightZh: "午後偶有短暫陣雨，但遊客較少、高檔五星飯店與泰式 Spa 價格非常划算。",
+                highlightEn: "Fewer crowds and great deals on luxury Bangkok hotels and spas.",
+                clothZh: "快乾夏裝、折疊傘與薄外套（室內冷氣用）。",
+                clothEn: "Quick-dry wear, umbrella &amp; light jacket for A/C."
+            },
+            {
+                mZh: "7月", mEn: "Jul", temp: "26°C ~ 33°C", precip: "🌧️ Wet / 午後雷陣雨",
+                icon: "☔",
+                highlightZh: "多為午後一兩小時的急降雨，上午依然能輕鬆跑大皇宮與鄭王廟。",
+                highlightEn: "Showers usually pass quickly in the afternoon—bright mornings for temples.",
+                clothZh: "透氣短袖、防水涼鞋與折疊傘。",
+                clothEn: "Short sleeves, waterproof sandals &amp; umbrella."
+            },
+            {
+                mZh: "8月", mEn: "Aug", temp: "26°C ~ 33°C", precip: "🌧️ Rainy / 雨季中段",
+                icon: "☕",
+                highlightZh: "適合排滿曼谷網美咖啡廳巡禮、百貨血拚與頂級泰式按摩。",
+                highlightEn: "Great month for café hopping, shopping malls, and indulgent Thai spas.",
+                clothZh: "快乾夏裝、好乾的涼鞋與輕便雨具。",
+                clothEn: "Quick-dry wear, easy-dry sandals &amp; rain gear."
+            },
+            {
+                mZh: "9月", mEn: "Sep", temp: "25°C ~ 32°C", precip: "🌧️ Wettest / 降雨最多",
+                icon: "🛍️",
+                highlightZh: "全年降雨最集中的月份，建議多利用 BTS 空橋串聯的暹羅百貨群。",
+                highlightEn: "Heaviest rainfall month—stick to skywalk-linked malls and MRT routes.",
+                clothZh: "快乾衣物、折疊傘與防滑便鞋。",
+                clothEn: "Quick-dry outfits, umbrella &amp; grippy shoes."
+            },
+            {
+                mZh: "10月", mEn: "Oct", temp: "25°C ~ 32°C", precip: "🌦️ Clearing / 雨季尾聲",
+                icon: "⛅",
+                highlightZh: "降雨逐漸減少，偶爾依然有陣雨，氣溫開始稍微轉涼。",
+                highlightEn: "Rains gradually ease ahead of the peak cool season.",
+                clothZh: "透氣夏裝、薄開襟衫與隨身折疊傘。",
+                clothEn: "Breathable outfits, light cardigan &amp; umbrella."
+            },
+            {
+                mZh: "11月", mEn: "Nov", temp: "24°C ~ 32°C", precip: "🏮 Loy Krathong / 水燈節",
+                icon: "✨",
+                highlightZh: "浪漫的<strong>水燈節（Loy Krathong）</strong>登場！昭披耶河畔滿是祈福水燈與煙火。",
+                highlightEn: "Magical Loy Krathong Festival fills the Chao Phraya River with floating lanterns!",
+                clothZh: "透氣夏裝、薄外套與舒適步行鞋。",
+                clothEn: "Summer wear, light evening layer &amp; comfy shoes."
+            },
+            {
+                mZh: "12月", mEn: "Dec", temp: "22°C ~ 32°C", precip: "☀️ Best / 乾爽聖誕",
+                icon: "🎄",
+                highlightZh: "一年中氣候最完美的月份！CentralWorld 與 ICONSIAM 跨年煙火與聖誕燈飾超級震撼！",
+                highlightEn: "Arguably the best weather all year—stunning Christmas lights and NYE river fireworks!",
+                clothZh: "輕便夏裝、薄外套與太陽眼鏡。",
+                clothEn: "Light summer clothes, jacket for A/C &amp; sunglasses."
+            }
+        ];
+
+        function renderToc() {
+            const tocList = document.getElementById('toc-list');
+            if (!tocList) return;
+            tocList.innerHTML = tocData.map(item => `
+                <button onclick="goToPage(${item.page}); toggleToc();"
+                        class="text-left px-3 py-1.5 rounded-lg transition flex justify-between items-center ${item.page === currentPage ? 'bg-[#4c1d95] text-[#fef3c7] font-bold border border-[#d97706]' : 'bg-white hover:bg-[#f3e8ff] text-slate-800 border border-[#e9d5ff]'}">
+                    <span>${currentLang === 'zh' ? item.zh : item.en}</span>
+                    <span class="font-mono text-[10px] opacity-80">P.${item.page}</span>
+                </button>
+            `).join('');
+        }
+
+        function renderMonthSelector() {
+            const selector = document.getElementById('month-selector');
+            if (!selector) return;
+            selector.innerHTML = monthlyWeatherData.map((m, idx) => `
+                <button onclick="selectMonth(${idx})"
+                        class="py-1.5 px-1 rounded-lg font-mono text-[11px] transition border ${idx === selectedMonthIndex ? 'bg-[#4c1d95] text-[#fef3c7] border-[#d97706] font-bold shadow-sm' : 'bg-white hover:bg-[#f3e8ff] text-slate-700 border-[#e9d5ff]'}">
+                    ${currentLang === 'zh' ? m.mZh : m.mEn}
+                </button>
+            `).join('');
+            renderMonthDetail();
+        }
+
+        function renderMonthDetail() {
+            const card = document.getElementById('month-detail-card');
+            if (!card) return;
+            const m = monthlyWeatherData[selectedMonthIndex];
+            card.innerHTML = `
+                <div class="flex justify-between items-center border-b border-[#e9d5ff] pb-2">
+                    <div class="flex items-center space-x-2">
+                        <span class="text-2xl">${m.icon}</span>
+                        <div>
+                            <h3 class="font-editorial font-bold text-base text-slate-900">${currentLang === 'zh' ? m.mZh + ' 氣候與亮點' : m.mEn + ' Climate & Highlights'}</h3>
+                            <span class="text-[10px] font-mono text-[#b45309]">${m.precip}</span>
+                        </div>
+                    </div>
+                    <div class="bg-[#f3e8ff] px-2.5 py-1 rounded-lg border border-[#d8b4fe] font-mono font-bold text-[#4c1d95] text-xs">
+                        ${m.temp}
+                    </div>
+                </div>
+                <div class="space-y-1.5">
+                    <div>
+                        <strong class="text-slate-900 font-editorial block text-[11px]">${currentLang === 'zh' ? '✨ 季節亮點：' : '✨ Seasonal Highlights:'}</strong>
+                        <p class="text-slate-700 text-[11px]">${currentLang === 'zh' ? m.highlightZh : m.highlightEn}</p>
+                    </div>
+                    <div>
+                        <strong class="text-slate-900 font-editorial block text-[11px]">${currentLang === 'zh' ? '🧥 穿搭與行李建議：' : '🧥 Clothing & Packing Advice:'}</strong>
+                        <p class="text-slate-700 text-[11px]">${currentLang === 'zh' ? m.clothZh : m.clothEn}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectMonth(idx) {
+            selectedMonthIndex = idx;
+            renderMonthSelector();
+        }
+
+        function updateDisplay() {
+            const slides = document.querySelectorAll('.page-slide');
+            slides.forEach(slide => {
+                const pageNum = parseInt(slide.getAttribute('data-page'), 10);
+                if (pageNum === currentPage) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+
+            const pageLabel = `${currentPage} / ${totalPages}`;
+            const indicator = document.getElementById('page-indicator');
+            if (indicator) indicator.textContent = pageLabel;
+            const topIndicator = document.getElementById('top-page-indicator');
+            if (topIndicator) topIndicator.textContent = pageLabel;
+
+            const progressBar = document.getElementById('progress-bar');
+            if (progressBar) progressBar.style.width = `${(currentPage / totalPages) * 100}%`;
+
+            const prevBtn = document.getElementById('prev-btn');
+            if (prevBtn) {
+                prevBtn.disabled = (currentPage === 1);
+                prevBtn.textContent = (currentLang === 'zh') ? '◀ 上一頁' : '◀ Prev';
+            }
+
+            const nextBtn = document.getElementById('next-btn');
+            if (nextBtn) {
+                if (currentPage === totalPages) {
+                    nextBtn.textContent = (currentLang === 'zh') ? '回封面 ↺' : 'Cover ↺';
+                } else {
+                    nextBtn.textContent = (currentLang === 'zh') ? '下一頁 ▶' : 'Next ▶';
+                }
+            }
+
+            const bookArea = document.getElementById('book-content-area');
+            if (bookArea) {
+                bookArea.scrollTop = 0;
+            }
+
+            renderToc();
+        }
+
+        function nextPage() {
+            if (currentPage < totalPages) {
+                currentPage++;
+            } else {
+                currentPage = 1;
+            }
+            updateDisplay();
+        }
+
+        function prevPage() {
+            if (currentPage > 1) {
+                currentPage--;
+                updateDisplay();
+            }
+        }
+
+        function goToPage(page) {
+            if (page >= 1 && page <= totalPages) {
+                currentPage = page;
+                updateDisplay();
+            }
+        }
+
+        function toggleToc() {
+            const drawer = document.getElementById('toc-drawer');
+            const mapDrawer = document.getElementById('map-drawer');
+            if (mapDrawer && !mapDrawer.classList.contains('hidden')) {
+                mapDrawer.classList.add('hidden');
+                mapDrawer.classList.remove('flex');
+            }
+            if (!drawer) return;
+            if (drawer.classList.contains('hidden')) {
+                renderToc();
+                drawer.classList.remove('hidden');
+                drawer.classList.add('flex');
+            } else {
+                drawer.classList.add('hidden');
+                drawer.classList.remove('flex');
+            }
+        }
+
+        function toggleMapDrawer() {
+            const mapDrawer = document.getElementById('map-drawer');
+            const tocDrawer = document.getElementById('toc-drawer');
+            if (tocDrawer && !tocDrawer.classList.contains('hidden')) {
+                tocDrawer.classList.add('hidden');
+                tocDrawer.classList.remove('flex');
+            }
+            if (!mapDrawer) return;
+            if (mapDrawer.classList.contains('hidden')) {
+                mapDrawer.classList.remove('hidden');
+                mapDrawer.classList.add('flex');
+            } else {
+                mapDrawer.classList.add('hidden');
+                mapDrawer.classList.remove('flex');
+            }
+        }
+
+        function toggleLanguage() {
+            currentLang = (currentLang === 'zh') ? 'en' : 'zh';
+            const htmlRoot = document.getElementById('html-root');
+            if (htmlRoot) htmlRoot.setAttribute('lang', currentLang === 'zh' ? 'zh-TW' : 'en');
+
+            const translatable = document.querySelectorAll('[data-zh][data-en]');
+            translatable.forEach(el => {
+                el.innerHTML = el.getAttribute(`data-${currentLang}`);
+            });
+
+            const notesEl = document.getElementById('bkk-notes');
+            if (notesEl) {
+                notesEl.placeholder = (currentLang === 'zh')
+                    ? '記錄鄭王廟泰服店家、想吃的高空酒吧、Big C 必買清單...'
+                    : 'Jot down Wat Arun costume shops, rooftop bars, or Big C shopping lists...';
+            }
+
+            renderMonthSelector();
+            updateDisplay();
+            showToast(currentLang === 'zh' ? '已切換為繁體中文介面' : 'Switched to English');
+        }
+
+        function toggleBookmark() {
+            const btn = document.getElementById('bookmark-btn');
+            if (!btn) return;
+            if (btn.textContent.trim() === '🔖') {
+                btn.textContent = '📍';
+                showToast(currentLang === 'zh' ? `已加入第 ${currentPage} 頁書籤` : `Bookmarked Page ${currentPage}`);
+            } else {
+                btn.textContent = '🔖';
+                showToast(currentLang === 'zh' ? '已移除書籤' : 'Bookmark removed');
+            }
+        }
+
+        function saveNotes() {
+            const notesEl = document.getElementById('bkk-notes');
+            if (!notesEl) return;
+            try {
+                localStorage.setItem('bangkok_journey_notes', notesEl.value);
+                const badge = document.getElementById('note-saved-badge');
+                if (badge) {
+                    badge.classList.remove('hidden');
+                    setTimeout(() => badge.classList.add('hidden'), 2000);
+                }
+                showToast(currentLang === 'zh' ? '旅遊筆記已儲存！' : 'Travel notes saved!');
+            } catch (e) {
+                showToast(currentLang === 'zh' ? '無法存取本機儲存空間' : 'Storage unavailable');
+            }
+        }
+
+        function clearNotes() {
+            const notesEl = document.getElementById('bkk-notes');
+            if (!notesEl) return;
+            notesEl.value = '';
+            try {
+                localStorage.removeItem('bangkok_journey_notes');
+            } catch (e) {}
+            showToast(currentLang === 'zh' ? '筆記已清除' : 'Notes cleared');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast-msg');
+            if (!toast) return;
+            toast.textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2200);
+        }
+
+        window.onload = function() {
+            try {
+                const savedNotes = localStorage.getItem('bangkok_journey_notes');
+                const notesEl = document.getElementById('bkk-notes');
+                if (savedNotes && notesEl) {
+                    notesEl.value = savedNotes;
+                }
+            } catch (e) {}
+            renderMonthSelector();
+            updateDisplay();
+        };
+
+        // Keyboard Arrow Navigation Support
+        document.addEventListener('keydown', e => {
+            const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
+            if (activeTag === 'textarea' || activeTag === 'input') return;
+            if (e.key === 'ArrowRight') nextPage();
+            if (e.key === 'ArrowLeft') prevPage();
+        });
+
+        // Touch Swipe Navigation Support
+        let touchStartX = 0;
+        let touchEndX = 0;
+        const bookArea = document.getElementById('book-content-area');
+        if (bookArea) {
+            bookArea.addEventListener('touchstart', e => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+
+            bookArea.addEventListener('touchend', e => {
+                touchEndX = e.changedTouches[0].screenX;
+                const diff = touchEndX - touchStartX;
+                if (diff < -55) nextPage();
+                if (diff > 55) prevPage();
+            }, { passive: true });
+        }
+    </script>
+</body>
+</html>
