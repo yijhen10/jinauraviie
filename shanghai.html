@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="zh-TW" id="html-root">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中國上海魔都摩登深度之旅電子書報 | Shanghai Discovery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Plus Jakarta Sans', 'Noto Serif TC', serif;
+            background-color: #0b192c;
+            color: #0f172a;
+            touch-action: pan-y;
+        }
+
+        .font-editorial {
+            font-family: 'Playfair Display', 'Noto Serif TC', serif;
+        }
+
+        /* Shanghai Bund Midnight Navy, Art Deco Champagne Gold & Cream Editorial Theme */
+        .sh-header {
+            border-bottom: 3px double #b45309;
+            border-top: 1px solid #b45309;
+        }
+
+        .drop-cap::first-letter {
+            font-size: 3.1rem;
+            float: left;
+            line-height: 0.82;
+            padding-right: 0.5rem;
+            padding-top: 0.2rem;
+            font-family: 'Playfair Display', 'Noto Serif TC', serif;
+            font-weight: 700;
+            color: #1e3a8a;
+        }
+
+        .page-slide {
+            display: none;
+            animation: fadeIn 0.35s ease-in-out forwards;
+        }
+        .page-slide.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e3a8a;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body class="flex justify-center items-center min-h-screen py-0 sm:py-3 px-0 sm:px-4">
+
+    <!-- Vertical E-Book Frame (Mobile-First 430px Max Width) -->
+    <div class="w-full max-w-[430px] h-[100dvh] sm:h-[92vh] sm:max-h-[880px] bg-[#fdfbf7] shadow-2xl sm:rounded-2xl overflow-hidden border-0 sm:border sm:border-[#bfdbfe] flex flex-col justify-between relative select-none">
+
+        <!-- Persistent Top Navigation Bar -->
+        <div class="bg-[#0f172a] text-[#fefce8] px-3 py-2.5 text-xs flex justify-between items-center tracking-wider font-mono z-20 shadow-md border-b border-[#d97706]/70">
+            <div class="flex items-center space-x-1.5">
+                <button onclick="toggleToc()" class="bg-[#1e293b] hover:bg-[#334155] text-[#fef3c7] px-2 py-1 rounded text-[11px] flex items-center space-x-1 border border-[#fbbf24]/40 transition" title="Table of Contents / 目錄">
+                    <span>☰</span>
+                    <span data-zh="目錄" data-en="TOC">目錄</span>
+                </button>
+                <button onclick="toggleMapDrawer()" class="bg-[#1e293b] hover:bg-[#334155] text-[#fde68a] px-2 py-1 rounded text-[11px] flex items-center space-x-1 border border-[#fbbf24]/40 transition" title="Interactive Map / 地圖導覽">
+                    <span>🗺️</span>
+                    <span data-zh="地圖" data-en="Map">地圖</span>
+                </button>
+                <span class="bg-[#1e293b]/90 text-[#fde68a] px-1.5 py-0.5 rounded text-[10px] font-bold border border-[#fbbf24]/30" id="top-page-indicator">1 / 12</span>
+            </div>
+            <div class="flex items-center space-x-2">
+                <!-- Persistent Bilingual Toggle Button -->
+                <button onclick="toggleLanguage()" id="lang-btn" class="bg-[#d97706] hover:bg-[#b45309] text-[#fefce8] px-2 py-1 rounded text-[10px] font-mono transition font-bold shadow-sm" title="Switch Language / 切換語言">
+                    EN / 繁中
+                </button>
+                <button onclick="toggleBookmark()" id="bookmark-btn" class="text-[#fef3c7] hover:text-white transition-colors text-sm" title="加入書籤 / Bookmark">
+                    🔖
+                </button>
+            </div>
+        </div>
+
+        <!-- Slide-Out Table of Contents Drawer -->
+        <div id="toc-drawer" class="hidden absolute inset-x-0 top-[44px] bottom-[56px] bg-[#fdfbf7]/98 backdrop-blur-md z-30 flex-col justify-between p-4 overflow-y-auto border-b border-[#bfdbfe]">
+            <div class="space-y-2.5">
+                <div class="flex justify-between items-center border-b-2 border-[#b45309] pb-2">
+                    <h3 class="font-editorial font-bold text-lg text-[#0f172a]" data-zh="📖 上海電子書報目錄" data-en="📖 Shanghai Edition Contents">📖 上海電子書報目錄</h3>
+                    <button onclick="toggleToc()" class="text-slate-600 hover:text-slate-900 font-mono text-xs px-2.5 py-1 bg-[#e2e8f0] rounded border border-[#cbd5e1]">✕</button>
+                </div>
+                <div class="grid grid-cols-1 gap-1.5 text-xs font-serif" id="toc-list">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </div>
+            <div class="pt-3 text-center text-[10px] font-mono text-slate-500">
+                Shanghai Art Deco &amp; Modern Discovery • 12 Standalone Pages
+            </div>
+        </div>
+
+        <!-- Slide-Out Interactive Map Drawer -->
+        <div id="map-drawer" class="hidden absolute inset-x-0 top-[44px] bottom-[56px] bg-[#fdfbf7]/98 backdrop-blur-md z-30 flex-col justify-between p-4 overflow-y-auto border-b border-[#bfdbfe]">
+            <div class="space-y-3">
+                <div class="flex justify-between items-center border-b-2 border-[#b45309] pb-2">
+                    <h3 class="font-editorial font-bold text-lg text-[#0f172a]" data-zh="🗺️ 上海五大景點路線圖" data-en="🗺️ Shanghai Route Map">🗺️ 上海五大景點路線圖</h3>
+                    <button onclick="toggleMapDrawer()" class="text-slate-600 hover:text-slate-900 font-mono text-xs px-2.5 py-1 bg-[#e2e8f0] rounded border border-[#cbd5e1]">✕</button>
+                </div>
+                <p class="text-[11px] text-slate-600 font-serif" data-zh="點擊地圖上的 1～5 號地標圖示，立即跳轉至該景點介紹頁面：" data-en="Tap markers 1–5 on the map to jump directly to each destination:">
+                    點擊地圖上的 1～5 號地標圖示，立即跳轉至該景點介紹頁面：
+                </p>
+
+                <!-- Simplified SVG Map of Shanghai Huangpu River (Puxi & Pudong) -->
+                <div class="bg-[#e0f2fe]/50 rounded-xl border border-[#bae6fd] p-2 shadow-inner">
+                    <svg viewBox="0 0 360 220" class="w-full h-auto" role="img" aria-label="Shanghai Map">
+                        <!-- Huangpu River -->
+                        <path d="M210,0 Q200,55 180,95 Q165,130 195,165 Q215,190 195,220" fill="none" stroke="#38bdf8" stroke-width="13" opacity="0.75"/>
+                        <text x="155" y="198" text-anchor="middle" font-size="7.5" fill="#0369a1" font-family="monospace">黃浦江 Huangpu River</text>
+                        <text x="265" y="20" text-anchor="middle" font-size="7" fill="#475569" font-family="monospace">浦東 Pudong</text>
+                        <text x="85" y="20" text-anchor="middle" font-size="7" fill="#475569" font-family="monospace">浦西 Puxi</text>
+
+                        <!-- Connecting Route Line -->
+                        <path d="M72,115 L125,135 L178,108 L182,145 L292,162"
+                              fill="none" stroke="#0f172a" stroke-width="1.6" stroke-dasharray="4,3"/>
+
+                        <!-- Marker 1: The Bund & Lujiazui -->
+                        <g onclick="goToPage(4); toggleMapDrawer();" class="cursor-pointer">
+                            <circle cx="182" cy="95" r="10.5" fill="#1e3a8a" stroke="#fef3c7" stroke-width="2"/>
+                            <text x="182" y="99" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="bold">1</text>
+                            <text x="242" y="92" text-anchor="middle" font-size="8" fill="#0f172a" font-weight="bold">外灘 &amp; 陸家嘴</text>
+                        </g>
+
+                        <!-- Marker 2: Yu Garden -->
+                        <g onclick="goToPage(5); toggleMapDrawer();" class="cursor-pointer">
+                            <circle cx="182" cy="148" r="10.5" fill="#b45309" stroke="#fef3c7" stroke-width="2"/>
+                            <text x="182" y="152" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="bold">2</text>
+                            <text x="135" y="168" text-anchor="middle" font-size="8" fill="#0f172a" font-weight="bold">豫園 &amp; 城隍廟</text>
+                        </g>
+
+                        <!-- Marker 3: Wukang Road & Anfu Road -->
+                        <g onclick="goToPage(6); toggleMapDrawer();" class="cursor-pointer">
+                            <circle cx="72" cy="115" r="10.5" fill="#047857" stroke="#fef3c7" stroke-width="2"/>
+                            <text x="72" y="119" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="bold">3</text>
+                            <text x="72" y="96" text-anchor="middle" font-size="8" fill="#0f172a" font-weight="bold">武康路 &amp; 安福路</text>
+                        </g>
+
+                        <!-- Marker 4: Xintiandi & Tianzifang -->
+                        <g onclick="goToPage(7); toggleMapDrawer();" class="cursor-pointer">
+                            <circle cx="125" cy="135" r="10.5" fill="#991b1b" stroke="#fef3c7" stroke-width="2"/>
+                            <text x="125" y="139" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="bold">4</text>
+                            <text x="125" y="120" text-anchor="middle" font-size="8" fill="#0f172a" font-weight="bold">新天地 &amp; 田子坊</text>
+                        </g>
+
+                        <!-- Marker 5: Shanghai Disneyland -->
+                        <g onclick="goToPage(8); toggleMapDrawer();" class="cursor-pointer">
+                            <circle cx="292" cy="162" r="10.5" fill="#7c3aed" stroke="#fef3c7" stroke-width="2"/>
+                            <text x="292" y="166" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="bold">5</text>
+                            <text x="292" y="182" text-anchor="middle" font-size="8" fill="#0f172a" font-weight="bold">上海迪士尼樂園</text>
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- Quick Jump List -->
+                <div class="grid grid-cols-1 gap-1.5 text-xs">
+                    <button onclick="goToPage(4); toggleMapDrawer();" class="text-left px-3 py-1.5 rounded-lg bg-white hover:bg-[#e0f2fe] border border-[#cbd5e1] flex justify-between items-center">
+                        <span><strong>1.</strong> 外灘萬國建築博覽群與陸家嘴</span><span class="font-mono text-[10px] text-slate-500">P.4</span>
+                    </button>
+                    <button onclick="goToPage(5); toggleMapDrawer();" class="text-left px-3 py-1.5 rounded-lg bg-white hover:bg-[#e0f2fe] border border-[#cbd5e1] flex justify-between items-center">
+                        <span><strong>2.</strong> 豫園古典園林與城隍廟</span><span class="font-mono text-[10px] text-slate-500">P.5</span>
+                    </button>
+                    <button onclick="goToPage(6); toggleMapDrawer();" class="text-left px-3 py-1.5 rounded-lg bg-white hover:bg-[#e0f2fe] border border-[#cbd5e1] flex justify-between items-center">
+                        <span><strong>3.</strong> 武康路與安福路（梧桐區漫步）</span><span class="font-mono text-[10px] text-slate-500">P.6</span>
+                    </button>
+                    <button onclick="goToPage(7); toggleMapDrawer();" class="text-left px-3 py-1.5 rounded-lg bg-white hover:bg-[#e0f2fe] border border-[#cbd5e1] flex justify-between items-center">
+                        <span><strong>4.</strong> 新天地石庫門與田子坊</span><span class="font-mono text-[10px] text-slate-500">P.7</span>
+                    </button>
+                    <button onclick="goToPage(8); toggleMapDrawer();" class="text-left px-3 py-1.5 rounded-lg bg-white hover:bg-[#e0f2fe] border border-[#cbd5e1] flex justify-between items-center">
+                        <span><strong>5.</strong> 上海迪士尼度假區 Disneyland</span><span class="font-mono text-[10px] text-slate-500">P.8</span>
+                    </button>
+                </div>
+
+                <!-- Direct Google Maps Links -->
+                <div class="pt-1 space-y-1.5">
+                    <a href="https://www.google.com/maps/search/?api=1&query=Shanghai+China" target="_blank" class="block text-center bg-[#0f172a] hover:bg-[#1e293b] text-[#fef3c7] py-2 rounded-lg font-mono text-[11px] shadow transition">
+                        📍 <span data-zh="在 Google 地圖開啟上海總覽" data-en="Open Shanghai in Google Maps">在 Google 地圖開啟上海總覽</span>
+                    </a>
+                    <a href="https://www.google.com/maps/dir/?api=1&origin=The+Bund+Shanghai&destination=Shanghai+Disneyland&waypoints=Yu+Garden+Shanghai|Wukang+Road+Shanghai|Xintiandi+Shanghai" target="_blank" class="block text-center bg-white hover:bg-[#e0f2fe] text-[#0f172a] border border-[#0f172a] py-2 rounded-lg font-mono text-[11px] transition">
+                        🧭 <span data-zh="開啟 Google 地圖串聯路線導航" data-en="Launch Multi-Stop Route in Google Maps">開啟 Google 地圖串聯路線導航</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Scrollable Content Container (12 Standalone Pages) -->
+        <div class="flex-1 overflow-y-auto px-5 py-4 space-y-4 relative" id="book-content-area">
+
+            <!-- PAGE 1: Editorial Cover Page -->
+            <div class="page-slide active flex-col justify-between h-full space-y-3" data-page="1">
+                <div class="text-center space-y-1.5 pt-1">
+                    <span class="bg-[#0f172a] text-[#fef3c7] border border-[#d97706] text-[10px] px-3 py-0.5 font-mono tracking-widest rounded-full uppercase" data-zh="中國上海魔都摩登典藏版 2026" data-en="Shanghai Modern Discovery Edition 2026">中國上海魔都摩登典藏版 2026</span>
+                    <h1 class="text-3xl font-bold font-editorial tracking-tight text-slate-900 leading-tight">
+                        <span class="text-[#1e3a8a] tracking-widest text-2xl block">SHANGHAI • 上海</span>
+                        <span class="text-xl text-slate-900 block mt-0.5" data-zh="外灘華燈、梧桐洋房與海派風味" data-en="The Bund, Lane Houses &amp; Modern Chic">外灘華燈、梧桐洋房與海派風味</span>
+                    </h1>
+                    <p class="text-[11px] font-editorial italic text-[#b45309]" data-zh="The Bund, Lane Houses &amp; Modern Chic" data-en="外灘華燈、梧桐洋房與海派風味">The Bund, Lane Houses &amp; Modern Chic</p>
+                </div>
+
+                <div class="relative rounded-xl overflow-hidden shadow-lg border border-[#bfdbfe] group">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRzgayNVZrO3XB2S6YiTk_3IIOPzt5tbWMptYw0eg1mvg&s=10"
+                         alt="Shanghai Bund and Lujiazui Skyline" class="w-full h-44 object-cover transform group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#0f172a]/90 via-[#0f172a]/45 to-transparent p-3 text-white">
+                        <p class="text-[10px] font-mono text-[#fde68a] uppercase tracking-wider" data-zh="東方明珠 • MAGIC CITY" data-en="MAGIC CITY • CHINA">東方明珠 • MAGIC CITY</p>
+                        <p class="text-xs font-serif font-medium" data-zh="外灘陸家嘴、豫園、武康路、新天地與迪士尼" data-en="The Bund, Yu Garden, Wukang Rd &amp; Disneyland">外灘陸家嘴、豫園、武康路、新天地與迪士尼</p>
+                    </div>
+                </div>
+
+                <div class="bg-[#eff6ff] p-3.5 rounded-xl border border-[#bfdbfe] text-xs text-slate-800 leading-relaxed space-y-1.5">
+                    <p class="drop-cap" data-zh="歡迎翻閱《中國上海魔都摩登深度之旅》。這座融合百年十里洋場優雅與未來感天際線的國際大都會，黃浦江兩岸交織著外灘萬國建築群與陸家嘴摩天大樓，轉角則是梧桐樹影下的武康路洋房、精緻咖啡館與熱騰騰的生煎包，帶您感受最迷人的海派慢生活！" data-en="Welcome to Shanghai Discovery. Where historic Art Deco glamour meets futuristic skyscrapers along the Huangpu River, China's most cosmopolitan city delights visitors with The Bund, classical Yu Garden, leafy Wukang Road cafés, and iconic street food.">
+                        歡迎翻閱《中國上海魔都摩登深度之旅》。這座融合百年十里洋場優雅與未來感天際線的國際大都會，黃浦江兩岸交織著外灘萬國建築群與陸家嘴摩天大樓，轉角則是梧桐樹影下的武康路洋房、精緻咖啡館與熱騰騰的生煎包，帶您感受最迷人的海派慢生活！
+                    </p>
+                </div>
+
+                <div class="pt-0.5 text-center">
+                    <button onclick="goToPage(2)" class="w-full bg-[#0f172a] hover:bg-[#1e293b] text-[#fef3c7] border border-[#d97706] text-xs py-3 rounded-lg font-mono uppercase tracking-widest shadow-md transition-all active:scale-95" data-zh="開始閱讀 / Start Reading ➔" data-en="Start Reading / 開始閱讀 ➔">
+                        開始閱讀 / Start Reading ➔
+                    </button>
+                </div>
+            </div>
+
+            <!-- PAGE 2: Shanghai Overview & Travel Basics -->
+            <div class="page-slide flex-col space-y-3" data-page="2">
+                <div class="sh-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 01 • 城市與交通概況" data-en="Chapter 01 • City &amp; Transport">Chapter 01 • 城市與交通概況</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="上海地理概況與實用資訊" data-en="Shanghai Overview &amp; Essentials">上海地理概況與實用資訊</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px] pr-1">
+                    <div class="grid grid-cols-2 gap-2 bg-[#eff6ff] p-2.5 rounded-lg border border-[#bfdbfe] font-mono text-[11px]">
+                        <div>
+                            <span class="text-slate-500 block text-[9px]" data-zh="主要機場 / AIRPORT" data-en="AIRPORT">主要機場 / AIRPORT</span>
+                            <strong class="text-[#1e3a8a]" data-zh="浦東 (PVG) / 虹橋 (SHA)" data-en="PVG / SHA Airports">浦東 (PVG) / 虹橋 (SHA)</strong>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 block text-[9px]" data-zh="當地交通 / TRANSIT" data-en="TRANSIT">當地交通 / TRANSIT</span>
+                            <strong class="text-slate-900" data-zh="地鐵 / 磁浮列車 / 滴滴" data-en="Metro / Maglev / DiDi">地鐵 / 磁浮列車 / 滴滴</strong>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 block text-[9px]" data-zh="流通貨幣 / CURRENCY" data-en="CURRENCY">流通貨幣 / CURRENCY</span>
+                            <strong class="text-slate-900" data-zh="人民幣 CNY (¥)" data-en="Renminbi (CNY)">人民幣 CNY (¥)</strong>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 block text-[9px]" data-zh="時差 / TIME ZONE" data-en="TIME ZONE">時差 / TIME ZONE</span>
+                            <strong class="text-slate-900" data-zh="與台灣無時差 (UTC+8)" data-en="CST (UTC+8)">與台灣無時差 (UTC+8)</strong>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-3 rounded-lg border border-[#bfdbfe] space-y-1.5 shadow-sm">
+                        <h3 class="font-editorial font-bold text-[#1e3a8a] text-sm" data-zh="🚇 浦西與浦東：地鐵、輪渡與磁浮" data-en="🚇 Metro, Ferry &amp; Maglev Tips">🚇 浦西與浦東：地鐵、輪渡與磁浮</h3>
+                        <p data-zh="上海以黃浦江分為<strong>浦西（老城區與洋房商圈）</strong>與<strong>浦東（陸家嘴金融區與迪士尼）</strong>。建議綁定<strong>支付寶或微信支付</strong>直接掃碼搭地鐵，從浦東機場進市區還能體驗時速 300 公里以上的<strong>磁浮列車</strong>；外灘過江搭只要 2 元人民幣的<strong>金陵東路輪渡</strong>最浪漫划算！" data-en="Split by the Huangpu River into historic Puxi and futuristic Pudong. Link Alipay or WeChat Pay for instant Metro access, ride the high-speed Maglev from PVG Airport, or cross the river on the scenic 2 RMB ferry!">
+                            上海以黃浦江分為<strong>浦西（老城區與洋房商圈）</strong>與<strong>浦東（陸家嘴金融區與迪士尼）</strong>。建議綁定<strong>支付寶或微信支付</strong>直接掃碼搭地鐵，從浦東機場進市區還能體驗時速 300 公里以上的<strong>磁浮列車</strong>；外灘過江搭只要 2 元人民幣的<strong>金陵東路輪渡</strong>最浪漫划算！
+                        </p>
+                    </div>
+
+                    <button onclick="toggleMapDrawer()" class="w-full text-center bg-[#0f172a] hover:bg-[#1e293b] text-[#fef3c7] py-2.5 rounded-lg font-mono text-[11px] transition shadow-sm">
+                        🗺️ <span data-zh="點此開啟互動式上海路線圖" data-en="Open Interactive Shanghai Route Map">點此開啟互動式上海路線圖</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- PAGE 3: Interactive 12-Month Weather & Clothing Guide -->
+            <div class="page-slide flex-col space-y-3" data-page="3">
+                <div class="sh-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 02 • 全年氣候與穿搭" data-en="Chapter 02 • Weather &amp; Clothing">Chapter 02 • 全年氣候與穿搭</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="上海四季氣候與穿搭指南" data-en="Interactive 12-Month Weather &amp; Packing">上海四季氣候與穿搭指南</h2>
+                </div>
+
+                <p class="text-[11px] text-slate-600 font-serif" data-zh="上海屬亞熱帶季風氣候，春秋（3–5月、10–11月）最舒適宜人。點擊月份查看亮點與穿搭：" data-en="Shanghai enjoys mild spring and autumn seasons ideal for Citywalk. Tap any month:">
+                    上海屬亞熱帶季風氣候，春秋（3–5月、10–11月）最舒適宜人。點擊月份查看亮點與穿搭：
+                </p>
+
+                <!-- 12-Month Interactive Grid -->
+                <div class="grid grid-cols-4 gap-1.5" id="month-selector">
+                    <!-- Populated by JS -->
+                </div>
+
+                <!-- Dynamic Month Detail Card -->
+                <div id="month-detail-card" class="bg-white p-3.5 rounded-xl border-2 border-[#b45309]/50 shadow-sm space-y-2 text-xs text-slate-800">
+                    <!-- Populated by JS -->
+                </div>
+
+                <div class="bg-[#eff6ff] p-2.5 rounded-lg border border-[#bfdbfe] text-[11px] text-slate-700 space-y-1">
+                    <strong class="text-[#1e3a8a] block font-editorial" data-zh="👟 Citywalk 漫步穿搭建議" data-en="👟 Citywalk Packing Tips">👟 Citywalk 漫步穿搭建議</strong>
+                    <p data-zh="上海非常適合在梧桐區進行 <strong>Citywalk 城市漫步</strong>，日均步數常破萬步，務必準備好走的鞋！冬季為濕冷魔法攻擊，<strong>防風羽絨與圍巾</strong>不可或缺。" data-en="Shanghai is built for Citywalks—pack comfortable shoes for 10,000+ daily steps. Winters feel damp and chilly, so bring a windproof coat and scarf.">
+                        上海非常適合在梧桐區進行 <strong>Citywalk 城市漫步</strong>，日均步數常破萬步，務必準備好走的鞋！冬季為濕冷魔法攻擊，<strong>防風羽絨與圍巾</strong>不可或缺。
+                    </p>
+                </div>
+            </div>
+
+            <!-- PAGE 4: Destination 1 - The Bund & Lujiazui -->
+            <div class="page-slide flex-col space-y-3" data-page="4">
+                <div class="sh-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 03 • 精選景點 [1/5]" data-en="Chapter 03 • Destination [1/5]">Chapter 03 • 精選景點 [1/5]</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="1. 外灘與陸家嘴 | The Bund" data-en="1. The Bund &amp; Lujiazui">1. 外灘與陸家嘴 | The Bund</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#bfdbfe]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDNolPw2m-BibWEsBJZX2WnA8bm82BKk5Smo9DZqnFGQ&s=10"
+                             alt="Shanghai Bund Night View" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="上海最經典的城市名片！漫步黃浦江畔西側，欣賞 52 幢風格各異的<strong>萬國建築博覽群</strong>（如和平飯店）；抬頭望向對岸浦東陸家嘴，則是<strong>東方明珠、上海中心大廈（三件套）</strong>勾勒出的科幻級天際線！" data-en="Shanghai's signature postcard view! Stroll past historic European-style buildings along The Bund while gazing across the Huangpu River at the glowing Oriental Pearl Tower and Shanghai Tower skyline.">
+                        上海最經典的城市名片！漫步黃浦江畔西側，欣賞 52 幢風格各異的<strong>萬國建築博覽群</strong>（如和平飯店）；抬頭望向對岸浦東陸家嘴，則是<strong>東方明珠、上海中心大廈（三件套）</strong>勾勒出的科幻級天際線！
+                    </p>
+                    <div class="bg-[#eff6ff] p-2.5 rounded-lg border border-[#bfdbfe] text-[11px]">
+                        <strong class="text-[#1e3a8a]" data-zh="✨ 最佳點燈時間：" data-en="✨ Best Lighting Time:">✨ 最佳點燈時間：</strong>
+                        <span data-zh="夏季約 <strong>19:00–23:00</strong>、冬季約 <strong>18:00–22:00</strong> 亮燈。強烈建議傍晚 18:00 前先抵達，一次拍下藍調晚霞與璀璨夜景！" data-en="Lights glow 7–11 PM in summer (6–10 PM in winter). Arrive before dusk to capture both twilight and full neon views.">
+                            夏季約 <strong>19:00–23:00</strong>、冬季約 <strong>18:00–22:00</strong> 亮燈。強烈建議傍晚 18:00 前先抵達，一次拍下藍調晚霞與璀璨夜景！
+                        </span>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=The+Bund+Shanghai" target="_blank" class="block text-center bg-[#0f172a] hover:bg-[#1e293b] text-[#fef3c7] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：上海外灘" data-en="Open Google Maps: The Bund">開啟 Google Maps：上海外灘</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 5: Destination 2 - Yu Garden & City God Temple -->
+            <div class="page-slide flex-col space-y-3" data-page="5">
+                <div class="sh-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 03 • 精選景點 [2/5]" data-en="Chapter 03 • Destination [2/5]">Chapter 03 • 精選景點 [2/5]</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="2. 豫園與城隍廟 | Yu Garden" data-en="2. Yu Garden &amp; Bazaar">2. 豫園與城隍廟 | Yu Garden</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#bfdbfe]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR50HJVm0Z8VrWbBL8j4sSxY1BeJMHd5jF26FxF-5ushw&s=10"
+                             alt="Yu Garden Shanghai Classical Pavilion" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="擁有超過 400 年歷史的明代江南古典園林<strong>豫園</strong>，亭台樓閣、假山池沼精緻絕倫，必看鎮園之寶<strong>玉玲瓏</strong>。園外的<strong>豫園商城與九曲橋</strong>夜晚金碧輝煌，還有著名的<strong>南翔饅頭店</strong>灌湯小籠包！" data-en="Dating back over 400 years, Yu Garden is an exquisite Ming-dynasty classical garden filled with rockeries and koi ponds. Step outside to the glowing Nine-Turn Bridge and bustling City God Temple Bazaar.">
+                        擁有超過 400 年歷史的明代江南古典園林<strong>豫園</strong>，亭台樓閣、假山池沼精緻絕倫，必看鎮園之寶<strong>玉玲瓏</strong>。園外的<strong>豫園商城與九曲橋</strong>夜晚金碧輝煌，還有著名的<strong>南翔饅頭店</strong>灌湯小籠包！
+                    </p>
+                    <div class="bg-[#eff6ff] p-2.5 rounded-lg border border-[#bfdbfe] text-[11px]">
+                        <strong class="text-[#1e3a8a]" data-zh="🏮 參觀與賞燈貼士：" data-en="🏮 Visiting Tip:">🏮 參觀與賞燈貼士：</strong>
+                        <span data-zh="<strong>豫園園區週一閉園</strong>（法定節假日除外），但外圍的豫園商城與九曲橋每日開放。春節元宵燈會期間人潮雖多，卻美得令人屏息！" data-en="The inner garden closes Mondays, while the lantern-lit bazaar and Nine-Turn Bridge stay open daily.">
+                            <strong>豫園園區週一閉園</strong>（法定節假日除外），但外圍的豫園商城與九曲橋每日開放。春節元宵燈會期間人潮雖多，卻美得令人屏息！
+                        </span>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Yu+Garden+Shanghai" target="_blank" class="block text-center bg-[#0f172a] hover:bg-[#1e293b] text-[#fef3c7] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：上海豫園" data-en="Open Google Maps: Yu Garden">開啟 Google Maps：上海豫園</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 6: Destination 3 - Wukang Road & Anfu Road -->
+            <div class="page-slide flex-col space-y-3" data-page="6">
+                <div class="sh-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 03 • 精選景點 [3/5]" data-en="Chapter 03 • Destination [3/5]">Chapter 03 • 精選景點 [3/5]</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="3. 武康路與安福路（梧桐區）" data-en="3. Wukang Rd &amp; Anfu Rd">3. 武康路與安福路（梧桐區）</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#bfdbfe]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTcHXUKlaZSlpcsg9aXdTuo8UD4X31CBrY_xFtAkh2CuQ&s=10"
+                             alt="Wukang Mansion Shanghai" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="上海最浪漫的 Citywalk 聖地！從經典地標<strong>武康大樓</strong>出發，沿著兩旁法國梧桐遮蔭的街道散步，拐進潮流聚集的<strong>安福路與烏魯木齊中路</strong>，一路逛遍設計師選物店、獨立書店與網紅咖啡館。" data-en="Shanghai's ultimate Citywalk! Start at the iconic flatiron Wukang Mansion, stroll beneath leafy sycamore trees, and explore boutique shops, indie bookstores, and chic cafés along Anfu Road.">
+                        上海最浪漫的 Citywalk 聖地！從經典地標<strong>武康大樓</strong>出發，沿著兩旁法國梧桐遮蔭的街道散步，拐進潮流聚集的<strong>安福路與烏魯木齊中路</strong>，一路逛遍設計師選物店、獨立書店與網紅咖啡館。
+                    </p>
+                    <div class="bg-[#eff6ff] p-2.5 rounded-lg border border-[#bfdbfe] text-[11px]">
+                        <strong class="text-[#1e3a8a]" data-zh="☕ 必訪打卡店家：" data-en="☕ Trendy Stops:">☕ 必訪打卡店家：</strong>
+                        <span data-zh="推薦去超好拍的 <strong>話梅 Harmay</strong>、<strong>Brandy Melville</strong>、<strong>多抓魚循環商店</strong>，再買一支冰淇淋邊走邊拍！" data-en="Drop by Harmay beauty warehouse, stylish concept stores, and artisan bakeries for an afternoon coffee break.">
+                            推薦去超好拍的 <strong>話梅 Harmay</strong>、<strong>Brandy Melville</strong>、<strong>多抓魚循環商店</strong>，再買一支冰淇淋邊走邊拍！
+                        </span>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Wukang+Mansion+Shanghai" target="_blank" class="block text-center bg-[#0f172a] hover:bg-[#1e293b] text-[#fef3c7] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：武康大樓" data-en="Open Google Maps: Wukang Mansion">開啟 Google Maps：武康大樓</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 7: Destination 4 - Xintiandi & Tianzifang -->
+            <div class="page-slide flex-col space-y-3" data-page="7">
+                <div class="sh-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 03 • 精選景點 [4/5]" data-en="Chapter 03 • Destination [4/5]">Chapter 03 • 精選景點 [4/5]</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="4. 新天地石庫門與田子坊" data-en="4. Xintiandi &amp; Tianzifang">4. 新天地石庫門與田子坊</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#bfdbfe]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQona5rQ6oxVoel96rtZrQT4L1iHtEm_VbWAvdxYY4STA&s=10"
+                             alt="Shanghai Xintiandi Shikumen" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="<strong>上海新天地</strong>完美保留了百年青磚紅瓦的<strong>石庫門里弄建築</strong>，內部卻化身時尚餐廳、露天酒吧與國際精品聚落，日夜氛圍都極度時髦。不遠處的<strong>田子坊</strong>則藏身迷宮般的弄堂，充滿手作藝品、香氛與特色紀念品小店。" data-en="Xintiandi transforms classic stone-gate Shikumen lane houses into upscale dining and breezy patio bars. Nearby, Tianzifang weaves through artsy alleys packed with handmade crafts and quirky boutiques.">
+                        <strong>上海新天地</strong>完美保留了百年青磚紅瓦的<strong>石庫門里弄建築</strong>，內部卻化身時尚餐廳、露天酒吧與國際精品聚落，日夜氛圍都極度時髦。不遠處的<strong>田子坊</strong>則藏身迷宮般的弄堂，充滿手作藝品、香氛與特色紀念品小店。
+                    </p>
+                    <div class="bg-[#eff6ff] p-2.5 rounded-lg border border-[#bfdbfe] text-[11px]">
+                        <strong class="text-[#1e3a8a]" data-zh="📸 順遊文藝景點：" data-en="📸 Nearby Pick:">📸 順遊文藝景點：</strong>
+                        <span data-zh="從新天地搭地鐵或散步可順遊 <strong>靜安寺</strong>（金光閃閃的市中心古剎）或 <strong>思南公館</strong>，感受新舊交錯的上海底蘊。" data-en="Pair with nearby Jing'an Temple or historic Sinan Mansions for an extra dose of heritage charm.">
+                            從新天地搭地鐵或散步可順遊 <strong>靜安寺</strong>（金光閃閃的市中心古剎）或 <strong>思南公館</strong>，感受新舊交錯的上海底蘊。
+                        </span>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Xintiandi+Shanghai" target="_blank" class="block text-center bg-[#0f172a] hover:bg-[#1e293b] text-[#fef3c7] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：上海新天地" data-en="Open Google Maps: Xintiandi">開啟 Google Maps：上海新天地</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 8: Destination 5 - Shanghai Disneyland -->
+            <div class="page-slide flex-col space-y-3" data-page="8">
+                <div class="sh-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 03 • 精選景點 [5/5]" data-en="Chapter 03 • Destination [5/5]">Chapter 03 • 精選景點 [5/5]</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="5. 上海迪士尼度假區" data-en="5. Shanghai Disneyland">5. 上海迪士尼度假區</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#bfdbfe]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT2RUpZzXB1O1a-D_xUTOtYPLerdJg8VgtWXVAdRAEpsA&s=10"
+                             alt="Shanghai Disneyland Castle" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="擁有全球唯一<strong>瘋狂動物城（Zootopia）主題園區</strong>與最大迪士尼城堡！必玩設施包含科技感爆棚的<strong>創極速光輪（TRON）</strong>、超逼真的<strong>加勒比海盜—沉落寶藏之戰</strong>，以及<strong>飛躍地平線</strong>，最後絕不能錯過奇夢之光幻影秀煙火！" data-en="Home to the world's only Zootopia land and the largest Disney castle! Don't miss TRON Lightcycle Power Run, Pirates of the Caribbean: Battle for the Sunken Treasure, and the dazzling nighttime castle fireworks.">
+                        擁有全球唯一<strong>瘋狂動物城（Zootopia）主題園區</strong>與最大迪士尼城堡！必玩設施包含科技感爆棚的<strong>創極速光輪（TRON）</strong>、超逼真的<strong>加勒比海盜—沉落寶藏之戰</strong>，以及<strong>飛躍地平線</strong>，最後絕不能錯過奇夢之光幻影秀煙火！
+                    </p>
+                    <div class="bg-[#eff6ff] p-2.5 rounded-lg border border-[#bfdbfe] text-[11px]">
+                        <strong class="text-[#1e3a8a]" data-zh="🎢 入園省時秘訣：" data-en="🎢 Park Strategy:">🎢 入園省時秘訣：</strong>
+                        <span data-zh="搭乘<strong>地鐵 11 號線直達迪士尼站</strong>。建議提前下載官方 App 查看排隊時間，平日造訪體驗更舒適！" data-en="Take Metro Line 11 straight to the gate and use the official app to track live wait times.">
+                            搭乘<strong>地鐵 11 號線直達迪士尼站</strong>。建議提前下載官方 App 查看排隊時間，平日造訪體驗更舒適！
+                        </span>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Shanghai+Disneyland" target="_blank" class="block text-center bg-[#0f172a] hover:bg-[#1e293b] text-[#fef3c7] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：上海迪士尼" data-en="Open Google Maps: Disneyland">開啟 Google Maps：上海迪士尼</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 9: Shanghai Food & Dining -->
+            <div class="page-slide flex-col space-y-3" data-page="9">
+                <div class="sh-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 04 • 上海必吃美食" data-en="Chapter 04 • Shanghai Food Guide">Chapter 04 • 上海必吃美食</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="本幫濃油赤醬與生煎小籠" data-en="Shengjian Bao, Soup Dumplings &amp; More">本幫濃油赤醬與生煎小籠</h2>
+                </div>
+
+                <div class="space-y-2 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px] pr-1">
+                    <div class="bg-white p-2.5 rounded-lg border border-[#bfdbfe] shadow-sm space-y-0.5">
+                        <h3 class="font-editorial font-bold text-[#1e3a8a] text-sm" data-zh="🥟 爆汁生煎包 &amp; 蟹粉小籠包" data-en="🥟 Shengjian Bao &amp; Crab Soup Dumplings">🥟 爆汁生煎包 &amp; 蟹粉小籠包</h3>
+                        <p class="text-[11px]" data-zh="底皮煎得金黃酥脆、內餡湯汁滾燙鮮甜！必吃<strong>小楊生煎、大壺春</strong>，以及豫園的<strong>南翔饅頭店</strong>與<strong>佳家湯包</strong>蟹粉小籠。" data-en="Crispy-bottomed pan-fried pork buns at Yang's Fry-Dumpling and delicate crab-roe soup dumplings at Jia Jia Tang Bao.">
+                            底皮煎得金黃酥脆、內餡湯汁滾燙鮮甜！必吃<strong>小楊生煎、大壺春</strong>，以及豫園的<strong>南翔饅頭店</strong>與<strong>佳家湯包</strong>蟹粉小籠。
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-2.5 rounded-lg border border-[#bfdbfe] shadow-sm space-y-0.5">
+                        <h3 class="font-editorial font-bold text-[#1e3a8a] text-sm" data-zh="🍖 上海本幫菜：紅燒肉 &amp; 響油鱔絲" data-en="🍖 Shanghainese Braised Pork Belly">🍖 上海本幫菜：紅燒肉 &amp; 響油鱔絲</h3>
+                        <p class="text-[11px]" data-zh="講究「濃油赤醬、鹹中帶甜」的經典本幫料理！推薦老字號<strong>老正興、上海姥姥</strong>或<strong>人和館</strong>，紅燒肉入口即化超下飯。" data-en="Sweet-savory caramelized braised pork belly and sizzling eel dishes at beloved classics like Lao Zheng Xing or Ren He Guan.">
+                            講究「濃油赤醬、鹹中帶甜」的經典本幫料理！推薦老字號<strong>老正興、上海姥姥</strong>或<strong>人和館</strong>，紅燒肉入口即化超下飯。
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-2.5 rounded-lg border border-[#bfdbfe] shadow-sm space-y-0.5">
+                        <h3 class="font-editorial font-bold text-[#1e3a8a] text-sm" data-zh="🍜 蔥油拌麵 &amp; 排骨年糕" data-en="🍜 Scallion Oil Noodles &amp; Pork Chop">🍜 蔥油拌麵 &amp; 排骨年糕</h3>
+                        <p class="text-[11px]" data-zh="香氣撲鼻的<strong>蔥油拌麵</strong>加上酥脆大排，或是外酥內嫩的<strong>鮮得來排骨年糕</strong>蘸辣醬油，是最道地的老上海味道。" data-en="Fragrant scallion oil noodles or crispy fried pork chop with chewy rice cakes splashed with sweet soy sauce.">
+                            香氣撲鼻的<strong>蔥油拌麵</strong>加上酥脆大排，或是外酥內嫩的<strong>鮮得來排骨年糕</strong>蘸辣醬油，是最道地的老上海味道。
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-2.5 rounded-lg border border-[#b45309] shadow-sm space-y-1">
+                        <h3 class="font-editorial font-bold text-[#1e3a8a] text-sm" data-zh="☕ 咖啡之都與蝴蝶酥下午茶" data-en="☕ Café Culture &amp; Butterfly Pastries">☕ 咖啡之都與蝴蝶酥下午茶</h3>
+                        <p class="text-[11px]" data-zh="上海是全球咖啡館最多的城市！推薦朝聖<strong>星巴克臻選上海烘焙工坊</strong>，再搭配剛出爐超酥脆的<strong>國際飯店蝴蝶酥</strong>！" data-en="Sip specialty brews at the massive Starbucks Reserve Roastery and snack on flaky butterfly pastries from Park Hotel.">
+                            上海是全球咖啡館最多的城市！推薦朝聖<strong>星巴克臻選上海烘焙工坊</strong>，再搭配剛出爐超酥脆的<strong>國際飯店蝴蝶酥</strong>！
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 10: Shopping & Souvenirs -->
+            <div class="page-slide flex-col space-y-3" data-page="10">
+                <div class="sh-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 05 • 逛街購物與伴手禮" data-en="Chapter 05 • Shopping &amp; Souvenirs">Chapter 05 • 逛街購物與伴手禮</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="南京路步行街與上海必買" data-en="Nanjing Road &amp; Must-Buy Souvenirs">南京路步行街與上海必買</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px] pr-1">
+                    <!-- Shopping Section -->
+                    <div class="space-y-1.5">
+                        <h3 class="font-editorial font-bold text-[#1e3a8a] text-sm border-b border-[#bfdbfe] pb-0.5" data-zh="🛍️ 必逛潮流商圈與地標" data-en="🛍️ Top Shopping Streets">🛍️ 必逛潮流商圈與地標</h3>
+
+                        <div class="bg-white p-2.5 rounded-lg border border-[#bfdbfe] shadow-sm space-y-1">
+                            <div class="flex justify-between items-center">
+                                <strong class="text-[#1e3a8a]" data-zh="南京東路步行街 &amp; 南京西路" data-en="Nanjing Road East &amp; West">南京東路步行街 &amp; 南京西路</strong>
+                                <a href="https://www.google.com/maps/search/?api=1&query=Nanjing+Road+Pedestrian+Street+Shanghai" target="_blank" class="text-[10px] font-mono text-[#b45309] underline">Maps</a>
+                            </div>
+                            <p class="text-[11px] text-slate-600" data-zh="<strong>南京東路</strong>直通外灘，集合 M&amp;M's 旗艦店、樂高與百年老字號；<strong>南京西路（靜安寺一帶）</strong>則匯聚頂級奢華百貨與星巴克烘焙工坊。" data-en="Nanjing Road East links People's Square to The Bund with flagship stores, while Nanjing Road West hosts luxury malls and the Roastery.">
+                                <strong>南京東路</strong>直通外灘，集合 M&amp;M's 旗艦店、樂高與百年老字號；<strong>南京西路（靜安寺一帶）</strong>則匯聚頂級奢華百貨與星巴克烘焙工坊。
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Souvenirs Section -->
+                    <div class="space-y-1.5 pt-1">
+                        <h3 class="font-editorial font-bold text-[#1e3a8a] text-sm border-b border-[#bfdbfe] pb-0.5" data-zh="🎁 人氣必買伴手禮清單" data-en="🎁 Must-Buy Shanghai Souvenirs">🎁 人氣必買伴手禮清單</h3>
+
+                        <div class="bg-white p-2.5 rounded-lg border border-[#b45309] shadow-sm space-y-1">
+                            <div class="flex justify-between items-center">
+                                <strong class="text-[#1e3a8a]" data-zh="國際飯店蝴蝶酥 &amp; 大白兔奶糖" data-en="Butterfly Pastries &amp; White Rabbit">國際飯店蝴蝶酥 &amp; 大白兔奶糖</strong>
+                                <a href="https://www.google.com/maps/search/?api=1&query=Park+Hotel+Shanghai" target="_blank" class="text-[10px] font-mono text-[#b45309] underline">Maps</a>
+                            </div>
+                            <p class="text-[11px] text-slate-600" data-zh="奶香濃郁、層層酥脆的<strong>國際飯店蝴蝶酥</strong>是上海伴手禮霸主；還有童年回憶<strong>大白兔奶糖</strong>（多種新口味與周邊）。" data-en="Pick up flaky golden butterfly pastries from Park Hotel Bakery and nostalgic White Rabbit milk candies.">
+                                奶香濃郁、層層酥脆的<strong>國際飯店蝴蝶酥</strong>是上海伴手禮霸主；還有童年回憶<strong>大白兔奶糖</strong>（多種新口味與周邊）。
+                            </p>
+                        </div>
+
+                        <div class="bg-white p-2.5 rounded-lg border border-[#b45309] shadow-sm space-y-1">
+                            <div class="flex justify-between items-center">
+                                <strong class="text-[#1e3a8a]" data-zh="上海雪花膏 &amp; 觀夏/野獸派香氛" data-en="Shanghai Vanishing Cream &amp; Scents">上海雪花膏 &amp; 觀夏/野獸派香氛</strong>
+                                <a href="https://www.google.com/maps/search/?api=1&query=Wukang+Road+Shanghai" target="_blank" class="text-[10px] font-mono text-[#b45309] underline">Maps</a>
+                            </div>
+                            <p class="text-[11px] text-slate-600" data-zh="復古鐵盒包裝的<strong>上海女人雪花膏</strong>，以及極具東方美學的高質感香氛品牌<strong>觀夏（To Summer）與野獸派</strong>。" data-en="Vintage floral vanishing cream tins make cute gifts, alongside chic local fragrance brands like To Summer.">
+                                復古鐵盒包裝的<strong>上海女人雪花膏</strong>，以及極具東方美學的高質感香氛品牌<strong>觀夏（To Summer）與野獸派</strong>。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 11: Recommended 5-Day Shanghai Itinerary -->
+            <div class="page-slide flex-col space-y-3" data-page="11">
+                <div class="sh-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 06 • 五日精華行程推薦" data-en="Chapter 06 • 5-Day Itinerary">Chapter 06 • 五日精華行程推薦</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="上海經典五日暢遊路線" data-en="Recommended 5-Day Shanghai Plan">上海經典五日暢遊路線</h2>
+                </div>
+
+                <div class="space-y-2 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px] pr-1">
+                    <!-- Day 1 -->
+                    <div class="bg-white p-2.5 rounded-lg border border-[#bfdbfe] shadow-sm space-y-1">
+                        <div class="flex justify-between items-center border-b border-[#eff6ff] pb-1">
+                            <strong class="text-[#1e3a8a] font-editorial" data-zh="Day 1 • 豫園古韻與外灘百萬夜景" data-en="Day 1 • Yu Garden &amp; The Bund">Day 1 • 豫園古韻與外灘百萬夜景</strong>
+                            <a href="https://www.google.com/maps/dir/?api=1&origin=Yu+Garden+Shanghai&destination=The+Bund+Shanghai&waypoints=Nanjing+Road+Pedestrian+Street+Shanghai" target="_blank" class="text-[10px] font-mono text-[#b45309] underline">Google Maps</a>
+                        </div>
+                        <p class="text-[11px]" data-zh="上午<strong>豫園 &amp; 城隍廟</strong>（吃小籠包）→ 下午逛<strong>南京東路步行街</strong> → 傍晚至<strong>外灘</strong>欣賞萬國建築與對岸陸家嘴點燈" data-en="Yu Garden &amp; soup dumplings → Nanjing Road East shopping → Sunset &amp; neon skyline at The Bund">
+                            上午<strong>豫園 &amp; 城隍廟</strong>（吃小籠包）→ 下午逛<strong>南京東路步行街</strong> → 傍晚至<strong>外灘</strong>欣賞萬國建築與對岸陸家嘴點燈
+                        </p>
+                    </div>
+
+                    <!-- Day 2 -->
+                    <div class="bg-white p-2.5 rounded-lg border border-[#bfdbfe] shadow-sm space-y-1">
+                        <div class="flex justify-between items-center border-b border-[#eff6ff] pb-1">
+                            <strong class="text-[#1e3a8a] font-editorial" data-zh="Day 2 • 梧桐區 Citywalk 與靜安寺" data-en="Day 2 • Wukang Rd &amp; Jing'an">Day 2 • 梧桐區 Citywalk 與靜安寺</strong>
+                            <a href="https://www.google.com/maps/dir/?api=1&origin=Wukang+Mansion+Shanghai&destination=Jing'an+Temple+Shanghai&waypoints=Anfu+Road+Shanghai" target="_blank" class="text-[10px] font-mono text-[#b45309] underline">Google Maps</a>
+                        </div>
+                        <p class="text-[11px]" data-zh="<strong>武康大樓 → 武康路 &amp; 安福路</strong>逛潮店喝咖啡 → 下午參拜金碧輝煌的<strong>靜安寺</strong> → 晚上去<strong>星巴克烘焙工坊</strong>" data-en="Wukang Mansion → Anfu Road cafés &amp; boutiques → Jing'an Temple → Starbucks Reserve Roastery">
+                            <strong>武康大樓 → 武康路 &amp; 安福路</strong>逛潮店喝咖啡 → 下午參拜金碧輝煌的<strong>靜安寺</strong> → 晚上去<strong>星巴克烘焙工坊</strong>
+                        </p>
+                    </div>
+
+                    <!-- Day 3 -->
+                    <div class="bg-white p-2.5 rounded-lg border border-[#bfdbfe] shadow-sm space-y-1">
+                        <div class="flex justify-between items-center border-b border-[#eff6ff] pb-1">
+                            <strong class="text-[#1e3a8a] font-editorial" data-zh="Day 3 • 上海迪士尼夢幻一整天" data-en="Day 3 • Shanghai Disneyland">Day 3 • 上海迪士尼夢幻一整天</strong>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Shanghai+Disneyland" target="_blank" class="text-[10px] font-mono text-[#b45309] underline">Google Maps</a>
+                        </div>
+                        <p class="text-[11px]" data-zh="搭地鐵 11 號線直達<strong>上海迪士尼</strong>，暢玩瘋狂動物城、創極速光輪、加勒比海盜 → 壓軸看<strong>城堡煙火秀</strong>" data-en="Full day at Disneyland: Zootopia, TRON, Pirates of the Caribbean &amp; nighttime fireworks">
+                            搭地鐵 11 號線直達<strong>上海迪士尼</strong>，暢玩瘋狂動物城、創極速光輪、加勒比海盜 → 壓軸看<strong>城堡煙火秀</strong>
+                        </p>
+                    </div>
+
+                    <!-- Day 4 -->
+                    <div class="bg-white p-2.5 rounded-lg border border-[#bfdbfe] shadow-sm space-y-1">
+                        <div class="flex justify-between items-center border-b border-[#eff6ff] pb-1">
+                            <strong class="text-[#1e3a8a] font-editorial" data-zh="Day 4 • 新天地、田子坊與本幫菜" data-en="Day 4 • Xintiandi &amp; Tianzifang">Day 4 • 新天地、田子坊與本幫菜</strong>
+                            <a href="https://www.google.com/maps/dir/?api=1&origin=Xintiandi+Shanghai&destination=Lujiazui+Shanghai&waypoints=Tianzifang+Shanghai" target="_blank" class="text-[10px] font-mono text-[#b45309] underline">Google Maps</a>
+                        </div>
+                        <p class="text-[11px]" data-zh="上午<strong>田子坊</strong>尋寶 → 午餐吃<strong>上海本幫紅燒肉</strong> → 下午<strong>新天地石庫門</strong>下午茶 → 傍晚搭 2 元輪渡到<strong>陸家嘴三件套</strong>" data-en="Tianzifang alleys → Shanghainese lunch → Xintiandi café → River ferry to Lujiazui skyscrapers">
+                            上午<strong>田子坊</strong>尋寶 → 午餐吃<strong>上海本幫紅燒肉</strong> → 下午<strong>新天地石庫門</strong>下午茶 → 傍晚搭 2 元輪渡到<strong>陸家嘴三件套</strong>
+                        </p>
+                    </div>
+
+                    <!-- Day 5 -->
+                    <div class="bg-white p-2.5 rounded-lg border border-[#b45309] shadow-sm space-y-1">
+                        <div class="flex justify-between items-center border-b border-[#fef3c7] pb-1">
+                            <strong class="text-[#1e3a8a] font-editorial" data-zh="Day 5 • 蝴蝶酥採買與滿載而歸" data-en="Day 5 • Souvenirs &amp; Departure">Day 5 • 蝴蝶酥採買與滿載而歸</strong>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Shanghai+Pudong+International+Airport" target="_blank" class="text-[10px] font-mono text-[#b45309] underline">Google Maps</a>
+                        </div>
+                        <p class="text-[11px]" data-zh="上午排隊買<strong>國際飯店蝴蝶酥</strong>與<strong>大白兔奶糖</strong> → 再來一客生煎包 → 搭<strong>磁浮列車</strong>前往浦東機場返程" data-en="Buy Park Hotel butterfly pastries &amp; White Rabbit candy → Last batch of Shengjian bao → Maglev to PVG airport">
+                            上午排隊買<strong>國際飯店蝴蝶酥</strong>與<strong>大白兔奶糖</strong> → 再來一客生煎包 → 搭<strong>磁浮列車</strong>前往浦東機場返程
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 12: Personal Travel Notes Scratchpad -->
+            <div class="page-slide flex-col space-y-3" data-page="12">
+                <div class="sh-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#b45309]" data-zh="Chapter 07 • 旅遊筆記本" data-en="Chapter 07 • Travel Notes">Chapter 07 • 旅遊筆記本</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="上海行程筆記與出發清單" data-en="Personal Travel Notes">上海行程筆記與出發清單</h2>
+                </div>
+
+                <div class="space-y-3 text-xs text-slate-800">
+                    <div class="bg-white p-3.5 rounded-xl border border-[#b45309] shadow-sm space-y-2">
+                        <label for="sh-notes" class="font-editorial font-bold text-[#1e3a8a] text-xs flex justify-between items-center">
+                            <span data-zh="✒️ 旅客私人筆記本 (自動本機保存)" data-en="✒️ Personal Travel Notes Scratchpad">✒️ 旅客私人筆記本 (自動本機保存)</span>
+                            <span id="note-saved-badge" class="text-[10px] font-mono text-emerald-700 hidden" data-zh="✓ 已儲存" data-en="✓ Saved">✓ 已儲存</span>
+                        </label>
+                        <textarea id="sh-notes" rows="9"
+                            class="w-full p-2.5 rounded-lg border border-[#bfdbfe] bg-[#fdfbf7] text-xs text-slate-800 focus:ring-2 focus:ring-[#1e3a8a] focus:outline-none resize-none leading-relaxed"
+                            placeholder="記錄想喝的武康路咖啡館、迪士尼必玩設施、蝴蝶酥採買數量..."></textarea>
+                        <div class="flex space-x-2">
+                            <button onclick="saveNotes()" class="flex-1 bg-[#0f172a] hover:bg-[#1e293b] text-[#fef3c7] text-xs py-2 rounded-lg font-mono uppercase tracking-wider transition" data-zh="儲存筆記" data-en="Save Notes">
+                                儲存筆記
+                            </button>
+                            <button onclick="clearNotes()" class="bg-[#e2e8f0] hover:bg-[#cbd5e1] text-slate-700 text-xs px-4 py-2 rounded-lg font-mono transition" data-zh="清除" data-en="Clear">
+                                清除
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#eff6ff] p-3 rounded-lg border border-[#bfdbfe] text-[11px] text-slate-700">
+                        <strong class="text-[#1e3a8a] block font-editorial mb-1" data-zh="✅ 出發前快速檢查清單" data-en="✅ Quick Pre-Trip Checklist">✅ 出發前快速檢查清單</strong>
+                        <p data-zh="• 確認有效<strong>台胞證／護照</strong>，並預先購買迪士尼門票<br>• 下載好 <strong>支付寶、微信、高德地圖、上海迪士尼與滴滴 App</strong><br>• 準備極度好走的 Citywalk 步行鞋與行動電源<br>• 大陸雙扁孔插座與台灣手機充電器相容，但電壓為 220V" data-en="• Check valid travel documents &amp; pre-book Disneyland tickets<br>• Set up Alipay, WeChat, Amap &amp; DiDi before arrival<br>• Pack comfy walking shoes &amp; a power bank<br>• Standard two-pin plugs fit directly (220V)">
+                            • 確認有效<strong>台胞證／護照</strong>，並預先購買迪士尼門票<br>
+                            • 下載好 <strong>支付寶、微信、高德地圖、上海迪士尼與滴滴 App</strong><br>
+                            • 準備極度好走的 Citywalk 步行鞋與行動電源<br>
+                            • 大陸雙扁孔插座與台灣手機充電器相容，但電壓為 220V
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Bottom Navigation Bar -->
+        <div class="bg-[#e2e8f0] border-t border-[#cbd5e1] px-4 py-2.5 flex justify-between items-center z-20">
+            <button onclick="prevPage()" id="prev-btn" class="bg-white hover:bg-[#fdfbf7] text-slate-800 px-3.5 py-2 rounded-lg text-xs font-mono font-bold shadow-sm border border-[#cbd5e1] disabled:opacity-40 transition-all" data-zh="◀ 上一頁" data-en="◀ Prev">
+                ◀ 上一頁
+            </button>
+            <div class="flex flex-col items-center">
+                <span class="text-xs font-mono font-bold text-[#0f172a]" id="page-indicator">1 / 12</span>
+                <div class="w-24 h-1.5 bg-[#cbd5e1] rounded-full overflow-hidden mt-1">
+                    <div id="progress-bar" class="h-full bg-[#1e3a8a] transition-all duration-300" style="width: 8.3%;"></div>
+                </div>
+            </div>
+            <button onclick="nextPage()" id="next-btn" class="bg-[#0f172a] hover:bg-[#1e293b] text-[#fef3c7] border border-[#d97706]/60 px-3.5 py-2 rounded-lg text-xs font-mono font-bold shadow-sm transition-all" data-zh="下一頁 ▶" data-en="Next ▶">
+                下一頁 ▶
+            </button>
+        </div>
+
+        <!-- Floating Status Toast -->
+        <div id="toast-msg" class="hidden absolute bottom-16 left-1/2 transform -translate-x-1/2 bg-[#0f172a]/95 text-[#fef3c7] border border-[#b45309] text-[11px] font-mono px-3.5 py-1.5 rounded-full shadow-lg z-40 whitespace-nowrap"></div>
+
+    </div>
+
+    <!-- JavaScript for Interactive Pages, Map Drawer, 12-Month Weather Selector, TOC, LocalStorage Notes & Bilingual Toggle -->
+    <script>
+        let currentPage = 1;
+        const totalPages = 12;
+        let currentLang = 'zh';
+        let selectedMonthIndex = 9; // Default to October (Golden Autumn Citywalk Season)
+
+        const tocData = [
+            { page: 1, zh: "封面 • 上海魔都摩登之旅", en: "Cover • Shanghai Discovery" },
+            { page: 2, zh: "01. 城市交通與磁浮攻略", en: "01. City &amp; Transit Guide" },
+            { page: 3, zh: "02. 上海四季氣候與穿搭", en: "02. 12-Month Weather &amp; Packing" },
+            { page: 4, zh: "03. [1/5] 外灘與陸家嘴", en: "03. [1/5] The Bund &amp; Lujiazui" },
+            { page: 5, zh: "04. [2/5] 豫園與城隍廟", en: "04. [2/5] Yu Garden &amp; Bazaar" },
+            { page: 6, zh: "05. [3/5] 武康路與安福路", en: "05. [3/5] Wukang &amp; Anfu Rd" },
+            { page: 7, zh: "06. [4/5] 新天地與田子坊", en: "06. [4/5] Xintiandi &amp; Tianzifang" },
+            { page: 8, zh: "07. [5/5] 上海迪士尼樂園", en: "07. [5/5] Shanghai Disneyland" },
+            { page: 9, zh: "08. 生煎、本幫菜與咖啡", en: "08. Shanghai Food Guide" },
+            { page: 10, zh: "09. 南京路與必買伴手禮", en: "09. Shopping &amp; Souvenirs" },
+            { page: 11, zh: "10. 上海經典五日暢遊路線", en: "10. 5-Day Recommended Itinerary" },
+            { page: 12, zh: "11. 旅客私人筆記本與清單", en: "11. Travel Notes &amp; Checklist" }
+        ];
+
+        const monthlyWeatherData = [
+            {
+                mZh: "1月", mEn: "Jan", temp: "1°C ~ 8°C", precip: "❄️ Damp Cold / 濕冷冬季",
+                icon: "🧥",
+                highlightZh: "體感偏濕冷，但室內暖氣與商場舒適，很適合逛美術館、咖啡館與豫園早春燈會預熱。",
+                highlightEn: "Crisp, damp winter air—cozy up inside museums, cafés, and early lantern displays.",
+                clothZh: "防風羽絨衣、保暖發熱衣、圍巾與防水便鞋。",
+                clothEn: "Windproof down coat, thermals, scarf &amp; closed shoes."
+            },
+            {
+                mZh: "2月", mEn: "Feb", temp: "2°C ~ 10°C", precip: "🏮 CNY / 豫園燈會",
+                icon: "🧧",
+                highlightZh: "農曆春節與元宵節期間<strong>豫園燈會</strong>超級璀璨浪漫，是全年最具年味的時刻！",
+                highlightEn: "The glowing Yu Garden Lantern Festival makes Lunar New Year unforgettable.",
+                clothZh: "厚大衣或羽絨服、圍巾、手套與保濕護膚品。",
+                clothEn: "Warm coat, scarf, gloves &amp; hydrating skincare."
+            },
+            {
+                mZh: "3月", mEn: "Mar", temp: "6°C ~ 15°C", precip: "🌸 Early Spring / 早春微涼",
+                icon: "🌱",
+                highlightZh: "顧村公園櫻花與白玉蘭陸續綻放，氣溫逐漸轉暖非常舒服。",
+                highlightEn: "Cherry blossoms and white magnolias start blooming across city parks.",
+                clothZh: "風衣或夾克、針織衫、長褲與折疊傘。",
+                clothEn: "Trench coat, knitwear, trousers &amp; umbrella."
+            },
+            {
+                mZh: "4月", mEn: "Apr", temp: "11°C ~ 20°C", precip: "🌷 Best / 春暖花開",
+                icon: "🌤️",
+                highlightZh: "全年最宜人的季節之一！梧桐新綠，非常適合武康路與新天地 Citywalk。",
+                highlightEn: "Peak spring greenery—ideal weather for leafy Wukang Road Citywalks.",
+                clothZh: "長袖襯衫、薄外套、舒適步行鞋。",
+                clothEn: "Light layers, jacket &amp; comfortable walking shoes."
+            },
+            {
+                mZh: "5月", mEn: "May", temp: "16°C ~ 25°C", precip: "☀️ Pleasant / 初夏舒爽",
+                icon: "😎",
+                highlightZh: "陽光溫暖不炙熱，最適合排整天上海迪士尼或黃浦江畔夜遊。",
+                highlightEn: "Warm pleasant sunshine great for Disneyland and riverfront evenings.",
+                clothZh: "短袖搭薄開襟衫、太陽眼鏡與防曬乳。",
+                clothEn: "Short sleeves with a light layer, sunglasses &amp; SPF."
+            },
+            {
+                mZh: "6月", mEn: "Jun", temp: "21°C ~ 28°C", precip: "🌧️ Plum Rain / 梅雨季",
+                icon: "☔",
+                highlightZh: "進入江南梅雨季節，濕度偏高、偶有綿綿細雨，記得多帶雨具。",
+                highlightEn: "Humid plum-rain season brings light showers—great for indoor malls and cafés.",
+                clothZh: "透氣夏裝、好乾的鞋子與隨身折疊傘。",
+                clothEn: "Breathable clothes, quick-dry shoes &amp; umbrella."
+            },
+            {
+                mZh: "7月", mEn: "Jul", temp: "25°C ~ 33°C", precip: "🌡️ Hot / 盛夏酷暑",
+                icon: "🥵",
+                highlightZh: "全年最熱月份，建議白天吹冷氣逛商場與美術館，傍晚再去外灘散步。",
+                highlightEn: "Hot summer days—stay cool indoors by day and explore The Bund after sunset.",
+                clothZh: "極透氣夏裝、墨鏡、防曬乳與手持小風扇。",
+                clothEn: "Airy summer wear, shades, SPF &amp; mini fan."
+            },
+            {
+                mZh: "8月", mEn: "Aug", temp: "25°C ~ 33°C", precip: "🌡️ Summer / 晴熱偶雨",
+                icon: "🕶️",
+                highlightZh: "依然偏炎熱且偶有颱風陣雨，適合安排夜遊外灘、酒吧與商場美食巡禮。",
+                highlightEn: "Warm sunny days with occasional storms—prime time for rooftop nightlife.",
+                clothZh: "輕薄夏裝、防曬裝備與折疊傘。",
+                clothEn: "Light summer clothes, sun protection &amp; umbrella."
+            },
+            {
+                mZh: "9月", mEn: "Sep", temp: "20°C ~ 28°C", precip: "🌦️ Transition / 夏末初秋",
+                icon: "⛅",
+                highlightZh: "暑氣逐漸消退，早晚微風徐徐，大閘蟹也即將進入肥美季節！",
+                highlightEn: "Heat softens into breezy evenings as hairy crab season approaches.",
+                clothZh: "短袖配薄外套、休閒長褲與步行鞋。",
+                clothEn: "Tees with a light layer, trousers &amp; walking shoes."
+            },
+            {
+                mZh: "10月", mEn: "Oct", temp: "15°C ~ 23°C", precip: "🍂 Best / 金秋桂香",
+                icon: "🍁",
+                highlightZh: "上海一年中最完美的旅遊月！滿城桂花飄香、秋高氣爽，怎麼拍都像電影畫面！",
+                highlightEn: "Arguably the best month—crisp skies, fragrant osmanthus trees &amp; ideal Citywalk temps!",
+                clothZh: "長袖襯衫、薄風衣或針織外套、舒適步行鞋。",
+                clothEn: "Long sleeves, trench coat or cardigan &amp; walking shoes."
+            },
+            {
+                mZh: "11月", mEn: "Nov", temp: "9°C ~ 17°C", precip: "🍂 Autumn / 梧桐落葉",
+                icon: "🍂",
+                highlightZh: "法國梧桐轉為金黃鋪滿街道，也是品嚐<strong>陽澄湖大閘蟹</strong>與蟹粉小籠的最佳時節！",
+                highlightEn: "Golden sycamore leaves blanket Wukang Road—plus peak hairy crab season!",
+                clothZh: "毛衣、風衣或厚夾克、薄圍巾。",
+                clothEn: "Sweater, trench or warm jacket &amp; light scarf."
+            },
+            {
+                mZh: "12月", mEn: "Dec", temp: "3°C ~ 10°C", precip: "🎄 Winter / 聖誕跨年",
+                icon: "✨",
+                highlightZh: "新天地、靜安寺與外灘換上絕美聖誕燈飾與市集，浪漫指數破表！",
+                highlightEn: "Sparkling Christmas markets and festive lights illuminate Xintiandi and The Bund.",
+                clothZh: "羽絨衣或厚呢大衣、發熱衣、圍巾與手套。",
+                clothEn: "Down or wool coat, thermals, scarf &amp; gloves."
+            }
+        ];
+
+        function renderToc() {
+            const tocList = document.getElementById('toc-list');
+            if (!tocList) return;
+            tocList.innerHTML = tocData.map(item => `
+                <button onclick="goToPage(${item.page}); toggleToc();"
+                        class="text-left px-3 py-1.5 rounded-lg transition flex justify-between items-center ${item.page === currentPage ? 'bg-[#0f172a] text-[#fef3c7] font-bold border border-[#b45309]' : 'bg-white hover:bg-[#e0f2fe] text-slate-800 border border-[#bfdbfe]'}">
+                    <span>${currentLang === 'zh' ? item.zh : item.en}</span>
+                    <span class="font-mono text-[10px] opacity-80">P.${item.page}</span>
+                </button>
+            `).join('');
+        }
+
+        function renderMonthSelector() {
+            const selector = document.getElementById('month-selector');
+            if (!selector) return;
+            selector.innerHTML = monthlyWeatherData.map((m, idx) => `
+                <button onclick="selectMonth(${idx})"
+                        class="py-1.5 px-1 rounded-lg font-mono text-[11px] transition border ${idx === selectedMonthIndex ? 'bg-[#0f172a] text-[#fef3c7] border-[#b45309] font-bold shadow-sm' : 'bg-white hover:bg-[#e0f2fe] text-slate-700 border-[#bfdbfe]'}">
+                    ${currentLang === 'zh' ? m.mZh : m.mEn}
+                </button>
+            `).join('');
+            renderMonthDetail();
+        }
+
+        function renderMonthDetail() {
+            const card = document.getElementById('month-detail-card');
+            if (!card) return;
+            const m = monthlyWeatherData[selectedMonthIndex];
+            card.innerHTML = `
+                <div class="flex justify-between items-center border-b border-[#bfdbfe] pb-2">
+                    <div class="flex items-center space-x-2">
+                        <span class="text-2xl">${m.icon}</span>
+                        <div>
+                            <h3 class="font-editorial font-bold text-base text-slate-900">${currentLang === 'zh' ? m.mZh + ' 氣候與亮點' : m.mEn + ' Climate & Highlights'}</h3>
+                            <span class="text-[10px] font-mono text-[#b45309]">${m.precip}</span>
+                        </div>
+                    </div>
+                    <div class="bg-[#eff6ff] px-2.5 py-1 rounded-lg border border-[#bfdbfe] font-mono font-bold text-[#1e3a8a] text-xs">
+                        ${m.temp}
+                    </div>
+                </div>
+                <div class="space-y-1.5">
+                    <div>
+                        <strong class="text-slate-900 font-editorial block text-[11px]">${currentLang === 'zh' ? '✨ 季節亮點：' : '✨ Seasonal Highlights:'}</strong>
+                        <p class="text-slate-700 text-[11px]">${currentLang === 'zh' ? m.highlightZh : m.highlightEn}</p>
+                    </div>
+                    <div>
+                        <strong class="text-slate-900 font-editorial block text-[11px]">${currentLang === 'zh' ? '🧥 穿搭與行李建議：' : '🧥 Clothing & Packing Advice:'}</strong>
+                        <p class="text-slate-700 text-[11px]">${currentLang === 'zh' ? m.clothZh : m.clothEn}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectMonth(idx) {
+            selectedMonthIndex = idx;
+            renderMonthSelector();
+        }
+
+        function updateDisplay() {
+            const slides = document.querySelectorAll('.page-slide');
+            slides.forEach(slide => {
+                const pageNum = parseInt(slide.getAttribute('data-page'), 10);
+                if (pageNum === currentPage) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+
+            const pageLabel = `${currentPage} / ${totalPages}`;
+            const indicator = document.getElementById('page-indicator');
+            if (indicator) indicator.textContent = pageLabel;
+            const topIndicator = document.getElementById('top-page-indicator');
+            if (topIndicator) topIndicator.textContent = pageLabel;
+
+            const progressBar = document.getElementById('progress-bar');
+            if (progressBar) progressBar.style.width = `${(currentPage / totalPages) * 100}%`;
+
+            const prevBtn = document.getElementById('prev-btn');
+            if (prevBtn) {
+                prevBtn.disabled = (currentPage === 1);
+                prevBtn.textContent = (currentLang === 'zh') ? '◀ 上一頁' : '◀ Prev';
+            }
+
+            const nextBtn = document.getElementById('next-btn');
+            if (nextBtn) {
+                if (currentPage === totalPages) {
+                    nextBtn.textContent = (currentLang === 'zh') ? '回封面 ↺' : 'Cover ↺';
+                } else {
+                    nextBtn.textContent = (currentLang === 'zh') ? '下一頁 ▶' : 'Next ▶';
+                }
+            }
+
+            const bookArea = document.getElementById('book-content-area');
+            if (bookArea) {
+                bookArea.scrollTop = 0;
+            }
+
+            renderToc();
+        }
+
+        function nextPage() {
+            if (currentPage < totalPages) {
+                currentPage++;
+            } else {
+                currentPage = 1;
+            }
+            updateDisplay();
+        }
+
+        function prevPage() {
+            if (currentPage > 1) {
+                currentPage--;
+                updateDisplay();
+            }
+        }
+
+        function goToPage(page) {
+            if (page >= 1 && page <= totalPages) {
+                currentPage = page;
+                updateDisplay();
+            }
+        }
+
+        function toggleToc() {
+            const drawer = document.getElementById('toc-drawer');
+            const mapDrawer = document.getElementById('map-drawer');
+            if (mapDrawer && !mapDrawer.classList.contains('hidden')) {
+                mapDrawer.classList.add('hidden');
+                mapDrawer.classList.remove('flex');
+            }
+            if (!drawer) return;
+            if (drawer.classList.contains('hidden')) {
+                renderToc();
+                drawer.classList.remove('hidden');
+                drawer.classList.add('flex');
+            } else {
+                drawer.classList.add('hidden');
+                drawer.classList.remove('flex');
+            }
+        }
+
+        function toggleMapDrawer() {
+            const mapDrawer = document.getElementById('map-drawer');
+            const tocDrawer = document.getElementById('toc-drawer');
+            if (tocDrawer && !tocDrawer.classList.contains('hidden')) {
+                tocDrawer.classList.add('hidden');
+                tocDrawer.classList.remove('flex');
+            }
+            if (!mapDrawer) return;
+            if (mapDrawer.classList.contains('hidden')) {
+                mapDrawer.classList.remove('hidden');
+                mapDrawer.classList.add('flex');
+            } else {
+                mapDrawer.classList.add('hidden');
+                mapDrawer.classList.remove('flex');
+            }
+        }
+
+        function toggleLanguage() {
+            currentLang = (currentLang === 'zh') ? 'en' : 'zh';
+            const htmlRoot = document.getElementById('html-root');
+            if (htmlRoot) htmlRoot.setAttribute('lang', currentLang === 'zh' ? 'zh-TW' : 'en');
+
+            const translatable = document.querySelectorAll('[data-zh][data-en]');
+            translatable.forEach(el => {
+                el.innerHTML = el.getAttribute(`data-${currentLang}`);
+            });
+
+            const notesEl = document.getElementById('sh-notes');
+            if (notesEl) {
+                notesEl.placeholder = (currentLang === 'zh')
+                    ? '記錄想喝的武康路咖啡館、迪士尼必玩設施、蝴蝶酥採買數量...'
+                    : 'Jot down Wukang Road cafés, Disneyland rides, or souvenir lists...';
+            }
+
+            renderMonthSelector();
+            updateDisplay();
+            showToast(currentLang === 'zh' ? '已切換為繁體中文介面' : 'Switched to English');
+        }
+
+        function toggleBookmark() {
+            const btn = document.getElementById('bookmark-btn');
+            if (!btn) return;
+            if (btn.textContent.trim() === '🔖') {
+                btn.textContent = '📍';
+                showToast(currentLang === 'zh' ? `已加入第 ${currentPage} 頁書籤` : `Bookmarked Page ${currentPage}`);
+            } else {
+                btn.textContent = '🔖';
+                showToast(currentLang === 'zh' ? '已移除書籤' : 'Bookmark removed');
+            }
+        }
+
+        function saveNotes() {
+            const notesEl = document.getElementById('sh-notes');
+            if (!notesEl) return;
+            try {
+                localStorage.setItem('shanghai_journey_notes', notesEl.value);
+                const badge = document.getElementById('note-saved-badge');
+                if (badge) {
+                    badge.classList.remove('hidden');
+                    setTimeout(() => badge.classList.add('hidden'), 2000);
+                }
+                showToast(currentLang === 'zh' ? '旅遊筆記已儲存！' : 'Travel notes saved!');
+            } catch (e) {
+                showToast(currentLang === 'zh' ? '無法存取本機儲存空間' : 'Storage unavailable');
+            }
+        }
+
+        function clearNotes() {
+            const notesEl = document.getElementById('sh-notes');
+            if (!notesEl) return;
+            notesEl.value = '';
+            try {
+                localStorage.removeItem('shanghai_journey_notes');
+            } catch (e) {}
+            showToast(currentLang === 'zh' ? '筆記已清除' : 'Notes cleared');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast-msg');
+            if (!toast) return;
+            toast.textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2200);
+        }
+
+        window.onload = function() {
+            try {
+                const savedNotes = localStorage.getItem('shanghai_journey_notes');
+                const notesEl = document.getElementById('sh-notes');
+                if (savedNotes && notesEl) {
+                    notesEl.value = savedNotes;
+                }
+            } catch (e) {}
+            renderMonthSelector();
+            updateDisplay();
+        };
+
+        // Keyboard Arrow Navigation Support
+        document.addEventListener('keydown', e => {
+            const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
+            if (activeTag === 'textarea' || activeTag === 'input') return;
+            if (e.key === 'ArrowRight') nextPage();
+            if (e.key === 'ArrowLeft') prevPage();
+        });
+
+        // Touch Swipe Navigation Support
+        let touchStartX = 0;
+        let touchEndX = 0;
+        const bookArea = document.getElementById('book-content-area');
+        if (bookArea) {
+            bookArea.addEventListener('touchstart', e => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+
+            bookArea.addEventListener('touchend', e => {
+                touchEndX = e.changedTouches[0].screenX;
+                const diff = touchEndX - touchStartX;
+                if (diff < -55) nextPage();
+                if (diff > 55) prevPage();
+            }, { passive: true });
+        }
+    </script>
+</body>
+</html>
