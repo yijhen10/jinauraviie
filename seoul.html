@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="zh-TW" id="html-root">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>韓國首爾潮流文化深度之旅電子書報 | Seoul Discovery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Plus Jakarta Sans', 'Noto Serif TC', serif;
+            background-color: #1e1b4b;
+            color: #0f172a;
+            touch-action: pan-y;
+        }
+
+        .font-editorial {
+            font-family: 'Playfair Display', 'Noto Serif TC', serif;
+        }
+
+        /* Seoul Indigo Navy, Cherry Blossom Rose & Warm Cream Editorial Theme */
+        .sel-header {
+            border-bottom: 3px double #be185d;
+            border-top: 1px solid #be185d;
+        }
+
+        .drop-cap::first-letter {
+            font-size: 3.1rem;
+            float: left;
+            line-height: 0.82;
+            padding-right: 0.5rem;
+            padding-top: 0.2rem;
+            font-family: 'Playfair Display', 'Noto Serif TC', serif;
+            font-weight: 700;
+            color: #312e81;
+        }
+
+        .page-slide {
+            display: none;
+            animation: fadeIn 0.35s ease-in-out forwards;
+        }
+        .page-slide.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fdf2f8;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #312e81;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body class="flex justify-center items-center min-h-screen py-0 sm:py-3 px-0 sm:px-4">
+
+    <!-- Vertical E-Book Frame (Mobile-First 430px Max Width) -->
+    <div class="w-full max-w-[430px] h-[100dvh] sm:h-[92vh] sm:max-h-[880px] bg-[#fdfbf7] shadow-2xl sm:rounded-2xl overflow-hidden border-0 sm:border sm:border-[#fbcfe8] flex flex-col justify-between relative select-none">
+
+        <!-- Persistent Top Navigation Bar -->
+        <div class="bg-[#1e1b4b] text-[#fdf2f8] px-3 py-2.5 text-xs flex justify-between items-center tracking-wider font-mono z-20 shadow-md border-b border-[#f472b6]/60">
+            <div class="flex items-center space-x-1.5">
+                <button onclick="toggleToc()" class="bg-[#312e81] hover:bg-[#3730a3] text-[#fce7f3] px-2 py-1 rounded text-[11px] flex items-center space-x-1 border border-[#f472b6]/40 transition" title="Table of Contents / 目錄">
+                    <span>☰</span>
+                    <span data-zh="目錄" data-en="TOC">目錄</span>
+                </button>
+                <button onclick="toggleMapDrawer()" class="bg-[#312e81] hover:bg-[#3730a3] text-[#fbcfe8] px-2 py-1 rounded text-[11px] flex items-center space-x-1 border border-[#f472b6]/40 transition" title="Interactive Map / 地圖導覽">
+                    <span>🗺️</span>
+                    <span data-zh="地圖" data-en="Map">地圖</span>
+                </button>
+                <span class="bg-[#312e81]/90 text-[#fbcfe8] px-1.5 py-0.5 rounded text-[10px] font-bold border border-[#f472b6]/30" id="top-page-indicator">1 / 12</span>
+            </div>
+            <div class="flex items-center space-x-2">
+                <!-- Persistent Bilingual Toggle Button -->
+                <button onclick="toggleLanguage()" id="lang-btn" class="bg-[#be185d] hover:bg-[#9d174d] text-[#fdf2f8] px-2 py-1 rounded text-[10px] font-mono transition font-bold shadow-sm" title="Switch Language / 切換語言">
+                    EN / 繁中
+                </button>
+                <button onclick="toggleBookmark()" id="bookmark-btn" class="text-[#fce7f3] hover:text-white transition-colors text-sm" title="加入書籤 / Bookmark">
+                    🔖
+                </button>
+            </div>
+        </div>
+
+        <!-- Slide-Out Table of Contents Drawer -->
+        <div id="toc-drawer" class="hidden absolute inset-x-0 top-[44px] bottom-[56px] bg-[#fdfbf7]/98 backdrop-blur-md z-30 flex-col justify-between p-4 overflow-y-auto border-b border-[#fbcfe8]">
+            <div class="space-y-2.5">
+                <div class="flex justify-between items-center border-b-2 border-[#be185d] pb-2">
+                    <h3 class="font-editorial font-bold text-lg text-[#1e1b4b]" data-zh="📖 首爾電子書報目錄" data-en="📖 Seoul Edition Contents">📖 首爾電子書報目錄</h3>
+                    <button onclick="toggleToc()" class="text-slate-600 hover:text-slate-900 font-mono text-xs px-2.5 py-1 bg-[#fce7f3] rounded border border-[#f9a8d4]">✕</button>
+                </div>
+                <div class="grid grid-cols-1 gap-1.5 text-xs font-serif" id="toc-list">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </div>
+            <div class="pt-3 text-center text-[10px] font-mono text-slate-500">
+                Seoul Palace &amp; Trend Discovery • 12 Standalone Pages
+            </div>
+        </div>
+
+        <!-- Slide-Out Interactive Map Drawer -->
+        <div id="map-drawer" class="hidden absolute inset-x-0 top-[44px] bottom-[56px] bg-[#fdfbf7]/98 backdrop-blur-md z-30 flex-col justify-between p-4 overflow-y-auto border-b border-[#fbcfe8]">
+            <div class="space-y-3">
+                <div class="flex justify-between items-center border-b-2 border-[#be185d] pb-2">
+                    <h3 class="font-editorial font-bold text-lg text-[#1e1b4b]" data-zh="🗺️ 首爾五大景點路線圖" data-en="🗺️ Seoul Route Map">🗺️ 首爾五大景點路線圖</h3>
+                    <button onclick="toggleMapDrawer()" class="text-slate-600 hover:text-slate-900 font-mono text-xs px-2.5 py-1 bg-[#fce7f3] rounded border border-[#f9a8d4]">✕</button>
+                </div>
+                <p class="text-[11px] text-slate-600 font-serif" data-zh="點擊地圖上的 1～5 號地標圖示，立即跳轉至該景點介紹頁面：" data-en="Tap markers 1–5 on the map to jump directly to each destination:">
+                    點擊地圖上的 1～5 號地標圖示，立即跳轉至該景點介紹頁面：
+                </p>
+
+                <!-- Simplified SVG Map of Seoul Han River (Gangbuk & Gangnam) -->
+                <div class="bg-[#fdf2f8]/70 rounded-xl border border-[#fbcfe8] p-2 shadow-inner">
+                    <svg viewBox="0 0 360 220" class="w-full h-auto" role="img" aria-label="Seoul Map">
+                        <!-- Han River -->
+                        <path d="M0,130 Q75,115 140,145 Q215,175 280,140 Q325,120 360,132" fill="none" stroke="#38bdf8" stroke-width="14" opacity="0.75"/>
+                        <text x="180" y="160" text-anchor="middle" font-size="8" fill="#0369a1" font-family="monospace">漢江 Han River</text>
+                        <text x="295" y="198" text-anchor="middle" font-size="7" fill="#475569" font-family="monospace">江南區 Gangnam</text>
+                        <text x="65" y="22" text-anchor="middle" font-size="7" fill="#475569" font-family="monospace">江北區 Gangbuk</text>
+
+                        <!-- Connecting Route Line -->
+                        <path d="M72,95 L168,55 L178,102 L262,115 L252,182"
+                              fill="none" stroke="#1e1b4b" stroke-width="1.6" stroke-dasharray="4,3"/>
+
+                        <!-- Marker 1: Gyeongbokgung & Bukchon -->
+                        <g onclick="goToPage(4); toggleMapDrawer();" class="cursor-pointer">
+                            <circle cx="168" cy="55" r="10.5" fill="#1e1b4b" stroke="#fce7f3" stroke-width="2"/>
+                            <text x="168" y="59" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="bold">1</text>
+                            <text x="235" y="52" text-anchor="middle" font-size="8" fill="#0f172a" font-weight="bold">景福宮 &amp; 北村韓屋</text>
+                        </g>
+
+                        <!-- Marker 2: Hongdae & Yeonnam -->
+                        <g onclick="goToPage(5); toggleMapDrawer();" class="cursor-pointer">
+                            <circle cx="72" cy="95" r="10.5" fill="#be185d" stroke="#fce7f3" stroke-width="2"/>
+                            <text x="72" y="99" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="bold">2</text>
+                            <text x="72" y="76" text-anchor="middle" font-size="8" fill="#0f172a" font-weight="bold">弘大 &amp; 延南洞</text>
+                        </g>
+
+                        <!-- Marker 3: Myeongdong & N Seoul Tower -->
+                        <g onclick="goToPage(6); toggleMapDrawer();" class="cursor-pointer">
+                            <circle cx="178" cy="102" r="10.5" fill="#7c3aed" stroke="#fce7f3" stroke-width="2"/>
+                            <text x="178" y="106" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="bold">3</text>
+                            <text x="122" y="114" text-anchor="middle" font-size="8" fill="#0f172a" font-weight="bold">明洞 &amp; N首爾塔</text>
+                        </g>
+
+                        <!-- Marker 4: Seongsu-dong & Seoul Forest -->
+                        <g onclick="goToPage(7); toggleMapDrawer();" class="cursor-pointer">
+                            <circle cx="262" cy="115" r="10.5" fill="#047857" stroke="#fce7f3" stroke-width="2"/>
+                            <text x="262" y="119" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="bold">4</text>
+                            <text x="295" y="96" text-anchor="middle" font-size="8" fill="#0f172a" font-weight="bold">聖水洞 &amp; 首爾林</text>
+                        </g>
+
+                        <!-- Marker 5: Gangnam & Starfield Library -->
+                        <g onclick="goToPage(8); toggleMapDrawer();" class="cursor-pointer">
+                            <circle cx="252" cy="182" r="10.5" fill="#d97706" stroke="#fce7f3" stroke-width="2"/>
+                            <text x="252" y="186" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="bold">5</text>
+                            <text x="172" y="196" text-anchor="middle" font-size="8" fill="#0f172a" font-weight="bold">江南 &amp; 星空圖書館</text>
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- Quick Jump List -->
+                <div class="grid grid-cols-1 gap-1.5 text-xs">
+                    <button onclick="goToPage(4); toggleMapDrawer();" class="text-left px-3 py-1.5 rounded-lg bg-white hover:bg-[#fce7f3] border border-[#cbd5e1] flex justify-between items-center">
+                        <span><strong>1.</strong> 景福宮與北村韓屋村（韓服體驗）</span><span class="font-mono text-[10px] text-slate-500">P.4</span>
+                    </button>
+                    <button onclick="goToPage(5); toggleMapDrawer();" class="text-left px-3 py-1.5 rounded-lg bg-white hover:bg-[#fce7f3] border border-[#cbd5e1] flex justify-between items-center">
+                        <span><strong>2.</strong> 弘大商圈與延南洞文青街區</span><span class="font-mono text-[10px] text-slate-500">P.5</span>
+                    </button>
+                    <button onclick="goToPage(6); toggleMapDrawer();" class="text-left px-3 py-1.5 rounded-lg bg-white hover:bg-[#fce7f3] border border-[#cbd5e1] flex justify-between items-center">
+                        <span><strong>3.</strong> 明洞商圈與 N 首爾塔夜景</span><span class="font-mono text-[10px] text-slate-500">P.6</span>
+                    </button>
+                    <button onclick="goToPage(7); toggleMapDrawer();" class="text-left px-3 py-1.5 rounded-lg bg-white hover:bg-[#fce7f3] border border-[#cbd5e1] flex justify-between items-center">
+                        <span><strong>4.</strong> 聖水洞咖啡街與首爾林</span><span class="font-mono text-[10px] text-slate-500">P.7</span>
+                    </button>
+                    <button onclick="goToPage(8); toggleMapDrawer();" class="text-left px-3 py-1.5 rounded-lg bg-white hover:bg-[#fce7f3] border border-[#cbd5e1] flex justify-between items-center">
+                        <span><strong>5.</strong> 江南 COEX 星空圖書館</span><span class="font-mono text-[10px] text-slate-500">P.8</span>
+                    </button>
+                </div>
+
+                <!-- Direct Google Maps Links -->
+                <div class="pt-1 space-y-1.5">
+                    <a href="https://www.google.com/maps/search/?api=1&query=Seoul+South+Korea" target="_blank" class="block text-center bg-[#1e1b4b] hover:bg-[#312e81] text-[#fce7f3] py-2 rounded-lg font-mono text-[11px] shadow transition">
+                        📍 <span data-zh="在 Google 地圖開啟首爾總覽" data-en="Open Seoul in Google Maps">在 Google 地圖開啟首爾總覽</span>
+                    </a>
+                    <a href="https://www.google.com/maps/dir/?api=1&origin=Gyeongbokgung+Palace+Seoul&destination=Starfield+Library+COEX+Seoul&waypoints=Hongdae+Seoul|Myeongdong+Seoul|Seongsu-dong+Seoul" target="_blank" class="block text-center bg-white hover:bg-[#fce7f3] text-[#1e1b4b] border border-[#1e1b4b] py-2 rounded-lg font-mono text-[11px] transition">
+                        🧭 <span data-zh="開啟 Google 地圖串聯路線導航" data-en="Launch Multi-Stop Route in Google Maps">開啟 Google 地圖串聯路線導航</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Scrollable Content Container (12 Standalone Pages) -->
+        <div class="flex-1 overflow-y-auto px-5 py-4 space-y-4 relative" id="book-content-area">
+
+            <!-- PAGE 1: Editorial Cover Page -->
+            <div class="page-slide active flex-col justify-between h-full space-y-3" data-page="1">
+                <div class="text-center space-y-1.5 pt-1">
+                    <span class="bg-[#1e1b4b] text-[#fce7f3] border border-[#be185d] text-[10px] px-3 py-0.5 font-mono tracking-widest rounded-full uppercase" data-zh="韓國首爾潮流文化典藏版 2027" data-en="Seoul Culture &amp; Trend Edition 2027">韓國首爾潮流文化典藏版 2027</span>
+                    <h1 class="text-3xl font-bold font-editorial tracking-tight text-slate-900 leading-tight">
+                        <span class="text-[#1e1b4b] tracking-widest text-2xl block">SEOUL • 首爾</span>
+                        <span class="text-xl text-slate-900 block mt-0.5" data-zh="古宮韓屋、聖水潮流與美食饗宴" data-en="Palaces, Trendy Cafés &amp; Street Food">古宮韓屋、聖水潮流與美食饗宴</span>
+                    </h1>
+                    <p class="text-[11px] font-editorial italic text-[#be185d]" data-zh="Palaces, Trendy Cafés &amp; Street Food" data-en="古宮韓屋、聖水潮流與美食饗宴">Palaces, Trendy Cafés &amp; Street Food</p>
+                </div>
+
+                <div class="relative rounded-xl overflow-hidden shadow-lg border border-[#fbcfe8] group">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTAOHMj92aX2kbMMJueEZyEcXpMD0ZCipjYq5SK57PHQA&s=10"
+                         onerror="this.src='https://placehold.co/600x400/1e1b4b/fce7f3?text=Seoul+Discovery'"
+                         alt="Seoul Gyeongbokgung Palace" class="w-full h-44 object-cover transform group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#1e1b4b]/90 via-[#1e1b4b]/45 to-transparent p-3 text-white">
+                        <p class="text-[10px] font-mono text-[#fbcfe8] uppercase tracking-wider" data-zh="漢江奇蹟 • SEOUL, KOREA" data-en="SEOUL, SOUTH KOREA">漢江奇蹟 • SEOUL, KOREA</p>
+                        <p class="text-xs font-serif font-medium" data-zh="景福宮、弘大、明洞、聖水洞與江南星空圖書館" data-en="Gyeongbokgung, Hongdae, Seongsu &amp; Gangnam">景福宮、弘大、明洞、聖水洞與江南星空圖書館</p>
+                    </div>
+                </div>
+
+                <div class="bg-[#fdf2f8] p-3.5 rounded-xl border border-[#fbcfe8] text-xs text-slate-800 leading-relaxed space-y-1.5">
+                    <p class="drop-cap" data-zh="歡迎翻閱《韓國首爾潮流文化深度之旅》。這座將百年朝鮮古宮與最前衛 K-POP 潮流完美揉合的魅力首都，有著讓人拍不停的景福宮與北村韓屋、咖啡香氣四溢的聖水洞工廠街區、越夜越熱鬧的弘大與明洞，以及酥脆多汁的韓式炸雞與烤五花肉，帶您一次玩透最迷人的首爾！" data-en="Welcome to Seoul Discovery. Where royal Joseon palaces meet cutting-edge K-fashion and café culture, South Korea's vibrant capital invites you to explore Gyeongbokgung, trendy Seongsu-dong, bustling Hongdae, and unforgettable Korean BBQ.">
+                        歡迎翻閱《韓國首爾潮流文化深度之旅》。這座將百年朝鮮古宮與最前衛 K-POP 潮流完美揉合的魅力首都，有著讓人拍不停的景福宮與北村韓屋、咖啡香氣四溢的聖水洞工廠街區、越夜越熱鬧的弘大與明洞，以及酥脆多汁的韓式炸雞與烤五花肉，帶您一次玩透最迷人的首爾！
+                    </p>
+                </div>
+
+                <div class="pt-0.5 text-center">
+                    <button onclick="goToPage(2)" class="w-full bg-[#1e1b4b] hover:bg-[#312e81] text-[#fce7f3] border border-[#f472b6]/60 text-xs py-3 rounded-lg font-mono uppercase tracking-widest shadow-md transition-all active:scale-95" data-zh="開始閱讀 / Start Reading ➔" data-en="Start Reading / 開始閱讀 ➔">
+                        開始閱讀 / Start Reading ➔
+                    </button>
+                </div>
+            </div>
+
+            <!-- PAGE 2: Seoul Overview & Travel Basics -->
+            <div class="page-slide flex-col space-y-3" data-page="2">
+                <div class="sel-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#be185d]" data-zh="Chapter 01 • 城市與交通概況" data-en="Chapter 01 • City &amp; Transport">Chapter 01 • 城市與交通概況</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="首爾地理概況與實用資訊" data-en="Seoul Overview &amp; Essentials">首爾地理概況與實用資訊</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px] pr-1">
+                    <div class="grid grid-cols-2 gap-2 bg-[#fdf2f8] p-2.5 rounded-lg border border-[#fbcfe8] font-mono text-[11px]">
+                        <div>
+                            <span class="text-slate-500 block text-[9px]" data-zh="主要機場 / AIRPORT" data-en="AIRPORT">主要機場 / AIRPORT</span>
+                            <strong class="text-[#1e1b4b]" data-zh="仁川 (ICN) / 金浦 (GMP)" data-en="ICN / GMP Airports">仁川 (ICN) / 金浦 (GMP)</strong>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 block text-[9px]" data-zh="當地交通 / TRANSIT" data-en="TRANSIT">當地交通 / TRANSIT</span>
+                            <strong class="text-slate-900" data-zh="地鐵 / AREX / 氣候同行卡" data-en="Subway / AREX / Bus">地鐵 / AREX / 氣候同行卡</strong>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 block text-[9px]" data-zh="流通貨幣 / CURRENCY" data-en="CURRENCY">流通貨幣 / CURRENCY</span>
+                            <strong class="text-slate-900" data-zh="韓元 KRW (₩)" data-en="Korean Won (KRW)">韓元 KRW (₩)</strong>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 block text-[9px]" data-zh="時差 / TIME ZONE" data-en="TIME ZONE">時差 / TIME ZONE</span>
+                            <strong class="text-slate-900" data-zh="比台灣快 1 小時 (UTC+9)" data-en="KST (UTC+9)">比台灣快 1 小時 (UTC+9)</strong>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-3 rounded-lg border border-[#fbcfe8] space-y-1.5 shadow-sm">
+                        <h3 class="font-editorial font-bold text-[#1e1b4b] text-sm" data-zh="🚇 交通與導航神器：T-money 與 Naver Map" data-en="🚇 T-money, Climate Card &amp; Naver Map">🚇 交通與導航神器：T-money 與 Naver Map</h3>
+                        <p data-zh="首爾地鐵四通八達，短期旅遊可購買 <strong>T-money / WOWPASS</strong> 或無限搭乘的<strong>氣候同行卡（Climate Card）</strong>！特別提醒：Google Maps 在韓國步行導航受限，出發前務必下載 <strong>Naver Map 或 KakaoMap</strong>（支援中文介面）最準確！" data-en="Use T-money, WOWPASS, or the unlimited Climate Card for Seoul's extensive subway. Download Naver Map or KakaoMap before arrival, as Google Maps walking directions are limited in South Korea.">
+                            首爾地鐵四通八達，短期旅遊可購買 <strong>T-money / WOWPASS</strong> 或無限搭乘的<strong>氣候同行卡（Climate Card）</strong>！特別提醒：Google Maps 在韓國步行導航受限，出發前務必下載 <strong>Naver Map 或 KakaoMap</strong>（支援中文介面）最準確！
+                        </p>
+                    </div>
+
+                    <button onclick="toggleMapDrawer()" class="w-full text-center bg-[#1e1b4b] hover:bg-[#312e81] text-[#fce7f3] py-2.5 rounded-lg font-mono text-[11px] transition shadow-sm">
+                        🗺️ <span data-zh="點此開啟互動式首爾路線圖" data-en="Open Interactive Seoul Route Map">點此開啟互動式首爾路線圖</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- PAGE 3: Interactive 12-Month Weather & Clothing Guide -->
+            <div class="page-slide flex-col space-y-3" data-page="3">
+                <div class="sel-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#be185d]" data-zh="Chapter 02 • 全年氣候與穿搭" data-en="Chapter 02 • Weather &amp; Clothing">Chapter 02 • 全年氣候與穿搭</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="首爾四季氣候與穿搭指南" data-en="Interactive 12-Month Weather &amp; Packing">首爾四季氣候與穿搭指南</h2>
+                </div>
+
+                <p class="text-[11px] text-slate-600 font-serif" data-zh="首爾四季分明：春季賞櫻（4月）、秋季賞楓銀杏（10–11月）最浪漫。點擊月份查看亮點與穿搭：" data-en="Seoul shines in every season—cherry blossoms in April and autumn foliage in Oct–Nov. Tap any month:">
+                    首爾四季分明：春季賞櫻（4月）、秋季賞楓銀杏（10–11月）最浪漫。點擊月份查看亮點與穿搭：
+                </p>
+
+                <!-- 12-Month Interactive Grid -->
+                <div class="grid grid-cols-4 gap-1.5" id="month-selector">
+                    <!-- Populated by JS -->
+                </div>
+
+                <!-- Dynamic Month Detail Card -->
+                <div id="month-detail-card" class="bg-white p-3.5 rounded-xl border-2 border-[#be185d]/50 shadow-sm space-y-2 text-xs text-slate-800">
+                    <!-- Populated by JS -->
+                </div>
+
+                <div class="bg-[#fdf2f8] p-2.5 rounded-lg border border-[#fbcfe8] text-[11px] text-slate-700 space-y-1">
+                    <strong class="text-[#1e1b4b] block font-editorial" data-zh="🧣 首爾冬季洋蔥式穿搭秘訣" data-en="🧣 Winter Layering Tip">🧣 首爾冬季洋蔥式穿搭秘訣</strong>
+                    <p data-zh="首爾冬季室外常達零下，但地鐵與室內<strong>地暖／暖氣極強</strong>！建議採「薄長袖／發熱衣＋長版防風羽絨大衣」，進室內直接脫外套最舒適。" data-en="Sub-zero streets meet toasty heated interiors and subways! Layer a light base under a long puffer coat for easy comfort.">
+                        首爾冬季室外常達零下，但地鐵與室內<strong>地暖／暖氣極強</strong>！建議採「薄長袖／發熱衣＋長版防風羽絨大衣」，進室內直接脫外套最舒適。
+                    </p>
+                </div>
+            </div>
+
+            <!-- PAGE 4: Destination 1 - Gyeongbokgung & Bukchon Hanok Village -->
+            <div class="page-slide flex-col space-y-3" data-page="4">
+                <div class="sel-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#be185d]" data-zh="Chapter 03 • 精選景點 [1/5]" data-en="Chapter 03 • Destination [1/5]">Chapter 03 • 精選景點 [1/5]</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="1. 景福宮與北村韓屋村" data-en="1. Gyeongbokgung &amp; Bukchon">1. 景福宮與北村韓屋村</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#fbcfe8]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRTKQAzmwP90m8RgpFC24AjozGFBkkW1LZrhUtClKYPUg&s=10"
+                             alt="Gyeongbokgung Palace Seoul" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="朝鮮王朝最具代表性的皇宮<strong>景福宮</strong>，氣派的勤政殿與湖畔慶會樓如詩如畫；穿著<strong>韓服即可免費入宮參觀</strong>！走出宮門順著石牆路即可漫步至傳統青瓦木屋聚集的<strong>北村韓屋村與三清洞</strong>。" data-en="Explore the grand Joseon-era Gyeongbokgung Palace—free admission when wearing a hanbok! Then stroll nearby Samcheong-dong and the traditional wooden alleyways of Bukchon Hanok Village.">
+                        朝鮮王朝最具代表性的皇宮<strong>景福宮</strong>，氣派的勤政殿與湖畔慶會樓如詩如畫；穿著<strong>韓服即可免費入宮參觀</strong>！走出宮門順著石牆路即可漫步至傳統青瓦木屋聚集的<strong>北村韓屋村與三清洞</strong>。
+                    </p>
+                    <div class="bg-[#fdf2f8] p-2.5 rounded-lg border border-[#fbcfe8] text-[11px]">
+                        <strong class="text-[#1e1b4b]" data-zh="👑 參觀貼士：" data-en="👑 Visiting Tip:">👑 參觀貼士：</strong>
+                        <span data-zh="<strong>景福宮每週二公休</strong>，建議 10:00 或 14:00 準時前往光化門前觀賞壯觀的<strong>守門將換崗儀式</strong>；北村為住宅區，拍照請保持輕聲細語。" data-en="Closed Tuesdays. Catch the Guard Changing Ceremony at 10 AM or 2 PM, and keep voices low in Bukchon's residential lanes.">
+                            <strong>景福宮每週二公休</strong>，建議 10:00 或 14:00 準時前往光化門前觀賞壯觀的<strong>守門將換崗儀式</strong>；北村為住宅區，拍照請保持輕聲細語。
+                        </span>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Gyeongbokgung+Palace+Seoul" target="_blank" class="block text-center bg-[#1e1b4b] hover:bg-[#312e81] text-[#fce7f3] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：景福宮" data-en="Open Google Maps: Gyeongbokgung">開啟 Google Maps：景福宮</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 5: Destination 2 - Hongdae & Yeonnam-dong -->
+            <div class="page-slide flex-col space-y-3" data-page="5">
+                <div class="sel-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#be185d]" data-zh="Chapter 03 • 精選景點 [2/5]" data-en="Chapter 03 • Destination [2/5]">Chapter 03 • 精選景點 [2/5]</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="2. 弘大商圈與延南洞" data-en="2. Hongdae &amp; Yeonnam-dong">2. 弘大商圈與延南洞</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#fbcfe8]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRESEDvQBp5YEzNre-XqHIO-MUQjv0zStIXRGoRfVAPZQ&s=10"
+                             alt="Hongdae Street Seoul" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="首爾最青春洋溢的不夜城！<strong>弘大（弘益大學站）</strong>集結了平價韓系服飾、街頭 K-POP 舞蹈表演、人生四格拍貼機與烤肉名店；過馬路到<strong>延南洞與京義線森林公園</strong>，則隱藏著無數高顏值甜點咖啡館與設計師選物店。" data-en="Seoul's youthful creative hub! Hongdae buzzes with street K-pop performances, trendy fashion, photo booths, and BBQ joints, while neighboring Yeonnam-dong offers leafy park strolls and adorable cafés.">
+                        首爾最青春洋溢的不夜城！<strong>弘大（弘益大學站）</strong>集結了平價韓系服飾、街頭 K-POP 舞蹈表演、人生四格拍貼機與烤肉名店；過馬路到<strong>延南洞與京義線森林公園</strong>，則隱藏著無數高顏值甜點咖啡館與設計師選物店。
+                    </p>
+                    <div class="bg-[#fdf2f8] p-2.5 rounded-lg border border-[#fbcfe8] text-[11px]">
+                        <strong class="text-[#1e1b4b]" data-zh="✈️ 機場直達最方便：" data-en="✈️ Airport Express Stop:">✈️ 機場直達最方便：</strong>
+                        <span data-zh="搭乘仁川機場快線 <strong>AREX 直達弘大入口站</strong>免轉車，非常推薦把弘大作為首爾自由行的住宿首選！" data-en="Direct AREX train access from Incheon Airport makes Hongdae one of the most convenient bases in Seoul.">
+                            搭乘仁川機場快線 <strong>AREX 直達弘大入口站</strong>免轉車，非常推薦把弘大作為首爾自由行的住宿首選！
+                        </span>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Hongdae+Seoul" target="_blank" class="block text-center bg-[#1e1b4b] hover:bg-[#312e81] text-[#fce7f3] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：弘大商圈" data-en="Open Google Maps: Hongdae">開啟 Google Maps：弘大商圈</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 6: Destination 3 - Myeongdong & N Seoul Tower -->
+            <div class="page-slide flex-col space-y-3" data-page="6">
+                <div class="sel-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#be185d]" data-zh="Chapter 03 • 精選景點 [3/5]" data-en="Chapter 03 • Destination [3/5]">Chapter 03 • 精選景點 [3/5]</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="3. 明洞商圈與 N 首爾塔" data-en="3. Myeongdong &amp; N Seoul Tower">3. 明洞商圈與 N 首爾塔</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#fbcfe8]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQICzKPuOUD_-Kfuvjod1ECOBexPeMmSmRzKmmUZe6Gdg&s=10"
+                             alt="N Seoul Tower" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="首次來首爾必朝聖的經典組合！<strong>明洞</strong>不僅是匯率最佳的換錢聖地，更聚集了超大型 <strong>Olive Young 旗艦店</strong>、街頭小吃攤與美妝潮牌；傍晚順著南山纜車登上 <strong>N 首爾塔</strong>，把漢江與整座城市的浪漫夜景收進眼底。" data-en="A classic Seoul duo! Shop tax-free beauty at Myeongdong's flagship Olive Young and nibble street snacks before riding the cable car up to N Seoul Tower for panoramic city views.">
+                        首次來首爾必朝聖的經典組合！<strong>明洞</strong>不僅是匯率最佳的換錢聖地，更聚集了超大型 <strong>Olive Young 旗艦店</strong>、街頭小吃攤與美妝潮牌；傍晚順著南山纜車登上 <strong>N 首爾塔</strong>，把漢江與整座城市的浪漫夜景收進眼底。
+                    </p>
+                    <div class="bg-[#fdf2f8] p-2.5 rounded-lg border border-[#fbcfe8] text-[11px]">
+                        <strong class="text-[#1e1b4b]" data-zh="💵 換匯與退稅小撇步：" data-en="💵 Exchange &amp; Tax Refund:">💵 換匯與退稅小撇步：</strong>
+                        <span data-zh="明洞<strong>大使館前換錢所</strong>匯率通常最划算；購物時記得隨身攜帶護照，許多店家提供現場<strong>即時退稅</strong>服務！" data-en="Find top exchange rates near the Chinese Embassy in Myeongdong, and carry your passport for instant tax refunds.">
+                            明洞<strong>大使館前換錢所</strong>匯率通常最划算；購物時記得隨身攜帶護照，許多店家提供現場<strong>即時退稅</strong>服務！
+                        </span>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Myeongdong+Seoul" target="_blank" class="block text-center bg-[#1e1b4b] hover:bg-[#312e81] text-[#fce7f3] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：明洞商圈" data-en="Open Google Maps: Myeongdong">開啟 Google Maps：明洞商圈</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 7: Destination 4 - Seongsu-dong & Seoul Forest -->
+            <div class="page-slide flex-col space-y-3" data-page="7">
+                <div class="sel-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#be185d]" data-zh="Chapter 03 • 精選景點 [4/5]" data-en="Chapter 03 • Destination [4/5]">Chapter 03 • 精選景點 [4/5]</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="4. 聖水洞咖啡街與首爾林" data-en="4. Seongsu-dong &amp; Seoul Forest">4. 聖水洞咖啡街與首爾林</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#fbcfe8]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQZrHtAtk_tKshHA4_M6MXh4tonRvV-eKzZ6j9lkyi73g&s=10"
+                             alt="Seongsu-dong Cafe Street" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="被譽為「首爾布魯克林」的<strong>聖水洞（Seongsu-dong）</strong>，由老舊製鞋工廠與紅磚倉庫華麗轉身為時髦品牌聖地！<strong>Dior 聖水概念店、Tamburins 香氛、ADER Error</strong> 與無數快閃店都在這；散步過去就是四季超好拍的<strong>首爾林公園</strong>。" data-en="Nicknamed Seoul's Brooklyn, Seongsu-dong transforms red-brick factories into avant-garde concept stores (Dior, Tamburins, ADER Error) and artisan cafés, steps from serene Seoul Forest Park.">
+                        被譽為「首爾布魯克林」的<strong>聖水洞（Seongsu-dong）</strong>，由老舊製鞋工廠與紅磚倉庫華麗轉身為時髦品牌聖地！<strong>Dior 聖水概念店、Tamburins 香氛、ADER Error</strong> 與無數快閃店都在這；散步過去就是四季超好拍的<strong>首爾林公園</strong>。
+                    </p>
+                    <div class="bg-[#fdf2f8] p-2.5 rounded-lg border border-[#fbcfe8] text-[11px]">
+                        <strong class="text-[#1e1b4b]" data-zh="🥐 必排人氣烘焙：" data-en="🥐 Must-Try Bakery:">🥐 必排人氣烘焙：</strong>
+                        <span data-zh="推薦去排超爆紅的 <strong>自然島鹽麵包（Jayeondo）</strong>、<strong>大林倉庫（Daelim Changgo）</strong>或 <strong>Onion 聖水店</strong>享受工業風早午餐！" data-en="Grab warm sea-salt bread at Jayeondo or sip lattes inside the dramatic industrial space at Café Onion.">
+                            推薦去排超爆紅的 <strong>自然島鹽麵包（Jayeondo）</strong>、<strong>大林倉庫（Daelim Changgo）</strong>或 <strong>Onion 聖水店</strong>享受工業風早午餐！
+                        </span>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Seongsu-dong+Seoul" target="_blank" class="block text-center bg-[#1e1b4b] hover:bg-[#312e81] text-[#fce7f3] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：聖水洞" data-en="Open Google Maps: Seongsu-dong">開啟 Google Maps：聖水洞</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 8: Destination 5 - Gangnam & Starfield Library -->
+            <div class="page-slide flex-col space-y-3" data-page="8">
+                <div class="sel-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#be185d]" data-zh="Chapter 03 • 精選景點 [5/5]" data-en="Chapter 03 • Destination [5/5]">Chapter 03 • 精選景點 [5/5]</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="5. 江南 COEX 星空圖書館" data-en="5. Gangnam &amp; Starfield Library">5. 江南 COEX 星空圖書館</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#fbcfe8]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSk1519ytla6dEGKUgzF6QmB9MAVkj_4SIUN-p_-d7jOw&s=10"
+                             alt="Starfield Library Gangnam Seoul" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="位於江南核心的 <strong>COEX Mall 星空圖書館</strong>，擁有高達 13 公尺的巨型挑高書牆與夢幻採光，是首爾最經典的免費室內打卡地標！逛完還能順遊對面的<strong>奉恩寺</strong>，體驗繁華高樓與古剎並存的獨特風景。" data-en="Inside Gangnam's sprawling COEX Mall sits the soaring 13-meter-tall Starfield Library—a dazzling architectural photo spot. Pair it with serene Bongeunsa Temple right across the street.">
+                        位於江南核心的 <strong>COEX Mall 星空圖書館</strong>，擁有高達 13 公尺的巨型挑高書牆與夢幻採光，是首爾最經典的免費室內打卡地標！逛完還能順遊對面的<strong>奉恩寺</strong>，體驗繁華高樓與古剎並存的獨特風景。
+                    </p>
+                    <div class="bg-[#fdf2f8] p-2.5 rounded-lg border border-[#fbcfe8] text-[11px]">
+                        <strong class="text-[#1e1b4b]" data-zh="✨ 江南順遊提案：" data-en="✨ Gangnam Pairing:">✨ 江南順遊提案：</strong>
+                        <span data-zh="附近還有精品林立的<strong>狎鷗亭羅德奧街</strong>與 <strong>現代百貨（Hyundai Seoul 汝矣島）</strong>，超適合安排成雨天室內血拚行程！" data-en="Explore chic Apgujeong Rodeo nearby for designer boutiques, or head to The Hyundai Seoul for indoor shopping.">
+                            附近還有精品林立的<strong>狎鷗亭羅德奧街</strong>與 <strong>現代百貨（Hyundai Seoul 汝矣島）</strong>，超適合安排成雨天室內血拚行程！
+                        </span>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Starfield+Library+COEX+Seoul" target="_blank" class="block text-center bg-[#1e1b4b] hover:bg-[#312e81] text-[#fce7f3] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：星空圖書館" data-en="Open Google Maps: Starfield Library">開啟 Google Maps：星空圖書館</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 9: Seoul Food & Dining -->
+            <div class="page-slide flex-col space-y-3" data-page="9">
+                <div class="sel-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#be185d]" data-zh="Chapter 04 • 首爾必吃美食" data-en="Chapter 04 • Seoul Food Guide">Chapter 04 • 首爾必吃美食</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="烤肉炸雞、一隻雞與市場小吃" data-en="Korean BBQ, Fried Chicken &amp; More">烤肉炸雞、一隻雞與市場小吃</h2>
+                </div>
+
+                <div class="space-y-2 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px] pr-1">
+                    <div class="bg-white p-2.5 rounded-lg border border-[#fbcfe8] shadow-sm space-y-0.5">
+                        <h3 class="font-editorial font-bold text-[#1e1b4b] text-sm" data-zh="🥩 韓式厚切烤五花肉 &amp; 醬蟹" data-en="🥩 Korean BBQ &amp; Marinated Crab">🥩 韓式厚切烤五花肉 &amp; 醬蟹</h3>
+                        <p class="text-[11px]" data-zh="焦香多汁的烤五花肉包生菜、蒜片與泡菜（推薦<strong>小豬存錢筒、荒謬的生肉</strong>），再試試白飯殺手<strong>醬油醃螃蟹</strong>！" data-en="Sizzling pork belly wrapped in crisp lettuce and kimchi, plus savory-sweet soy-marinated raw crab (ganjang gejang).">
+                            焦香多汁的烤五花肉包生菜、蒜片與泡菜（推薦<strong>小豬存錢筒、荒謬的生肉</strong>），再試試白飯殺手<strong>醬油醃螃蟹</strong>！
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-2.5 rounded-lg border border-[#fbcfe8] shadow-sm space-y-0.5">
+                        <h3 class="font-editorial font-bold text-[#1e1b4b] text-sm" data-zh="🍗 韓式炸雞配啤酒 (Chimaek)" data-en="🍗 Korean Fried Chicken (Chimaek)">🍗 韓式炸雞配啤酒 (Chimaek)</h3>
+                        <p class="text-[11px]" data-zh="外皮酥脆到卡滋作響！必吃 <strong>BHC 起司粉炸雞、橋村蜂蜜炸雞</strong>，配上一杯冰涼啤酒或外送到漢江公園野餐。" data-en="Double-fried crunch coated in sweet honey or savory cheese powder from BHC or Kyochon—best enjoyed by the Han River!">
+                            外皮酥脆到卡滋作響！必吃 <strong>BHC 起司粉炸雞、橋村蜂蜜炸雞</strong>，配上一杯冰涼啤酒或外送到漢江公園野餐。
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-2.5 rounded-lg border border-[#fbcfe8] shadow-sm space-y-0.5">
+                        <h3 class="font-editorial font-bold text-[#1e1b4b] text-sm" data-zh="🍲 陳玉華一隻雞 &amp; 土俗村蔘雞湯" data-en="🍲 Dakhanmari &amp; Ginseng Chicken">🍲 陳玉華一隻雞 &amp; 土俗村蔘雞湯</h3>
+                        <p class="text-[11px]" data-zh="東大門排隊神店<strong>陳玉華一隻雞</strong>，湯頭清甜、加入滿滿蒜末與年糕超過癮；景福宮旁則必喝濃郁<strong>土俗村蔘雞湯</strong>。" data-en="Warm up with garlicky whole-chicken soup in Dongdaemun or rich herbal ginseng chicken soup near Gyeongbokgung.">
+                            東大門排隊神店<strong>陳玉華一隻雞</strong>，湯頭清甜、加入滿滿蒜末與年糕超過癮；景福宮旁則必喝濃郁<strong>土俗村蔘雞湯</strong>。
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-2.5 rounded-lg border border-[#be185d] shadow-sm space-y-1">
+                        <h3 class="font-editorial font-bold text-[#1e1b4b] text-sm" data-zh="🥟 廣藏市場：綠豆煎餅、麻藥紫菜捲" data-en="🥟 Gwangjang Market Street Eats">🥟 廣藏市場：綠豆煎餅、麻藥紫菜捲</h3>
+                        <p class="text-[11px]" data-zh="百年傳統市場聚集現炸<strong>綠豆煎餅、麻藥紫菜包飯、糯米甜甜圈（Twisted Donut）</strong>與生章魚，吃貨天堂！" data-en="Feast on crispy mung bean pancakes, mini gimbap, warm twisted sugar donuts, and hand-cut knife noodles.">
+                            百年傳統市場聚集現炸<strong>綠豆煎餅、麻藥紫菜包飯、糯米甜甜圈（Twisted Donut）</strong>與生章魚，吃貨天堂！
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 10: Shopping & Souvenirs -->
+            <div class="page-slide flex-col space-y-3" data-page="10">
+                <div class="sel-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#be185d]" data-zh="Chapter 05 • 逛街購物與伴手禮" data-en="Chapter 05 • Shopping &amp; Souvenirs">Chapter 05 • 逛街購物與伴手禮</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="Olive Young 與樂天超市必買" data-en="Olive Young &amp; Must-Buy Souvenirs">Olive Young 與樂天超市必買</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px] pr-1">
+                    <!-- Shopping Section -->
+                    <div class="space-y-1.5">
+                        <h3 class="font-editorial font-bold text-[#1e1b4b] text-sm border-b border-[#fbcfe8] pb-0.5" data-zh="🛍️ 必逛美妝與大型超市" data-en="🛍️ Top Beauty &amp; Grocery Stops">🛍️ 必逛美妝與大型超市</h3>
+
+                        <div class="bg-white p-2.5 rounded-lg border border-[#fbcfe8] shadow-sm space-y-1">
+                            <div class="flex justify-between items-center">
+                                <strong class="text-[#1e1b4b]" data-zh="樂天超市 (首爾站旗艦店)" data-en="Lotte Mart (Seoul Station)">樂天超市 (首爾站旗艦店)</strong>
+                                <a href="https://www.google.com/maps/search/?api=1&query=Lotte+Mart+Seoul+Station" target="_blank" class="text-[10px] font-mono text-[#be185d] underline">Maps</a>
+                            </div>
+                            <p class="text-[11px] text-slate-600" data-zh="採買零食泡麵的終極聖地！提供<strong>現場即時退稅與免費裝箱打包區</strong>，買完還能直接搭機場快線回家。" data-en="The ultimate snack haul spot featuring instant tax refunds and free cardboard packing right at Seoul Station.">
+                                採買零食泡麵的終極聖地！提供<strong>現場即時退稅與免費裝箱打包區</strong>，買完還能直接搭機場快線回家。
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Souvenirs Section -->
+                    <div class="space-y-1.5 pt-1">
+                        <h3 class="font-editorial font-bold text-[#1e1b4b] text-sm border-b border-[#fbcfe8] pb-0.5" data-zh="🎁 人氣必買伴手禮清單" data-en="🎁 Must-Buy Seoul Souvenirs">🎁 人氣必買伴手禮清單</h3>
+
+                        <div class="bg-white p-2.5 rounded-lg border border-[#be185d] shadow-sm space-y-1">
+                            <div class="flex justify-between items-center">
+                                <strong class="text-[#1e1b4b]" data-zh="Olive Young 藥妝 &amp; 貝果餅乾" data-en="Olive Young Skincare &amp; Bagel Chips">Olive Young 藥妝 &amp; 貝果餅乾</strong>
+                                <a href="https://www.google.com/maps/search/?api=1&query=Olive+Young+Myeongdong+Seoul" target="_blank" class="text-[10px] font-mono text-[#be185d] underline">Maps</a>
+                            </div>
+                            <p class="text-[11px] text-slate-600" data-zh="必掃<strong>Delight Project 貝果餅乾</strong>、<strong>Torriden 保濕精華／面膜</strong>、<strong>Goodal 青橘精華</strong>與人氣彩妝唇釉。" data-en="Stock up on viral Delight Project bagel chips, Torriden hydrating masks, and top K-beauty serums.">
+                                必掃<strong>Delight Project 貝果餅乾</strong>、<strong>Torriden 保濕精華／面膜</strong>、<strong>Goodal 青橘精華</strong>與人氣彩妝唇釉。
+                            </p>
+                        </div>
+
+                        <div class="bg-white p-2.5 rounded-lg border border-[#be185d] shadow-sm space-y-1">
+                            <div class="flex justify-between items-center">
+                                <strong class="text-[#1e1b4b]" data-zh="HBAF 杏仁果、海苔酥 &amp; 泡麵" data-en="HBAF Almonds, Seaweed &amp; Ramen">HBAF 杏仁果、海苔酥 &amp; 泡麵</strong>
+                                <a href="https://www.google.com/maps/search/?api=1&query=HBAF+Myeongdong+Seoul" target="_blank" class="text-[10px] font-mono text-[#be185d] underline">Maps</a>
+                            </div>
+                            <p class="text-[11px] text-slate-600" data-zh="<strong>HBAF 蜂蜜奶油／芥末杏仁果</strong>、<strong>Zero Sugar 軟糖</strong>、<strong>農心／火雞拌麵</strong>與香脆韓國海苔都是送禮不踩雷首選！" data-en="Grab honey butter HBAF almonds, crunchy roasted seaweed, and classic Korean ramen multipacks.">
+                                <strong>HBAF 蜂蜜奶油／芥末杏仁果</strong>、<strong>Zero Sugar 軟糖</strong>、<strong>農心／火雞拌麵</strong>與香脆韓國海苔都是送禮不踩雷首選！
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 11: Recommended 5-Day Seoul Itinerary -->
+            <div class="page-slide flex-col space-y-3" data-page="11">
+                <div class="sel-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#be185d]" data-zh="Chapter 06 • 五日精華行程推薦" data-en="Chapter 06 • 5-Day Itinerary">Chapter 06 • 五日精華行程推薦</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="首爾經典五日暢遊路線" data-en="Recommended 5-Day Seoul Plan">首爾經典五日暢遊路線</h2>
+                </div>
+
+                <div class="space-y-2 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px] pr-1">
+                    <!-- Day 1 -->
+                    <div class="bg-white p-2.5 rounded-lg border border-[#fbcfe8] shadow-sm space-y-1">
+                        <div class="flex justify-between items-center border-b border-[#fdf2f8] pb-1">
+                            <strong class="text-[#1e1b4b] font-editorial" data-zh="Day 1 • 景福宮韓服與北村三清洞" data-en="Day 1 • Palaces &amp; Bukchon">Day 1 • 景福宮韓服與北村三清洞</strong>
+                            <a href="https://www.google.com/maps/dir/?api=1&origin=Gyeongbokgung+Palace+Seoul&destination=Ikseon-dong+Seoul&waypoints=Bukchon+Hanok+Village+Seoul" target="_blank" class="text-[10px] font-mono text-[#be185d] underline">Google Maps</a>
+                        </div>
+                        <p class="text-[11px]" data-zh="上午<strong>景福宮換韓服拍照</strong> → 午餐<strong>土俗村蔘雞湯</strong> → 下午漫步<strong>北村韓屋村與三清洞</strong> → 晚上逛<strong>益善洞韓屋咖啡街</strong>" data-en="Gyeongbokgung in hanbok → Ginseng chicken lunch → Bukchon Hanok Village → Ikseon-dong cafés">
+                            上午<strong>景福宮換韓服拍照</strong> → 午餐<strong>土俗村蔘雞湯</strong> → 下午漫步<strong>北村韓屋村與三清洞</strong> → 晚上逛<strong>益善洞韓屋咖啡街</strong>
+                        </p>
+                    </div>
+
+                    <!-- Day 2 -->
+                    <div class="bg-white p-2.5 rounded-lg border border-[#fbcfe8] shadow-sm space-y-1">
+                        <div class="flex justify-between items-center border-b border-[#fdf2f8] pb-1">
+                            <strong class="text-[#1e1b4b] font-editorial" data-zh="Day 2 • 聖水洞潮流巡禮與首爾林" data-en="Day 2 • Seongsu-dong &amp; Park">Day 2 • 聖水洞潮流巡禮與首爾林</strong>
+                            <a href="https://www.google.com/maps/dir/?api=1&origin=Seoul+Forest+Park&destination=Seongsu-dong+Seoul" target="_blank" class="text-[10px] font-mono text-[#be185d] underline">Google Maps</a>
+                        </div>
+                        <p class="text-[11px]" data-zh="上午<strong>首爾林散步</strong> → 午餐＋排隊吃<strong>自然島鹽麵包</strong> → 下午狂逛<strong>聖水洞選物店與快閃店</strong> → 晚餐吃<strong>漢江公園炸雞</strong>" data-en="Seoul Forest walk → Salt bread &amp; Seongsu-dong boutiques → Han River picnic with fried chicken">
+                            上午<strong>首爾林散步</strong> → 午餐＋排隊吃<strong>自然島鹽麵包</strong> → 下午狂逛<strong>聖水洞選物店與快閃店</strong> → 晚餐吃<strong>漢江公園炸雞</strong>
+                        </p>
+                    </div>
+
+                    <!-- Day 3 -->
+                    <div class="bg-white p-2.5 rounded-lg border border-[#fbcfe8] shadow-sm space-y-1">
+                        <div class="flex justify-between items-center border-b border-[#fdf2f8] pb-1">
+                            <strong class="text-[#1e1b4b] font-editorial" data-zh="Day 3 • 廣藏市場、明洞與首爾塔" data-en="Day 3 • Market, Myeongdong &amp; Tower">Day 3 • 廣藏市場、明洞與首爾塔</strong>
+                            <a href="https://www.google.com/maps/dir/?api=1&origin=Gwangjang+Market+Seoul&destination=N+Seoul+Tower&waypoints=Myeongdong+Seoul" target="_blank" class="text-[10px] font-mono text-[#be185d] underline">Google Maps</a>
+                        </div>
+                        <p class="text-[11px]" data-zh="上午<strong>廣藏市場</strong>吃綠豆煎餅 → 下午<strong>明洞換錢＋Olive Young 掃貨</strong> → 傍晚搭纜車上 <strong>N 首爾塔看夜景</strong> → 晚餐<strong>陳玉華一隻雞</strong>" data-en="Gwangjang Market eats → Myeongdong shopping → N Seoul Tower sunset → Dakhanmari chicken soup">
+                            上午<strong>廣藏市場</strong>吃綠豆煎餅 → 下午<strong>明洞換錢＋Olive Young 掃貨</strong> → 傍晚搭纜車上 <strong>N 首爾塔看夜景</strong> → 晚餐<strong>陳玉華一隻雞</strong>
+                        </p>
+                    </div>
+
+                    <!-- Day 4 -->
+                    <div class="bg-white p-2.5 rounded-lg border border-[#fbcfe8] shadow-sm space-y-1">
+                        <div class="flex justify-between items-center border-b border-[#fdf2f8] pb-1">
+                            <strong class="text-[#1e1b4b] font-editorial" data-zh="Day 4 • 江南星空圖書館與弘大夜生活" data-en="Day 4 • Gangnam &amp; Hongdae">Day 4 • 江南星空圖書館與弘大夜生活</strong>
+                            <a href="https://www.google.com/maps/dir/?api=1&origin=Starfield+Library+COEX+Seoul&destination=Hongdae+Seoul" target="_blank" class="text-[10px] font-mono text-[#be185d] underline">Google Maps</a>
+                        </div>
+                        <p class="text-[11px]" data-zh="上午<strong>COEX 星空圖書館 &amp; 奉恩寺</strong> → 下午逛<strong>狎鷗亭或汝矣島現代百貨</strong> → 晚上回<strong>弘大延南洞</strong>吃韓式烤肉＋看街頭表演" data-en="COEX Starfield Library → Apgujeong or The Hyundai Seoul → Hongdae Korean BBQ &amp; busking">
+                            上午<strong>COEX 星空圖書館 &amp; 奉恩寺</strong> → 下午逛<strong>狎鷗亭或汝矣島現代百貨</strong> → 晚上回<strong>弘大延南洞</strong>吃韓式烤肉＋看街頭表演
+                        </p>
+                    </div>
+
+                    <!-- Day 5 -->
+                    <div class="bg-white p-2.5 rounded-lg border border-[#be185d] shadow-sm space-y-1">
+                        <div class="flex justify-between items-center border-b border-[#fce7f3] pb-1">
+                            <strong class="text-[#1e1b4b] font-editorial" data-zh="Day 5 • 樂天超市大掃貨與返程" data-en="Day 5 • Lotte Mart &amp; Departure">Day 5 • 樂天超市大掃貨與返程</strong>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Incheon+International+Airport" target="_blank" class="text-[10px] font-mono text-[#be185d] underline">Google Maps</a>
+                        </div>
+                        <p class="text-[11px]" data-zh="上午前往<strong>首爾站樂天超市</strong>最後補貨裝箱 → 搭 <strong>AREX 機場快線</strong>前往仁川機場 (ICN) 滿載而歸！" data-en="Final snack haul at Seoul Station Lotte Mart → AREX train to Incheon Airport">
+                            上午前往<strong>首爾站樂天超市</strong>最後補貨裝箱 → 搭 <strong>AREX 機場快線</strong>前往仁川機場 (ICN) 滿載而歸！
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 12: Personal Travel Notes Scratchpad -->
+            <div class="page-slide flex-col space-y-3" data-page="12">
+                <div class="sel-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#be185d]" data-zh="Chapter 07 • 旅遊筆記本" data-en="Chapter 07 • Travel Notes">Chapter 07 • 旅遊筆記本</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="首爾行程筆記與出發清單" data-en="Personal Travel Notes">首爾行程筆記與出發清單</h2>
+                </div>
+
+                <div class="space-y-3 text-xs text-slate-800">
+                    <div class="bg-white p-3.5 rounded-xl border border-[#be185d] shadow-sm space-y-2">
+                        <label for="sel-notes" class="font-editorial font-bold text-[#1e1b4b] text-xs flex justify-between items-center">
+                            <span data-zh="✒️ 旅客私人筆記本 (自動本機保存)" data-en="✒️ Personal Travel Notes Scratchpad">✒️ 旅客私人筆記本 (自動本機保存)</span>
+                            <span id="note-saved-badge" class="text-[10px] font-mono text-emerald-700 hidden" data-zh="✓ 已儲存" data-en="✓ Saved">✓ 已儲存</span>
+                        </label>
+                        <textarea id="sel-notes" rows="9"
+                            class="w-full p-2.5 rounded-lg border border-[#fbcfe8] bg-[#fdfbf7] text-xs text-slate-800 focus:ring-2 focus:ring-[#be185d] focus:outline-none resize-none leading-relaxed"
+                            placeholder="記錄 Olive Young 必買美妝、想去的聖水洞咖啡館、韓服租借店..."></textarea>
+                        <div class="flex space-x-2">
+                            <button onclick="saveNotes()" class="flex-1 bg-[#1e1b4b] hover:bg-[#312e81] text-[#fce7f3] text-xs py-2 rounded-lg font-mono uppercase tracking-wider transition" data-zh="儲存筆記" data-en="Save Notes">
+                                儲存筆記
+                            </button>
+                            <button onclick="clearNotes()" class="bg-[#fce7f3] hover:bg-[#fbcfe8] text-slate-700 text-xs px-4 py-2 rounded-lg font-mono transition" data-zh="清除" data-en="Clear">
+                                清除
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#fdf2f8] p-3 rounded-lg border border-[#fbcfe8] text-[11px] text-slate-700">
+                        <strong class="text-[#1e1b4b] block font-editorial mb-1" data-zh="✅ 出發前快速檢查清單" data-en="✅ Quick Pre-Trip Checklist">✅ 出發前快速檢查清單</strong>
+                        <p data-zh="• 下載好 <strong>Naver Map / KakaoMap</strong> 與 <strong>Papago 翻譯 App</strong><br>• 韓國插座為 <strong>雙圓孔（4.8mm 粗圓頭，220V）</strong>，務必攜帶轉接頭！<br>• 準備護照（現場即時退稅用）與 T-money / WOWPASS 交通卡<br>• 首爾斜坡與階梯較多，務必穿最舒適好走的運動鞋" data-en="• Download Naver Map/KakaoMap &amp; Papago translator<br>• Bring a Type F/C round-pin plug adapter (220V)<br>• Carry your passport for instant tax refunds<br>• Pack comfy walking shoes for Seoul's hilly streets">
+                            • 下載好 <strong>Naver Map / KakaoMap</strong> 與 <strong>Papago 翻譯 App</strong><br>
+                            • 韓國插座為 <strong>雙圓孔（4.8mm 粗圓頭，220V）</strong>，務必攜帶轉接頭！<br>
+                            • 準備護照（現場即時退稅用）與 T-money / WOWPASS 交通卡<br>
+                            • 首爾斜坡與階梯較多，務必穿最舒適好走的運動鞋
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Bottom Navigation Bar -->
+        <div class="bg-[#fce7f3] border-t border-[#fbcfe8] px-4 py-2.5 flex justify-between items-center z-20">
+            <button onclick="prevPage()" id="prev-btn" class="bg-white hover:bg-[#fdfbf7] text-slate-800 px-3.5 py-2 rounded-lg text-xs font-mono font-bold shadow-sm border border-[#f9a8d4] disabled:opacity-40 transition-all" data-zh="◀ 上一頁" data-en="◀ Prev">
+                ◀ 上一頁
+            </button>
+            <div class="flex flex-col items-center">
+                <span class="text-xs font-mono font-bold text-[#1e1b4b]" id="page-indicator">1 / 12</span>
+                <div class="w-24 h-1.5 bg-[#fbcfe8] rounded-full overflow-hidden mt-1">
+                    <div id="progress-bar" class="h-full bg-[#1e1b4b] transition-all duration-300" style="width: 8.3%;"></div>
+                </div>
+            </div>
+            <button onclick="nextPage()" id="next-btn" class="bg-[#1e1b4b] hover:bg-[#312e81] text-[#fce7f3] border border-[#f472b6]/60 px-3.5 py-2 rounded-lg text-xs font-mono font-bold shadow-sm transition-all" data-zh="下一頁 ▶" data-en="Next ▶">
+                下一頁 ▶
+            </button>
+        </div>
+
+        <!-- Floating Status Toast -->
+        <div id="toast-msg" class="hidden absolute bottom-16 left-1/2 transform -translate-x-1/2 bg-[#1e1b4b]/95 text-[#fce7f3] border border-[#be185d] text-[11px] font-mono px-3.5 py-1.5 rounded-full shadow-lg z-40 whitespace-nowrap"></div>
+
+    </div>
+
+    <!-- JavaScript for Interactive Pages, Map Drawer, 12-Month Weather Selector, TOC, LocalStorage Notes & Bilingual Toggle -->
+    <script>
+        let currentPage = 1;
+        const totalPages = 12;
+        let currentLang = 'zh';
+        let selectedMonthIndex = 3; // Default to April (Cherry Blossom Season)
+
+        const tocData = [
+            { page: 1, zh: "封面 • 首爾潮流文化之旅", en: "Cover • Seoul Discovery" },
+            { page: 2, zh: "01. 城市交通與導航攻略", en: "01. City &amp; Transit Guide" },
+            { page: 3, zh: "02. 首爾四季氣候與穿搭", en: "02. 12-Month Weather &amp; Packing" },
+            { page: 4, zh: "03. [1/5] 景福宮與北村韓屋", en: "03. [1/5] Gyeongbokgung &amp; Bukchon" },
+            { page: 5, zh: "04. [2/5] 弘大與延南洞", en: "04. [2/5] Hongdae &amp; Yeonnam" },
+            { page: 6, zh: "05. [3/5] 明洞與 N 首爾塔", en: "05. [3/5] Myeongdong &amp; Tower" },
+            { page: 7, zh: "06. [4/5] 聖水洞與首爾林", en: "06. [4/5] Seongsu-dong &amp; Park" },
+            { page: 8, zh: "07. [5/5] 江南星空圖書館", en: "07. [5/5] Gangnam &amp; COEX" },
+            { page: 9, zh: "08. 烤肉、炸雞與市場必吃", en: "08. Seoul Food Guide" },
+            { page: 10, zh: "09. Olive Young 與樂天必買", en: "09. Shopping &amp; Souvenirs" },
+            { page: 11, zh: "10. 首爾經典五日暢遊路線", en: "10. 5-Day Recommended Itinerary" },
+            { page: 12, zh: "11. 旅客私人筆記本與清單", en: "11. Travel Notes &amp; Checklist" }
+        ];
+
+        const monthlyWeatherData = [
+            {
+                mZh: "1月", mEn: "Jan", temp: "-6°C ~ 2°C", precip: "❄️ Freezing / 嚴寒雪景",
+                icon: "🥶",
+                highlightZh: "全年最冷，但有機會遇到浪漫下雪的景福宮與滑雪體驗！室內暖氣極強。",
+                highlightEn: "Coldest month—magical snow on Gyeongbokgung and prime ski-trip season.",
+                clothZh: "長版羽絨服、發熱衣、毛帽、圍巾、手套與保暖靴。",
+                clothEn: "Long puffer coat, thermals, beanie, scarf, gloves &amp; boots."
+            },
+            {
+                mZh: "2月", mEn: "Feb", temp: "-4°C ~ 5°C", precip: "❄️ Winter / 冬末乾冷",
+                icon: "🧤",
+                highlightZh: "氣溫緩慢回升但早晚依舊零下，適合泡汗蒸幕、吃一隻雞與室內逛街。",
+                highlightEn: "Chilly winter days—perfect for cozy jjimjilbang spas and hot chicken soup.",
+                clothZh: "防風厚外套、保暖內搭、圍巾與保濕護膚品。",
+                clothEn: "Windproof coat, warm layers, scarf &amp; moisturizer."
+            },
+            {
+                mZh: "3月", mEn: "Mar", temp: "1°C ~ 11°C", precip: "🌬️ Early Spring / 早春微涼",
+                icon: "🌱",
+                highlightZh: "冬季結束、春意漸濃，早晚溫差大，偶爾有沙塵建議戴口罩。",
+                highlightEn: "Spring begins thawing out—bring light layers and a mask for breezy days.",
+                clothZh: "風衣或大衣、針織毛衣、長褲與舒適運動鞋。",
+                clothEn: "Trench coat, knit sweater, trousers &amp; sneakers."
+            },
+            {
+                mZh: "4月", mEn: "Apr", temp: "7°C ~ 18°C", precip: "🌸 Best / 絕美櫻花季",
+                icon: "🌸",
+                highlightZh: "首爾最夢幻的月份！<strong>汝矣島漢江公園、石村湖與首爾林</strong>開滿粉白櫻花！",
+                highlightEn: "Peak cherry blossom season carpets Yeouido, Seokchon Lake, and Seoul Forest!",
+                clothZh: "長袖襯衫、薄風衣或針織外套、好走的鞋子。",
+                clothEn: "Long sleeves, trench coat or cardigan &amp; walking shoes."
+            },
+            {
+                mZh: "5月", mEn: "May", temp: "13°C ~ 23°C", precip: "☀️ Best / 初夏舒爽",
+                icon: "🌤️",
+                highlightZh: "陽光溫暖不炙熱，最適合去漢江野餐、穿韓服逛景福宮與延南洞漫步。",
+                highlightEn: "Ideal sunny weather for Han River picnics and wearing hanbok outdoors.",
+                clothZh: "短袖搭薄外套、太陽眼鏡與防曬乳。",
+                clothEn: "Short sleeves with a light layer, sunglasses &amp; SPF."
+            },
+            {
+                mZh: "6月", mEn: "Jun", temp: "18°C ~ 27°C", precip: "🌦️ Warm / 夏初偶雨",
+                icon: "⛅",
+                highlightZh: "白天偏熱但夜晚舒適，適合逛夜市、看 N 首爾塔夜景。",
+                highlightEn: "Warm sunny days and pleasant evenings for N Seoul Tower views.",
+                clothZh: "透氣夏裝、墨鏡、薄外套與隨身折疊傘。",
+                clothEn: "Breathable outfits, shades, light layer &amp; umbrella."
+            },
+            {
+                mZh: "7月", mEn: "Jul", temp: "22°C ~ 29°C", precip: "🌧️ Monsoon / 梅雨酷暑",
+                icon: "☔",
+                highlightZh: "降雨最集中的月份，建議多排現代百貨、COEX 星空圖書館等室內景點。",
+                highlightEn: "Rainiest month—ideal for indoor malls like The Hyundai Seoul and COEX.",
+                clothZh: "輕薄快乾夏裝、防水涼鞋與折疊傘。",
+                clothEn: "Quick-dry summer wear, sandals &amp; umbrella."
+            },
+            {
+                mZh: "8月", mEn: "Aug", temp: "22°C ~ 30°C", precip: "🌡️ Hot / 盛夏高溫",
+                icon: "🥵",
+                highlightZh: "全年最炎熱月份，白天適合咖啡廳避暑，傍晚再去弘大與明洞逛街。",
+                highlightEn: "Peak summer heat—cafe-hop indoors by day and shop after sunset.",
+                clothZh: "極透氣夏裝、手持風扇、防曬乳與多補水。",
+                clothEn: "Airy summer wear, mini fan, SPF &amp; stay hydrated."
+            },
+            {
+                mZh: "9月", mEn: "Sep", temp: "16°C ~ 26°C", precip: "☀️ Pleasant / 初秋爽朗",
+                icon: "🌾",
+                highlightZh: "暑氣消退、天空湛藍，早晚微涼非常適合步行探索聖水洞與三清洞。",
+                highlightEn: "Crisp pleasant air returns—great for exploring Seongsu-dong on foot.",
+                clothZh: "短袖或薄長袖、輕外套與舒適運動鞋。",
+                clothEn: "Tees or light long sleeves, jacket &amp; sneakers."
+            },
+            {
+                mZh: "10月", mEn: "Oct", temp: "9°C ~ 20°C", precip: "🍁 Best / 金秋賞楓",
+                icon: "🍁",
+                highlightZh: "另一個全年最完美月份！德壽宮石牆路與南山開始轉紅，詩情畫意。",
+                highlightEn: "Crisp golden autumn skies paint Deoksugung and Namsan in fiery hues!",
+                clothZh: "薄毛衣、風衣外套、休閒長褲與步行鞋。",
+                clothEn: "Light sweater, trench coat, trousers &amp; walking shoes."
+            },
+            {
+                mZh: "11月", mEn: "Nov", temp: "2°C ~ 12°C", precip: "🍂 Autumn / 銀杏紅葉",
+                icon: "🍂",
+                highlightZh: "上旬是<strong>景福宮與首爾林銀杏紅葉巔峰</strong>，下旬氣溫驟降進入初冬。",
+                highlightEn: "Peak yellow ginkgo and red maples early on before chilly winter arrives.",
+                clothZh: "厚夾克或輕羽絨、針織衣、圍巾與保濕乳。",
+                clothEn: "Warm jacket or light puffer, knitwear &amp; scarf."
+            },
+            {
+                mZh: "12月", mEn: "Dec", temp: "-4°C ~ 4°C", precip: "🎄 Winter / 聖誕點燈",
+                icon: "🎄",
+                highlightZh: "<strong>明洞新世界百貨外牆燈光秀與現代百貨聖誕樹</strong>超級震撼浪漫！",
+                highlightEn: "Dazzling Christmas light shows illuminate Myeongdong and The Hyundai Seoul!",
+                clothZh: "長版羽絨衣、發熱衣、圍巾、手套與暖暖包。",
+                clothEn: "Long down coat, thermals, scarf, gloves &amp; heat packs."
+            }
+        ];
+
+        function renderToc() {
+            const tocList = document.getElementById('toc-list');
+            if (!tocList) return;
+            tocList.innerHTML = tocData.map(item => `
+                <button onclick="goToPage(${item.page}); toggleToc();"
+                        class="text-left px-3 py-1.5 rounded-lg transition flex justify-between items-center ${item.page === currentPage ? 'bg-[#1e1b4b] text-[#fce7f3] font-bold border border-[#be185d]' : 'bg-white hover:bg-[#fce7f3] text-slate-800 border border-[#fbcfe8]'}">
+                    <span>${currentLang === 'zh' ? item.zh : item.en}</span>
+                    <span class="font-mono text-[10px] opacity-80">P.${item.page}</span>
+                </button>
+            `).join('');
+        }
+
+        function renderMonthSelector() {
+            const selector = document.getElementById('month-selector');
+            if (!selector) return;
+            selector.innerHTML = monthlyWeatherData.map((m, idx) => `
+                <button onclick="selectMonth(${idx})"
+                        class="py-1.5 px-1 rounded-lg font-mono text-[11px] transition border ${idx === selectedMonthIndex ? 'bg-[#1e1b4b] text-[#fce7f3] border-[#be185d] font-bold shadow-sm' : 'bg-white hover:bg-[#fce7f3] text-slate-700 border-[#fbcfe8]'}">
+                    ${currentLang === 'zh' ? m.mZh : m.mEn}
+                </button>
+            `).join('');
+            renderMonthDetail();
+        }
+
+        function renderMonthDetail() {
+            const card = document.getElementById('month-detail-card');
+            if (!card) return;
+            const m = monthlyWeatherData[selectedMonthIndex];
+            card.innerHTML = `
+                <div class="flex justify-between items-center border-b border-[#fbcfe8] pb-2">
+                    <div class="flex items-center space-x-2">
+                        <span class="text-2xl">${m.icon}</span>
+                        <div>
+                            <h3 class="font-editorial font-bold text-base text-slate-900">${currentLang === 'zh' ? m.mZh + ' 氣候與亮點' : m.mEn + ' Climate & Highlights'}</h3>
+                            <span class="text-[10px] font-mono text-[#be185d]">${m.precip}</span>
+                        </div>
+                    </div>
+                    <div class="bg-[#fdf2f8] px-2.5 py-1 rounded-lg border border-[#fbcfe8] font-mono font-bold text-[#1e1b4b] text-xs">
+                        ${m.temp}
+                    </div>
+                </div>
+                <div class="space-y-1.5">
+                    <div>
+                        <strong class="text-slate-900 font-editorial block text-[11px]">${currentLang === 'zh' ? '✨ 季節亮點：' : '✨ Seasonal Highlights:'}</strong>
+                        <p class="text-slate-700 text-[11px]">${currentLang === 'zh' ? m.highlightZh : m.highlightEn}</p>
+                    </div>
+                    <div>
+                        <strong class="text-slate-900 font-editorial block text-[11px]">${currentLang === 'zh' ? '🧥 穿搭與行李建議：' : '🧥 Clothing & Packing Advice:'}</strong>
+                        <p class="text-slate-700 text-[11px]">${currentLang === 'zh' ? m.clothZh : m.clothEn}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectMonth(idx) {
+            selectedMonthIndex = idx;
+            renderMonthSelector();
+        }
+
+        function updateDisplay() {
+            const slides = document.querySelectorAll('.page-slide');
+            slides.forEach(slide => {
+                const pageNum = parseInt(slide.getAttribute('data-page'), 10);
+                if (pageNum === currentPage) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+
+            const pageLabel = `${currentPage} / ${totalPages}`;
+            const indicator = document.getElementById('page-indicator');
+            if (indicator) indicator.textContent = pageLabel;
+            const topIndicator = document.getElementById('top-page-indicator');
+            if (topIndicator) topIndicator.textContent = pageLabel;
+
+            const progressBar = document.getElementById('progress-bar');
+            if (progressBar) progressBar.style.width = `${(currentPage / totalPages) * 100}%`;
+
+            const prevBtn = document.getElementById('prev-btn');
+            if (prevBtn) {
+                prevBtn.disabled = (currentPage === 1);
+                prevBtn.textContent = (currentLang === 'zh') ? '◀ 上一頁' : '◀ Prev';
+            }
+
+            const nextBtn = document.getElementById('next-btn');
+            if (nextBtn) {
+                if (currentPage === totalPages) {
+                    nextBtn.textContent = (currentLang === 'zh') ? '回封面 ↺' : 'Cover ↺';
+                } else {
+                    nextBtn.textContent = (currentLang === 'zh') ? '下一頁 ▶' : 'Next ▶';
+                }
+            }
+
+            const bookArea = document.getElementById('book-content-area');
+            if (bookArea) {
+                bookArea.scrollTop = 0;
+            }
+
+            renderToc();
+        }
+
+        function nextPage() {
+            if (currentPage < totalPages) {
+                currentPage++;
+            } else {
+                currentPage = 1;
+            }
+            updateDisplay();
+        }
+
+        function prevPage() {
+            if (currentPage > 1) {
+                currentPage--;
+                updateDisplay();
+            }
+        }
+
+        function goToPage(page) {
+            if (page >= 1 && page <= totalPages) {
+                currentPage = page;
+                updateDisplay();
+            }
+        }
+
+        function toggleToc() {
+            const drawer = document.getElementById('toc-drawer');
+            const mapDrawer = document.getElementById('map-drawer');
+            if (mapDrawer && !mapDrawer.classList.contains('hidden')) {
+                mapDrawer.classList.add('hidden');
+                mapDrawer.classList.remove('flex');
+            }
+            if (!drawer) return;
+            if (drawer.classList.contains('hidden')) {
+                renderToc();
+                drawer.classList.remove('hidden');
+                drawer.classList.add('flex');
+            } else {
+                drawer.classList.add('hidden');
+                drawer.classList.remove('flex');
+            }
+        }
+
+        function toggleMapDrawer() {
+            const mapDrawer = document.getElementById('map-drawer');
+            const tocDrawer = document.getElementById('toc-drawer');
+            if (tocDrawer && !tocDrawer.classList.contains('hidden')) {
+                tocDrawer.classList.add('hidden');
+                tocDrawer.classList.remove('flex');
+            }
+            if (!mapDrawer) return;
+            if (mapDrawer.classList.contains('hidden')) {
+                mapDrawer.classList.remove('hidden');
+                mapDrawer.classList.add('flex');
+            } else {
+                mapDrawer.classList.add('hidden');
+                mapDrawer.classList.remove('flex');
+            }
+        }
+
+        function toggleLanguage() {
+            currentLang = (currentLang === 'zh') ? 'en' : 'zh';
+            const htmlRoot = document.getElementById('html-root');
+            if (htmlRoot) htmlRoot.setAttribute('lang', currentLang === 'zh' ? 'zh-TW' : 'en');
+
+            const translatable = document.querySelectorAll('[data-zh][data-en]');
+            translatable.forEach(el => {
+                el.innerHTML = el.getAttribute(`data-${currentLang}`);
+            });
+
+            const notesEl = document.getElementById('sel-notes');
+            if (notesEl) {
+                notesEl.placeholder = (currentLang === 'zh')
+                    ? '記錄 Olive Young 必買美妝、想去的聖水洞咖啡館、韓服租借店...'
+                    : 'Jot down Olive Young skincare picks, Seongsu cafés, or hanbok shops...';
+            }
+
+            renderMonthSelector();
+            updateDisplay();
+            showToast(currentLang === 'zh' ? '已切換為繁體中文介面' : 'Switched to English');
+        }
+
+        function toggleBookmark() {
+            const btn = document.getElementById('bookmark-btn');
+            if (!btn) return;
+            if (btn.textContent.trim() === '🔖') {
+                btn.textContent = '📍';
+                showToast(currentLang === 'zh' ? `已加入第 ${currentPage} 頁書籤` : `Bookmarked Page ${currentPage}`);
+            } else {
+                btn.textContent = '🔖';
+                showToast(currentLang === 'zh' ? '已移除書籤' : 'Bookmark removed');
+            }
+        }
+
+        function saveNotes() {
+            const notesEl = document.getElementById('sel-notes');
+            if (!notesEl) return;
+            try {
+                localStorage.setItem('seoul_journey_notes', notesEl.value);
+                const badge = document.getElementById('note-saved-badge');
+                if (badge) {
+                    badge.classList.remove('hidden');
+                    setTimeout(() => badge.classList.add('hidden'), 2000);
+                }
+                showToast(currentLang === 'zh' ? '旅遊筆記已儲存！' : 'Travel notes saved!');
+            } catch (e) {
+                showToast(currentLang === 'zh' ? '無法存取本機儲存空間' : 'Storage unavailable');
+            }
+        }
+
+        function clearNotes() {
+            const notesEl = document.getElementById('sel-notes');
+            if (!notesEl) return;
+            notesEl.value = '';
+            try {
+                localStorage.removeItem('seoul_journey_notes');
+            } catch (e) {}
+            showToast(currentLang === 'zh' ? '筆記已清除' : 'Notes cleared');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast-msg');
+            if (!toast) return;
+            toast.textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2200);
+        }
+
+        window.onload = function() {
+            try {
+                const savedNotes = localStorage.getItem('seoul_journey_notes');
+                const notesEl = document.getElementById('sel-notes');
+                if (savedNotes && notesEl) {
+                    notesEl.value = savedNotes;
+                }
+            } catch (e) {}
+            renderMonthSelector();
+            updateDisplay();
+        };
+
+        // Keyboard Arrow Navigation Support
+        document.addEventListener('keydown', e => {
+            const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
+            if (activeTag === 'textarea' || activeTag === 'input') return;
+            if (e.key === 'ArrowRight') nextPage();
+            if (e.key === 'ArrowLeft') prevPage();
+        });
+
+        // Touch Swipe Navigation Support
+        let touchStartX = 0;
+        let touchEndX = 0;
+        const bookArea = document.getElementById('book-content-area');
+        if (bookArea) {
+            bookArea.addEventListener('touchstart', e => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+
+            bookArea.addEventListener('touchend', e => {
+                touchEndX = e.changedTouches[0].screenX;
+                const diff = touchEndX - touchStartX;
+                if (diff < -55) nextPage();
+                if (diff > 55) prevPage();
+            }, { passive: true });
+        }
+    </script>
+</body>
+</html>
