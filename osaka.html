@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="zh-TW" id="html-root">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日本大阪關西美食樂園深度之旅電子書報 | Osaka Discovery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Plus Jakarta Sans', 'Noto Serif TC', serif;
+            background-color: #0c1f38;
+            color: #0f172a;
+            touch-action: pan-y;
+        }
+
+        .font-editorial {
+            font-family: 'Playfair Display', 'Noto Serif TC', serif;
+        }
+
+        /* Osaka Castle Navy, Dotonbori Orange-Red & Warm Cream Editorial Theme */
+        .osa-header {
+            border-bottom: 3px double #ea580c;
+            border-top: 1px solid #ea580c;
+        }
+
+        .drop-cap::first-letter {
+            font-size: 3.1rem;
+            float: left;
+            line-height: 0.82;
+            padding-right: 0.5rem;
+            padding-top: 0.2rem;
+            font-family: 'Playfair Display', 'Noto Serif TC', serif;
+            font-weight: 700;
+            color: #0c4a6e;
+        }
+
+        .page-slide {
+            display: none;
+            animation: fadeIn 0.35s ease-in-out forwards;
+        }
+        .page-slide.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fff7ed;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0c4a6e;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body class="flex justify-center items-center min-h-screen py-0 sm:py-3 px-0 sm:px-4">
+
+    <!-- Vertical E-Book Frame (Mobile-First 430px Max Width) -->
+    <div class="w-full max-w-[430px] h-[100dvh] sm:h-[92vh] sm:max-h-[880px] bg-[#fdfbf7] shadow-2xl sm:rounded-2xl overflow-hidden border-0 sm:border sm:border-[#fed7aa] flex flex-col justify-between relative select-none">
+
+        <!-- Persistent Top Navigation Bar -->
+        <div class="bg-[#0c4a6e] text-[#fff7ed] px-3 py-2.5 text-xs flex justify-between items-center tracking-wider font-mono z-20 shadow-md border-b border-[#fb923c]/70">
+            <div class="flex items-center space-x-1.5">
+                <button onclick="toggleToc()" class="bg-[#082f49] hover:bg-[#075985] text-[#ffedd5] px-2 py-1 rounded text-[11px] flex items-center space-x-1 border border-[#fb923c]/40 transition" title="Table of Contents / 目錄">
+                    <span>☰</span>
+                    <span data-zh="目錄" data-en="TOC">目錄</span>
+                </button>
+                <button onclick="toggleMapDrawer()" class="bg-[#082f49] hover:bg-[#075985] text-[#fed7aa] px-2 py-1 rounded text-[11px] flex items-center space-x-1 border border-[#fb923c]/40 transition" title="Interactive Map / 地圖導覽">
+                    <span>🗺️</span>
+                    <span data-zh="地圖" data-en="Map">地圖</span>
+                </button>
+                <span class="bg-[#082f49]/90 text-[#fed7aa] px-1.5 py-0.5 rounded text-[10px] font-bold border border-[#fb923c]/30" id="top-page-indicator">1 / 12</span>
+            </div>
+            <div class="flex items-center space-x-2">
+                <!-- Persistent Bilingual Toggle Button -->
+                <button onclick="toggleLanguage()" id="lang-btn" class="bg-[#ea580c] hover:bg-[#c2410c] text-[#fff7ed] px-2 py-1 rounded text-[10px] font-mono transition font-bold shadow-sm" title="Switch Language / 切換語言">
+                    EN / 繁中
+                </button>
+                <button onclick="toggleBookmark()" id="bookmark-btn" class="text-[#ffedd5] hover:text-white transition-colors text-sm" title="加入書籤 / Bookmark">
+                    🔖
+                </button>
+            </div>
+        </div>
+
+        <!-- Slide-Out Table of Contents Drawer -->
+        <div id="toc-drawer" class="hidden absolute inset-x-0 top-[44px] bottom-[56px] bg-[#fdfbf7]/98 backdrop-blur-md z-30 flex-col justify-between p-4 overflow-y-auto border-b border-[#fed7aa]">
+            <div class="space-y-2.5">
+                <div class="flex justify-between items-center border-b-2 border-[#ea580c] pb-2">
+                    <h3 class="font-editorial font-bold text-lg text-[#0c4a6e]" data-zh="📖 大阪電子書報目錄" data-en="📖 Osaka Edition Contents">📖 大阪電子書報目錄</h3>
+                    <button onclick="toggleToc()" class="text-slate-600 hover:text-slate-900 font-mono text-xs px-2.5 py-1 bg-[#ffedd5] rounded border border-[#fdba74]">✕</button>
+                </div>
+                <div class="grid grid-cols-1 gap-1.5 text-xs font-serif" id="toc-list">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </div>
+            <div class="pt-3 text-center text-[10px] font-mono text-slate-500">
+                Osaka Gourmet &amp; Theme Park Discovery • 12 Standalone Pages
+            </div>
+        </div>
+
+        <!-- Slide-Out Interactive Map Drawer -->
+        <div id="map-drawer" class="hidden absolute inset-x-0 top-[44px] bottom-[56px] bg-[#fdfbf7]/98 backdrop-blur-md z-30 flex-col justify-between p-4 overflow-y-auto border-b border-[#fed7aa]">
+            <div class="space-y-3">
+                <div class="flex justify-between items-center border-b-2 border-[#ea580c] pb-2">
+                    <h3 class="font-editorial font-bold text-lg text-[#0c4a6e]" data-zh="🗺️ 大阪五大景點路線圖" data-en="🗺️ Osaka Route Map">🗺️ 大阪五大景點路線圖</h3>
+                    <button onclick="toggleMapDrawer()" class="text-slate-600 hover:text-slate-900 font-mono text-xs px-2.5 py-1 bg-[#ffedd5] rounded border border-[#fdba74]">✕</button>
+                </div>
+                <p class="text-[11px] text-slate-600 font-serif" data-zh="點擊地圖上的 1～5 號地標圖示，立即跳轉至該景點介紹頁面：" data-en="Tap markers 1–5 on the map to jump directly to each destination:">
+                    點擊地圖上的 1～5 號地標圖示，立即跳轉至該景點介紹頁面：
+                </p>
+
+                <!-- Simplified SVG Map of Osaka Bay & Central Districts -->
+                <div class="bg-[#fff7ed]/80 rounded-xl border border-[#fed7aa] p-2 shadow-inner">
+                    <svg viewBox="0 0 360 220" class="w-full h-auto" role="img" aria-label="Osaka Map">
+                        <!-- Osaka Bay / Yodo River -->
+                        <path d="M0,100 Q45,95 65,130 Q70,175 0,220 L0,100 Z" fill="#bae6fd" opacity="0.7"/>
+                        <path d="M60,110 Q145,55 240,40 Q310,30 360,25" fill="none" stroke="#38bdf8" stroke-width="7" opacity="0.6"/>
+                        <text x="34" y="195" text-anchor="middle" font-size="7" fill="#0369a1" font-family="monospace">大阪灣</text>
+                        <text x="275" y="25" text-anchor="middle" font-size="7" fill="#0369a1" font-family="monospace">淀川 Yodo River</text>
+
+                        <!-- Connecting Route Line -->
+                        <path d="M185,55 L268,95 L188,125 L192,175 L82,135"
+                              fill="none" stroke="#0c4a6e" stroke-width="1.6" stroke-dasharray="4,3"/>
+
+                        <!-- Marker 5: Umeda Sky Building -->
+                        <g onclick="goToPage(8); toggleMapDrawer();" class="cursor-pointer">
+                            <circle cx="185" cy="55" r="10.5" fill="#0284c7" stroke="#ffedd5" stroke-width="2"/>
+                            <text x="185" y="59" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="bold">5</text>
+                            <text x="242" y="54" text-anchor="middle" font-size="8" fill="#0f172a" font-weight="bold">梅田藍天大廈 Umeda</text>
+                        </g>
+
+                        <!-- Marker 1: Osaka Castle -->
+                        <g onclick="goToPage(4); toggleMapDrawer();" class="cursor-pointer">
+                            <circle cx="268" cy="95" r="10.5" fill="#047857" stroke="#ffedd5" stroke-width="2"/>
+                            <text x="268" y="99" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="bold">1</text>
+                            <text x="272" y="116" text-anchor="middle" font-size="8" fill="#0f172a" font-weight="bold">大阪城公園</text>
+                        </g>
+
+                        <!-- Marker 2: Dotonbori & Shinsaibashi -->
+                        <g onclick="goToPage(5); toggleMapDrawer();" class="cursor-pointer">
+                            <circle cx="188" cy="125" r="10.5" fill="#ea580c" stroke="#ffedd5" stroke-width="2"/>
+                            <text x="188" y="129" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="bold">2</text>
+                            <text x="128" y="123" text-anchor="middle" font-size="8" fill="#0f172a" font-weight="bold">道頓堀 &amp; 心齋橋</text>
+                        </g>
+
+                        <!-- Marker 3: Universal Studios Japan (USJ) -->
+                        <g onclick="goToPage(6); toggleMapDrawer();" class="cursor-pointer">
+                            <circle cx="82" cy="135" r="10.5" fill="#7c3aed" stroke="#ffedd5" stroke-width="2"/>
+                            <text x="82" y="139" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="bold">3</text>
+                            <text x="82" y="156" text-anchor="middle" font-size="8" fill="#0f172a" font-weight="bold">環球影城 USJ</text>
+                        </g>
+
+                        <!-- Marker 4: Kuromon Market & Shinsekai -->
+                        <g onclick="goToPage(7); toggleMapDrawer();" class="cursor-pointer">
+                            <circle cx="192" cy="175" r="10.5" fill="#b91c1c" stroke="#ffedd5" stroke-width="2"/>
+                            <text x="192" y="179" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="bold">4</text>
+                            <text x="262" y="178" text-anchor="middle" font-size="8" fill="#0f172a" font-weight="bold">黑門市場 &amp; 通天閣</text>
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- Quick Jump List -->
+                <div class="grid grid-cols-1 gap-1.5 text-xs">
+                    <button onclick="goToPage(4); toggleMapDrawer();" class="text-left px-3 py-1.5 rounded-lg bg-white hover:bg-[#ffedd5] border border-[#cbd5e1] flex justify-between items-center">
+                        <span><strong>1.</strong> 大阪城公園與天守閣</span><span class="font-mono text-[10px] text-slate-500">P.4</span>
+                    </button>
+                    <button onclick="goToPage(5); toggleMapDrawer();" class="text-left px-3 py-1.5 rounded-lg bg-white hover:bg-[#ffedd5] border border-[#cbd5e1] flex justify-between items-center">
+                        <span><strong>2.</strong> 道頓堀與心齋橋筋商店街</span><span class="font-mono text-[10px] text-slate-500">P.5</span>
+                    </button>
+                    <button onclick="goToPage(6); toggleMapDrawer();" class="text-left px-3 py-1.5 rounded-lg bg-white hover:bg-[#ffedd5] border border-[#cbd5e1] flex justify-between items-center">
+                        <span><strong>3.</strong> 日本環球影城 (USJ)</span><span class="font-mono text-[10px] text-slate-500">P.6</span>
+                    </button>
+                    <button onclick="goToPage(7); toggleMapDrawer();" class="text-left px-3 py-1.5 rounded-lg bg-white hover:bg-[#ffedd5] border border-[#cbd5e1] flex justify-between items-center">
+                        <span><strong>4.</strong> 黑門市場與新世界通天閣</span><span class="font-mono text-[10px] text-slate-500">P.7</span>
+                    </button>
+                    <button onclick="goToPage(8); toggleMapDrawer();" class="text-left px-3 py-1.5 rounded-lg bg-white hover:bg-[#ffedd5] border border-[#cbd5e1] flex justify-between items-center">
+                        <span><strong>5.</strong> 梅田藍天大廈與百貨商圈</span><span class="font-mono text-[10px] text-slate-500">P.8</span>
+                    </button>
+                </div>
+
+                <!-- Direct Google Maps Links -->
+                <div class="pt-1 space-y-1.5">
+                    <a href="https://www.google.com/maps/search/?api=1&query=Osaka+Japan" target="_blank" class="block text-center bg-[#0c4a6e] hover:bg-[#082f49] text-[#ffedd5] py-2 rounded-lg font-mono text-[11px] shadow transition">
+                        📍 <span data-zh="在 Google 地圖開啟大阪總覽" data-en="Open Osaka in Google Maps">在 Google 地圖開啟大阪總覽</span>
+                    </a>
+                    <a href="https://www.google.com/maps/dir/?api=1&origin=Umeda+Sky+Building+Osaka&destination=Universal+Studios+Japan&waypoints=Osaka+Castle|Dotonbori+Osaka|Kuromon+Market+Osaka" target="_blank" class="block text-center bg-white hover:bg-[#ffedd5] text-[#0c4a6e] border border-[#0c4a6e] py-2 rounded-lg font-mono text-[11px] transition">
+                        🧭 <span data-zh="開啟 Google 地圖串聯路線導航" data-en="Launch Multi-Stop Route in Google Maps">開啟 Google 地圖串聯路線導航</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Scrollable Content Container (12 Standalone Pages) -->
+        <div class="flex-1 overflow-y-auto px-5 py-4 space-y-4 relative" id="book-content-area">
+
+            <!-- PAGE 1: Editorial Cover Page -->
+            <div class="page-slide active flex-col justify-between h-full space-y-3" data-page="1">
+                <div class="text-center space-y-1.5 pt-1">
+                    <span class="bg-[#0c4a6e] text-[#ffedd5] border border-[#ea580c] text-[10px] px-3 py-0.5 font-mono tracking-widest rounded-full uppercase" data-zh="日本大阪關西美食樂園典藏版 2027" data-en="Osaka Gourmet &amp; Fun Edition 2027">日本大阪關西美食樂園典藏版 2027</span>
+                    <h1 class="text-3xl font-bold font-editorial tracking-tight text-slate-900 leading-tight">
+                        <span class="text-[#0c4a6e] tracking-widest text-2xl block">OSAKA • 大阪</span>
+                        <span class="text-xl text-slate-900 block mt-0.5" data-zh="大阪城、環球影城與天下廚房" data-en="Castle, USJ &amp; Street Food Capital">大阪城、環球影城與天下廚房</span>
+                    </h1>
+                    <p class="text-[11px] font-editorial italic text-[#ea580c]" data-zh="Castle, USJ &amp; Street Food Capital" data-en="大阪城、環球影城與天下廚房">Castle, USJ &amp; Street Food Capital</p>
+                </div>
+
+                <div class="relative rounded-xl overflow-hidden shadow-lg border border-[#fed7aa] group">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ5gxSpWQjU87uWx3yyhnzvUrX3EDSMqgC17EbKzjIGJw&s=10"
+                         onerror="this.src='https://placehold.co/600x400/0c4a6e/ffedd5?text=Osaka+Discovery'"
+                         alt="Osaka Castle and Dotonbori" class="w-full h-44 object-cover transform group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#082f49]/90 via-[#082f49]/45 to-transparent p-3 text-white">
+                        <p class="text-[10px] font-mono text-[#fed7aa] uppercase tracking-wider" data-zh="天下廚房 • OSAKA, JAPAN" data-en="OSAKA, KANSAI, JAPAN">天下廚房 • OSAKA, JAPAN</p>
+                        <p class="text-xs font-serif font-medium" data-zh="大阪城、道頓堀、環球影城、黑門市場與梅田夜景" data-en="Osaka Castle, Dotonbori, USJ &amp; Kuromon Market">大阪城、道頓堀、環球影城、黑門市場與梅田夜景</p>
+                    </div>
+                </div>
+
+                <div class="bg-[#fff7ed] p-3.5 rounded-xl border border-[#fed7aa] text-xs text-slate-800 leading-relaxed space-y-1.5">
+                    <p class="drop-cap" data-zh="歡迎翻閱《日本大阪關西美食樂園深度之旅》。素有「天下廚房」美譽的大阪，充滿熱情活力與令人著迷的霓虹魅力！從壯麗的大阪城天守閣、超好拍的道頓堀固力果跑跑人、嗨翻整天的日本環球影城，到外酥內嫩的章魚燒、大阪燒與串炸，帶您吃好玩滿關西最受歡迎的城市！" data-en="Welcome to Osaka Discovery. Known as Japan's Kitchen, Osaka bursts with neon energy, warm humor, and incredible food. Explore Osaka Castle, snap a selfie by the Glico sign in Dotonbori, thrill at Universal Studios Japan, and feast on takoyaki and okonomiyaki!">
+                        歡迎翻閱《日本大阪關西美食樂園深度之旅》。素有「天下廚房」美譽的大阪，充滿熱情活力與令人著迷的霓虹魅力！從壯麗的大阪城天守閣、超好拍的道頓堀固力果跑跑人、嗨翻整天的日本環球影城，到外酥內嫩的章魚燒、大阪燒與串炸，帶您吃好玩滿關西最受歡迎的城市！
+                    </p>
+                </div>
+
+                <div class="pt-0.5 text-center">
+                    <button onclick="goToPage(2)" class="w-full bg-[#0c4a6e] hover:bg-[#082f49] text-[#ffedd5] border border-[#ea580c] text-xs py-3 rounded-lg font-mono uppercase tracking-widest shadow-md transition-all active:scale-95" data-zh="開始閱讀 / Start Reading ➔" data-en="Start Reading / 開始閱讀 ➔">
+                        開始閱讀 / Start Reading ➔
+                    </button>
+                </div>
+            </div>
+
+            <!-- PAGE 2: Osaka Overview & Travel Basics -->
+            <div class="page-slide flex-col space-y-3" data-page="2">
+                <div class="osa-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#ea580c]" data-zh="Chapter 01 • 城市與交通概況" data-en="Chapter 01 • City &amp; Transport">Chapter 01 • 城市與交通概況</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="大阪地理概況與實用資訊" data-en="Osaka Overview &amp; Essentials">大阪地理概況與實用資訊</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px] pr-1">
+                    <div class="grid grid-cols-2 gap-2 bg-[#fff7ed] p-2.5 rounded-lg border border-[#fed7aa] font-mono text-[11px]">
+                        <div>
+                            <span class="text-slate-500 block text-[9px]" data-zh="主要機場 / AIRPORT" data-en="AIRPORT">主要機場 / AIRPORT</span>
+                            <strong class="text-[#0c4a6e]" data-zh="關西國際機場 (KIX)" data-en="Kansai Airport (KIX)">關西國際機場 (KIX)</strong>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 block text-[9px]" data-zh="當地交通 / TRANSIT" data-en="TRANSIT">當地交通 / TRANSIT</span>
+                            <strong class="text-slate-900" data-zh="Osaka Metro / JR / 南海電鐵" data-en="Metro / JR / Nankai">Osaka Metro / JR / 南海電鐵</strong>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 block text-[9px]" data-zh="流通貨幣 / CURRENCY" data-en="CURRENCY">流通貨幣 / CURRENCY</span>
+                            <strong class="text-slate-900" data-zh="日圓 JPY (¥)" data-en="Japanese Yen (JPY)">日圓 JPY (¥)</strong>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 block text-[9px]" data-zh="時差 / TIME ZONE" data-en="TIME ZONE">時差 / TIME ZONE</span>
+                            <strong class="text-slate-900" data-zh="比台灣快 1 小時 (UTC+9)" data-en="JST (UTC+9)">比台灣快 1 小時 (UTC+9)</strong>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-3 rounded-lg border border-[#fed7aa] space-y-1.5 shadow-sm">
+                        <h3 class="font-editorial font-bold text-[#0c4a6e] text-sm" data-zh="🚆 機場進市區與大阪周遊卡攻略" data-en="🚆 Airport Transfers &amp; Amazing Pass">🚆 機場進市區與大阪周遊卡攻略</h3>
+                        <p data-zh="從關西機場搭 <strong>南海電鐵 Rapi:t</strong> 約 38 分鐘直達難波，搭 <strong>JR Haruka</strong> 可直達天王寺、新大阪與京都！市區觀光強烈推薦購買 <strong>大阪周遊卡（Osaka Amazing Pass）</strong>，免費搭乘地鐵並涵蓋大阪城、通天閣與梅田展望台等數十個熱門景點。" data-en="Take the Nankai Rapi:t straight to Namba (~38 min) or JR Haruka to Tennoji and Kyoto. Grab the Osaka Amazing Pass for unlimited Metro rides plus free entry to Osaka Castle, Umeda Sky Building, and more!">
+                            從關西機場搭 <strong>南海電鐵 Rapi:t</strong> 約 38 分鐘直達難波，搭 <strong>JR Haruka</strong> 可直達天王寺、新大阪與京都！市區觀光強烈推薦購買 <strong>大阪周遊卡（Osaka Amazing Pass）</strong>，免費搭乘地鐵並涵蓋大阪城、通天閣與梅田展望台等數十個熱門景點。
+                        </p>
+                    </div>
+
+                    <button onclick="toggleMapDrawer()" class="w-full text-center bg-[#0c4a6e] hover:bg-[#082f49] text-[#ffedd5] py-2.5 rounded-lg font-mono text-[11px] transition shadow-sm">
+                        🗺️ <span data-zh="點此開啟互動式大阪路線圖" data-en="Open Interactive Osaka Route Map">點此開啟互動式大阪路線圖</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- PAGE 3: Interactive 12-Month Weather & Clothing Guide -->
+            <div class="page-slide flex-col space-y-3" data-page="3">
+                <div class="osa-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#ea580c]" data-zh="Chapter 02 • 全年氣候與穿搭" data-en="Chapter 02 • Weather &amp; Clothing">Chapter 02 • 全年氣候與穿搭</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="大阪四季氣候與穿搭指南" data-en="Interactive 12-Month Weather &amp; Packing">大阪四季氣候與穿搭指南</h2>
+                </div>
+
+                <p class="text-[11px] text-slate-600 font-serif" data-zh="大阪春季賞櫻（3月底–4月）與秋季賞楓（11月）最受歡迎。點擊月份查看亮點與穿搭：" data-en="Spring cherry blossoms (late Mar–Apr) and November autumn foliage are peak seasons. Tap any month:">
+                    大阪春季賞櫻（3月底–4月）與秋季賞楓（11月）最受歡迎。點擊月份查看亮點與穿搭：
+                </p>
+
+                <!-- 12-Month Interactive Grid -->
+                <div class="grid grid-cols-4 gap-1.5" id="month-selector">
+                    <!-- Populated by JS -->
+                </div>
+
+                <!-- Dynamic Month Detail Card -->
+                <div id="month-detail-card" class="bg-white p-3.5 rounded-xl border-2 border-[#ea580c]/50 shadow-sm space-y-2 text-xs text-slate-800">
+                    <!-- Populated by JS -->
+                </div>
+
+                <div class="bg-[#fff7ed] p-2.5 rounded-lg border border-[#fed7aa] text-[11px] text-slate-700 space-y-1">
+                    <strong class="text-[#0c4a6e] block font-editorial" data-zh="👟 血拚與環球影城穿搭提醒" data-en="👟 USJ &amp; Shopping Walking Tip">👟 血拚與環球影城穿搭提醒</strong>
+                    <p data-zh="在大阪逛心齋橋、梅田與環球影城，日均步數常高達 <strong>1.5～2 萬步</strong>！務必穿著<strong>支撐性佳的運動鞋</strong>，並準備折疊購物袋與護照方便隨時退稅。" data-en="Expect 15,000–20,000 steps per day across USJ and Shinsaibashi! Pack cushioned sneakers, a foldable tote, and your passport for tax-free shopping.">
+                        在大阪逛心齋橋、梅田與環球影城，日均步數常高達 <strong>1.5～2 萬步</strong>！務必穿著<strong>支撐性佳的運動鞋</strong>，並準備折疊購物袋與護照方便隨時退稅。
+                    </p>
+                </div>
+            </div>
+
+            <!-- PAGE 4: Destination 1 - Osaka Castle Park -->
+            <div class="page-slide flex-col space-y-3" data-page="4">
+                <div class="osa-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#ea580c]" data-zh="Chapter 03 • 精選景點 [1/5]" data-en="Chapter 03 • Destination [1/5]">Chapter 03 • 精選景點 [1/5]</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="1. 大阪城公園與天守閣" data-en="1. Osaka Castle Park">1. 大阪城公園與天守閣</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#fed7aa]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR1QqlZimwqtGKVQZjJCok0DzX3vhqtZQytTQvtRNYtEQ&s=10"
+                             alt="Osaka Castle" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="由豐臣秀吉所建的<strong>大阪城天守閣</strong>是大阪最經典的歷史地標，白牆綠瓦與金色虎飾氣勢磅礴！登上 8 樓展望台可俯瞰整座市景，春天護城河畔的<strong>西之丸庭園</strong>更是關西數一數二的賞櫻名所。" data-en="Built by Toyotomi Hideyoshi, Osaka Castle stands tall amid massive stone moats and parklands. Climb to the 8th-floor observatory for city views, and visit Nishinomaru Garden in spring for cherry blossoms.">
+                        由豐臣秀吉所建的<strong>大阪城天守閣</strong>是大阪最經典的歷史地標，白牆綠瓦與金色虎飾氣勢磅礴！登上 8 樓展望台可俯瞰整座市景，春天護城河畔的<strong>西之丸庭園</strong>更是關西數一數二的賞櫻名所。
+                    </p>
+                    <div class="bg-[#fff7ed] p-2.5 rounded-lg border border-[#fed7aa] text-[11px]">
+                        <strong class="text-[#0c4a6e]" data-zh="🚤 推薦體驗：" data-en="🚤 Must-Try:">🚤 推薦體驗：</strong>
+                        <span data-zh="持<strong>大阪周遊卡</strong>可免費登上天守閣，還能免費搭乘金碧輝煌的<strong>大阪城御座船</strong>遊覽護城河！" data-en="Use the Osaka Amazing Pass for free castle entry and a golden Gozabune boat ride across the moat!">
+                            持<strong>大阪周遊卡</strong>可免費登上天守閣，還能免費搭乘金碧輝煌的<strong>大阪城御座船</strong>遊覽護城河！
+                        </span>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Osaka+Castle+Japan" target="_blank" class="block text-center bg-[#0c4a6e] hover:bg-[#082f49] text-[#ffedd5] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：大阪城" data-en="Open Google Maps: Osaka Castle">開啟 Google Maps：大阪城</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 5: Destination 2 - Dotonbori & Shinsaibashi -->
+            <div class="page-slide flex-col space-y-3" data-page="5">
+                <div class="osa-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#ea580c]" data-zh="Chapter 03 • 精選景點 [2/5]" data-en="Chapter 03 • Destination [2/5]">Chapter 03 • 精選景點 [2/5]</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="2. 道頓堀與心齋橋商圈" data-en="2. Dotonbori &amp; Shinsaibashi">2. 道頓堀與心齋橋商圈</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#fed7aa]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdeSTXaqI1_oDeIfYROI7um-spZwheM2U6YuElPOdmRA&s=10"
+                             alt="Dotonbori Neon Signs Osaka" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="大阪最具代表性的不夜城！沿著運河兩側滿是浮誇的立體招牌（巨型螃蟹道樂、河豚、<strong>固力果跑跑人</strong>）。緊鄰的<strong>心齋橋筋商店街</strong>則匯聚藥妝店、PARCO、大丸百貨與潮牌選物，從早逛到晚完全買不夠！" data-en="Osaka's vibrant neon playground! Snap a pose with the iconic Glico Running Man along the canal, then shop endless drugstores, fashion labels, and department stores along Shinsaibashi-suji.">
+                        大阪最具代表性的不夜城！沿著運河兩側滿是浮誇的立體招牌（巨型螃蟹道樂、河豚、<strong>固力果跑跑人</strong>）。緊鄰的<strong>心齋橋筋商店街</strong>則匯聚藥妝店、PARCO、大丸百貨與潮牌選物，從早逛到晚完全買不夠！
+                    </p>
+                    <div class="bg-[#fff7ed] p-2.5 rounded-lg border border-[#fed7aa] text-[11px]">
+                        <strong class="text-[#0c4a6e]" data-zh="🚢 運河夜景玩法：" data-en="🚢 Canal Cruise Tip:">🚢 運河夜景玩法：</strong>
+                        <span data-zh="推薦搭乘 20 分鐘的<strong>道頓堀水上觀光船</strong>（大阪周遊卡免費），從水面仰望五光十色的霓虹招牌超過癮！" data-en="Hop on the 20-minute Tombori River Cruise (free with Amazing Pass) for dazzling neon views from the water.">
+                            推薦搭乘 20 分鐘的<strong>道頓堀水上觀光船</strong>（大阪周遊卡免費），從水面仰望五光十色的霓虹招牌超過癮！
+                        </span>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Dotonbori+Osaka+Japan" target="_blank" class="block text-center bg-[#0c4a6e] hover:bg-[#082f49] text-[#ffedd5] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：道頓堀" data-en="Open Google Maps: Dotonbori">開啟 Google Maps：道頓堀</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 6: Destination 3 - Universal Studios Japan (USJ) -->
+            <div class="page-slide flex-col space-y-3" data-page="6">
+                <div class="osa-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#ea580c]" data-zh="Chapter 03 • 精選景點 [3/5]" data-en="Chapter 03 • Destination [3/5]">Chapter 03 • 精選景點 [3/5]</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="3. 日本環球影城 | USJ" data-en="3. Universal Studios Japan">3. 日本環球影城 | USJ</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#fed7aa]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQNNvEFHARp7SuVDngIfeBdczqbjtGMLTClKFlPkyYlag&s=10"
+                             alt="Universal Studios Japan Osaka" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="關西必訪的超人氣夢幻樂園！必衝全球超爆紅的<strong>超級任天堂世界（瑪利歐賽車＆咚奇剛國度）</strong>、還原度百分百的<strong>哈利波特魔法世界</strong>、<strong>飛天翼龍</strong>與超可愛小小兵樂園，絕對讓你從早嗨到閉園！" data-en="Kansai's premier theme park! Jump into Super Nintendo World (Mario Kart &amp; Donkey Kong Country), cast spells in The Wizarding World of Harry Potter, and ride thrilling coasters like The Flying Dinosaur.">
+                        關西必訪的超人氣夢幻樂園！必衝全球超爆紅的<strong>超級任天堂世界（瑪利歐賽車＆咚奇剛國度）</strong>、還原度百分百的<strong>哈利波特魔法世界</strong>、<strong>飛天翼龍</strong>與超可愛小小兵樂園，絕對讓你從早嗨到閉園！
+                    </p>
+                    <div class="bg-[#fff7ed] p-2.5 rounded-lg border border-[#fed7aa] text-[11px]">
+                        <strong class="text-[#0c4a6e]" data-zh="🎟️ 入園攻略貼士：" data-en="🎟️ Park Entry Tip:">🎟️ 入園攻略貼士：</strong>
+                        <span data-zh="務必提前下載 <strong>USJ 官方 App</strong> 搶抽任天堂整理券！若預算許可，加購<strong>快速通關（Express Pass）</strong>能省下數小時排隊時間。" data-en="Download the official USJ app to grab timed-entry passes for Nintendo World, or invest in an Express Pass to skip long lines.">
+                            務必提前下載 <strong>USJ 官方 App</strong> 搶抽任天堂整理券！若預算許可，加購<strong>快速通關（Express Pass）</strong>能省下數小時排隊時間。
+                        </span>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Universal+Studios+Japan+Osaka" target="_blank" class="block text-center bg-[#0c4a6e] hover:bg-[#082f49] text-[#ffedd5] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：環球影城" data-en="Open Google Maps: USJ">開啟 Google Maps：環球影城</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 7: Destination 4 - Kuromon Market & Shinsekai -->
+            <div class="page-slide flex-col space-y-3" data-page="7">
+                <div class="osa-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#ea580c]" data-zh="Chapter 03 • 精選景點 [4/5]" data-en="Chapter 03 • Destination [4/5]">Chapter 03 • 精選景點 [4/5]</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="4. 黑門市場與新世界通天閣" data-en="4. Kuromon Market &amp; Shinsekai">4. 黑門市場與新世界通天閣</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#fed7aa]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyo3AeJJ-szbUibcG_rBhOYb80sIP-3sGmf5EJ9frJxQ&s=10"
+                             alt="Kuromon Market and Tsutenkaku Osaka" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="被稱為「大阪人的廚房」的<strong>黑門市場</strong>，現烤巨型北海道扇貝、海膽、神戶牛串與鮮甜草莓大福讓人食指大動！午後步行至充滿昭和復古風情的<strong>新世界與通天閣</strong>，大啖酥脆<strong>元祖串炸</strong>、拍下懷舊霓虹招牌。" data-en="Feast on grilled scallops, sea urchin, and Kobe beef skewers at Kuromon Market, then wander retro Shinsekai beneath Tsutenkaku Tower for crispy kushikatsu skewers.">
+                        被稱為「大阪人的廚房」的<strong>黑門市場</strong>，現烤巨型北海道扇貝、海膽、神戶牛串與鮮甜草莓大福讓人食指大動！午後步行至充滿昭和復古風情的<strong>新世界與通天閣</strong>，大啖酥脆<strong>元祖串炸</strong>、拍下懷舊霓虹招牌。
+                    </p>
+                    <div class="bg-[#fff7ed] p-2.5 rounded-lg border border-[#fed7aa] text-[11px]">
+                        <strong class="text-[#0c4a6e]" data-zh="🕒 逛市場小提醒：" data-en="🕒 Market Tip:">🕒 逛市場小提醒：</strong>
+                        <span data-zh="黑門市場最佳覓食時間為 <strong>09:30–14:00</strong>，下午 5 點後許多攤位會陸續打烊；吃串炸記得遵守「醬料只能蘸一次」的當地規矩！" data-en="Visit Kuromon between 9:30 AM and 2 PM before stalls close—and remember: no double-dipping in the kushikatsu sauce!">
+                            黑門市場最佳覓食時間為 <strong>09:30–14:00</strong>，下午 5 點後許多攤位會陸續打烊；吃串炸記得遵守「醬料只能蘸一次」的當地規矩！
+                        </span>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Kuromon+Market+Osaka" target="_blank" class="block text-center bg-[#0c4a6e] hover:bg-[#082f49] text-[#ffedd5] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：黑門市場" data-en="Open Google Maps: Kuromon Market">開啟 Google Maps：黑門市場</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 8: Destination 5 - Umeda Sky Building -->
+            <div class="page-slide flex-col space-y-3" data-page="8">
+                <div class="osa-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#ea580c]" data-zh="Chapter 03 • 精選景點 [5/5]" data-en="Chapter 03 • Destination [5/5]">Chapter 03 • 精選景點 [5/5]</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="5. 梅田藍天大廈與商圈" data-en="5. Umeda Sky Building">5. 梅田藍天大廈與商圈</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px]">
+                    <div class="rounded-xl overflow-hidden shadow-md border border-[#fed7aa]">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwebLA4BxebCTHnf8gyDGZdpiLduwBuWZC3uInMEPI3w&s=10"
+                             alt="Umeda Sky Building Osaka" class="w-full h-40 object-cover">
+                    </div>
+                    <p data-zh="大阪北區的未來感地標！搭乘懸空透明電扶梯登上 <strong>梅田藍天大廈「空中庭園展望台」</strong>，360 度無死角眺望淀川夕陽與大阪百萬夜景。周邊更集合 <strong>LUCUA、阪急百貨、Grand Front</strong> 與 <strong>HEP FIVE 紅色摩天輪</strong>，是頂級購物一級戰區！" data-en="Ride the floating glass escalators up to Umeda Sky Building's open-air rooftop deck for 360-degree views of Osaka. Surrounding Umeda packs mega malls like LUCUA, Hankyu, and the red HEP FIVE Ferris wheel.">
+                        大阪北區的未來感地標！搭乘懸空透明電扶梯登上 <strong>梅田藍天大廈「空中庭園展望台」</strong>，360 度無死角眺望淀川夕陽與大阪百萬夜景。周邊更集合 <strong>LUCUA、阪急百貨、Grand Front</strong> 與 <strong>HEP FIVE 紅色摩天輪</strong>，是頂級購物一級戰區！
+                    </p>
+                    <div class="bg-[#fff7ed] p-2.5 rounded-lg border border-[#fed7aa] text-[11px]">
+                        <strong class="text-[#0c4a6e]" data-zh="✨ 夜景優惠秘訣：" data-en="✨ Observatory Tip:">✨ 夜景優惠秘訣：</strong>
+                        <span data-zh="憑<strong>大阪周遊卡</strong>於 <strong>15:00 前入場可免費參觀</strong>空中庭園展望台；15:00 後入場也能享折扣優惠！" data-en="The Osaka Amazing Pass grants free admission before 3 PM (and discounted entry in the evening)!">
+                            憑<strong>大阪周遊卡</strong>於 <strong>15:00 前入場可免費參觀</strong>空中庭園展望台；15:00 後入場也能享折扣優惠！
+                        </span>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Umeda+Sky+Building+Osaka" target="_blank" class="block text-center bg-[#0c4a6e] hover:bg-[#082f49] text-[#ffedd5] py-2.5 rounded-lg font-mono text-xs shadow transition">
+                        🗺️ <span data-zh="開啟 Google Maps：梅田藍天大廈" data-en="Open Google Maps: Umeda Sky">開啟 Google Maps：梅田藍天大廈</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PAGE 9: Osaka Food & Dining -->
+            <div class="page-slide flex-col space-y-3" data-page="9">
+                <div class="osa-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#ea580c]" data-zh="Chapter 04 • 大阪必吃美食" data-en="Chapter 04 • Osaka Food Guide">Chapter 04 • 大阪必吃美食</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="天下廚房：章魚燒、大阪燒、串炸" data-en="Takoyaki, Okonomiyaki &amp; More">天下廚房：章魚燒、大阪燒、串炸</h2>
+                </div>
+
+                <div class="space-y-2 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px] pr-1">
+                    <div class="bg-white p-2.5 rounded-lg border border-[#fed7aa] shadow-sm space-y-0.5">
+                        <h3 class="font-editorial font-bold text-[#0c4a6e] text-sm" data-zh="🐙 章魚燒 (Takoyaki) &amp; 大阪燒" data-en="🐙 Takoyaki &amp; Okonomiyaki">🐙 章魚燒 (Takoyaki) &amp; 大阪燒</h3>
+                        <p class="text-[11px]" data-zh="大阪靈魂小吃！道頓堀推薦<strong>本家大章魚、章魚家道頓堀 Kukuru</strong>，以及鐵板現煎的<strong>美津の、千房大阪燒</strong>。" data-en="Sample molten octopus balls along Dotonbori and savory cabbage-pork pancakes sizzling at Mizuno or Chibo.">
+                            大阪靈魂小吃！道頓堀推薦<strong>本家大章魚、章魚家道頓堀 Kukuru</strong>，以及鐵板現煎的<strong>美津の、千房大阪燒</strong>。
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-2.5 rounded-lg border border-[#fed7aa] shadow-sm space-y-0.5">
+                        <h3 class="font-editorial font-bold text-[#0c4a6e] text-sm" data-zh="🍢 元祖串炸 Daruma (Kushikatsu)" data-en="🍢 Kushikatsu Daruma">🍢 元祖串炸 Daruma (Kushikatsu)</h3>
+                        <p class="text-[11px]" data-zh="金黃酥脆的牛肉、蝦子、蓮藕與起司串炸，蘸上特製微酸甜醬汁再配一杯生啤酒，就是最道地的大阪宵夜！" data-en="Golden deep-fried skewers of beef, shrimp, and veggies paired with chilled draft beer in Shinsekai.">
+                            金黃酥脆的牛肉、蝦子、蓮藕與起司串炸，蘸上特製微酸甜醬汁再配一杯生啤酒，就是最道地的大阪宵夜！
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-2.5 rounded-lg border border-[#fed7aa] shadow-sm space-y-0.5">
+                        <h3 class="font-editorial font-bold text-[#0c4a6e] text-sm" data-zh="🍜 一蘭拉麵、神座拉麵 &amp; 金龍拉麵" data-en="🍜 Ramen Favorites">🍜 一蘭拉麵、神座拉麵 &amp; 金龍拉麵</h3>
+                        <p class="text-[11px]" data-zh="逛完心齋橋夜半肚子餓，必來一碗道頓堀的<strong>一蘭屋台拉麵</strong>，或是清甜白菜湯頭的關西名店<strong>神座拉麵</strong>。" data-en="Warm up late at night with rich tonkotsu at Ichiran or sweet cabbage-broth ramen at Kamukura.">
+                            逛完心齋橋夜半肚子餓，必來一碗道頓堀的<strong>一蘭屋台拉麵</strong>，或是清甜白菜湯頭的關西名店<strong>神座拉麵</strong>。
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-2.5 rounded-lg border border-[#ea580c] shadow-sm space-y-1">
+                        <h3 class="font-editorial font-bold text-[#0c4a6e] text-sm" data-zh="🦀 蟹道樂 &amp; 551 蓬萊肉包" data-en="🦀 Kani Doraku &amp; 551 Horai">🦀 蟹道樂 &amp; 551 蓬萊肉包</h3>
+                        <p class="text-[11px]" data-zh="預算充足必預約<strong>蟹道樂螃蟹會席</strong>；排隊買顆熱騰騰、洋蔥多汁的 <strong>551 蓬萊肉包</strong> 更是關西人從小吃到大的經典！" data-en="Splurge on crab courses at Kani Doraku, and grab iconic steamed pork buns from 551 Horai.">
+                            預算充足必預約<strong>蟹道樂螃蟹會席</strong>；排隊買顆熱騰騰、洋蔥多汁的 <strong>551 蓬萊肉包</strong> 更是關西人從小吃到大的經典！
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 10: Shopping & Souvenirs -->
+            <div class="page-slide flex-col space-y-3" data-page="10">
+                <div class="osa-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#ea580c]" data-zh="Chapter 05 • 逛街購物與伴手禮" data-en="Chapter 05 • Shopping &amp; Souvenirs">Chapter 05 • 逛街購物與伴手禮</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="心齋橋掃貨與關西必買清單" data-en="Shinsaibashi &amp; Must-Buy Souvenirs">心齋橋掃貨與關西必買清單</h2>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px] pr-1">
+                    <!-- Shopping Section -->
+                    <div class="space-y-1.5">
+                        <h3 class="font-editorial font-bold text-[#0c4a6e] text-sm border-b border-[#fed7aa] pb-0.5" data-zh="🛍️ 必逛藥妝與百貨戰區" data-en="🛍️ Top Shopping Districts">🛍️ 必逛藥妝與百貨戰區</h3>
+
+                        <div class="bg-white p-2.5 rounded-lg border border-[#fed7aa] shadow-sm space-y-1">
+                            <div class="flex justify-between items-center">
+                                <strong class="text-[#0c4a6e]" data-zh="心齋橋筋 &amp; 唐吉訶德道頓堀店" data-en="Shinsaibashi &amp; Don Quijote">心齋橋筋 &amp; 唐吉訶德道頓堀店</strong>
+                                <a href="https://www.google.com/maps/search/?api=1&query=Don+Quijote+Dotonbori+Osaka" target="_blank" class="text-[10px] font-mono text-[#ea580c] underline">Maps</a>
+                            </div>
+                            <p class="text-[11px] text-slate-600" data-zh="從平價藥妝（大國、松本清）、<strong>PARCO 寶可夢中心</strong>到 24 小時營業的<strong>唐吉訶德摩天輪店</strong>，一次補齊免稅戰利品！" data-en="From Matsumoto Kiyoshi and PARCO's Pokémon Center to the 24-hour Ferris-wheel Don Quijote by the canal.">
+                                從平價藥妝（大國、松本清）、<strong>PARCO 寶可夢中心</strong>到 24 小時營業的<strong>唐吉訶德摩天輪店</strong>，一次補齊免稅戰利品！
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Souvenirs Section -->
+                    <div class="space-y-1.5 pt-1">
+                        <h3 class="font-editorial font-bold text-[#0c4a6e] text-sm border-b border-[#fed7aa] pb-0.5" data-zh="🎁 人氣必買伴手禮清單" data-en="🎁 Must-Buy Osaka Souvenirs">🎁 人氣必買伴手禮清單</h3>
+
+                        <div class="bg-white p-2.5 rounded-lg border border-[#ea580c] shadow-sm space-y-1">
+                            <div class="flex justify-between items-center">
+                                <strong class="text-[#0c4a6e]" data-zh="Rikuro 老爺爺起司蛋糕 &amp; 呼吸巧克力" data-en="Rikuro Cheesecake &amp; Chocolates">Rikuro 老爺爺起司蛋糕 &amp; 呼吸巧克力</strong>
+                                <a href="https://www.google.com/maps/search/?api=1&query=Rikuro+Ojisan+Namba+Osaka" target="_blank" class="text-[10px] font-mono text-[#ea580c] underline">Maps</a>
+                            </div>
+                            <p class="text-[11px] text-slate-600" data-zh="剛出爐會搖晃的<strong>Rikuro 老爺爺起司蛋糕</strong>、關西限定<strong>呼吸巧克力</strong>，以及超刷嘴的 <strong>Baton d'or 貴婦版 Pocky</strong>！" data-en="Pick up jiggly freshly baked Rikuro cheesecake, Kokyu chocolates, and upscale Baton d'or Pocky.">
+                                剛出爐會搖晃的<strong>Rikuro 老爺爺起司蛋糕</strong>、關西限定<strong>呼吸巧克力</strong>，以及超刷嘴的 <strong>Baton d'or 貴婦版 Pocky</strong>！
+                            </p>
+                        </div>
+
+                        <div class="bg-white p-2.5 rounded-lg border border-[#ea580c] shadow-sm space-y-1">
+                            <div class="flex justify-between items-center">
+                                <strong class="text-[#0c4a6e]" data-zh="日系藥妝、合利他命 &amp; 抹茶點心" data-en="Japanese Drugstore &amp; Matcha Treats">日系藥妝、合利他命 &amp; 抹茶點心</strong>
+                                <a href="https://www.google.com/maps/search/?api=1&query=Shinsaibashi+Osaka" target="_blank" class="text-[10px] font-mono text-[#ea580c] underline">Maps</a>
+                            </div>
+                            <p class="text-[11px] text-slate-600" data-zh="關西藥妝價格競爭激烈，非常適合掃貨<strong>合利他命、休足時間、眼藥水</strong>與各式宇治抹茶餅乾。" data-en="Stock up tax-free on popular Japanese vitamins, cooling foot sheets, eye drops, and Uji matcha snacks.">
+                                關西藥妝價格競爭激烈，非常適合掃貨<strong>合利他命、休足時間、眼藥水</strong>與各式宇治抹茶餅乾。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 11: Recommended 5-Day Osaka Itinerary -->
+            <div class="page-slide flex-col space-y-3" data-page="11">
+                <div class="osa-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#ea580c]" data-zh="Chapter 06 • 五日精華行程推薦" data-en="Chapter 06 • 5-Day Itinerary">Chapter 06 • 五日精華行程推薦</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="大阪經典五日暢遊路線" data-en="Recommended 5-Day Osaka Plan">大阪經典五日暢遊路線</h2>
+                </div>
+
+                <div class="space-y-2 text-xs text-slate-800 leading-relaxed overflow-y-auto max-h-[550px] pr-1">
+                    <!-- Day 1 -->
+                    <div class="bg-white p-2.5 rounded-lg border border-[#fed7aa] shadow-sm space-y-1">
+                        <div class="flex justify-between items-center border-b border-[#fff7ed] pb-1">
+                            <strong class="text-[#0c4a6e] font-editorial" data-zh="Day 1 • 抵達難波、道頓堀與心齋橋" data-en="Day 1 • Namba &amp; Dotonbori">Day 1 • 抵達難波、道頓堀與心齋橋</strong>
+                            <a href="https://www.google.com/maps/dir/?api=1&origin=Namba+Station+Osaka&destination=Shinsaibashi+Osaka&waypoints=Dotonbori+Osaka" target="_blank" class="text-[10px] font-mono text-[#ea580c] underline">Google Maps</a>
+                        </div>
+                        <p class="text-[11px]" data-zh="搭南海電鐵直達難波飯店寄行李 → 下午逛<strong>心齋橋筋商店街</strong> → 晚上與<strong>固力果跑跑人</strong>合照＋吃章魚燒與一蘭拉麵" data-en="Nankai train to Namba → Shinsaibashi shopping → Glico sign selfies, takoyaki &amp; ramen">
+                            搭南海電鐵直達難波飯店寄行李 → 下午逛<strong>心齋橋筋商店街</strong> → 晚上與<strong>固力果跑跑人</strong>合照＋吃章魚燒與一蘭拉麵
+                        </p>
+                    </div>
+
+                    <!-- Day 2 -->
+                    <div class="bg-white p-2.5 rounded-lg border border-[#fed7aa] shadow-sm space-y-1">
+                        <div class="flex justify-between items-center border-b border-[#fff7ed] pb-1">
+                            <strong class="text-[#0c4a6e] font-editorial" data-zh="Day 2 • 大阪周遊卡一日暢遊" data-en="Day 2 • Osaka Amazing Pass Day">Day 2 • 大阪周遊卡一日暢遊</strong>
+                            <a href="https://www.google.com/maps/dir/?api=1&origin=Osaka+Castle&destination=Umeda+Sky+Building+Osaka&waypoints=HEP+FIVE+Ferris+Wheel+Osaka" target="_blank" class="text-[10px] font-mono text-[#ea580c] underline">Google Maps</a>
+                        </div>
+                        <p class="text-[11px]" data-zh="上午<strong>大阪城天守閣 &amp; 御座船</strong> → 下午逛<strong>梅田百貨群 &amp; HEP FIVE 摩天輪</strong> → 傍晚登<strong>梅田藍天大廈</strong>看百萬夜景" data-en="Osaka Castle &amp; boat ride → Umeda shopping &amp; Ferris wheel → Umeda Sky Building sunset">
+                            上午<strong>大阪城天守閣 &amp; 御座船</strong> → 下午逛<strong>梅田百貨群 &amp; HEP FIVE 摩天輪</strong> → 傍晚登<strong>梅田藍天大廈</strong>看百萬夜景
+                        </p>
+                    </div>
+
+                    <!-- Day 3 -->
+                    <div class="bg-white p-2.5 rounded-lg border border-[#fed7aa] shadow-sm space-y-1">
+                        <div class="flex justify-between items-center border-b border-[#fff7ed] pb-1">
+                            <strong class="text-[#0c4a6e] font-editorial" data-zh="Day 3 • 日本環球影城 (USJ) 整日狂歡" data-en="Day 3 • Universal Studios Japan">Day 3 • 日本環球影城 (USJ) 整日狂歡</strong>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Universal+Studios+Japan+Osaka" target="_blank" class="text-[10px] font-mono text-[#ea580c] underline">Google Maps</a>
+                        </div>
+                        <p class="text-[11px]" data-zh="早起直衝<strong>環球影城</strong>，暢玩<strong>超級任天堂世界、哈利波特魔法世界</strong>與小小兵樂園 → 晚上吃燒肉慶祝！" data-en="Full day at USJ: Super Nintendo World, Harry Potter &amp; Minion Park → Celebratory yakiniku dinner">
+                            早起直衝<strong>環球影城</strong>，暢玩<strong>超級任天堂世界、哈利波特魔法世界</strong>與小小兵樂園 → 晚上吃燒肉慶祝！
+                        </p>
+                    </div>
+
+                    <!-- Day 4 -->
+                    <div class="bg-white p-2.5 rounded-lg border border-[#fed7aa] shadow-sm space-y-1">
+                        <div class="flex justify-between items-center border-b border-[#fff7ed] pb-1">
+                            <strong class="text-[#0c4a6e] font-editorial" data-zh="Day 4 • 黑門市場、新世界與木津" data-en="Day 4 • Markets &amp; Retro Osaka">Day 4 • 黑門市場、新世界與木津</strong>
+                            <a href="https://www.google.com/maps/dir/?api=1&origin=Kuromon+Market+Osaka&destination=Tsutenkaku+Tower+Osaka" target="_blank" class="text-[10px] font-mono text-[#ea580c] underline">Google Maps</a>
+                        </div>
+                        <p class="text-[11px]" data-zh="上午<strong>黑門市場</strong>大啖海鮮和牛 → 下午<strong>通天閣與新世界</strong>吃元祖串炸 → 晚上<strong>唐吉訶德</strong>補貨免稅品" data-en="Kuromon Market seafood → Retro Shinsekai &amp; kushikatsu → Late-night Don Quijote tax-free run">
+                            上午<strong>黑門市場</strong>大啖海鮮和牛 → 下午<strong>通天閣與新世界</strong>吃元祖串炸 → 晚上<strong>唐吉訶德</strong>補貨免稅品
+                        </p>
+                    </div>
+
+                    <!-- Day 5 -->
+                    <div class="bg-white p-2.5 rounded-lg border border-[#ea580c] shadow-sm space-y-1">
+                        <div class="flex justify-between items-center border-b border-[#ffedd5] pb-1">
+                            <strong class="text-[#0c4a6e] font-editorial" data-zh="Day 5 • 老爺爺起司蛋糕與返程" data-en="Day 5 • Souvenirs &amp; Departure">Day 5 • 老爺爺起司蛋糕與返程</strong>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Kansai+International+Airport" target="_blank" class="text-[10px] font-mono text-[#ea580c] underline">Google Maps</a>
+                        </div>
+                        <p class="text-[11px]" data-zh="上午採買 <strong>Rikuro 老爺爺起司蛋糕</strong>與 <strong>551 蓬萊肉包</strong> → 搭南海電鐵前往關西機場 (KIX) 滿載而歸！" data-en="Grab Rikuro cheesecake &amp; 551 Horai buns → Nankai train to Kansai Airport (KIX)">
+                            上午採買 <strong>Rikuro 老爺爺起司蛋糕</strong>與 <strong>551 蓬萊肉包</strong> → 搭南海電鐵前往關西機場 (KIX) 滿載而歸！
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 12: Personal Travel Notes Scratchpad -->
+            <div class="page-slide flex-col space-y-3" data-page="12">
+                <div class="osa-header pb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest text-[#ea580c]" data-zh="Chapter 07 • 旅遊筆記本" data-en="Chapter 07 • Travel Notes">Chapter 07 • 旅遊筆記本</p>
+                    <h2 class="text-xl font-bold font-editorial text-slate-900" data-zh="大阪行程筆記與出發清單" data-en="Personal Travel Notes">大阪行程筆記與出發清單</h2>
+                </div>
+
+                <div class="space-y-3 text-xs text-slate-800">
+                    <div class="bg-white p-3.5 rounded-xl border border-[#ea580c] shadow-sm space-y-2">
+                        <label for="osa-notes" class="font-editorial font-bold text-[#0c4a6e] text-xs flex justify-between items-center">
+                            <span data-zh="✒️ 旅客私人筆記本 (自動本機保存)" data-en="✒️ Personal Travel Notes Scratchpad">✒️ 旅客私人筆記本 (自動本機保存)</span>
+                            <span id="note-saved-badge" class="text-[10px] font-mono text-emerald-700 hidden" data-zh="✓ 已儲存" data-en="✓ Saved">✓ 已儲存</span>
+                        </label>
+                        <textarea id="osa-notes" rows="9"
+                            class="w-full p-2.5 rounded-lg border border-[#fed7aa] bg-[#fdfbf7] text-xs text-slate-800 focus:ring-2 focus:ring-[#ea580c] focus:outline-none resize-none leading-relaxed"
+                            placeholder="記錄環球影城快速通關時段、藥妝店必買清單、想吃的大阪燒名店..."></textarea>
+                        <div class="flex space-x-2">
+                            <button onclick="saveNotes()" class="flex-1 bg-[#0c4a6e] hover:bg-[#082f49] text-[#ffedd5] text-xs py-2 rounded-lg font-mono uppercase tracking-wider transition" data-zh="儲存筆記" data-en="Save Notes">
+                                儲存筆記
+                            </button>
+                            <button onclick="clearNotes()" class="bg-[#ffedd5] hover:bg-[#fed7aa] text-slate-700 text-xs px-4 py-2 rounded-lg font-mono transition" data-zh="清除" data-en="Clear">
+                                清除
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#fff7ed] p-3 rounded-lg border border-[#fed7aa] text-[11px] text-slate-700">
+                        <strong class="text-[#0c4a6e] block font-editorial mb-1" data-zh="✅ 出發前快速檢查清單" data-en="✅ Quick Pre-Trip Checklist">✅ 出發前快速檢查清單</strong>
+                        <p data-zh="• 預先填好 <strong>Visit Japan Web</strong> 入境海關 QR Code<br>• 將 <strong>ICOCA / Suica</strong> 加入手機錢包，並下載 <strong>USJ 官方 App</strong><br>• 隨身攜帶護照（享購物免稅），準備好走的運動鞋與摺疊購物袋<br>• 日本雙扁孔插座與台灣完全相容（100V），免轉接頭" data-en="• Complete Visit Japan Web QR code before arrival<br>• Add ICOCA/Suica to mobile wallet &amp; download the USJ app<br>• Carry your passport for tax-free shopping &amp; comfy sneakers<br>• Two-pin plugs match directly (100V)">
+                            • 預先填好 <strong>Visit Japan Web</strong> 入境海關 QR Code<br>
+                            • 將 <strong>ICOCA / Suica</strong> 加入手機錢包，並下載 <strong>USJ 官方 App</strong><br>
+                            • 隨身攜帶護照（享購物免稅），準備好走的運動鞋與摺疊購物袋<br>
+                            • 日本雙扁孔插座與台灣完全相容（100V），免轉接頭
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Bottom Navigation Bar -->
+        <div class="bg-[#ffedd5] border-t border-[#fed7aa] px-4 py-2.5 flex justify-between items-center z-20">
+            <button onclick="prevPage()" id="prev-btn" class="bg-white hover:bg-[#fdfbf7] text-slate-800 px-3.5 py-2 rounded-lg text-xs font-mono font-bold shadow-sm border border-[#fdba74] disabled:opacity-40 transition-all" data-zh="◀ 上一頁" data-en="◀ Prev">
+                ◀ 上一頁
+            </button>
+            <div class="flex flex-col items-center">
+                <span class="text-xs font-mono font-bold text-[#0c4a6e]" id="page-indicator">1 / 12</span>
+                <div class="w-24 h-1.5 bg-[#fed7aa] rounded-full overflow-hidden mt-1">
+                    <div id="progress-bar" class="h-full bg-[#0c4a6e] transition-all duration-300" style="width: 8.3%;"></div>
+                </div>
+            </div>
+            <button onclick="nextPage()" id="next-btn" class="bg-[#0c4a6e] hover:bg-[#082f49] text-[#ffedd5] border border-[#fb923c]/60 px-3.5 py-2 rounded-lg text-xs font-mono font-bold shadow-sm transition-all" data-zh="下一頁 ▶" data-en="Next ▶">
+                下一頁 ▶
+            </button>
+        </div>
+
+        <!-- Floating Status Toast -->
+        <div id="toast-msg" class="hidden absolute bottom-16 left-1/2 transform -translate-x-1/2 bg-[#082f49]/95 text-[#ffedd5] border border-[#ea580c] text-[11px] font-mono px-3.5 py-1.5 rounded-full shadow-lg z-40 whitespace-nowrap"></div>
+
+    </div>
+
+    <!-- JavaScript for Interactive Pages, Map Drawer, 12-Month Weather Selector, TOC, LocalStorage Notes & Bilingual Toggle -->
+    <script>
+        let currentPage = 1;
+        const totalPages = 12;
+        let currentLang = 'zh';
+        let selectedMonthIndex = 3; // Default to April (Cherry Blossom Season)
+
+        const tocData = [
+            { page: 1, zh: "封面 • 大阪美食樂園之旅", en: "Cover • Osaka Discovery" },
+            { page: 2, zh: "01. 城市交通與周遊卡攻略", en: "01. City &amp; Transit Guide" },
+            { page: 3, zh: "02. 大阪四季氣候與穿搭", en: "02. 12-Month Weather &amp; Packing" },
+            { page: 4, zh: "03. [1/5] 大阪城公園天守閣", en: "03. [1/5] Osaka Castle" },
+            { page: 5, zh: "04. [2/5] 道頓堀與心齋橋", en: "04. [2/5] Dotonbori &amp; Shinsaibashi" },
+            { page: 6, zh: "05. [3/5] 日本環球影城 USJ", en: "05. [3/5] Universal Studios Japan" },
+            { page: 7, zh: "06. [4/5] 黑門市場與通天閣", en: "06. [4/5] Kuromon &amp; Shinsekai" },
+            { page: 8, zh: "07. [5/5] 梅田藍天大廈", en: "07. [5/5] Umeda Sky Building" },
+            { page: 9, zh: "08. 章魚燒、大阪燒與必吃", en: "08. Osaka Food Guide" },
+            { page: 10, zh: "09. 心齋橋掃貨與必買清單", en: "09. Shopping &amp; Souvenirs" },
+            { page: 11, zh: "10. 大阪經典五日暢遊路線", en: "10. 5-Day Recommended Itinerary" },
+            { page: 12, zh: "11. 旅客私人筆記本與清單", en: "11. Travel Notes &amp; Checklist" }
+        ];
+
+        const monthlyWeatherData = [
+            {
+                mZh: "1月", mEn: "Jan", temp: "3°C ~ 10°C", precip: "❄️ Winter / 冬季乾冷",
+                icon: "🧥",
+                highlightZh: "天氣冷但降雨少，非常適合吃熱騰騰的拉麵、串炸與逛梅田室內百貨。",
+                highlightEn: "Crisp winter days ideal for hot ramen, kushikatsu, and indoor shopping.",
+                clothZh: "防風羽絨衣、發熱衣、圍巾、手套與暖暖包。",
+                clothEn: "Windproof puffer coat, thermals, scarf &amp; heat packs."
+            },
+            {
+                mZh: "2月", mEn: "Feb", temp: "3°C ~ 10°C", precip: "❄️ Cold / 早春梅花",
+                icon: "🧣",
+                highlightZh: "大阪城梅林悄悄綻放，遊客相對較少，排隊玩 USJ 很舒適。",
+                highlightEn: "Plum blossoms bloom at Osaka Castle with lighter theme-park crowds.",
+                clothZh: "厚大衣或羽絨外套、保暖內搭與圍巾。",
+                clothEn: "Warm coat or down jacket, layers &amp; scarf."
+            },
+            {
+                mZh: "3月", mEn: "Mar", temp: "6°C ~ 14°C", precip: "🌸 Early Spring / 春暖花開",
+                icon: "🌱",
+                highlightZh: "月下旬櫻花開始綻放，氣溫回升但早晚依然偏涼。",
+                highlightEn: "Cherry blossoms start emerging late in the month—pack light layers.",
+                clothZh: "風衣或夾克、針織毛衣、長褲與步行鞋。",
+                clothEn: "Trench coat, knit sweater, trousers &amp; sneakers."
+            },
+            {
+                mZh: "4月", mEn: "Apr", temp: "11°C ~ 20°C", precip: "🌸 Best / 絕美櫻花季",
+                icon: "🌸",
+                highlightZh: "全年最夢幻的賞櫻時節！<strong>大阪城西之丸庭園與造幣局櫻花通道</strong>美不勝收。",
+                highlightEn: "Peak cherry blossoms carpet Osaka Castle Park and the Mint Bureau!",
+                clothZh: "長袖襯衫、薄外套或針織開襟衫、好走的鞋。",
+                clothEn: "Long sleeves, light jacket or cardigan &amp; walking shoes."
+            },
+            {
+                mZh: "5月", mEn: "May", temp: "16°C ~ 25°C", precip: "☀️ Best / 初夏舒爽",
+                icon: "🌤️",
+                highlightZh: "陽光溫暖不炙熱，是安排日本環球影城與戶外散步的黃金月份！",
+                highlightEn: "Ideal sunny weather for Universal Studios Japan and riverside strolls.",
+                clothZh: "短袖搭薄外套、太陽眼鏡與防曬乳。",
+                clothEn: "Short sleeves with a light layer, sunglasses &amp; SPF."
+            },
+            {
+                mZh: "6月", mEn: "Jun", temp: "21°C ~ 28°C", precip: "🌧️ Rainy / 梅雨季節",
+                icon: "☔",
+                highlightZh: "日本進入梅雨季，記得隨身攜帶折疊傘，雨天多排室內百貨與海遊館。",
+                highlightEn: "Rainy season kicks in—pack an umbrella and enjoy Osaka Aquarium or malls.",
+                clothZh: "透氣夏裝、防水涼鞋或便鞋與折疊傘。",
+                clothEn: "Breathable outfits, easy-dry shoes &amp; umbrella."
+            },
+            {
+                mZh: "7月", mEn: "Jul", temp: "25°C ~ 33°C", precip: "🎆 Summer / 天神祭",
+                icon: "🥵",
+                highlightZh: "日本三大祭之一的<strong>大阪天神祭（7/24–25）</strong>盛大登場，煙火超震撼！",
+                highlightEn: "Catch the epic Tenjin Matsuri boat procession and river fireworks (Jul 24–25).",
+                clothZh: "極透氣夏裝、手持風扇、防曬乳與多補水。",
+                clothEn: "Airy summer wear, mini fan, SPF &amp; stay hydrated."
+            },
+            {
+                mZh: "8月", mEn: "Aug", temp: "26°C ~ 34°C", precip: "🌡️ Hot / 盛夏酷暑",
+                icon: "🕶️",
+                highlightZh: "全年最炎熱月份，去 USJ 記得做好防曬與補水，傍晚再逛道頓堀。",
+                highlightEn: "Peak summer heat—hydrate well at USJ and hit Dotonbori after sunset.",
+                clothZh: "輕薄吸汗夏裝、遮陽帽、墨鏡與毛巾。",
+                clothEn: "Light summer clothes, sun hat, shades &amp; towel."
+            },
+            {
+                mZh: "9月", mEn: "Sep", temp: "22°C ~ 29°C", precip: "🎃 Halloween / 萬聖節開跑",
+                icon: "⛅",
+                highlightZh: "暑氣漸消，<strong>日本環球影城萬聖節驚魂夜</strong>通常在 9 月熱鬧開跑！",
+                highlightEn: "Heat eases as Universal Studios Japan's famous Halloween nights begin!",
+                clothZh: "透氣夏裝、薄外套與隨身折疊傘。",
+                clothEn: "Breathable clothes, light layer &amp; umbrella."
+            },
+            {
+                mZh: "10月", mEn: "Oct", temp: "15°C ~ 23°C", precip: "☀️ Best / 秋高氣爽",
+                icon: "🌾",
+                highlightZh: "天氣涼爽舒適，非常適合全日戶外行程與品嚐秋日美食。",
+                highlightEn: "Crisp pleasant air makes exploring Osaka on foot effortless.",
+                clothZh: "長袖襯衫、薄風衣或夾克、舒適運動鞋。",
+                clothEn: "Long sleeves, light jacket &amp; comfortable sneakers."
+            },
+            {
+                mZh: "11月", mEn: "Nov", temp: "10°C ~ 18°C", precip: "🍁 Best / 金秋賞楓",
+                icon: "🍁",
+                highlightZh: "<strong>大阪城公園銀杏大道與箕面公園紅葉</strong>進入最美巔峰！",
+                highlightEn: "Golden ginkgo avenues and fiery autumn maples peak across Osaka!",
+                clothZh: "薄毛衣、風衣外套、休閒長褲與圍巾。",
+                clothEn: "Light sweater, trench coat, trousers &amp; scarf."
+            },
+            {
+                mZh: "12月", mEn: "Dec", temp: "5°C ~ 12°C", precip: "🎄 Winter / 御堂筋點燈",
+                icon: "✨",
+                highlightZh: "<strong>御堂筋彩燈節與 USJ 巨型聖誕樹</strong>點亮整座大阪，浪漫指數爆表！",
+                highlightEn: "Midosuji Boulevard lights and USJ's giant Christmas tree dazzle the city.",
+                clothZh: "羽絨衣或厚呢大衣、發熱衣、圍巾與手套。",
+                clothEn: "Down or wool coat, thermals, scarf &amp; gloves."
+            }
+        ];
+
+        function renderToc() {
+            const tocList = document.getElementById('toc-list');
+            if (!tocList) return;
+            tocList.innerHTML = tocData.map(item => `
+                <button onclick="goToPage(${item.page}); toggleToc();"
+                        class="text-left px-3 py-1.5 rounded-lg transition flex justify-between items-center ${item.page === currentPage ? 'bg-[#0c4a6e] text-[#ffedd5] font-bold border border-[#ea580c]' : 'bg-white hover:bg-[#ffedd5] text-slate-800 border border-[#fed7aa]'}">
+                    <span>${currentLang === 'zh' ? item.zh : item.en}</span>
+                    <span class="font-mono text-[10px] opacity-80">P.${item.page}</span>
+                </button>
+            `).join('');
+        }
+
+        function renderMonthSelector() {
+            const selector = document.getElementById('month-selector');
+            if (!selector) return;
+            selector.innerHTML = monthlyWeatherData.map((m, idx) => `
+                <button onclick="selectMonth(${idx})"
+                        class="py-1.5 px-1 rounded-lg font-mono text-[11px] transition border ${idx === selectedMonthIndex ? 'bg-[#0c4a6e] text-[#ffedd5] border-[#ea580c] font-bold shadow-sm' : 'bg-white hover:bg-[#ffedd5] text-slate-700 border-[#fed7aa]'}">
+                    ${currentLang === 'zh' ? m.mZh : m.mEn}
+                </button>
+            `).join('');
+            renderMonthDetail();
+        }
+
+        function renderMonthDetail() {
+            const card = document.getElementById('month-detail-card');
+            if (!card) return;
+            const m = monthlyWeatherData[selectedMonthIndex];
+            card.innerHTML = `
+                <div class="flex justify-between items-center border-b border-[#fed7aa] pb-2">
+                    <div class="flex items-center space-x-2">
+                        <span class="text-2xl">${m.icon}</span>
+                        <div>
+                            <h3 class="font-editorial font-bold text-base text-slate-900">${currentLang === 'zh' ? m.mZh + ' 氣候與亮點' : m.mEn + ' Climate & Highlights'}</h3>
+                            <span class="text-[10px] font-mono text-[#ea580c]">${m.precip}</span>
+                        </div>
+                    </div>
+                    <div class="bg-[#fff7ed] px-2.5 py-1 rounded-lg border border-[#fed7aa] font-mono font-bold text-[#0c4a6e] text-xs">
+                        ${m.temp}
+                    </div>
+                </div>
+                <div class="space-y-1.5">
+                    <div>
+                        <strong class="text-slate-900 font-editorial block text-[11px]">${currentLang === 'zh' ? '✨ 季節亮點：' : '✨ Seasonal Highlights:'}</strong>
+                        <p class="text-slate-700 text-[11px]">${currentLang === 'zh' ? m.highlightZh : m.highlightEn}</p>
+                    </div>
+                    <div>
+                        <strong class="text-slate-900 font-editorial block text-[11px]">${currentLang === 'zh' ? '🧥 穿搭與行李建議：' : '🧥 Clothing & Packing Advice:'}</strong>
+                        <p class="text-slate-700 text-[11px]">${currentLang === 'zh' ? m.clothZh : m.clothEn}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectMonth(idx) {
+            selectedMonthIndex = idx;
+            renderMonthSelector();
+        }
+
+        function updateDisplay() {
+            const slides = document.querySelectorAll('.page-slide');
+            slides.forEach(slide => {
+                const pageNum = parseInt(slide.getAttribute('data-page'), 10);
+                if (pageNum === currentPage) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+
+            const pageLabel = `${currentPage} / ${totalPages}`;
+            const indicator = document.getElementById('page-indicator');
+            if (indicator) indicator.textContent = pageLabel;
+            const topIndicator = document.getElementById('top-page-indicator');
+            if (topIndicator) topIndicator.textContent = pageLabel;
+
+            const progressBar = document.getElementById('progress-bar');
+            if (progressBar) progressBar.style.width = `${(currentPage / totalPages) * 100}%`;
+
+            const prevBtn = document.getElementById('prev-btn');
+            if (prevBtn) {
+                prevBtn.disabled = (currentPage === 1);
+                prevBtn.textContent = (currentLang === 'zh') ? '◀ 上一頁' : '◀ Prev';
+            }
+
+            const nextBtn = document.getElementById('next-btn');
+            if (nextBtn) {
+                if (currentPage === totalPages) {
+                    nextBtn.textContent = (currentLang === 'zh') ? '回封面 ↺' : 'Cover ↺';
+                } else {
+                    nextBtn.textContent = (currentLang === 'zh') ? '下一頁 ▶' : 'Next ▶';
+                }
+            }
+
+            const bookArea = document.getElementById('book-content-area');
+            if (bookArea) {
+                bookArea.scrollTop = 0;
+            }
+
+            renderToc();
+        }
+
+        function nextPage() {
+            if (currentPage < totalPages) {
+                currentPage++;
+            } else {
+                currentPage = 1;
+            }
+            updateDisplay();
+        }
+
+        function prevPage() {
+            if (currentPage > 1) {
+                currentPage--;
+                updateDisplay();
+            }
+        }
+
+        function goToPage(page) {
+            if (page >= 1 && page <= totalPages) {
+                currentPage = page;
+                updateDisplay();
+            }
+        }
+
+        function toggleToc() {
+            const drawer = document.getElementById('toc-drawer');
+            const mapDrawer = document.getElementById('map-drawer');
+            if (mapDrawer && !mapDrawer.classList.contains('hidden')) {
+                mapDrawer.classList.add('hidden');
+                mapDrawer.classList.remove('flex');
+            }
+            if (!drawer) return;
+            if (drawer.classList.contains('hidden')) {
+                renderToc();
+                drawer.classList.remove('hidden');
+                drawer.classList.add('flex');
+            } else {
+                drawer.classList.add('hidden');
+                drawer.classList.remove('flex');
+            }
+        }
+
+        function toggleMapDrawer() {
+            const mapDrawer = document.getElementById('map-drawer');
+            const tocDrawer = document.getElementById('toc-drawer');
+            if (tocDrawer && !tocDrawer.classList.contains('hidden')) {
+                tocDrawer.classList.add('hidden');
+                tocDrawer.classList.remove('flex');
+            }
+            if (!mapDrawer) return;
+            if (mapDrawer.classList.contains('hidden')) {
+                mapDrawer.classList.remove('hidden');
+                mapDrawer.classList.add('flex');
+            } else {
+                mapDrawer.classList.add('hidden');
+                mapDrawer.classList.remove('flex');
+            }
+        }
+
+        function toggleLanguage() {
+            currentLang = (currentLang === 'zh') ? 'en' : 'zh';
+            const htmlRoot = document.getElementById('html-root');
+            if (htmlRoot) htmlRoot.setAttribute('lang', currentLang === 'zh' ? 'zh-TW' : 'en');
+
+            const translatable = document.querySelectorAll('[data-zh][data-en]');
+            translatable.forEach(el => {
+                el.innerHTML = el.getAttribute(`data-${currentLang}`);
+            });
+
+            const notesEl = document.getElementById('osa-notes');
+            if (notesEl) {
+                notesEl.placeholder = (currentLang === 'zh')
+                    ? '記錄環球影城快速通關時段、藥妝店必買清單、想吃的大阪燒名店...'
+                    : 'Jot down USJ Express times, drugstore buys, or okonomiyaki spots...';
+            }
+
+            renderMonthSelector();
+            updateDisplay();
+            showToast(currentLang === 'zh' ? '已切換為繁體中文介面' : 'Switched to English');
+        }
+
+        function toggleBookmark() {
+            const btn = document.getElementById('bookmark-btn');
+            if (!btn) return;
+            if (btn.textContent.trim() === '🔖') {
+                btn.textContent = '📍';
+                showToast(currentLang === 'zh' ? `已加入第 ${currentPage} 頁書籤` : `Bookmarked Page ${currentPage}`);
+            } else {
+                btn.textContent = '🔖';
+                showToast(currentLang === 'zh' ? '已移除書籤' : 'Bookmark removed');
+            }
+        }
+
+        function saveNotes() {
+            const notesEl = document.getElementById('osa-notes');
+            if (!notesEl) return;
+            try {
+                localStorage.setItem('osaka_journey_notes', notesEl.value);
+                const badge = document.getElementById('note-saved-badge');
+                if (badge) {
+                    badge.classList.remove('hidden');
+                    setTimeout(() => badge.classList.add('hidden'), 2000);
+                }
+                showToast(currentLang === 'zh' ? '旅遊筆記已儲存！' : 'Travel notes saved!');
+            } catch (e) {
+                showToast(currentLang === 'zh' ? '無法存取本機儲存空間' : 'Storage unavailable');
+            }
+        }
+
+        function clearNotes() {
+            const notesEl = document.getElementById('osa-notes');
+            if (!notesEl) return;
+            notesEl.value = '';
+            try {
+                localStorage.removeItem('osaka_journey_notes');
+            } catch (e) {}
+            showToast(currentLang === 'zh' ? '筆記已清除' : 'Notes cleared');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast-msg');
+            if (!toast) return;
+            toast.textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2200);
+        }
+
+        window.onload = function() {
+            try {
+                const savedNotes = localStorage.getItem('osaka_journey_notes');
+                const notesEl = document.getElementById('osa-notes');
+                if (savedNotes && notesEl) {
+                    notesEl.value = savedNotes;
+                }
+            } catch (e) {}
+            renderMonthSelector();
+            updateDisplay();
+        };
+
+        // Keyboard Arrow Navigation Support
+        document.addEventListener('keydown', e => {
+            const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
+            if (activeTag === 'textarea' || activeTag === 'input') return;
+            if (e.key === 'ArrowRight') nextPage();
+            if (e.key === 'ArrowLeft') prevPage();
+        });
+
+        // Touch Swipe Navigation Support
+        let touchStartX = 0;
+        let touchEndX = 0;
+        const bookArea = document.getElementById('book-content-area');
+        if (bookArea) {
+            bookArea.addEventListener('touchstart', e => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+
+            bookArea.addEventListener('touchend', e => {
+                touchEndX = e.changedTouches[0].screenX;
+                const diff = touchEndX - touchStartX;
+                if (diff < -55) nextPage();
+                if (diff > 55) prevPage();
+            }, { passive: true });
+        }
+    </script>
+</body>
+</html>
